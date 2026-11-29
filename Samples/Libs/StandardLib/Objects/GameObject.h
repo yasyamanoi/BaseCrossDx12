@@ -13,6 +13,8 @@ namespace basecross {
 	class Stage;
 	class Collision;
 	struct CollisionPair;
+	struct PhysicsContact;
+	struct PhysicsTrigger;
 
 	//--------------------------------------------------------------------------------------
 	// 配置されるオブジェクトの親
@@ -326,6 +328,48 @@ namespace basecross {
 		*/
 		//--------------------------------------------------------------------------------------
 		virtual void OnCollisionExit(const CollisionPair& Pair) {}
+
+		//--------------------------------------------------------------------------------------
+		/*!
+		@brief	PhysXの体(PhysicsBody・PhysicsCharacter)に触れたときのイベント（デフォルトは何もしない）。
+				古いOnCollisionEnter(CollisionPair)とは別の世界の通知。物理を進めたあと(Stage::UpdatePhysics)に呼ばれるので、中でDestroyしてもよい
+		@param[in]	contact	触れた相手・点・面の向き(相手から自分へ)・瞬間の力
+		@return	なし
+		*/
+		//--------------------------------------------------------------------------------------
+		virtual void OnContactEnter(const PhysicsContact& contact) {}
+		//--------------------------------------------------------------------------------------
+		/*!
+		@brief	PhysXの体に触れ続けているときのイベント（デフォルトは何もしない）。1フレームに1回
+		@param[in]	contact	触れている相手・点・面の向き・瞬間の力
+		@return	なし
+		*/
+		//--------------------------------------------------------------------------------------
+		virtual void OnContactStay(const PhysicsContact& contact) {}
+		//--------------------------------------------------------------------------------------
+		/*!
+		@brief	PhysXの体から離れたときのイベント（デフォルトは何もしない）
+		@param[in]	contact	離れた相手(点・面の向き・瞬間の力は0)
+		@return	なし
+		*/
+		//--------------------------------------------------------------------------------------
+		virtual void OnContactExit(const PhysicsContact& contact) {}
+		//--------------------------------------------------------------------------------------
+		/*!
+		@brief	トリガーに入った(または、自分がトリガーで相手が入ってきた)ときのイベント（デフォルトは何もしない）
+		@param[in]	trigger	相手
+		@return	なし
+		*/
+		//--------------------------------------------------------------------------------------
+		virtual void OnTriggerEnter(const PhysicsTrigger& trigger) {}
+		//--------------------------------------------------------------------------------------
+		/*!
+		@brief	トリガーから出たときのイベント（デフォルトは何もしない）
+		@param[in]	trigger	相手
+		@return	なし
+		*/
+		//--------------------------------------------------------------------------------------
+		virtual void OnTriggerExit(const PhysicsTrigger& trigger) {}
 
 		void Get2DDrawProjMatrix(Mat4x4& ProjMatrix) const;
 		void ComponentUpdate();

@@ -21,6 +21,8 @@
     <ClInclude Include="$(MSBuildThisFileDirectory)Components\Collision.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)Components\Component.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)Components\Gravity.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)Components\PhysicsBody.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)Components\PhysicsCharacter.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)Components\RigidBody.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)Components\Shadowmap.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)Components\SpSpriteDraw.h" />
@@ -44,6 +46,8 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)Components\Collision.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)Components\Component.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)Components\Gravity.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)Components\PhysicsBody.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)Components\PhysicsCharacter.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)Components\RigidBody.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)Components\Shadowmap.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)Components\SpSpriteDraw.cpp" />

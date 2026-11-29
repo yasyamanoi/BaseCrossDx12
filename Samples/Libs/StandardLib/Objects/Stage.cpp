@@ -56,6 +56,10 @@ namespace basecross {
 				ptr->ComponentUpdate();
 			}
 		}
+		//PhysXの更新（SetPhysicsActive(true)のステージだけ）
+		if (m_physicsActive) {
+			UpdatePhysics(elapsedTime);
+		}
 		////衝突判定
 		UpdateCollision();
 		//配置オブジェクトの更新後処理
@@ -78,6 +82,15 @@ namespace basecross {
 	void Stage::UpdateCollision() {
 		//衝突判定管理者のUpdate(判定)
 		m_collisionManager->OnUpdate(Scene::GetElapsedTime());
+	}
+
+
+	//PhysXの更新（ステージから呼ぶ）
+	void Stage::UpdatePhysics(double elapsedTime) {
+		if (m_destroyFlg) {
+			return;
+		}
+		Physics::StepStage(this, elapsedTime, m_physicsAccumulator, m_physicsGravity);
 	}
 
 
@@ -145,6 +158,8 @@ namespace basecross {
 		for (auto& v : m_gameObjectVec) {
 			v->OnDestroy();
 		}
+		//PhysXの体は、そのフレームの更新が終わるまで古いステージが残っても、新しいステージと当たらないよう、ここで世界から外す
+		Physics::ReleaseStage(this);
 		m_particleManager->OnDestroy();
 		m_destroyFlg = true;
 	}
