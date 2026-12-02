@@ -56,15 +56,19 @@ namespace basecross {
 				pose
 			);
 		//shapeの作成
+		physx::PxMaterial* material
+			= ptrPxPhysics->createMaterial(
+				m_pxParam.staticFriction,
+				m_pxParam.dynamicFriction,
+				m_pxParam.restitution
+			);
 		physx::PxShape* shape
 			= ptrPxPhysics->createShape(
 				*m_pxParam.pGeometry,
-				*ptrPxPhysics->createMaterial(
-					m_pxParam.staticFriction,
-					m_pxParam.dynamicFriction,
-					m_pxParam.restitution
-				)
+				*material
 			);
+		//shapeが材質を参照しているので、ここで手放してよい(手放さないと、ボディを消しても材質が残る)
+		material->release();
 		shape->setLocalPose(m_pxParam.localPose);
 		m_pRigidStatic->attachShape(*shape);
 		pBaseScene->GetPxScene()->addActor(*m_pRigidStatic);
@@ -109,15 +113,19 @@ namespace basecross {
 				pose
 			);
 		//shapeの作成
+		physx::PxMaterial* material
+			= ptrPxPhysics->createMaterial(
+				m_pxParam.staticFriction,
+				m_pxParam.dynamicFriction,
+				m_pxParam.restitution
+			);
 		physx::PxShape* shape
 			= ptrPxPhysics->createShape(
 				*m_pxParam.pGeometry,
-				*ptrPxPhysics->createMaterial(
-					m_pxParam.staticFriction,
-					m_pxParam.dynamicFriction,
-					m_pxParam.restitution
-				)
+				*material
 			);
+		//shapeが材質を参照しているので、ここで手放してよい(手放さないと、ボディを消しても材質が残る)
+		material->release();
 		shape->setLocalPose(m_pxParam.localPose);
 		m_pRigidDynamic->attachShape(*shape);
 		pBaseScene->GetPxScene()->addActor(*m_pRigidDynamic);
