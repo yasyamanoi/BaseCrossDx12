@@ -1063,20 +1063,21 @@ namespace basecross {
 			Temp.normalize();
 			Mat4x4 mt(Temp);
 			Vec3 Rot;
-			if (mt._32 == 1.0f) {
-				Rot.x = XM_PI / 2.0f;
-				Rot.y = 0;
-				Rot.z = -atan2(mt._21, mt._11);
-			}
-			else if (mt._32 == -1.0f) {
+			// _32 ‚ª -sin(X)BX ‚ª}90“x‚Ì‚Æ‚«‚Í Y ‚Æ Z ‚ª‹æ•Ê‚Å‚«‚È‚¢‚Ì‚ÅAZ ‚ð 0 ‚É‚µ‚Ä Y ‚É‚Ü‚Æ‚ß‚é
+			if (mt._32 >= 1.0f - 1e-6f) {
 				Rot.x = -XM_PI / 2.0f;
-				Rot.y = 0;
-				Rot.z = -atan2(mt._21, mt._11);
+				Rot.y = atan2(-mt._13, mt._11);
+				Rot.z = 0;
+			}
+			else if (mt._32 <= -(1.0f - 1e-6f)) {
+				Rot.x = XM_PI / 2.0f;
+				Rot.y = atan2(-mt._13, mt._11);
+				Rot.z = 0;
 			}
 			else {
 				Rot.x = -asin(mt._32);
 				Rot.y = -atan2(-mt._31, mt._33);
-				Rot.z = atan2(mt._12, mt._11);
+				Rot.z = atan2(mt._12, mt._22);
 			}
 			return Rot;
 		}
