@@ -28,7 +28,7 @@ float4 main(PSPNTInputShadow input) : SV_TARGET
 	RetColor += input.color;
 	RetColor.a = Diffuse.a;
 	if (Activeflags.x) {
-		//テクスチャとデフィーズからライティングを作成
+		//テクスチャとディフューズからライティングを作成
 		RetColor = g_texture.Sample(g_sampler, input.tex) * RetColor;
 	}
 	RetColor = saturate(RetColor);

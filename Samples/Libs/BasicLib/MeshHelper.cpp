@@ -9,12 +9,12 @@
 
 namespace basecross {
 
-	const float MeshUtill::SQRT2(1.41421356237309504880f);
-	const float MeshUtill::SQRT3(1.73205080756887729352f);
-	const float MeshUtill::SQRT6(2.44948974278317809820f);
+	const float MeshUtil::SQRT2(1.41421356237309504880f);
+	const float MeshUtil::SQRT3(1.73205080756887729352f);
+	const float MeshUtil::SQRT6(2.44948974278317809820f);
 
 
-	void MeshUtill::CreateCylinderCap(std::vector<VertexPositionNormalTexture>& vertices, std::vector<uint32_t>& indices,
+	void MeshUtil::CreateCylinderCap(std::vector<VertexPositionNormalTexture>& vertices, std::vector<uint32_t>& indices,
 		size_t tessellation, float height, float radius, bool isTop)
 	{
 		// indices.
@@ -55,15 +55,15 @@ namespace basecross {
 		}
 	}
 
-	void  MeshUtill::CreateSquare(float size,
+	void  MeshUtil::CreateSquare(float size,
 		std::vector<VertexPositionNormalTexture>& vertices, std::vector<uint32_t>& indices) {
 		try {
-			float HelfSize = size / 2.0f;
+			float HalfSize = size / 2.0f;
 			//頂点配列
-			vertices.push_back(VertexPositionNormalTexture(XMFLOAT3(-HelfSize, HelfSize, 0), XMFLOAT3(0.0f, 0.0f, -1.0f), XMFLOAT2(0.0f, 0.0f)));
-			vertices.push_back(VertexPositionNormalTexture(XMFLOAT3(HelfSize, HelfSize, 0), XMFLOAT3(0.0f, 0.0f, -1.0f), XMFLOAT2(1.0f, 0.0f)));
-			vertices.push_back(VertexPositionNormalTexture(XMFLOAT3(-HelfSize, -HelfSize, 0), XMFLOAT3(0.0f, 0.0f, -1.0f), XMFLOAT2(0.0f, 1.0f)));
-			vertices.push_back(VertexPositionNormalTexture(XMFLOAT3(HelfSize, -HelfSize, 0), XMFLOAT3(0.0f, 0.0f, -1.0f), XMFLOAT2(1.0f, 1.0f)));
+			vertices.push_back(VertexPositionNormalTexture(XMFLOAT3(-HalfSize, HalfSize, 0), XMFLOAT3(0.0f, 0.0f, -1.0f), XMFLOAT2(0.0f, 0.0f)));
+			vertices.push_back(VertexPositionNormalTexture(XMFLOAT3(HalfSize, HalfSize, 0), XMFLOAT3(0.0f, 0.0f, -1.0f), XMFLOAT2(1.0f, 0.0f)));
+			vertices.push_back(VertexPositionNormalTexture(XMFLOAT3(-HalfSize, -HalfSize, 0), XMFLOAT3(0.0f, 0.0f, -1.0f), XMFLOAT2(0.0f, 1.0f)));
+			vertices.push_back(VertexPositionNormalTexture(XMFLOAT3(HalfSize, -HalfSize, 0), XMFLOAT3(0.0f, 0.0f, -1.0f), XMFLOAT2(1.0f, 1.0f)));
 			//インデックスを作成するための配列
 			indices.push_back((uint32_t)0);
 			indices.push_back((uint32_t)1);
@@ -77,7 +77,7 @@ namespace basecross {
 		}
 	}
 
-	void MeshUtill::CreateCube(float size,
+	void MeshUtil::CreateCube(float size,
 		std::vector<VertexPositionNormalTexture>& vertices, std::vector<uint32_t>& indices) {
 		try {
 			//Face数は6
@@ -98,7 +98,7 @@ namespace basecross {
 				{ 0, 1 },
 				{ 0, 0 },
 			};
-			//１辺の長さをして位置にするため、半分にする
+			//１辺の長さから位置を出すため、半分にする
 			size /= 2;
 			for (int i = 0; i < FaceCount; i++)
 			{
@@ -133,7 +133,7 @@ namespace basecross {
 		}
 	}
 
-	void MeshUtill::CreateSphere(float diameter, size_t tessellation,
+	void MeshUtil::CreateSphere(float diameter, size_t tessellation,
 		std::vector<VertexPositionNormalTexture>& vertices, std::vector<uint32_t>& indices) {
 		try {
 			if (tessellation < 3) {
@@ -196,7 +196,7 @@ namespace basecross {
 		}
 	}
 
-	void MeshUtill::CreateCapsule(float diameter,
+	void MeshUtil::CreateCapsule(float diameter,
 		const XMFLOAT3& PointA, const XMFLOAT3& PointB,
 		size_t tessellation,
 		std::vector<VertexPositionNormalTexture>& vertices, std::vector<uint32_t>& indices,
@@ -226,8 +226,8 @@ namespace basecross {
 				}
 
 				float SphereTotalFront = diameter * XM_PI / 2.0f;
-				float SylinderTotalFront = abs(PointA.y - PointB.y);
-				float SphereRate = SphereTotalFront / (SphereTotalFront + SylinderTotalFront) / 2.0f;
+				float CylinderTotalFront = abs(PointA.y - PointB.y);
+				float SphereRate = SphereTotalFront / (SphereTotalFront + CylinderTotalFront) / 2.0f;
 
 				if (v <= 0.5f) {
 					v *= SphereRate;
@@ -277,7 +277,7 @@ namespace basecross {
 			//RHからLHに変更
 			ReverseWinding(indices, vertices);
 
-			//横に寝せる
+			//横に寝かせる
 			if (landscape) {
 				auto  mat = XMMatrixRotationZ(XM_PIDIV2);
 				for (auto& v : vertices) {
@@ -297,7 +297,7 @@ namespace basecross {
 		}
 	}
 
-	void MeshUtill::CreateCylinder(float height, float diameter, size_t tessellation,
+	void MeshUtil::CreateCylinder(float height, float diameter, size_t tessellation,
 		std::vector<VertexPositionNormalTexture>& vertices, std::vector<uint32_t>& indices,
 		bool landscape)
 	{
@@ -342,7 +342,7 @@ namespace basecross {
 			ReverseWinding(indices, vertices);
 
 
-			//横に寝せる
+			//横に寝かせる
 			if (landscape) {
 				auto  mat = XMMatrixRotationZ(XM_PIDIV2);
 				for (auto& v : vertices) {
@@ -361,7 +361,7 @@ namespace basecross {
 		}
 	}
 
-	void MeshUtill::CreateCone(float diameter, float height, size_t tessellation,
+	void MeshUtil::CreateCone(float diameter, float height, size_t tessellation,
 		std::vector<VertexPositionNormalTexture>& vertices, std::vector<uint32_t>& indices) {
 		try {
 			if (tessellation < 3) {
@@ -410,7 +410,7 @@ namespace basecross {
 		}
 	}
 
-	void MeshUtill::CreateTorus(float diameter, float thickness, size_t tessellation,
+	void MeshUtil::CreateTorus(float diameter, float thickness, size_t tessellation,
 		std::vector<VertexPositionNormalTexture>& vertices, std::vector<uint32_t>& indices) {
 		try {
 			if (tessellation < 3) {
@@ -469,7 +469,7 @@ namespace basecross {
 		}
 	}
 
-	void MeshUtill::CreateTetrahedron(float size,
+	void MeshUtil::CreateTetrahedron(float size,
 		std::vector<VertexPositionNormalTexture>& vertices, std::vector<uint32_t>& indices) {
 		try {
 
@@ -528,7 +528,7 @@ namespace basecross {
 		}
 	}
 
-	void MeshUtill::CreateOctahedron(float size,
+	void MeshUtil::CreateOctahedron(float size,
 		std::vector<VertexPositionNormalTexture>& vertices, std::vector<uint32_t>& indices) {
 		try {
 
@@ -592,7 +592,7 @@ namespace basecross {
 		}
 	}
 
-	void MeshUtill::CreateDodecahedron(float size,
+	void MeshUtil::CreateDodecahedron(float size,
 		std::vector<VertexPositionNormalTexture>& vertices, std::vector<uint32_t>& indices) {
 		try {
 
@@ -721,7 +721,7 @@ namespace basecross {
 		}
 	}
 
-	void MeshUtill::CreateIcosahedron(float size,
+	void MeshUtil::CreateIcosahedron(float size,
 		std::vector<VertexPositionNormalTexture>& vertices, std::vector<uint32_t>& indices) {
 		try {
 
@@ -807,7 +807,7 @@ namespace basecross {
 		}
 	}
 /*
-	void MeshUtill::SetNormalTangent(std::vector<VertexPositionNormalTangentTexture>& vertices) {
+	void MeshUtil::SetNormalTangent(std::vector<VertexPositionNormalTangentTexture>& vertices) {
 		for (size_t i = 0; i < vertices.size(); i++) {
 			auto v_normal = XMLoadFloat3(&vertices[i].normal);
 			v_normal = XMVector3Normalize(v_normal);
@@ -822,7 +822,7 @@ namespace basecross {
 		}
 	}
 
-	void MeshUtill::SetNormalTangent(std::vector<VertexPositionNormalTangentTexture>& vertices) {
+	void MeshUtil::SetNormalTangent(std::vector<VertexPositionNormalTangentTexture>& vertices) {
 		for (size_t i = 0; i < vertices.size(); i++) {
 			Vec3 Norm = (Vec3)vertices[i].normal;
 			Norm.normalize();

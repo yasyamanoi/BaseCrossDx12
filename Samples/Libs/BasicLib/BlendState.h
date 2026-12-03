@@ -1,6 +1,6 @@
 /*!
 @file BlendState.h
-@brief ブレンンドステートまとめ
+@brief ブレンドステートまとめ
 @copyright WiZ Tamura Hiroki,Yamanoi Yasushi MIT License (MIT).
  MIT License URL: https://opensource.org/license/mit
 */

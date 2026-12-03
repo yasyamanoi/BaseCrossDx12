@@ -25,19 +25,19 @@ namespace basecross {
 
 	namespace Dx12ShaderHelper {
 		//--------------------------------------------------------------------------------------
-		//　void CreateShaderFlomCso(
+		//　void CreateShaderFromCso(
 		//		const wstring& fileName,	//csoファイル
 		//		ID3DBlob** pResult	//Blob
 		//	);
 		//	用途: CSOデータからシェーダ用のBlobを作成する
 		//--------------------------------------------------------------------------------------
-		void CreateShaderFlomCso(const std::wstring& fileName, ID3DBlob** pResult) {
+		void CreateShaderFromCso(const std::wstring& fileName, ID3DBlob** pResult) {
 			try {
 				if (fileName == L"") {
 					throw BaseException(
 						L"ファイルが指定されていません\n",
 						L"if(fileName == L\"\")\n",
-						L"Dx12ShaderResource::CreateShaderFlomCso()"
+						L"Dx12ShaderResource::CreateShaderFromCso()"
 					);
 				}
 				DWORD RetCode;
@@ -46,14 +46,14 @@ namespace basecross {
 					throw BaseException(
 						L"ファイルが存在しません\n",
 						fileName,
-						L"\nDx12ShaderResource::CreateShaderFlomCso()"
+						L"\nDx12ShaderResource::CreateShaderFromCso()"
 					);
 				}
 				ThrowIfFailedEx(
 					D3DReadFileToBlob(fileName.c_str(), pResult),
-					L"Blpbの作成に失敗しました。\n",
+					L"Blobの作成に失敗しました。\n",
 					fileName,
-					L"\nDx12ShaderResource::CreateShaderFlomCso()"
+					L"\nDx12ShaderResource::CreateShaderFromCso()"
 				);
 
 			}
@@ -79,7 +79,7 @@ namespace basecross {
 		//ラムダ式利用
 		return Util::DemandCreate(shaderComPtr, Mutex, [&](ID3DBlob** pResult)
 			{
-				Dx12ShaderHelper::CreateShaderFlomCso(fileName, pResult);
+				Dx12ShaderHelper::CreateShaderFromCso(fileName, pResult);
 			});
 	}
 
@@ -89,7 +89,7 @@ namespace basecross {
 		//ラムダ式利用
 		Util::DemandCreate(shaderComPtr, mutex, [&](ID3DBlob** pResult)
 			{
-				Dx12ShaderHelper::CreateShaderFlomCso(fileName, pResult);
+				Dx12ShaderHelper::CreateShaderFromCso(fileName, pResult);
 			});
 		return shaderComPtr;
 	}

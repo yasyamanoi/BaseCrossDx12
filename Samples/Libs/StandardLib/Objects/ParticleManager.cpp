@@ -19,7 +19,7 @@ namespace basecross {
 	ParticleManager::~ParticleManager() {}
 
 	//Particle‚Ì’Ç‰Á
-	void InsertParticle(const ParticleParem& paaram) {
+	void InsertParticle(const ParticleParam& param) {
 
 	}
 

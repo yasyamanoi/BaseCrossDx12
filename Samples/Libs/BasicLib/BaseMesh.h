@@ -163,7 +163,7 @@ namespace basecross {
 				std::vector<uint32_t>& indices);
 
 		//マルチメッシュ用
-		bool InitMuliScene(std::vector <SkinningMeshSet>& meshSetVec);
+		bool InitMultiScene(std::vector <SkinningMeshSet>& meshSetVec);
 
 
 		void CountVerticesAndIndices(uint32_t& NumVertices, uint32_t& NumIndices);
@@ -247,7 +247,7 @@ namespace basecross {
 		/*!
 		@brief	頂点バッファの取得.<br />
 		動的メッシュのときは、今のフレームのバッファ(中身も今のフレームの分にそろえる)
-		@return	リソースのComPt
+		@return	リソースのComPtr
 		*/
 		//--------------------------------------------------------------------------------------
 		ComPtr<ID3D12Resource> GetVertexBuffer() const {
@@ -259,7 +259,7 @@ namespace basecross {
 		//--------------------------------------------------------------------------------------
 		/*!
 		@brief	頂点バッファアップロードヒープの取得
-		@return	リソースのComPt
+		@return	リソースのComPtr
 		*/
 		//--------------------------------------------------------------------------------------
 		ComPtr<ID3D12Resource> GetVertexBufferUploadHeap() const {
@@ -269,7 +269,7 @@ namespace basecross {
 		/*!
 		@brief	インデックスバッファの取得.<br />
 		動的メッシュのときは、今のフレームのバッファ(中身も今のフレームの分にそろえる)
-		@return	リソースのComPt
+		@return	リソースのComPtr
 		*/
 		//--------------------------------------------------------------------------------------
 		ComPtr<ID3D12Resource> GetIndexBuffer() const {
@@ -281,7 +281,7 @@ namespace basecross {
 		//--------------------------------------------------------------------------------------
 		/*!
 		@brief	インデックスバッファアップロードヒープの取得
-		@return	リソースのComPt
+		@return	リソースのComPtr
 		*/
 		//--------------------------------------------------------------------------------------
 		ComPtr<ID3D12Resource> GetIndexBufferUploadHeap() const {
@@ -491,7 +491,7 @@ namespace basecross {
 					L"if(FAILED(device->CreateCommittedResource())",
 					L"BaseMesh::CreateBaseMesh()"
 				);
-				// インデクスバッファの更新
+				// インデックスバッファの更新
 				D3D12_SUBRESOURCE_DATA indexData = {};
 				indexData.pData = (void*)&indices[0];
 				indexData.RowPitch = indexBufferSize;
@@ -517,7 +517,7 @@ namespace basecross {
 		@param[in]	pCommandList	コマンドリスト
 		@param[in]	dataDir	データディレクトリ
 		@param[in]	dataFile　データファイル名
-		@param[in]	dataFile　メッシュのインデックス
+		@param[in]	modelIndex　メッシュのインデックス
 		@return	BaseMeshのshared_ptr
 		*/
 		//--------------------------------------------------------------------------------------
@@ -536,11 +536,11 @@ namespace basecross {
 		*/
 		//--------------------------------------------------------------------------------------
 		template<typename T>
-		void UpdateVirtexBuffer(ID3D12GraphicsCommandList* pCommandList, const std::vector<T>& vertices) {
+		void UpdateVertexBuffer(ID3D12GraphicsCommandList* pCommandList, const std::vector<T>& vertices) {
 			if (m_numVertices != vertices.size()) {
 				throw BaseException(
 					L"頂点数が違います。",
-					L"BaseMesh::UpdateVirtexBuffer()"
+					L"BaseMesh::UpdateVertexBuffer()"
 				);
 			}
 			//デバイスの取得

@@ -276,7 +276,7 @@ namespace basecross {
 	}
 
 
-	Vec3 Transform::GetMovePositiom() const {
+	Vec3 Transform::GetMovePosition() const {
 		return m_param.position - m_beforeParam.position;
 	}
 

@@ -1,6 +1,6 @@
 /*!
 @file BlendState.cpp
-@brief ブレンンドステートまとめ
+@brief ブレンドステートまとめ
 @copyright Copyright (c) 2022 WiZ Tamura Hiroki,Yamanoi Yasushi.
  MIT License URL: https://opensource.org/license/mit
 */
@@ -13,9 +13,9 @@ namespace basecross {
 	///	レンダリングステートクラス
 	//--------------------------------------------------------------------------------------
 	D3D12_BLEND_DESC BlendState::GetOpaqueBlend() {
-		D3D12_BLEND_DESC brendDesk{};
-		brendDesk.AlphaToCoverageEnable = FALSE;
-		brendDesk.IndependentBlendEnable = FALSE;
+		D3D12_BLEND_DESC blendDesc{};
+		blendDesc.AlphaToCoverageEnable = FALSE;
+		blendDesc.IndependentBlendEnable = FALSE;
 		const D3D12_RENDER_TARGET_BLEND_DESC renderTargetBlendDesc =
 		{
 			FALSE,							//BOOL BlendEnable
@@ -30,8 +30,8 @@ namespace basecross {
 			D3D12_COLOR_WRITE_ENABLE_ALL,	//UINT8 RenderTargetWriteMask
 		};
 		for (UINT i = 0; i < D3D12_SIMULTANEOUS_RENDER_TARGET_COUNT; ++i)
-			brendDesk.RenderTarget[i] = renderTargetBlendDesc;
-		return brendDesk;
+			blendDesc.RenderTarget[i] = renderTargetBlendDesc;
+		return blendDesc;
 	}
 	//--------------------------------------------------------------------------------------
 	/*!
@@ -40,9 +40,9 @@ namespace basecross {
 	*/
 	//--------------------------------------------------------------------------------------
 	D3D12_BLEND_DESC BlendState::GetAlphaBlend() {
-		D3D12_BLEND_DESC brendDesk{};
-		brendDesk.AlphaToCoverageEnable = FALSE;
-		brendDesk.IndependentBlendEnable = FALSE;
+		D3D12_BLEND_DESC blendDesc{};
+		blendDesc.AlphaToCoverageEnable = FALSE;
+		blendDesc.IndependentBlendEnable = FALSE;
 		const D3D12_RENDER_TARGET_BLEND_DESC renderTargetBlendDesc =
 		{
 			TRUE,							//BOOL BlendEnable
@@ -57,8 +57,8 @@ namespace basecross {
 			D3D12_COLOR_WRITE_ENABLE_ALL,	//UINT8 RenderTargetWriteMask
 		};
 		for (UINT i = 0; i < D3D12_SIMULTANEOUS_RENDER_TARGET_COUNT; ++i)
-			brendDesk.RenderTarget[i] = renderTargetBlendDesc;
-		return brendDesk;
+			blendDesc.RenderTarget[i] = renderTargetBlendDesc;
+		return blendDesc;
 	}
 	//--------------------------------------------------------------------------------------
 	/*!
@@ -67,10 +67,10 @@ namespace basecross {
 	*/
 	//--------------------------------------------------------------------------------------
 	D3D12_BLEND_DESC BlendState::GetAlphaBlendEx() {
-		D3D12_BLEND_DESC brendDesk{};
+		D3D12_BLEND_DESC blendDesc{};
 
-		brendDesk.AlphaToCoverageEnable = FALSE;
-		brendDesk.IndependentBlendEnable = FALSE;
+		blendDesc.AlphaToCoverageEnable = FALSE;
+		blendDesc.IndependentBlendEnable = FALSE;
 		const D3D12_RENDER_TARGET_BLEND_DESC renderTargetBlendDesc =
 		{
 			TRUE,							//BOOL BlendEnable
@@ -85,9 +85,9 @@ namespace basecross {
 			D3D12_COLOR_WRITE_ENABLE_ALL,	//UINT8 RenderTargetWriteMask
 		};
 		for (UINT i = 0; i < D3D12_SIMULTANEOUS_RENDER_TARGET_COUNT; ++i)
-			brendDesk.RenderTarget[i] = renderTargetBlendDesc;
+			blendDesc.RenderTarget[i] = renderTargetBlendDesc;
 
-		return brendDesk;
+		return blendDesc;
 	}
 	//--------------------------------------------------------------------------------------
 	/*!
@@ -96,9 +96,9 @@ namespace basecross {
 	*/
 	//--------------------------------------------------------------------------------------
 	D3D12_BLEND_DESC BlendState::GetAdditiveBlend() {
-		D3D12_BLEND_DESC brendDesk{};
-		brendDesk.AlphaToCoverageEnable = FALSE;
-		brendDesk.IndependentBlendEnable = FALSE;
+		D3D12_BLEND_DESC blendDesc{};
+		blendDesc.AlphaToCoverageEnable = FALSE;
+		blendDesc.IndependentBlendEnable = FALSE;
 		//描く色にアルファを掛けて、もとの色に足す(黒は何も足さない)
 		const D3D12_RENDER_TARGET_BLEND_DESC renderTargetBlendDesc =
 		{
@@ -114,8 +114,8 @@ namespace basecross {
 			D3D12_COLOR_WRITE_ENABLE_ALL,	//UINT8 RenderTargetWriteMask
 		};
 		for (UINT i = 0; i < D3D12_SIMULTANEOUS_RENDER_TARGET_COUNT; ++i)
-			brendDesk.RenderTarget[i] = renderTargetBlendDesc;
-		return brendDesk;
+			blendDesc.RenderTarget[i] = renderTargetBlendDesc;
+		return blendDesc;
 	}
 	//--------------------------------------------------------------------------------------
 	/*!
@@ -124,9 +124,9 @@ namespace basecross {
 	*/
 	//--------------------------------------------------------------------------------------
 	D3D12_BLEND_DESC BlendState::GetNonPremultipliedBlend() {
-		D3D12_BLEND_DESC brendDesk = {};
+		D3D12_BLEND_DESC blendDesc = {};
 
-		return brendDesk;
+		return blendDesc;
 	}
 	//--------------------------------------------------------------------------------------
 	/*!
@@ -135,9 +135,9 @@ namespace basecross {
 	*/
 	//--------------------------------------------------------------------------------------
 	D3D12_BLEND_DESC BlendState::GetAlphaToCoverageBlend() {
-		D3D12_BLEND_DESC brendDesk = {};
+		D3D12_BLEND_DESC blendDesc = {};
 
-		return brendDesk;
+		return blendDesc;
 	}
 
 

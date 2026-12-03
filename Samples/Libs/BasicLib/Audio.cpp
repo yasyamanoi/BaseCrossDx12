@@ -201,7 +201,7 @@ namespace basecross {
 	//	用途: Implイディオム
 	//--------------------------------------------------------------------------------------
 	struct AudioResource::Impl {
-		WAVEFORMATEX m_WaveFormat;	//ウェブフォーマット
+		WAVEFORMATEX m_WaveFormat;	//ウェーブフォーマット
 		std::vector<byte> m_SoundData;	//データ
 		std::wstring m_FileName;		//ファイルへのパス
 		Impl(const std::wstring& FileName) :
@@ -294,7 +294,7 @@ namespace basecross {
 
 			ThrowIfFailedEx(
 				MFCreateWaveFormatExFromMFMediaType(outputMediaType.Get(), &waveFormat, &size),
-				L"ウェブフォーマットの設定に失敗しました",
+				L"ウェーブフォーマットの設定に失敗しました",
 				L"MFCreateWaveFormatExFromMFMediaType(outputMediaType.Get(), &waveFormat, &size)",
 				L"AudioResource::AudioResource()"
 			);
@@ -334,7 +334,7 @@ namespace basecross {
 
 				ThrowIfFailedEx(
 					reader->ReadSample(static_cast<uint32_t>(MF_SOURCE_READER_FIRST_AUDIO_STREAM), 0, nullptr, &flags, nullptr, &sample),
-					L"サンプラーの読み込みに失敗しました",
+					L"サンプルの読み込みに失敗しました",
 					L"reader->ReadSample(static_cast<uint32_t>(MF_SOURCE_READER_FIRST_AUDIO_STREAM), 0, nullptr, &flags, nullptr, &sample)",
 					L"AudioResource::AudioResource()"
 				);
@@ -343,7 +343,7 @@ namespace basecross {
 				{
 					ThrowIfFailedEx(
 						sample->ConvertToContiguousBuffer(&mediaBuffer),
-						L"サンプラーのコンバートに失敗しました",
+						L"サンプルのコンバートに失敗しました",
 						L"sample->ConvertToContiguousBuffer(&mediaBuffer)",
 						L"AudioResource::AudioResource()"
 					);
