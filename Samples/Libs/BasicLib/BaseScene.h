@@ -280,6 +280,24 @@ namespace basecross {
 		physx::PxScene* GetPxScene() {
 			return m_pScene;
 		}
+		//--------------------------------------------------------------------------------------
+		/*!
+		@brief	PhysXのコントローラーの管理役を得る(最初に使うときに作る。解放は世界より先)
+		@return	管理役のポインタ。世界が無ければnullptr
+		*/
+		//--------------------------------------------------------------------------------------
+		physx::PxControllerManager* GetPxControllerManager();
+		//--------------------------------------------------------------------------------------
+		/*!
+		@brief	PhysXの世界に、フィルタと通知を受け取る役を登録する(StandardLibの物理の部品が、起動前に呼ぶ。世界を作るときに使われる)
+		@param[in]	filterShader	フィルタ
+		@param[in]	eventCallback	通知を受け取る役
+		@param[in]	releaseHook	世界を解放する前に呼ぶ関数(部品を手放す)
+		@return	なし
+		*/
+		//--------------------------------------------------------------------------------------
+		static void SetPxHooks(physx::PxSimulationFilterShader filterShader,
+			physx::PxSimulationEventCallback* eventCallback, void (*releaseHook)());
 
 		static double GetElapsedTime() {
 			return s_elapsedTime;
@@ -454,6 +472,11 @@ namespace basecross {
 		physx::PxDefaultCpuDispatcher* m_pDispatcher = nullptr;
 		// シミュレーションする空間の単位でActorの追加などもここで行う
 		physx::PxScene* m_pScene = nullptr;
+		// キャラクターのコントローラーの管理役（最初に使うときに作る）
+		physx::PxControllerManager* m_pControllerManager = nullptr;
+		static physx::PxSimulationFilterShader s_pxFilterShader;
+		static physx::PxSimulationEventCallback* s_pxEventCallback;
+		static void (*s_pxReleaseHook)();
 
 
 

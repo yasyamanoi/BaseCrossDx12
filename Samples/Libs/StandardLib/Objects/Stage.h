@@ -40,6 +40,12 @@ namespace basecross {
 
 		//破棄されたかどうか（ステージ推移時に重要）
 		bool m_destroyFlg;
+		//PhysX(PhysicsBody・PhysicsCharacter)を進めるかどうか。既定は止まっている
+		bool m_physicsActive = false;
+		//PhysXの重力(既定は、世界の初期値と同じ-9)
+		Vec3 m_physicsGravity = Vec3(0.0f, -9.0f, 0.0f);
+		//PhysXを一定の間隔で進めるための、余った時間
+		double m_physicsAccumulator = 0.0;
 	protected:
 		ID3D12Device* m_pDevice;
 		//std::shared_ptr<Camera> m_camera;
@@ -335,6 +341,53 @@ namespace basecross {
 		*/
 		//--------------------------------------------------------------------------------------
 		virtual void UpdateCollision();
+		//--------------------------------------------------------------------------------------
+		/*!
+		@brief	PhysXの体を進める(SetPhysicsActive(true)のステージだけ、ComponentUpdateのあと・UpdateCollisionの前に呼ばれる)。
+				1/60秒の一定の間隔で、1フレームに最大3回進め、Dynamicの位置をTransformへ返し、溜めた通知を配る
+		@param[in]	elapsedTime	前回のターンからの経過時間
+		@return	なし
+		*/
+		//--------------------------------------------------------------------------------------
+		virtual void UpdatePhysics(double elapsedTime);
+		//--------------------------------------------------------------------------------------
+		/*!
+		@brief	PhysXを進めるかどうかを決める(既定はfalse。今までの動きは変わらない)
+		@param[in]	b	trueで進める
+		@return	なし
+		*/
+		//--------------------------------------------------------------------------------------
+		void SetPhysicsActive(bool b) {
+			m_physicsActive = b;
+		}
+		//--------------------------------------------------------------------------------------
+		/*!
+		@brief	PhysXを進めるかどうかを得る
+		@return	進めるならtrue
+		*/
+		//--------------------------------------------------------------------------------------
+		bool IsPhysicsActive() const {
+			return m_physicsActive;
+		}
+		//--------------------------------------------------------------------------------------
+		/*!
+		@brief	PhysXの重力を決める(既定は(0,-9,0))。進めるときに世界へ反映する
+		@param[in]	gravity	重力加速度
+		@return	なし
+		*/
+		//--------------------------------------------------------------------------------------
+		void SetPhysicsGravity(const Vec3& gravity) {
+			m_physicsGravity = gravity;
+		}
+		//--------------------------------------------------------------------------------------
+		/*!
+		@brief	PhysXの重力を得る
+		@return	重力加速度
+		*/
+		//--------------------------------------------------------------------------------------
+		const Vec3& GetPhysicsGravity() const {
+			return m_physicsGravity;
+		}
 		//--------------------------------------------------------------------------------------
 		/*!
 		@brief	コンスタントバッファの更新

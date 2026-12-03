@@ -13,6 +13,8 @@
 #include "Components/SteeringBehavior.h"
 #include "Components/Collision.h"
 #include "Components/RigidBody.h"
+#include "Components/PhysicsBody.h"
+#include "Components/PhysicsCharacter.h"
 #include "Components/Shadowmap.h"
 #include "Objects/CollisionManager.h"
 #include "Objects/Stage.h"

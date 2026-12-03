@@ -51,11 +51,37 @@ namespace basecross {
 
 	BaseScene::~BaseScene()
 	{
+		//PhysXの部品(キャラクターのコントローラー → 体)を先に手放し、続けて管理役 → 世界の順に解放する
+		if (s_pxReleaseHook) {
+			s_pxReleaseHook();
+		}
+		if (m_pControllerManager) {
+			m_pControllerManager->release();
+			m_pControllerManager = nullptr;
+		}
 		PxCloseExtensions();
 		m_pScene->release();
 		m_pDispatcher->release();
 		m_pPhysics->release();
 		m_pFoundation->release();
+	}
+
+	physx::PxSimulationFilterShader BaseScene::s_pxFilterShader = nullptr;
+	physx::PxSimulationEventCallback* BaseScene::s_pxEventCallback = nullptr;
+	void (*BaseScene::s_pxReleaseHook)() = nullptr;
+
+	void BaseScene::SetPxHooks(physx::PxSimulationFilterShader filterShader,
+		physx::PxSimulationEventCallback* eventCallback, void (*releaseHook)()) {
+		s_pxFilterShader = filterShader;
+		s_pxEventCallback = eventCallback;
+		s_pxReleaseHook = releaseHook;
+	}
+
+	physx::PxControllerManager* BaseScene::GetPxControllerManager() {
+		if (!m_pControllerManager && m_pScene) {
+			m_pControllerManager = PxCreateControllerManager(*m_pScene);
+		}
+		return m_pControllerManager;
 	}
 
 	UINT BaseScene::GetSrvNextIndex() {
@@ -463,7 +489,14 @@ namespace basecross {
 		m_pDispatcher = physx::PxDefaultCpuDispatcherCreate(8);
 		physx::PxSceneDesc scene_desc(m_pPhysics->getTolerancesScale());
 		scene_desc.gravity = physx::PxVec3(0, -9, 0);
-		scene_desc.filterShader = physx::PxDefaultSimulationFilterShader;
+		//StandardLibの新しい部品(PhysicsBody・PhysicsCharacter)が登録されていれば、印を付けた形だけ、接触とトリガーの通知を出す。印の無い形は、今までと同じ動き
+		if (s_pxFilterShader) {
+			scene_desc.filterShader = s_pxFilterShader;
+			scene_desc.simulationEventCallback = s_pxEventCallback;
+		}
+		else {
+			scene_desc.filterShader = physx::PxDefaultSimulationFilterShader;
+		}
 		scene_desc.cpuDispatcher = m_pDispatcher;
 		m_pScene = m_pPhysics->createScene(scene_desc);
 
