@@ -230,7 +230,7 @@ namespace basecross {
 		return texture;
 	}
 
-	std::shared_ptr<BaseTexture> BaseTexture::CreateTextureFlomFile(ID3D12GraphicsCommandList* pCommandList, const std::wstring& filename) {
+	std::shared_ptr<BaseTexture> BaseTexture::CreateTextureFromFile(ID3D12GraphicsCommandList* pCommandList, const std::wstring& filename) {
 		//デバイスの取得
 		auto device = App::GetID3D12Device();
 		//シーンの取得

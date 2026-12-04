@@ -13,7 +13,7 @@ namespace basecross {
 	//--------------------------------------------------------------------------------------
 	/// XBoxコントローラーのステータス。XINPUT_STATE派生
 	//--------------------------------------------------------------------------------------
-	struct CONTROLER_STATE : public XINPUT_STATE
+	struct CONTROLLER_STATE : public XINPUT_STATE
 	{
 
 		WORD wButtons;		///< ボタン状態
@@ -36,7 +36,7 @@ namespace basecross {
 	//--------------------------------------------------------------------------------------
 	class InputDevice {
 		const DWORD MAX_CONTROLLERS = 4; // コントローラ数
-		std::vector<CONTROLER_STATE> m_State; // コントローラステートの配列
+		std::vector<CONTROLLER_STATE> m_State; // コントローラステートの配列
 	public:
 		//--------------------------------------------------------------------------------------
 		/*!
@@ -47,7 +47,7 @@ namespace basecross {
 			m_State(MAX_CONTROLLERS)
 		{
 			for (DWORD i = 0; i < MAX_CONTROLLERS; i++) {
-				::ZeroMemory(&m_State[i], sizeof(CONTROLER_STATE));
+				::ZeroMemory(&m_State[i], sizeof(CONTROLLER_STATE));
 			}
 		}
 		//--------------------------------------------------------------------------------------
@@ -142,7 +142,7 @@ namespace basecross {
 		@return	コントローラステート
 		*/
 		//--------------------------------------------------------------------------------------
-		const std::vector<CONTROLER_STATE>& GetControlerVec()const {
+		const std::vector<CONTROLLER_STATE>& GetControllerVec()const {
 			return m_State; 
 		}
 	};
