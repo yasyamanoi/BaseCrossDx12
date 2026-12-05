@@ -163,7 +163,7 @@ namespace basecross {
 				std::vector<uint32_t>& indices);
 
 		//マルチメッシュ用
-		bool InitMuliScene(std::vector <SkinningMeshSet>& meshSetVec);
+		bool InitMultiScene(std::vector <SkinningMeshSet>& meshSetVec);
 
 
 		void CountVerticesAndIndices(uint32_t& NumVertices, uint32_t& NumIndices);
@@ -204,23 +204,62 @@ namespace basecross {
 
 		std::shared_ptr<BaseAssimp> m_BaseAssimp;
 
+		//--------------------------------------------------------------------------------------
+		//	毎フレーム書き換えられるメッシュ(動的メッシュ)の持ち物.
+		//	フレーム数(BaseDevice::FrameCount)ぶんの UPLOAD ヒープのバッファを持ち、GPU はそこを直接読む。
+		//	Map したままにするので、コマンドリストは使わない
+		//--------------------------------------------------------------------------------------
+		struct DynamicMeshData
+		{
+			UINT m_vertexStride = 0;	//頂点1個のバイト数
+			size_t m_maxVertices = 0;	//最大の頂点数
+			size_t m_maxIndices = 0;	//最大のインデックス数
+			//以下はフレームごと(フレームリソースの並びの順)
+			std::vector<ComPtr<ID3D12Resource>> m_vertexBuffers;
+			std::vector<ComPtr<ID3D12Resource>> m_indexBuffers;
+			std::vector<uint8_t*> m_pVertexBufferWOs;	//書き込み専用の Map したアドレス
+			std::vector<uint8_t*> m_pIndexBufferWOs;
+			std::vector<D3D12_VERTEX_BUFFER_VIEW> m_vertexBufferViews;
+			std::vector<D3D12_INDEX_BUFFER_VIEW> m_indexBufferViews;
+			std::vector<uint64_t> m_frameVersions;	//各フレームのバッファに写してある中身の版
+			//最後に渡された中身と、その版
+			std::vector<uint8_t> m_latestVertices;
+			std::vector<uint32_t> m_latestIndices;
+			uint64_t m_latestVersion = 1;
+		};
+		std::unique_ptr<DynamicMeshData> m_dynamic;
+
+		static std::shared_ptr<BaseMesh> CreateDynamicMeshBuffers(UINT vertexStride, size_t maxVertices, size_t maxIndices);
+		void SetDynamicData(UINT vertexStride, const void* pVertices, size_t numVertices,
+			const uint32_t* pIndices, size_t numIndices);
+		ComPtr<ID3D12Resource> GetDynamicVertexBuffer() const;
+		ComPtr<ID3D12Resource> GetDynamicIndexBuffer() const;
+		const D3D12_VERTEX_BUFFER_VIEW& GetDynamicVertexBufferView() const;
+		const D3D12_INDEX_BUFFER_VIEW& GetDynamicIndexBufferView() const;
+		void SyncDynamicBuffers(size_t frameIndex) const;
+		static size_t GetDynamicFrameIndex();
+
 	protected:
 		BaseMesh() :m_BaseAssimp(nullptr){}
 	public:
 		~BaseMesh() {}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	頂点バッファの取得
-		@return	リソースのComPt
+		@brief	頂点バッファの取得.<br />
+		動的メッシュのときは、今のフレームのバッファ(中身も今のフレームの分にそろえる)
+		@return	リソースのComPtr
 		*/
 		//--------------------------------------------------------------------------------------
 		ComPtr<ID3D12Resource> GetVertexBuffer() const {
+			if (m_dynamic) {
+				return GetDynamicVertexBuffer();
+			}
 			return m_vertexBuffer;
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
 		@brief	頂点バッファアップロードヒープの取得
-		@return	リソースのComPt
+		@return	リソースのComPtr
 		*/
 		//--------------------------------------------------------------------------------------
 		ComPtr<ID3D12Resource> GetVertexBufferUploadHeap() const {
@@ -228,17 +267,21 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	インデックスバッファの取得
-		@return	リソースのComPt
+		@brief	インデックスバッファの取得.<br />
+		動的メッシュのときは、今のフレームのバッファ(中身も今のフレームの分にそろえる)
+		@return	リソースのComPtr
 		*/
 		//--------------------------------------------------------------------------------------
 		ComPtr<ID3D12Resource> GetIndexBuffer() const {
+			if (m_dynamic) {
+				return GetDynamicIndexBuffer();
+			}
 			return m_indexBuffer;
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
 		@brief	インデックスバッファアップロードヒープの取得
-		@return	リソースのComPt
+		@return	リソースのComPtr
 		*/
 		//--------------------------------------------------------------------------------------
 		ComPtr<ID3D12Resource> GetIndexBufferUploadHeap() const {
@@ -269,6 +312,9 @@ namespace basecross {
 		*/
 		//--------------------------------------------------------------------------------------
 		const D3D12_VERTEX_BUFFER_VIEW& GetVertexBufferView() const {
+			if (m_dynamic) {
+				return GetDynamicVertexBufferView();
+			}
 			return m_vertexBufferView;
 		}
 		//--------------------------------------------------------------------------------------
@@ -278,6 +324,9 @@ namespace basecross {
 		*/
 		//--------------------------------------------------------------------------------------
 		const D3D12_INDEX_BUFFER_VIEW& GetIndexBufferView() const {
+			if (m_dynamic) {
+				return GetDynamicIndexBufferView();
+			}
 			return m_indexBufferView;
 		}
 		//--------------------------------------------------------------------------------------
@@ -442,7 +491,7 @@ namespace basecross {
 					L"if(FAILED(device->CreateCommittedResource())",
 					L"BaseMesh::CreateBaseMesh()"
 				);
-				// インデクスバッファの更新
+				// インデックスバッファの更新
 				D3D12_SUBRESOURCE_DATA indexData = {};
 				indexData.pData = (void*)&indices[0];
 				indexData.RowPitch = indexBufferSize;
@@ -468,7 +517,7 @@ namespace basecross {
 		@param[in]	pCommandList	コマンドリスト
 		@param[in]	dataDir	データディレクトリ
 		@param[in]	dataFile　データファイル名
-		@param[in]	dataFile　メッシュのインデックス
+		@param[in]	modelIndex　メッシュのインデックス
 		@return	BaseMeshのshared_ptr
 		*/
 		//--------------------------------------------------------------------------------------
@@ -487,11 +536,11 @@ namespace basecross {
 		*/
 		//--------------------------------------------------------------------------------------
 		template<typename T>
-		void UpdateVirtexBuffer(ID3D12GraphicsCommandList* pCommandList, const std::vector<T>& vertices) {
+		void UpdateVertexBuffer(ID3D12GraphicsCommandList* pCommandList, const std::vector<T>& vertices) {
 			if (m_numVertices != vertices.size()) {
 				throw BaseException(
 					L"頂点数が違います。",
-					L"BaseMesh::UpdateVirtexBuffer()"
+					L"BaseMesh::UpdateVertexBuffer()"
 				);
 			}
 			//デバイスの取得
@@ -526,6 +575,67 @@ namespace basecross {
 			m_vertexBufferView.BufferLocation = m_vertexBuffer->GetGPUVirtualAddress();
 			m_vertexBufferView.StrideInBytes = static_cast<UINT>(sizeof(T));
 			m_vertexBufferView.SizeInBytes = vertexBufferSize;
+		}
+		//--------------------------------------------------------------------------------------
+		/*!
+		@brief	毎フレーム書き換えられるメッシュ(動的メッシュ)の作成.<br />
+		最大の頂点数とインデックス数を決めて作る。作った直後の形は空(頂点0個・インデックス0個)。
+		フレーム数ぶんの UPLOAD ヒープのバッファを持つので、コマンドリストは要らない。
+		描画部品やシャドウマップは、ふつうのメッシュと同じに描ける。
+		アップロードヒープの取得(GetVertexBufferUploadHeap など)は、動的メッシュでは空になる
+		@tparam	T	頂点の型
+		@param[in]	maxVertices	最大の頂点数
+		@param[in]	maxIndices	最大のインデックス数
+		@return	BaseMeshのshared_ptr
+		*/
+		//--------------------------------------------------------------------------------------
+		template<typename T>
+		static std::shared_ptr<BaseMesh> CreateDynamicMesh(size_t maxVertices, size_t maxIndices) {
+			return CreateDynamicMeshBuffers(static_cast<UINT>(sizeof(T)), maxVertices, maxIndices);
+		}
+		//--------------------------------------------------------------------------------------
+		/*!
+		@brief	動的メッシュの作成(初めの頂点とインデックスつき)
+		@tparam	T	頂点の型
+		@param[in]	maxVertices	最大の頂点数
+		@param[in]	maxIndices	最大のインデックス数
+		@param[in]	vertices	初めの頂点の配列
+		@param[in]	indices	初めのインデックスの配列
+		@return	BaseMeshのshared_ptr
+		*/
+		//--------------------------------------------------------------------------------------
+		template<typename T>
+		static std::shared_ptr<BaseMesh> CreateDynamicMesh(size_t maxVertices, size_t maxIndices,
+			const std::vector<T>& vertices, const std::vector<uint32_t>& indices) {
+			std::shared_ptr<BaseMesh> ptrMesh = CreateDynamicMesh<T>(maxVertices, maxIndices);
+			ptrMesh->SetVertices(vertices, indices);
+			return ptrMesh;
+		}
+		//--------------------------------------------------------------------------------------
+		/*!
+		@brief	動的メッシュの頂点とインデックスの設定.<br />
+		OnUpdate から呼べる(コマンドリストは使わない)。毎フレーム呼ばなくてもよい。
+		描く数は、渡した頂点・インデックスの数(0個でもよい)。
+		作ったときの最大数を超える、または頂点の型の大きさが作ったときと違うときは例外
+		@tparam	T	頂点の型
+		@param[in]	vertices	頂点の配列
+		@param[in]	indices	インデックスの配列
+		@return	なし
+		*/
+		//--------------------------------------------------------------------------------------
+		template<typename T>
+		void SetVertices(const std::vector<T>& vertices, const std::vector<uint32_t>& indices) {
+			SetDynamicData(static_cast<UINT>(sizeof(T)), vertices.data(), vertices.size(),
+				indices.data(), indices.size());
+		}
+		//--------------------------------------------------------------------------------------
+		/*!
+		@brief	動的メッシュかどうか
+		@return	動的メッシュ(CreateDynamicMeshで作った)ならtrue
+		*/
+		//--------------------------------------------------------------------------------------
+		bool IsDynamic() const {
+			return m_dynamic != nullptr;
 		}
 		//--------------------------------------------------------------------------------------
 		/*!

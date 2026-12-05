@@ -13,17 +13,17 @@ namespace basecross {
 	//--------------------------------------------------------------------------------------
 	/// XBoxコントローラーのステータス。XINPUT_STATE派生
 	//--------------------------------------------------------------------------------------
-	struct CONTROLER_STATE : public XINPUT_STATE
+	struct CONTROLLER_STATE : public XINPUT_STATE
 	{
 
 		WORD wButtons;		///< ボタン状態
 		BYTE bLeftTrigger;	///< 左トリガ
 		BYTE bRightTrigger;	///< 右トリガ
 
-		float fThumbRX;	///< 右スティックXのflort変換
-		float fThumbRY;	///< 右スティックYのflort変換
-		float fThumbLX;	///< 左スティックXのflort変換
-		float fThumbLY;	///< 左スティックYのflort変換
+		float fThumbRX;	///< 右スティックXのfloat変換
+		float fThumbRY;	///< 右スティックYのfloat変換
+		float fThumbLX;	///< 左スティックXのfloat変換
+		float fThumbLY;	///< 左スティックYのfloat変換
 		WORD wNowUpdateButtons;	///< 状態が変わったときにフラグが立つボタン
 		WORD wPressedButtons;	///< 押された瞬間を所持するボタン
 		WORD wReleasedButtons;	///< 離された瞬間を所持するボタン
@@ -36,7 +36,7 @@ namespace basecross {
 	//--------------------------------------------------------------------------------------
 	class InputDevice {
 		const DWORD MAX_CONTROLLERS = 4; // コントローラ数
-		std::vector<CONTROLER_STATE> m_State; // コントローラステートの配列
+		std::vector<CONTROLLER_STATE> m_State; // コントローラステートの配列
 	public:
 		//--------------------------------------------------------------------------------------
 		/*!
@@ -47,7 +47,7 @@ namespace basecross {
 			m_State(MAX_CONTROLLERS)
 		{
 			for (DWORD i = 0; i < MAX_CONTROLLERS; i++) {
-				::ZeroMemory(&m_State[i], sizeof(CONTROLER_STATE));
+				::ZeroMemory(&m_State[i], sizeof(CONTROLLER_STATE));
 			}
 		}
 		//--------------------------------------------------------------------------------------
@@ -61,7 +61,7 @@ namespace basecross {
 		@brief コントローラーの状態をm_Stateに取得する
 		*/
 		//--------------------------------------------------------------------------------------
-		void ResetControlerState() {
+		void ResetControllerState() {
 			DWORD dwResult;
 			for (DWORD i = 0; i < MAX_CONTROLLERS; i++)
 			{
@@ -142,7 +142,7 @@ namespace basecross {
 		@return	コントローラステート
 		*/
 		//--------------------------------------------------------------------------------------
-		const std::vector<CONTROLER_STATE>& GetControlerVec()const {
+		const std::vector<CONTROLLER_STATE>& GetControllerVec()const {
 			return m_State; 
 		}
 	};

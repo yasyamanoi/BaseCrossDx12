@@ -94,7 +94,7 @@ CommonVSOutputPixelLighting ComputeCommonVSOutputPixelLighting(float4 position, 
 
 
 // Given a local normal, transform it into a tangent space given by surface normal and tangent
-float3 PeturbNormal(float3 localNormal, float3 surfaceNormalWS, float3 surfaceTangentWS)
+float3 PerturbNormal(float3 localNormal, float3 surfaceNormalWS, float3 surfaceTangentWS)
 {
     float3 normal = normalize(surfaceNormalWS);
     float3 tangent = normalize(surfaceTangentWS);

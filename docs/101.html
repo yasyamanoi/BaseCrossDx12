@@ -29,17 +29,17 @@
 	{
 		//テクスチャ
 		auto texFile = App::GetRelativeAssetsDir() + L"wall.jpg";
-		auto texture = BaseTexture::CreateTextureFlomFile(pCommandList, texFile);
+		auto texture = BaseTexture::CreateTextureFromFile(pCommandList, texFile);
 		RegisterTexture(L"WALL_TX", texture);
 		texFile = App::GetRelativeAssetsDir() + L"sky.jpg";
-		texture = BaseTexture::CreateTextureFlomFile(pCommandList, texFile);
+		texture = BaseTexture::CreateTextureFromFile(pCommandList, texFile);
 		RegisterTexture(L"SKY_TX", texture);
 		texFile = App::GetRelativeAssetsDir() + L"trace.png";
-		texture = BaseTexture::CreateTextureFlomFile(pCommandList, texFile);
+		texture = BaseTexture::CreateTextureFromFile(pCommandList, texFile);
 		RegisterTexture(L"TRACE_TX", texture);
 
 		texFile = App::GetRelativeAssetsDir() + L"trace3.png";
-		texture = BaseTexture::CreateTextureFlomFile(pCommandList, texFile);
+		texture = BaseTexture::CreateTextureFromFile(pCommandList, texFile);
 		RegisterTexture(L"TRACE3_TX", texture);
 
 		//ステージ作成
@@ -829,7 +829,7 @@
 	Vec2 Player::GetInputState() const {
 		Vec2 ret;
 		//コントローラの取得
-		auto cntlVec = App::GetInputDevice().GetControlerVec();
+		auto cntlVec = App::GetInputDevice().GetControllerVec();
 		ret.x = 0.0f;
 		ret.y = 0.0f;
 		WORD wButtons = 0;

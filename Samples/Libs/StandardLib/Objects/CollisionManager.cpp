@@ -155,7 +155,7 @@ namespace basecross {
 
 		void SetNewCollisionSubSub(const std::shared_ptr<GameObject>& Src, CollisionPiece& piece, const std::shared_ptr<CollisionManager>& manager) {
 			for (auto& v : piece.m_ObjVec) {
-				if (manager->EnableedCollisionPair(Src, v)) {
+				if (manager->EnabledCollisionPair(Src, v)) {
 					auto SrcColl = Src->GetComponent<Collision>();
 					auto DestColl = v->GetComponent<Collision>();
 					if (!manager->IsInPair(SrcColl, DestColl, true) && !manager->IsInPair(SrcColl, DestColl, false)) {
@@ -172,7 +172,7 @@ namespace basecross {
 		void SetNewCollisionSub(CollisionPiece& tgt, const std::shared_ptr<CollisionManager>& manager) {
 			if (tgt.m_ObjVec.size() > 1) {
 				for (auto& v : tgt.m_ObjVec) {
-					//Fixed は Src になれない(EnableedCollisionPair が false を返す)ので、組み合わせを調べない
+					//Fixed は Src になれない(EnabledCollisionPair が false を返す)ので、組み合わせを調べない
 					auto SrcColl = v->GetComponent<Collision>(false);
 					if (SrcColl && !SrcColl->IsFixed()) {
 						SetNewCollisionSubSub(v, tgt, manager);
@@ -279,7 +279,7 @@ namespace basecross {
 		return false;
 	}
 
-	bool CollisionManager::EnableedCollisionPair(const std::shared_ptr<GameObject>& Src, const std::shared_ptr<GameObject>& Dest) {
+	bool CollisionManager::EnabledCollisionPair(const std::shared_ptr<GameObject>& Src, const std::shared_ptr<GameObject>& Dest) {
 		if (Src == Dest) {
 			return false;
 		}
@@ -415,7 +415,7 @@ namespace basecross {
 				if (Gr) {
 					auto f = bsmUtil::angleBetweenNormals(v.m_SrcHitNormal, Vec3(0, 1, 0));
 					if (abs(f) < XM_PIDIV4) {
-						Gr->SetGravityVerocityZero();
+						Gr->SetGravityVelocityZero();
 					}
 				}
 			}
@@ -433,7 +433,7 @@ namespace basecross {
 				if (Gr) {
 					auto f = bsmUtil::angleBetweenNormals(v.m_SrcHitNormal, Vec3(0, 1, 0));
 					if (abs(f) < XM_PIDIV4) {
-						Gr->SetGravityVerocityZero();
+						Gr->SetGravityVelocityZero();
 					}
 				}
 			}
@@ -490,8 +490,8 @@ namespace basecross {
 				auto ShSrcObj = ShSrc->GetGameObject();
 				auto ShDestObj = ShDest->GetGameObject();
 				if (ShSrcObj && ShDestObj) {
-					ShSrcObj->OnCollisionExcute(ShDestObj);
-					ShSrcObj->OnCollisionExcute(v);
+					ShSrcObj->OnCollisionExecute(ShDestObj);
+					ShSrcObj->OnCollisionExecute(v);
 				}
 			}
 		}

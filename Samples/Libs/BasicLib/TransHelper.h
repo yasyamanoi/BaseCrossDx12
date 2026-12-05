@@ -673,7 +673,7 @@ namespace basecross {
 		float Width()const {
 			return abs(m_Right - m_Left);
 		}
-		float Dipth()const {
+		float Depth()const {
 			return abs(m_Far - m_Near);
 		}
 	};
@@ -819,7 +819,7 @@ namespace basecross {
 		SPHERE GetWrappedSPHERE() const;
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	もう一つのAABBを包み込むで大きくする
+		@brief	もう一つのAABBを包み込む大きさにする
 		@return	包み込んだAABB
 		*/
 		//--------------------------------------------------------------------------------------
@@ -962,9 +962,9 @@ namespace basecross {
 		{
 			m_Size *= 0.5f;
 			//回転を得る
-			bsm::Vec3 LocaRot = Rot;
-			LocaRot.normalize();
-			bsm::Mat4x4 mRot(XMMatrixRotationRollPitchYawFromVector(LocaRot));
+			bsm::Vec3 LocalRot = Rot;
+			LocalRot.normalize();
+			bsm::Mat4x4 mRot(XMMatrixRotationRollPitchYawFromVector(LocalRot));
 			m_Rot[0] = bsm::Vec3(mRot._11, mRot._12, mRot._13);
 			m_Rot[1] = bsm::Vec3(mRot._21, mRot._22, mRot._23);
 			m_Rot[2] = bsm::Vec3(mRot._31, mRot._32, mRot._33);
@@ -973,7 +973,7 @@ namespace basecross {
 		/*!
 		@brief	コンストラクタ
 		@param[in]	Size	サイズ
-		@param[in]	Qt	回転クオータニオン
+		@param[in]	Qt	回転クォータニオン
 		@param[in]	Center	中心位置
 		*/
 		//--------------------------------------------------------------------------------------
@@ -984,9 +984,9 @@ namespace basecross {
 			m_Size *= 0.5f;
 			//回転を得る
 			bsm::Quat LocalQt = Qt;
-			//クオータニオンを正規化
+			//クォータニオンを正規化
 			LocalQt.normalize();
-			//クオータニオンから回転行列を作成
+			//クォータニオンから回転行列を作成
 			bsm::Mat4x4 mRot(XMMatrixRotationQuaternion(LocalQt));
 			m_Rot[0] = bsm::Vec3(mRot._11, mRot._12, mRot._13);
 			m_Rot[1] = bsm::Vec3(mRot._21, mRot._22, mRot._23);
@@ -1055,7 +1055,7 @@ namespace basecross {
 
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	一番大きい辺の半分長さを得る
+		@brief	一番大きい辺の半分の長さを得る
 		@return	一番大きい辺の半分の長さ
 		*/
 		//--------------------------------------------------------------------------------------
@@ -1081,7 +1081,7 @@ namespace basecross {
 
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	一番小さい辺の長さ半分を得る
+		@brief	一番小さい辺の長さの半分を得る
 		@return	一番小さい辺の長さの半分
 		*/
 		//--------------------------------------------------------------------------------------
@@ -1628,7 +1628,7 @@ namespace basecross {
 		//--------------------------------------------------------------------------------------
 		/*!
 		@brief	コンストラクタ<br />
-		横の基本大きさ、縦の基本大きさをと変換行列を与えてRECTを完成させる<br />
+		横の基本大きさ、縦の基本大きさと変換行列を与えてRECTを完成させる<br />
 		COLRECTはデフォルトコンストラクタはない。
 		@param[in]	BaseXSize	横方向の大きさ
 		@param[in]	BaseYSize	縦方向の大きさ
@@ -1956,7 +1956,7 @@ namespace basecross {
 		@return	なし
 		*/
 		//--------------------------------------------------------------------------------------
-		static void ClosetPtPointSegment(const bsm::Vec3& c,
+		static void ClosestPtPointSegment(const bsm::Vec3& c,
 			const bsm::Vec3& a, const bsm::Vec3& b,
 			float& t, bsm::Vec3& d) {
 			bsm::Vec3 ab = b - a;
@@ -1978,7 +1978,7 @@ namespace basecross {
 		@return	なし
 		*/
 		//--------------------------------------------------------------------------------------
-		static void ClosetPtPointPlane(const bsm::Vec3& c,
+		static void ClosestPtPointPlane(const bsm::Vec3& c,
 			const PLANE& pl, bsm::Vec3& d) {
 			float t = (bsm::bsmUtil::dot(pl.m_Normal, c) - pl.m_DotValue) / bsm::bsmUtil::dot(pl.m_Normal, pl.m_Normal);
 			d = c - pl.m_Normal * t;
@@ -2067,9 +2067,9 @@ namespace basecross {
 				retvec = w * (t.m_C - t.m_B) + t.m_B;
 				return;
 			}
-			float denon = 1.0f / (va + vb + vc);
-			float v = vb * denon;
-			float w = vc * denon;
+			float denom = 1.0f / (va + vb + vc);
+			float v = vb * denom;
+			float w = vc * denom;
 			retvec = ab * v + ac * w + t.m_A;
 		}
 		//--------------------------------------------------------------------------------------
@@ -2178,14 +2178,14 @@ namespace basecross {
 		static bool SPHERE_CAPSULE(const SPHERE& sp, const CAPSULE& cap, bsm::Vec3& d) {
 			//まず最近接点を設定
 			float t;
-			bsm::Vec3 ClosetPoint;
-			ClosetPtPointSegment(sp.m_Center, cap.m_PointBottom, cap.m_PointTop, t, ClosetPoint);
-			//ClosetPointは、カプセル線分上の点である
-			bsm::Vec3 Normal = sp.m_Center - ClosetPoint;
+			bsm::Vec3 ClosestPoint;
+			ClosestPtPointSegment(sp.m_Center, cap.m_PointBottom, cap.m_PointTop, t, ClosestPoint);
+			//ClosestPointは、カプセル線分上の点である
+			bsm::Vec3 Normal = sp.m_Center - ClosestPoint;
 			Normal.normalize();
 			Normal *= cap.m_Radius;
 			//最近接点を設定
-			d = ClosetPoint + Normal;
+			d = ClosestPoint + Normal;
 			//衝突しているか判別
 			float dist2 = SqDistPointSegment(cap.m_PointBottom, cap.m_PointTop, sp.m_Center);
 			float radius = sp.m_Radius + cap.m_Radius;
@@ -2253,8 +2253,8 @@ namespace basecross {
 			bool bb = SPHERE_PLANE(sp, bottomPlane);
 			if (tb && bb) {
 				bsm::Vec3 topV, bottomV;
-				ClosetPtPointPlane(sp.m_Center, topPlane, topV);
-				ClosetPtPointPlane(sp.m_Center, bottomPlane, bottomV);
+				ClosestPtPointPlane(sp.m_Center, topPlane, topV);
+				ClosestPtPointPlane(sp.m_Center, bottomPlane, bottomV);
 				if (bsm::bsmUtil::lengthSqr(sp.m_Center - topV) <= bsm::bsmUtil::lengthSqr(sp.m_Center - bottomV)) {
 					d = topV;
 				}
@@ -2918,7 +2918,7 @@ namespace basecross {
 		@brief	カプセルとObbの最近接点を得る
 		@param[in]	cp	カプセル
 		@param[in]	obb	OBB
-		@param[out]	flg	2つ球のとの位置関係
+		@param[out]	flg	2つの球との位置関係
 		@return	最近接点
 		*/
 		//--------------------------------------------------------------------------------------
@@ -2929,7 +2929,7 @@ namespace basecross {
 			bsm::Vec3 retvec;
 			//スタート位置で最近接点を得る
 			HitTest::SPHERE_OBB(Sp, obb, retvec);
-			//内積を図る
+			//内積を求める
 			bsm::Vec3 Base = cp.m_PointTop - cp.m_PointBottom;
 			Base.normalize();
 			bsm::Vec3 Dest = retvec - cp.m_PointBottom;
@@ -2953,7 +2953,7 @@ namespace basecross {
 			HitTest::ClosestPtPointOBB(cp.GetCenter(), obb, retvec);
 			float t;
 			bsm::Vec3 SegPoint;
-			HitTest::ClosetPtPointSegment(retvec, cp.m_PointBottom, cp.m_PointTop, t, SegPoint);
+			HitTest::ClosestPtPointSegment(retvec, cp.m_PointBottom, cp.m_PointTop, t, SegPoint);
 			bsm::Vec3 Span = retvec - SegPoint;
 			Span.normalize();
 			Span *= cp.m_Radius;
@@ -2978,7 +2978,7 @@ namespace basecross {
 			bsm::Vec3 retvec;
 			//スタート位置で最近接点を得る
 			HitTest::SPHERE_AABB(Sp, aabb, retvec);
-			//内積を図る
+			//内積を求める
 			bsm::Vec3 Base = cp.m_PointTop - cp.m_PointBottom;
 			Base.normalize();
 			bsm::Vec3 Dest = retvec - cp.m_PointBottom;
@@ -3002,7 +3002,7 @@ namespace basecross {
 			HitTest::ClosestPtPointAABB(cp.GetCenter(), aabb, retvec);
 			float t;
 			bsm::Vec3 SegPoint;
-			HitTest::ClosetPtPointSegment(retvec, cp.m_PointBottom, cp.m_PointTop, t, SegPoint);
+			HitTest::ClosestPtPointSegment(retvec, cp.m_PointBottom, cp.m_PointTop, t, SegPoint);
 			bsm::Vec3 Span = retvec - SegPoint;
 			Span.normalize();
 			Span *= cp.m_Radius;
@@ -3098,19 +3098,19 @@ namespace basecross {
 			bsm::Vec3 q;
 			SEGMENT_PLANE(StartSp.m_Center, EndSp.m_Center, p, t, q);
 			//仮に下の点で初期化
-			bsm::Vec3 Centor = StartSp.m_Center;
+			bsm::Vec3 Center = StartSp.m_Center;
 			if (t <= 0) {
-				Centor = StartSp.m_Center;
+				Center = StartSp.m_Center;
 			}
 			else if (t >= 1.0f) {
-				Centor = EndSp.m_Center;
+				Center = EndSp.m_Center;
 			}
 			else {
-				Centor = q;
+				Center = q;
 			}
 			//Centerは、線上の面との最近接点
 			//点とTRIANGLEの最近接点を得る（衝突してるかどうかは関係ない）
-			ClosestPtPointTriangle(Centor, tri, retvec);
+			ClosestPtPointTriangle(Center, tri, retvec);
 			float HitTime;
 			bsm::Vec3 Velocity = EndSp.m_Center - StartSp.m_Center;
 			if (CollisionTestSphereTriangle(StartSp, Velocity, tri, 0, 1.0f, HitTime)) {
@@ -3141,19 +3141,19 @@ namespace basecross {
 			bsm::Vec3 q;
 			SEGMENT_PLANE(StartSp.m_Center, EndSp.m_Center, p, t, q);
 			//仮に下の点で初期化
-			bsm::Vec3 Centor = StartSp.m_Center;
+			bsm::Vec3 Center = StartSp.m_Center;
 			if (t <= 0) {
-				Centor = StartSp.m_Center;
+				Center = StartSp.m_Center;
 			}
 			else if (t >= 1.0f) {
-				Centor = EndSp.m_Center;
+				Center = EndSp.m_Center;
 			}
 			else {
-				Centor = q;
+				Center = q;
 			}
 			//Centerは、線上の面との最近接点
-			//球ととCOLRECTの最近接点を得る（衝突してるかどうかは関係ない）
-			ClosestPtPointCOLRECT(Centor, rect, retvec);
+			//球とCOLRECTの最近接点を得る（衝突してるかどうかは関係ない）
+			ClosestPtPointCOLRECT(Center, rect, retvec);
 			float HitTime;
 			bsm::Vec3 Velocity = EndSp.m_Center - StartSp.m_Center;
 			if (CollisionTestSphereRect(StartSp, Velocity, rect, 0, 1.0f, HitTime)) {
@@ -3680,7 +3680,7 @@ namespace basecross {
 		//--------------------------------------------------------------------------------------
 		/*!
 		@brief	Capsuleと動かないRectの衝突判定
-		@param[in]	SrcCapsule	Srcの球
+		@param[in]	SrcCapsule	Srcのカプセル
 		@param[in]	SrcVelocity	ソース速度
 		@param[in]	DestRect	Dest矩形
 		@param[in]	StartTime	開始時間

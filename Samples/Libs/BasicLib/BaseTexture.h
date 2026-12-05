@@ -21,7 +21,7 @@ namespace basecross {
 		CD3DX12_CPU_DESCRIPTOR_HANDLE m_maphandle; //マップハンドル
 		UINT m_srvIndex; //シェーダーリソースビューのインデックス
 		BaseTexture() {}
-		//ファイルからテスクチャ作成(SRVも作成する)
+		//ファイルからテクスチャ作成(SRVも作成する)
 		static std::shared_ptr<BaseTexture>
 			CreateBaseTextureFromFilePrim(ID3D12GraphicsCommandList* pCommandList, const std::wstring& fileName, const CD3DX12_CPU_DESCRIPTOR_HANDLE& mapHandle);
 		//読み込み済みのイメージ（m_image）からテクスチャリソースとSRVを作成する（ファイル版・メモリ版・ピクセル版で共通）
@@ -54,8 +54,8 @@ namespace basecross {
 		}
 		//サブリソースのアップデートとシェーダリソースビューの作成
 		void UpdateSRAndCreateSRV(ID3D12GraphicsCommandList* pCommandList);
-		//ファイルからテスクチャ作成(SRVも作成する)
-		static std::shared_ptr<BaseTexture> CreateTextureFlomFile(ID3D12GraphicsCommandList* pCommandList, const std::wstring& falsename);
+		//ファイルからテクスチャ作成(SRVも作成する)
+		static std::shared_ptr<BaseTexture> CreateTextureFromFile(ID3D12GraphicsCommandList* pCommandList, const std::wstring& filename);
 		//--------------------------------------------------------------------------------------
 		/*!
 		@brief	メモリ上の画像データ（PNG、JPG、DDS、TGA、HDRなどのファイルの中身）からテクスチャを作成する(SRVも作成する)。

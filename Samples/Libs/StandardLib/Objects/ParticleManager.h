@@ -22,7 +22,7 @@ namespace basecross {
 		explicit ParticleManager(const std::shared_ptr<Stage>& StagePtr);
 		virtual ~ParticleManager();
 		//Particle‚Ì’Ç‰Á
-		void InsertParticle(const ParticleParem& paaram);
+		void InsertParticle(const ParticleParam& param);
 		//‘€ì
 		virtual void OnCreate() override {}
 		virtual void OnUpdate(double elapsedTime) override {}

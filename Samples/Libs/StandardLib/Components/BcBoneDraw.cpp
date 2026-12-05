@@ -1,6 +1,6 @@
 /*!
 @file BcStaticDraw.cpp
-@brief ベイシックスタティック描画コンポーネント　実体
+@brief ベイシックボーン描画コンポーネント　実体
 */
 
 #include "stdafx.h"

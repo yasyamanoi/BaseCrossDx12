@@ -38,7 +38,7 @@ namespace basecross {
 		//パーティクル管理者
 		std::shared_ptr<ParticleManager> m_particleManager;
 
-		//破棄されたかどうか（ステージ推移時に重要）
+		//破棄されたかどうか（ステージ遷移時に重要）
 		bool m_destroyFlg;
 		//PhysX(PhysicsBody・PhysicsCharacter)を進めるかどうか。既定は止まっている
 		bool m_physicsActive = false;
@@ -129,7 +129,7 @@ namespace basecross {
 		//--------------------------------------------------------------------------------------
 		/*!
 		@brief	更新処理が有効かどうかを設定する
-		@param[in]	b	更新処理が有効ならならtrue
+		@param[in]	b	更新処理が有効ならtrue
 		@return	なし
 		*/
 		//--------------------------------------------------------------------------------------
@@ -300,7 +300,7 @@ namespace basecross {
 		*/
 		//--------------------------------------------------------------------------------------
 		template<typename T>
-		void GetUsedDynamicCompoentVec(std::vector<std::shared_ptr<T>>& CompVec) const {
+		void GetUsedDynamicComponentVec(std::vector<std::shared_ptr<T>>& CompVec) const {
 			for (auto& v : GetGameObjectVec()) {
 				auto ptr = v->GetDynamicComponent<T>(false);
 				if (ptr) {
@@ -317,7 +317,7 @@ namespace basecross {
 		*/
 		//--------------------------------------------------------------------------------------
 		template<typename T>
-		void GetUsedDynamicCompoentObjectVec(std::vector<std::shared_ptr<GameObject>>& GameObjectVec)const {
+		void GetUsedDynamicComponentObjectVec(std::vector<std::shared_ptr<GameObject>>& GameObjectVec)const {
 			for (auto& v : GetGameObjectVec()) {
 				auto ptr = v->GetDynamicComponent<T>(false);
 				if (ptr) {

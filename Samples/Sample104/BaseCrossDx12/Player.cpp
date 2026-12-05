@@ -21,7 +21,7 @@ namespace basecross {
 	Vec2 Player::GetInputState() const {
 		Vec2 ret;
 		//ƒRƒ“ƒgƒ[ƒ‰‚Ìæ“¾
-		auto cntlVec = App::GetInputDevice().GetControlerVec();
+		auto cntlVec = App::GetInputDevice().GetControllerVec();
 		ret.x = 0.0f;
 		ret.y = 0.0f;
 		WORD wButtons = 0;
