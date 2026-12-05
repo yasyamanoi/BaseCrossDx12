@@ -210,7 +210,7 @@ namespace basecross {
 
 			}
 #endif
-			App::GetInputDevice().ResetControlerState();
+			App::GetInputDevice().ResetControllerState();
 			OnUpdate();
 			OnRender();
 			SetToBefore();

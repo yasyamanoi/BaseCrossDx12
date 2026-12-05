@@ -15,7 +15,7 @@ namespace basecross {
 	class SpStaticDraw : public Component {
 		/// エミッシブ色
 		Col4 m_emissive;
-		/// デフューズ色
+		/// ディフューズ色
 		Col4 m_diffuse;
 		/// スペキュラー
 		Col4 m_specular;

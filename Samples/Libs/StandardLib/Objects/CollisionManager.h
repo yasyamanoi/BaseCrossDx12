@@ -58,7 +58,7 @@ namespace basecross {
 		/*!
 		@brief ペアがあるかどうか
 		@param[in]	Src	ソース
-		@param[in]	Dest	デステネーション
+		@param[in]	Dest	デスティネーション
 		@param[in]	IsKeep	キープペアかどうか
 		@return	ペアがあればtrue
 		*/
@@ -98,7 +98,7 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief そのCollisionがキープ中かどうかどうか
+		@brief そのCollisionがキープ中かどうか
 		@param[in]	Coll	調べるコリジョン
 		@return	キープ中ならtrue
 		*/
@@ -129,7 +129,7 @@ namespace basecross {
 		void SetRootXZ(float f);
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief そのCollisionがキープ中かどうかどうかを得て、キープ中の場合ペアの配列をセットする
+		@brief そのCollisionがキープ中かどうかを得て、キープ中の場合ペアの配列をセットする
 		@param[in]	Coll	調べるコリジョン
 		@param[out]	PairVec	ペアの配列
 		@return	キープ中ならtrueのうえPairVecに配列を返す。
@@ -154,11 +154,11 @@ namespace basecross {
 		/*!
 		@brief その組み合わせのコリジョンが有効かどうか
 		@param[in]	Src	ソース
-		@param[in]	Dest	デストネーション
+		@param[in]	Dest	デスティネーション
 		@return	有効ならtrue
 		*/
 		//--------------------------------------------------------------------------------------
-		bool EnableedCollisionPair(const std::shared_ptr<GameObject>& Src, const std::shared_ptr<GameObject>& Dest);
+		bool EnabledCollisionPair(const std::shared_ptr<GameObject>& Src, const std::shared_ptr<GameObject>& Dest);
 		//--------------------------------------------------------------------------------------
 		/*!
 		@brief 新規の衝突ペアの設定
@@ -230,7 +230,7 @@ namespace basecross {
 		//--------------------------------------------------------------------------------------
 		/*!
 		@brief 一回のターンにおけるコリジョン判定数を得る
-		@return	ピースサイズ
+		@return	一回のターンにおけるコリジョン判定数
 		*/
 		//--------------------------------------------------------------------------------------
 		UINT GetCollisionCountOfTern() const;

@@ -383,7 +383,7 @@ namespace basecross {
 		float ElapsedTime = (float)Scene::GetElapsedTime();
 		//球の場合は、すべて移動以外変化なしとする
 		SPHERE SrcSphere = GetSphere();
-		SPHERE SrcBeforSphere = GetBeforeSphere();
+		SPHERE SrcBeforeSphere = GetBeforeSphere();
 		//相手のCollisionSphere
 		SPHERE DestSphere = DestColl->GetSphere();
 		SPHERE DestBeforeSphere = DestColl->GetBeforeSphere();
@@ -393,11 +393,11 @@ namespace basecross {
 		}
 		Vec3 SpanVelocity = SrcVelocity - DestVelocity;
 		float HitTime = 0;
-		if (HitTest::CollisionTestSphereSphere(SrcBeforSphere, SpanVelocity, DestBeforeSphere, 0, ElapsedTime, HitTime)) {
+		if (HitTest::CollisionTestSphereSphere(SrcBeforeSphere, SpanVelocity, DestBeforeSphere, 0, ElapsedTime, HitTime)) {
 			CollisionPair pair;
 			pair.m_Src = GetThis<Collision>();
 			pair.m_Dest = DestColl;
-			SPHERE SrcChkSphere = SrcBeforSphere;
+			SPHERE SrcChkSphere = SrcBeforeSphere;
 			SrcChkSphere.m_Center += SrcVelocity * HitTime;
 			pair.m_SrcCalcHitCenter = SrcChkSphere.m_Center;
 			SPHERE DestChkSphere = DestBeforeSphere;
@@ -420,7 +420,7 @@ namespace basecross {
 		float ElapsedTime = (float)Scene::GetElapsedTime();
 		//移動以外変化なし
 		SPHERE SrcSphere = GetSphere();
-		SPHERE SrcBeforSphere = GetBeforeSphere();
+		SPHERE SrcBeforeSphere = GetBeforeSphere();
 		//相手
 		CAPSULE DestCap = DestColl->GetCapsule();
 		CAPSULE DestBeforeCap = DestColl->GetBeforeCapsule();
@@ -431,11 +431,11 @@ namespace basecross {
 		}
 		Vec3 SpanVelocity = SrcVelocity - DestVelocity;
 		float HitTime = 0;
-		if (HitTest::CollisionTestSphereCapsule(SrcBeforSphere, SpanVelocity, DestBeforeCap, 0, ElapsedTime, HitTime)) {
+		if (HitTest::CollisionTestSphereCapsule(SrcBeforeSphere, SpanVelocity, DestBeforeCap, 0, ElapsedTime, HitTime)) {
 			CollisionPair pair;
 			pair.m_Src = GetThis<Collision>();
 			pair.m_Dest = DestColl;
-			SPHERE SrcChkSphere = SrcBeforSphere;
+			SPHERE SrcChkSphere = SrcBeforeSphere;
 			SrcChkSphere.m_Center += SrcVelocity * HitTime;
 			pair.m_SrcCalcHitCenter = SrcChkSphere.m_Center;
 			CAPSULE DestChkCapsule = DestBeforeCap;
@@ -462,7 +462,7 @@ namespace basecross {
 		float ElapsedTime = (float)Scene::GetElapsedTime();
 		//移動以外変化なし
 		SPHERE SrcSphere = GetSphere();
-		SPHERE SrcBeforSphere = GetBeforeSphere();
+		SPHERE SrcBeforeSphere = GetBeforeSphere();
 		//相手
 		OBB DestObb = DestColl->GetObb();
 		OBB DestBeforeObb = DestColl->GetBeforeObb();
@@ -473,11 +473,11 @@ namespace basecross {
 		}
 		Vec3 SpanVelocity = SrcVelocity - DestVelocity;
 		float HitTime = 0;
-		if (HitTest::CollisionTestSphereObb(SrcBeforSphere, SpanVelocity, DestBeforeObb, 0, ElapsedTime, HitTime)) {
+		if (HitTest::CollisionTestSphereObb(SrcBeforeSphere, SpanVelocity, DestBeforeObb, 0, ElapsedTime, HitTime)) {
 			CollisionPair pair;
 			pair.m_Src = GetThis<Collision>();
 			pair.m_Dest = DestColl;
-			SPHERE SrcChkSphere = SrcBeforSphere;
+			SPHERE SrcChkSphere = SrcBeforeSphere;
 			SrcChkSphere.m_Center += SrcVelocity * HitTime;
 			pair.m_SrcCalcHitCenter = SrcChkSphere.m_Center;
 			OBB DestChkObb = DestBeforeObb;
@@ -503,7 +503,7 @@ namespace basecross {
 		float ElapsedTime = (float)Scene::GetElapsedTime();
 		//移動以外変化なし
 		SPHERE SrcSphere = GetSphere();
-		SPHERE SrcBeforSphere = GetBeforeSphere();
+		SPHERE SrcBeforeSphere = GetBeforeSphere();
 		//相手
 		COLRECT DestRect = DestColl->GetColRect();
 		COLRECT DestBeforeRect = DestColl->GetBeforeColRect();
@@ -514,11 +514,11 @@ namespace basecross {
 		}
 		Vec3 SpanVelocity = SrcVelocity - DestVelocity;
 		float HitTime = 0;
-		if (HitTest::CollisionTestSphereRect(SrcBeforSphere, SpanVelocity, DestBeforeRect, 0, ElapsedTime, HitTime)) {
+		if (HitTest::CollisionTestSphereRect(SrcBeforeSphere, SpanVelocity, DestBeforeRect, 0, ElapsedTime, HitTime)) {
 			CollisionPair pair;
 			pair.m_Src = GetThis<Collision>();
 			pair.m_Dest = DestColl;
-			SPHERE SrcChkSphere = SrcBeforSphere;
+			SPHERE SrcChkSphere = SrcBeforeSphere;
 			SrcChkSphere.m_Center += SrcVelocity * HitTime;
 			pair.m_SrcCalcHitCenter = SrcChkSphere.m_Center;
 			COLRECT DestChkRect = DestBeforeRect;
@@ -686,7 +686,7 @@ namespace basecross {
 		float ElapsedTime = (float)Scene::GetElapsedTime();
 		//移動以外変化なし
 		CAPSULE SrcCapsule = GetCapsule();
-		CAPSULE SrcBeforCapsule = GetBeforeCapsule();
+		CAPSULE SrcBeforeCapsule = GetBeforeCapsule();
 		//相手のCollisionSphere
 		SPHERE DestSphere = DestColl->GetSphere();
 		SPHERE DestBeforeSphere = DestColl->GetBeforeSphere();
@@ -698,11 +698,11 @@ namespace basecross {
 		//SPHEREとCAPSULEの扱いが逆になる
 		Vec3 SpanVelocity = DestVelocity - SrcVelocity;
 		float HitTime = 0;
-		if (HitTest::CollisionTestSphereCapsule(DestBeforeSphere, SpanVelocity, SrcBeforCapsule, 0, ElapsedTime, HitTime)) {
+		if (HitTest::CollisionTestSphereCapsule(DestBeforeSphere, SpanVelocity, SrcBeforeCapsule, 0, ElapsedTime, HitTime)) {
 			CollisionPair pair;
 			pair.m_Src = GetThis<Collision>();
 			pair.m_Dest = DestColl;
-			CAPSULE SrcChkCapsule = SrcBeforCapsule;
+			CAPSULE SrcChkCapsule = SrcBeforeCapsule;
 			pair.m_SrcCalcHitCenter = SrcChkCapsule.GetCenter() + SrcVelocity * HitTime;
 			SrcChkCapsule.SetCenter(pair.m_SrcCalcHitCenter);
 			SPHERE DestChkSphere = DestBeforeSphere;
@@ -728,7 +728,7 @@ namespace basecross {
 		float ElapsedTime = (float)Scene::GetElapsedTime();
 		//移動以外変化なし
 		CAPSULE SrcCapsule = GetCapsule();
-		CAPSULE SrcBeforCapsule = GetBeforeCapsule();
+		CAPSULE SrcBeforeCapsule = GetBeforeCapsule();
 		//相手のCollisionCapsule
 		CAPSULE DestCapsule = DestColl->GetCapsule();
 		CAPSULE DestBeforeCapsule = DestColl->GetBeforeCapsule();
@@ -739,11 +739,11 @@ namespace basecross {
 		}
 		Vec3 SpanVelocity = SrcVelocity - DestVelocity;
 		float HitTime = 0;
-		if (HitTest::CollisionTestCapsuleCapsule(SrcBeforCapsule, SpanVelocity, DestBeforeCapsule, 0, ElapsedTime, HitTime)) {
+		if (HitTest::CollisionTestCapsuleCapsule(SrcBeforeCapsule, SpanVelocity, DestBeforeCapsule, 0, ElapsedTime, HitTime)) {
 			CollisionPair pair;
 			pair.m_Src = GetThis<Collision>();
 			pair.m_Dest = DestColl;
-			CAPSULE SrcChkCapsule = SrcBeforCapsule;
+			CAPSULE SrcChkCapsule = SrcBeforeCapsule;
 			pair.m_SrcCalcHitCenter = SrcChkCapsule.GetCenter() + SrcVelocity * HitTime;
 			SrcChkCapsule.SetCenter(pair.m_SrcCalcHitCenter);
 			CAPSULE DestChkCapsule = DestBeforeCapsule;
@@ -757,7 +757,7 @@ namespace basecross {
 			Vec3 End = DestChkCapsule.m_PointTop;
 			float t;
 			Vec3 RetVec;
-			HitTest::ClosetPtPointSegment(ret1, Start, End, t, RetVec);
+			HitTest::ClosestPtPointSegment(ret1, Start, End, t, RetVec);
 			pair.m_SrcHitNormal = ret1 - RetVec;
 			pair.m_SrcHitNormal.normalize();
 			pair.m_CalcHitPoint = ret1;
@@ -775,7 +775,7 @@ namespace basecross {
 		float ElapsedTime = (float)Scene::GetElapsedTime();
 		//移動以外変化なし
 		CAPSULE SrcCapsule = GetCapsule();
-		CAPSULE SrcBeforCapsule = GetBeforeCapsule();
+		CAPSULE SrcBeforeCapsule = GetBeforeCapsule();
 		//相手のCollisionObb
 		OBB DestObb = DestColl->GetObb();
 		OBB DestBeforeObb = DestColl->GetBeforeObb();
@@ -786,11 +786,11 @@ namespace basecross {
 		}
 		Vec3 SpanVelocity = SrcVelocity - DestVelocity;
 		float HitTime = 0;
-		if (HitTest::CollisionTestCapsuleObb(SrcBeforCapsule, SpanVelocity, DestBeforeObb, 0, ElapsedTime, HitTime)) {
+		if (HitTest::CollisionTestCapsuleObb(SrcBeforeCapsule, SpanVelocity, DestBeforeObb, 0, ElapsedTime, HitTime)) {
 			CollisionPair pair;
 			pair.m_Src = GetThis<Collision>();
 			pair.m_Dest = DestColl;
-			CAPSULE SrcChkCapsule = SrcBeforCapsule;
+			CAPSULE SrcChkCapsule = SrcBeforeCapsule;
 			pair.m_SrcCalcHitCenter = SrcChkCapsule.GetCenter() + SrcVelocity * HitTime;
 			SrcChkCapsule.SetCenter(pair.m_SrcCalcHitCenter);
 			OBB DestChkObb = DestBeforeObb;
@@ -801,7 +801,7 @@ namespace basecross {
 			//接点へのベクトル
 			float t;
 			Vec3 SegPoint;
-			HitTest::ClosetPtPointSegment(RetVec, SrcChkCapsule.m_PointBottom, SrcChkCapsule.m_PointTop, t, SegPoint);
+			HitTest::ClosestPtPointSegment(RetVec, SrcChkCapsule.m_PointBottom, SrcChkCapsule.m_PointTop, t, SegPoint);
 			pair.m_SrcHitNormal = SegPoint - RetVec;
 			pair.m_CalcHitPoint = RetVec;
 			pair.m_SrcHitNormal.normalize();
@@ -819,7 +819,7 @@ namespace basecross {
 		float ElapsedTime = (float)Scene::GetElapsedTime();
 		//移動以外変化なし
 		CAPSULE SrcCapsule = GetCapsule();
-		CAPSULE SrcBeforCapsule = GetBeforeCapsule();
+		CAPSULE SrcBeforeCapsule = GetBeforeCapsule();
 		//相手
 		COLRECT DestRect = DestColl->GetColRect();
 		COLRECT DestBeforeRect = DestColl->GetBeforeColRect();
@@ -830,11 +830,11 @@ namespace basecross {
 		}
 		Vec3 SpanVelocity = SrcVelocity - DestVelocity;
 		float HitTime = 0;
-		if (HitTest::CollisionTestCapsuleRect(SrcBeforCapsule, SpanVelocity, DestBeforeRect, 0, ElapsedTime, HitTime)) {
+		if (HitTest::CollisionTestCapsuleRect(SrcBeforeCapsule, SpanVelocity, DestBeforeRect, 0, ElapsedTime, HitTime)) {
 			CollisionPair pair;
 			pair.m_Src = GetThis<Collision>();
 			pair.m_Dest = DestColl;
-			CAPSULE SrcChkCapsule = SrcBeforCapsule;
+			CAPSULE SrcChkCapsule = SrcBeforeCapsule;
 			pair.m_SrcCalcHitCenter = SrcChkCapsule.GetCenter() + SrcVelocity * HitTime;
 			SrcChkCapsule.SetCenter(pair.m_SrcCalcHitCenter);
 			COLRECT DestChkRect = DestBeforeRect;
@@ -1051,7 +1051,7 @@ namespace basecross {
 			//接点へのベクトル
 			float t;
 			Vec3 SegPoint;
-			HitTest::ClosetPtPointSegment(RetVec, DestChkCapsule.m_PointBottom, DestChkCapsule.m_PointTop, t, SegPoint);
+			HitTest::ClosestPtPointSegment(RetVec, DestChkCapsule.m_PointBottom, DestChkCapsule.m_PointTop, t, SegPoint);
 			pair.m_SrcHitNormal = RetVec - SegPoint;
 			pair.m_SrcHitNormal.normalize();
 			pair.m_CalcHitPoint = RetVec;
@@ -1134,7 +1134,7 @@ namespace basecross {
 			pair.m_DestCalcHitCenter = DestChkRect.m_Center;
 			Vec3 RetVec;
 			//SrcのOBBとDestの最近接点を得る
-			HitTest::ClosetPtPointPlane(SrcChkObb.m_Center, DestChkRect.GetPLANE(), RetVec);
+			HitTest::ClosestPtPointPlane(SrcChkObb.m_Center, DestChkRect.GetPLANE(), RetVec);
 			//接点へのベクトル
 			//衝突した瞬間で法線を計算
 			pair.m_SrcHitNormal = SrcChkObb.m_Center - RetVec;
@@ -1203,14 +1203,14 @@ namespace basecross {
 	}
 
 	COLRECT CollisionRect::GetColRect() const {
-		auto TrasnsPtr = GetGameObject()->GetComponent<Transform>();
-		COLRECT rect(GetMakedSize(), GetMakedSize(), ApplyCenterOffset(TrasnsPtr->GetWorldMatrix()));
+		auto TransPtr = GetGameObject()->GetComponent<Transform>();
+		COLRECT rect(GetMakedSize(), GetMakedSize(), ApplyCenterOffset(TransPtr->GetWorldMatrix()));
 		return rect;
 	}
 
 	COLRECT CollisionRect::GetBeforeColRect() const {
-		auto TrasnsPtr = GetGameObject()->GetComponent<Transform>();
-		COLRECT rect(GetMakedSize(), GetMakedSize(), ApplyCenterOffset(TrasnsPtr->GetBeforeWorldMatrix()));
+		auto TransPtr = GetGameObject()->GetComponent<Transform>();
+		COLRECT rect(GetMakedSize(), GetMakedSize(), ApplyCenterOffset(TransPtr->GetBeforeWorldMatrix()));
 		return rect;
 	}
 

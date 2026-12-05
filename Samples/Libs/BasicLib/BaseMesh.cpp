@@ -105,7 +105,7 @@ Assimp::Importer importer;
 
 	}
 
-	bool BaseAssimp::InitMuliScene(std::vector <SkinningMeshSet>& meshSetVec) {
+	bool BaseAssimp::InitMultiScene(std::vector <SkinningMeshSet>& meshSetVec) {
 
 		m_Meshes.resize(m_pScene->mNumMeshes);
 		unsigned int NumVertices = 0;
@@ -401,7 +401,7 @@ Assimp::Importer importer;
 				Transform.Scaling.z
 			));
 			//ScalingM.InitScaleTransform(Transform.Scaling.x, Transform.Scaling.y, Transform.Scaling.z);
-			//        printf("Scaling %f %f %f\n", Transoform.Scaling.x, Transform.Scaling.y, Transform.Scaling.z);
+			//        printf("Scaling %f %f %f\n", Transform.Scaling.x, Transform.Scaling.y, Transform.Scaling.z);
 			Mat4x4 RotationM;
 			Quat qt;
 			qt.x = Transform.Rotation.x;
@@ -605,24 +605,221 @@ Assimp::Importer importer;
 	//--------------------------------------------------------------------------------------
 	///	メッシュ
 	//--------------------------------------------------------------------------------------
+	//--------------------------------------------------------------------------------------
+	///	動的メッシュ(毎フレーム書き換えられるメッシュ)
+	//--------------------------------------------------------------------------------------
+
+	//現在のフレームの番号(フレームリソースの並びの中での位置).
+	//Update の中でも描画の中でも、同じフレームの間は同じ値になる
+	size_t BaseMesh::GetDynamicFrameIndex() {
+		auto pBaseScene = BaseScene::Get();
+		auto pCurrentFrameResource = pBaseScene->GetCurrentFrameResource();
+		auto& frameResources = pBaseScene->GetFrameResources();
+		for (size_t i = 0; i < BaseDevice::FrameCount; i++) {
+			if (frameResources[i].get() == pCurrentFrameResource) {
+				return i;
+			}
+		}
+		throw BaseException(
+			L"現在のフレームリソースが見つかりません。",
+			L"if (frameResources[i].get() == pCurrentFrameResource)",
+			L"BaseMesh::GetDynamicFrameIndex()"
+		);
+		return 0;
+	}
+
+	std::shared_ptr<BaseMesh> BaseMesh::CreateDynamicMeshBuffers(UINT vertexStride, size_t maxVertices, size_t maxIndices) {
+		if (vertexStride == 0 || maxVertices == 0 || maxIndices == 0) {
+			throw BaseException(
+				L"最大の頂点数・インデックス数は1以上にしてください。",
+				L"if (vertexStride == 0 || maxVertices == 0 || maxIndices == 0)",
+				L"BaseMesh::CreateDynamicMesh()"
+			);
+		}
+		const size_t vertexBufferSize = static_cast<size_t>(vertexStride) * maxVertices;
+		const size_t indexBufferSize = sizeof(uint32_t) * maxIndices;
+		if (vertexBufferSize > UINT_MAX || indexBufferSize > UINT_MAX) {
+			throw BaseException(
+				L"バッファの大きさが大きすぎます。",
+				L"if (vertexBufferSize > UINT_MAX || indexBufferSize > UINT_MAX)",
+				L"BaseMesh::CreateDynamicMesh()"
+			);
+		}
+		auto device = App::GetD3D12Device();
+		std::shared_ptr<BaseMesh> ptrMesh = std::shared_ptr<BaseMesh>(new BaseMesh());
+		ptrMesh->m_dynamic = std::make_unique<DynamicMeshData>();
+		DynamicMeshData& data = *ptrMesh->m_dynamic;
+		data.m_vertexStride = vertexStride;
+		data.m_maxVertices = maxVertices;
+		data.m_maxIndices = maxIndices;
+		const UINT frameCount = BaseDevice::FrameCount;
+		data.m_vertexBuffers.resize(frameCount);
+		data.m_indexBuffers.resize(frameCount);
+		data.m_pVertexBufferWOs.assign(frameCount, nullptr);
+		data.m_pIndexBufferWOs.assign(frameCount, nullptr);
+		data.m_vertexBufferViews.resize(frameCount);
+		data.m_indexBufferViews.resize(frameCount);
+		//作った直後は全フレームが空の形(版 1)にそろっている
+		data.m_frameVersions.assign(frameCount, data.m_latestVersion);
+
+		CD3DX12_HEAP_PROPERTIES heapProp(D3D12_HEAP_TYPE_UPLOAD);
+		CD3DX12_RANGE readRange(0, 0);
+		CD3DX12_RESOURCE_DESC vertexDesc = CD3DX12_RESOURCE_DESC::Buffer(vertexBufferSize);
+		CD3DX12_RESOURCE_DESC indexDesc = CD3DX12_RESOURCE_DESC::Buffer(indexBufferSize);
+		for (UINT i = 0; i < frameCount; i++) {
+			ThrowIfFailedEx(device->CreateCommittedResource(
+				&heapProp,
+				D3D12_HEAP_FLAG_NONE,
+				&vertexDesc,
+				D3D12_RESOURCE_STATE_GENERIC_READ,
+				nullptr,
+				IID_PPV_ARGS(&data.m_vertexBuffers[i])),
+				L"頂点バッファ作成に失敗しました。",
+				L"if(FAILED(device->CreateCommittedResource())",
+				L"BaseMesh::CreateDynamicMesh()"
+			);
+			ThrowIfFailedEx(device->CreateCommittedResource(
+				&heapProp,
+				D3D12_HEAP_FLAG_NONE,
+				&indexDesc,
+				D3D12_RESOURCE_STATE_GENERIC_READ,
+				nullptr,
+				IID_PPV_ARGS(&data.m_indexBuffers[i])),
+				L"インデックスバッファ作成に失敗しました。",
+				L"if(FAILED(device->CreateCommittedResource())",
+				L"BaseMesh::CreateDynamicMesh()"
+			);
+			//Map したままにする(書き込み専用として使う)
+			ThrowIfFailedEx(data.m_vertexBuffers[i]->Map(0, &readRange,
+				reinterpret_cast<void**>(&data.m_pVertexBufferWOs[i])),
+				L"頂点バッファのMapに失敗しました。",
+				L"if(FAILED(m_vertexBuffers[i]->Map())",
+				L"BaseMesh::CreateDynamicMesh()"
+			);
+			ThrowIfFailedEx(data.m_indexBuffers[i]->Map(0, &readRange,
+				reinterpret_cast<void**>(&data.m_pIndexBufferWOs[i])),
+				L"インデックスバッファのMapに失敗しました。",
+				L"if(FAILED(m_indexBuffers[i]->Map())",
+				L"BaseMesh::CreateDynamicMesh()"
+			);
+			//中身はゼロにしておく(空の形。描く数が 0 の間も、読まれて困らないように)
+			memset(data.m_pVertexBufferWOs[i], 0, vertexBufferSize);
+			memset(data.m_pIndexBufferWOs[i], 0, indexBufferSize);
+			//ビューはバッファ全体を指す。描く数は GetNumIndices で決まる
+			data.m_vertexBufferViews[i].BufferLocation = data.m_vertexBuffers[i]->GetGPUVirtualAddress();
+			data.m_vertexBufferViews[i].StrideInBytes = vertexStride;
+			data.m_vertexBufferViews[i].SizeInBytes = static_cast<UINT>(vertexBufferSize);
+			data.m_indexBufferViews[i].BufferLocation = data.m_indexBuffers[i]->GetGPUVirtualAddress();
+			data.m_indexBufferViews[i].Format = DXGI_FORMAT_R32_UINT;
+			data.m_indexBufferViews[i].SizeInBytes = static_cast<UINT>(indexBufferSize);
+		}
+		ptrMesh->m_numVertices = 0;
+		ptrMesh->m_numIndices = 0;
+		return ptrMesh;
+	}
+
+	//中身は CPU 側に持つだけで、GPU が読むバッファにはここでは書かない.
+	//(今のフレームのバッファへ写すのは、描くためにビューを取るとき。SyncDynamicBuffers を見よ)
+	void BaseMesh::SetDynamicData(UINT vertexStride, const void* pVertices, size_t numVertices,
+		const uint32_t* pIndices, size_t numIndices) {
+		if (!m_dynamic) {
+			throw BaseException(
+				L"動的メッシュではありません。CreateDynamicMesh で作ってください。",
+				L"if (!m_dynamic)",
+				L"BaseMesh::SetVertices()"
+			);
+		}
+		DynamicMeshData& data = *m_dynamic;
+		if (vertexStride != data.m_vertexStride) {
+			throw BaseException(
+				L"頂点の型の大きさが、作ったときと違います。",
+				L"if (vertexStride != data.m_vertexStride)",
+				L"BaseMesh::SetVertices()"
+			);
+		}
+		if (numVertices > data.m_maxVertices || numIndices > data.m_maxIndices) {
+			throw BaseException(
+				L"頂点またはインデックスの数が、作ったときの最大数を超えています。",
+				L"if (numVertices > data.m_maxVertices || numIndices > data.m_maxIndices)",
+				L"BaseMesh::SetVertices()"
+			);
+		}
+		const size_t vertexBytes = static_cast<size_t>(vertexStride) * numVertices;
+		data.m_latestVertices.resize(vertexBytes);
+		if (vertexBytes > 0) {
+			memcpy(data.m_latestVertices.data(), pVertices, vertexBytes);
+		}
+		data.m_latestIndices.resize(numIndices);
+		if (numIndices > 0) {
+			memcpy(data.m_latestIndices.data(), pIndices, sizeof(uint32_t) * numIndices);
+		}
+		m_numVertices = static_cast<UINT>(numVertices);
+		m_numIndices = static_cast<UINT>(numIndices);
+		//中身が変わったので版を進める。どのフレームのバッファも、次に使うときに最新へそろえる
+		data.m_latestVersion++;
+	}
+
+	//今のフレームのバッファが古ければ、最新の中身を写す.
+	//今のフレームのバッファは、このフレームの前のフレームの描画を GPU が終えるまで待ったあとのものなので、
+	//GPU が読んでいる最中のバッファには書かない(BaseDevice::MoveToNextFrame を参照)。
+	//ほかのフレームのバッファには触らない
+	void BaseMesh::SyncDynamicBuffers(size_t frameIndex) const {
+		DynamicMeshData& data = *m_dynamic;
+		if (data.m_frameVersions[frameIndex] == data.m_latestVersion) {
+			return;
+		}
+		if (!data.m_latestVertices.empty()) {
+			memcpy(data.m_pVertexBufferWOs[frameIndex], data.m_latestVertices.data(), data.m_latestVertices.size());
+		}
+		if (!data.m_latestIndices.empty()) {
+			memcpy(data.m_pIndexBufferWOs[frameIndex], data.m_latestIndices.data(),
+				sizeof(uint32_t) * data.m_latestIndices.size());
+		}
+		data.m_frameVersions[frameIndex] = data.m_latestVersion;
+	}
+
+	ComPtr<ID3D12Resource> BaseMesh::GetDynamicVertexBuffer() const {
+		const size_t frameIndex = GetDynamicFrameIndex();
+		SyncDynamicBuffers(frameIndex);
+		return m_dynamic->m_vertexBuffers[frameIndex];
+	}
+
+	ComPtr<ID3D12Resource> BaseMesh::GetDynamicIndexBuffer() const {
+		const size_t frameIndex = GetDynamicFrameIndex();
+		SyncDynamicBuffers(frameIndex);
+		return m_dynamic->m_indexBuffers[frameIndex];
+	}
+
+	const D3D12_VERTEX_BUFFER_VIEW& BaseMesh::GetDynamicVertexBufferView() const {
+		const size_t frameIndex = GetDynamicFrameIndex();
+		SyncDynamicBuffers(frameIndex);
+		return m_dynamic->m_vertexBufferViews[frameIndex];
+	}
+
+	const D3D12_INDEX_BUFFER_VIEW& BaseMesh::GetDynamicIndexBufferView() const {
+		const size_t frameIndex = GetDynamicFrameIndex();
+		SyncDynamicBuffers(frameIndex);
+		return m_dynamic->m_indexBufferViews[frameIndex];
+	}
+
 	std::shared_ptr<BaseMesh> BaseMesh::CreateSquare(ID3D12GraphicsCommandList* pCommandList, float size) {
 		std::vector<VertexPositionNormalTexture> vertices;
 		std::vector<uint32_t> indices;
-		MeshUtill::CreateSquare(size, vertices, indices);
+		MeshUtil::CreateSquare(size, vertices, indices);
 		return BaseMesh::CreateBaseMesh<VertexPositionNormalTexture>(pCommandList, vertices, indices);
 	}
 
 	std::shared_ptr<BaseMesh> BaseMesh::CreateCube(ID3D12GraphicsCommandList* pCommandList, float size) {
 		std::vector<VertexPositionNormalTexture> vertices;
 		std::vector<uint32_t> indices;
-		MeshUtill::CreateCube(size, vertices, indices);
+		MeshUtil::CreateCube(size, vertices, indices);
 		return BaseMesh::CreateBaseMesh<VertexPositionNormalTexture>(pCommandList, vertices, indices);
 	}
 
 	std::shared_ptr<BaseMesh> BaseMesh::CreateSphere(ID3D12GraphicsCommandList* pCommandList, float diameter, size_t tessellation) {
 		std::vector<VertexPositionNormalTexture> vertices;
 		std::vector<uint32_t> indices;
-		MeshUtill::CreateSphere(diameter, tessellation, vertices, indices);
+		MeshUtil::CreateSphere(diameter, tessellation, vertices, indices);
 		return BaseMesh::CreateBaseMesh<VertexPositionNormalTexture>(pCommandList, vertices, indices);
 	}
 
@@ -632,56 +829,56 @@ Assimp::Importer importer;
 		XMFLOAT3 pointA(0, -height / 2.0f, 0);
 		XMFLOAT3 pointB(0, height / 2.0f, 0);
 		//Capsuleの作成(ヘルパー関数を利用)
-		MeshUtill::CreateCapsule(diameter, pointA, pointB, tessellation, vertices, indices);
+		MeshUtil::CreateCapsule(diameter, pointA, pointB, tessellation, vertices, indices);
 		return BaseMesh::CreateBaseMesh<VertexPositionNormalTexture>(pCommandList, vertices, indices);
 	}
 
 	std::shared_ptr<BaseMesh> BaseMesh::CreateCylinder(ID3D12GraphicsCommandList* pCommandList, float height, float diameter, size_t tessellation) {
 		std::vector<VertexPositionNormalTexture> vertices;
 		std::vector<uint32_t> indices;
-		MeshUtill::CreateCylinder(height, diameter, tessellation, vertices, indices);
+		MeshUtil::CreateCylinder(height, diameter, tessellation, vertices, indices);
 		return BaseMesh::CreateBaseMesh<VertexPositionNormalTexture>(pCommandList, vertices, indices);
 	}
 
 	std::shared_ptr<BaseMesh> BaseMesh::CreateCone(ID3D12GraphicsCommandList* pCommandList, float diameter, float height, size_t tessellation) {
 		std::vector<VertexPositionNormalTexture> vertices;
 		std::vector<uint32_t> indices;
-		MeshUtill::CreateCone(diameter,height,tessellation,vertices, indices);
+		MeshUtil::CreateCone(diameter,height,tessellation,vertices, indices);
 		return BaseMesh::CreateBaseMesh<VertexPositionNormalTexture>(pCommandList, vertices, indices);
 	}
 
 	std::shared_ptr<BaseMesh> BaseMesh::CreateTorus(ID3D12GraphicsCommandList* pCommandList, float diameter, float thickness, size_t tessellation) {
 		std::vector<VertexPositionNormalTexture> vertices;
 		std::vector<uint32_t> indices;
-		MeshUtill::CreateTorus( diameter, thickness, tessellation,vertices,indices);
+		MeshUtil::CreateTorus( diameter, thickness, tessellation,vertices,indices);
 		return BaseMesh::CreateBaseMesh<VertexPositionNormalTexture>(pCommandList, vertices, indices);
 	}
 
 	std::shared_ptr<BaseMesh> BaseMesh::CreateTetrahedron(ID3D12GraphicsCommandList* pCommandList, float size) {
 		std::vector<VertexPositionNormalTexture> vertices;
 		std::vector<uint32_t> indices;
-		MeshUtill::CreateTetrahedron(size, vertices, indices);
+		MeshUtil::CreateTetrahedron(size, vertices, indices);
 		return BaseMesh::CreateBaseMesh<VertexPositionNormalTexture>(pCommandList, vertices, indices);
 	}
 
 	std::shared_ptr<BaseMesh> BaseMesh::CreateOctahedron(ID3D12GraphicsCommandList* pCommandList, float size) {
 		std::vector<VertexPositionNormalTexture> vertices;
 		std::vector<uint32_t> indices;
-		MeshUtill::CreateOctahedron(size, vertices, indices);
+		MeshUtil::CreateOctahedron(size, vertices, indices);
 		return BaseMesh::CreateBaseMesh<VertexPositionNormalTexture>(pCommandList, vertices, indices);
 	}
 
 	std::shared_ptr<BaseMesh> BaseMesh::CreateDodecahedron(ID3D12GraphicsCommandList* pCommandList, float size) {
 		std::vector<VertexPositionNormalTexture> vertices;
 		std::vector<uint32_t> indices;
-		MeshUtill::CreateDodecahedron(size, vertices, indices);
+		MeshUtil::CreateDodecahedron(size, vertices, indices);
 		return BaseMesh::CreateBaseMesh<VertexPositionNormalTexture>(pCommandList, vertices, indices);
 	}
 
 	std::shared_ptr<BaseMesh> BaseMesh::CreateIcosahedron(ID3D12GraphicsCommandList* pCommandList, float size) {
 		std::vector<VertexPositionNormalTexture> vertices;
 		std::vector<uint32_t> indices;
-		MeshUtill::CreateIcosahedron(size, vertices, indices);
+		MeshUtil::CreateIcosahedron(size, vertices, indices);
 		return BaseMesh::CreateBaseMesh<VertexPositionNormalTexture>(pCommandList, vertices, indices);
 	}
 
@@ -705,7 +902,7 @@ Assimp::Importer importer;
 				ptrBaseAssimp->InitSingleScene(modelIndex,vertices, indices);
 
 				//std::vector < SkinningMeshSet> meshVec;
-				//ptrBaseAssimp->InitMuliScene(meshVec);
+				//ptrBaseAssimp->InitMultiScene(meshVec);
 
 				if (vertices.size() > 0 && indices.size() > 0) {
 					std::shared_ptr<BaseMesh> mesh = BaseMesh::CreateBaseMesh<VertexPositionNormalTextureSkinning>(pCommandList, vertices, indices);

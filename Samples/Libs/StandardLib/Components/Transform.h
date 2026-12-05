@@ -72,7 +72,7 @@ namespace basecross {
 		void SetParent(const std::shared_ptr<GameObject>& obj);
 		void ClearParent();
 		Vec3 GetVelocity() const;
-		Vec3 GetMovePositiom() const;
+		Vec3 GetMovePosition() const;
 		float GetMoveSize() const;
 		void SetToBefore();
 		Vec3 GetForward();

@@ -31,15 +31,15 @@ namespace basecross {
 	Vec3 Gravity::GetGravityVelocity() const {
 		return m_GravityVelocity;
 	}
-	void Gravity::SetGravityVerocity(const Vec3& GravityVerocity) {
-		m_GravityVelocity = GravityVerocity;
+	void Gravity::SetGravityVelocity(const Vec3& GravityVelocity) {
+		m_GravityVelocity = GravityVelocity;
 	}
-	void Gravity::SetGravityVerocityZero() {
+	void Gravity::SetGravityVelocityZero() {
 		m_GravityVelocity = Vec3(0);
 	}
 
-	void Gravity::StartJump(const Vec3& JumpVerocity) {
-		m_GravityVelocity = JumpVerocity;
+	void Gravity::StartJump(const Vec3& JumpVelocity) {
+		m_GravityVelocity = JumpVelocity;
 	}
 
 

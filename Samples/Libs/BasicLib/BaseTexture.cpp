@@ -47,11 +47,11 @@ namespace basecross {
 		std::wstring extStr = Extbuff;
 
 		std::shared_ptr<BaseTexture> ptrTexture = std::shared_ptr<BaseTexture>(new BaseTexture());
-		TexMetadata matadata;
+		TexMetadata metadata;
 
 		if (extStr == L".dds" || extStr == L".DDS") {
 			ThrowIfFailedEx(
-				DirectX::LoadFromDDSFile(fileName.c_str(), DDS_FLAGS_NONE, &matadata, ptrTexture->m_image),
+				DirectX::LoadFromDDSFile(fileName.c_str(), DDS_FLAGS_NONE, &metadata, ptrTexture->m_image),
 				L"テクスチャの読み込みに失敗しました\n",
 				fileName,
 				L"\nBaseTexture::CreateBaseTexture()"
@@ -59,7 +59,7 @@ namespace basecross {
 		}
 		else if (extStr == L".tga" || extStr == L".TGA") {
 			ThrowIfFailedEx(
-				DirectX::LoadFromTGAFile(fileName.c_str(), &matadata, ptrTexture->m_image),
+				DirectX::LoadFromTGAFile(fileName.c_str(), &metadata, ptrTexture->m_image),
 				L"テクスチャの読み込みに失敗しました\n",
 				fileName,
 				L"\nBaseTexture::CreateBaseTexture()"
@@ -68,7 +68,7 @@ namespace basecross {
 		else if (extStr == L".hdr" || extStr == L".HDR")
 		{
 			ThrowIfFailedEx(
-				DirectX::LoadFromHDRFile(fileName.c_str(), &matadata, ptrTexture->m_image),
+				DirectX::LoadFromHDRFile(fileName.c_str(), &metadata, ptrTexture->m_image),
 				L"テクスチャの読み込みに失敗しました\n",
 				fileName,
 				L"\nBaseTexture::CreateBaseTexture()"
@@ -76,22 +76,22 @@ namespace basecross {
 		}
 		else {
 			ThrowIfFailedEx(
-				DirectX::LoadFromWICFile(fileName.c_str(), WIC_FLAGS_NONE, &matadata, ptrTexture->m_image),
+				DirectX::LoadFromWICFile(fileName.c_str(), WIC_FLAGS_NONE, &metadata, ptrTexture->m_image),
 				L"テクスチャの読み込みに失敗しました\n",
 				fileName,
 				L"\nBaseTexture::CreateBaseTexture()"
 			);
 		}
-		return CreateFromLoadedImagePrim(pCommandList, ptrTexture, matadata, fileName, mapHandle);
+		return CreateFromLoadedImagePrim(pCommandList, ptrTexture, metadata, fileName, mapHandle);
 	}
 
 	std::shared_ptr<BaseTexture> BaseTexture::CreateFromLoadedImagePrim(ID3D12GraphicsCommandList* pCommandList,
-		const std::shared_ptr<BaseTexture>& ptrTexture, const DirectX::TexMetadata& matadata,
+		const std::shared_ptr<BaseTexture>& ptrTexture, const DirectX::TexMetadata& metadata,
 		const std::wstring& fileName, const CD3DX12_CPU_DESCRIPTOR_HANDLE& mapHandle) {
 		//デバイスの取得
 		auto device = App::GetID3D12Device();
 		ThrowIfFailedEx(
-			DirectX::CreateTexture(device.Get(), matadata, &ptrTexture->m_texture),
+			DirectX::CreateTexture(device.Get(), metadata, &ptrTexture->m_texture),
 			L"テクスチャリソースの作成に失敗しました\n",
 			fileName,
 			L"\nBaseTexture::CreateBaseTexture()"
@@ -100,7 +100,7 @@ namespace basecross {
 
 		ThrowIfFailedEx(
 			DirectX::PrepareUpload(device.Get(), ptrTexture->m_image.GetImages(),
-				ptrTexture->m_image.GetImageCount(), matadata, ptrTexture->m_subresources),
+				ptrTexture->m_image.GetImageCount(), metadata, ptrTexture->m_subresources),
 			L"DirectX::PrepareUpload()に失敗しました\n",
 			fileName,
 			L"\nBaseTexture::CreateBaseTexture()"
@@ -161,10 +161,10 @@ namespace basecross {
 		}
 		const uint8_t* pBytes = static_cast<const uint8_t*>(pData);
 		std::shared_ptr<BaseTexture> ptrTexture = std::shared_ptr<BaseTexture>(new BaseTexture());
-		TexMetadata matadata;
+		TexMetadata metadata;
 		if (hint == L"dds") {
 			ThrowIfFailedEx(
-				DirectX::LoadFromDDSMemory(pBytes, dataSize, DDS_FLAGS_NONE, &matadata, ptrTexture->m_image),
+				DirectX::LoadFromDDSMemory(pBytes, dataSize, DDS_FLAGS_NONE, &metadata, ptrTexture->m_image),
 				L"テクスチャの読み込みに失敗しました\n",
 				name,
 				L"\nBaseTexture::CreateTextureFromMemory()"
@@ -172,7 +172,7 @@ namespace basecross {
 		}
 		else if (hint == L"tga") {
 			ThrowIfFailedEx(
-				DirectX::LoadFromTGAMemory(pBytes, dataSize, &matadata, ptrTexture->m_image),
+				DirectX::LoadFromTGAMemory(pBytes, dataSize, &metadata, ptrTexture->m_image),
 				L"テクスチャの読み込みに失敗しました\n",
 				name,
 				L"\nBaseTexture::CreateTextureFromMemory()"
@@ -180,7 +180,7 @@ namespace basecross {
 		}
 		else if (hint == L"hdr") {
 			ThrowIfFailedEx(
-				DirectX::LoadFromHDRMemory(pBytes, dataSize, &matadata, ptrTexture->m_image),
+				DirectX::LoadFromHDRMemory(pBytes, dataSize, &metadata, ptrTexture->m_image),
 				L"テクスチャの読み込みに失敗しました\n",
 				name,
 				L"\nBaseTexture::CreateTextureFromMemory()"
@@ -188,7 +188,7 @@ namespace basecross {
 		}
 		else {
 			ThrowIfFailedEx(
-				DirectX::LoadFromWICMemory(pBytes, dataSize, WIC_FLAGS_NONE, &matadata, ptrTexture->m_image),
+				DirectX::LoadFromWICMemory(pBytes, dataSize, WIC_FLAGS_NONE, &metadata, ptrTexture->m_image),
 				L"テクスチャの読み込みに失敗しました\n",
 				name,
 				L"\nBaseTexture::CreateTextureFromMemory()"
@@ -196,7 +196,7 @@ namespace basecross {
 		}
 		UINT srvIndex = 0;
 		CD3DX12_CPU_DESCRIPTOR_HANDLE srvHandle = NewSrvHandle(srvIndex);
-		auto texture = CreateFromLoadedImagePrim(pCommandList, ptrTexture, matadata, name, srvHandle);
+		auto texture = CreateFromLoadedImagePrim(pCommandList, ptrTexture, metadata, name, srvHandle);
 		texture->SetSrvIndex(srvIndex);
 		return texture;
 	}
@@ -230,7 +230,7 @@ namespace basecross {
 		return texture;
 	}
 
-	std::shared_ptr<BaseTexture> BaseTexture::CreateTextureFlomFile(ID3D12GraphicsCommandList* pCommandList, const std::wstring& falsename) {
+	std::shared_ptr<BaseTexture> BaseTexture::CreateTextureFlomFile(ID3D12GraphicsCommandList* pCommandList, const std::wstring& filename) {
 		//デバイスの取得
 		auto device = App::GetID3D12Device();
 		//シーンの取得
@@ -244,7 +244,7 @@ namespace basecross {
 			sceneBase->GetCbvSrvUavDescriptorHandleIncrementSize()
 		);
 		//画像ファイルをもとにテクスチャを作成(SRV込み)
-		auto texture = BaseTexture::CreateBaseTextureFromFilePrim(pCommandList, falsename, srvHandle);
+		auto texture = BaseTexture::CreateBaseTextureFromFilePrim(pCommandList, filename, srvHandle);
 		texture->SetSrvIndex(srvIndex);
 		return texture;
 	}
