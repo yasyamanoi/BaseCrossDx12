@@ -146,7 +146,7 @@ namespace basecross {
 			inline bool operator!=(const Vec2& other)const;
 			//--------------------------------------------------------------------------------------
 			/*!
-			@brief	インデックスによるの代入
+			@brief	インデックスによる値の代入
 			@param[in]	idx	0=X,1=Y
 			@param[in]	value	値
 			@return	*thisの参照
@@ -227,7 +227,7 @@ namespace basecross {
 			inline const Vec2 operator *(float val) const;
 			//--------------------------------------------------------------------------------------
 			/*!
-			@brief		徐算
+			@brief		除算
 			@param[in]	vec	相手
 			@return	演算後の値
 			*/
@@ -321,7 +321,7 @@ namespace basecross {
 			inline Vec2& normalize();
 			//--------------------------------------------------------------------------------------
 			/*!
-			@brief	指定の少数点以下の桁数で切り捨てる
+			@brief	指定の小数点以下の桁数で切り捨てる
 			@param[in]	len	桁数
 			@return	*thisの参照
 			*/
@@ -329,7 +329,7 @@ namespace basecross {
 			inline Vec2& floor(int len);
 			//--------------------------------------------------------------------------------------
 			/*!
-			@brief	指定の少数点以下の桁数で四捨五入する
+			@brief	指定の小数点以下の桁数で四捨五入する
 			@param[in]	len	桁数
 			@return	*thisの参照
 			*/
@@ -337,7 +337,7 @@ namespace basecross {
 			inline Vec2& round(int len);
 			//--------------------------------------------------------------------------------------
 			/*!
-			@brief	指定の少数点以下の桁数で切り上げる
+			@brief	指定の小数点以下の桁数で切り上げる
 			@param[in]	len	桁数
 			@return	*thisの参照
 			*/
@@ -509,7 +509,7 @@ namespace basecross {
 			inline bool operator!=(const Vec3& other)const;
 			//--------------------------------------------------------------------------------------
 			/*!
-			@brief	インデックスによるの代入
+			@brief	インデックスによる値の代入
 			@param[in]	idx	0=X,1=Y,2=Z
 			@param[in]	value	値
 			@return	*thisの参照
@@ -716,7 +716,7 @@ namespace basecross {
 			inline Vec3& normalize();
 			//--------------------------------------------------------------------------------------
 			/*!
-			@brief	指定の少数点以下の桁数で切り捨てる
+			@brief	指定の小数点以下の桁数で切り捨てる
 			@param[in]	len	桁数
 			@return	*thisの参照
 			*/
@@ -724,7 +724,7 @@ namespace basecross {
 			inline Vec3& floor(int len);
 			//--------------------------------------------------------------------------------------
 			/*!
-			@brief	指定の少数点以下の桁数で四捨五入する
+			@brief	指定の小数点以下の桁数で四捨五入する
 			@param[in]	len	桁数
 			@return	*thisの参照
 			*/
@@ -732,7 +732,7 @@ namespace basecross {
 			inline Vec3& round(int len);
 			//--------------------------------------------------------------------------------------
 			/*!
-			@brief	指定の少数点以下の桁数で切り上げる
+			@brief	指定の小数点以下の桁数で切り上げる
 			@param[in]	len	桁数
 			@return	*thisの参照
 			*/
@@ -949,7 +949,7 @@ namespace basecross {
 			inline bool operator!=(const Vec4& other)const;
 			//--------------------------------------------------------------------------------------
 			/*!
-			@brief	インデックスによるの代入
+			@brief	インデックスによる値の代入
 			@param[in]	idx	0=X,1=Y,2=Z,3=W
 			@param[in]	value	値
 			@return	*thisの参照
@@ -1156,7 +1156,7 @@ namespace basecross {
 			inline Vec4& normalize();
 			//--------------------------------------------------------------------------------------
 			/*!
-			@brief	指定の少数点以下の桁数で切り捨てる
+			@brief	指定の小数点以下の桁数で切り捨てる
 			@param[in]	len	桁数
 			@return	*thisの参照
 			*/
@@ -1164,7 +1164,7 @@ namespace basecross {
 			inline Vec4& floor(int len);
 			//--------------------------------------------------------------------------------------
 			/*!
-			@brief	指定の少数点以下の桁数で四捨五入する
+			@brief	指定の小数点以下の桁数で四捨五入する
 			@param[in]	len	桁数
 			@return	*thisの参照
 			*/
@@ -1172,7 +1172,7 @@ namespace basecross {
 			inline Vec4& round(int len);
 			//--------------------------------------------------------------------------------------
 			/*!
-			@brief	指定の少数点以下の桁数で切り上げる
+			@brief	指定の小数点以下の桁数で切り上げる
 			@param[in]	len	桁数
 			@return	*thisの参照
 			*/
@@ -1219,7 +1219,7 @@ namespace basecross {
 
 
 		//--------------------------------------------------------------------------------------
-		///	Quat（クオータニオン）
+		///	Quat（クォータニオン）
 		//--------------------------------------------------------------------------------------
 		struct Quat : public XMFLOAT4
 		{
@@ -1317,7 +1317,7 @@ namespace basecross {
 			inline bool operator!=(const Quat& other)const;
 			//--------------------------------------------------------------------------------------
 			/*!
-			@brief	インデックスによるの代入
+			@brief	インデックスによる値の代入
 			@param[in]	idx	0=X,1=Y,2=Z,3=w
 			@param[in]	value	値
 			@return	*thisの参照
@@ -1413,14 +1413,14 @@ namespace basecross {
 			inline Quat& conjugate(const Quat& quat);
 			//--------------------------------------------------------------------------------------
 			/*!
-			@brief	単位クオータニオンを設定する
+			@brief	単位クォータニオンを設定する
 			@return	*thisの参照
 			*/
 			//--------------------------------------------------------------------------------------
 			inline  Quat& identity();
 			//--------------------------------------------------------------------------------------
 			/*!
-			@brief	指定の軸回転のクオータニオンを設定する
+			@brief	指定の軸回転のクォータニオンを設定する
 			@param[in]	unitVec 回転軸
 			@param[in]	radians 回転値
 			@return	*thisの参照
@@ -1429,7 +1429,7 @@ namespace basecross {
 			inline Quat& rotationAxis(const Vec3& unitVec, float radians);
 			//--------------------------------------------------------------------------------------
 			/*!
-			@brief	回転ベクトルからクオータニオンを設定する
+			@brief	回転ベクトルからクォータニオンを設定する
 			@param[in]	rotVec 回転ベクトル
 			@return	*thisの参照
 			*/
@@ -1512,7 +1512,7 @@ namespace basecross {
 			//--------------------------------------------------------------------------------------
 			/*!
 			@brief	コンストラクタ(Quat)
-			@param[in]	unitQuat	クオータニオン
+			@param[in]	unitQuat	クォータニオン
 			*/
 			//--------------------------------------------------------------------------------------
 			explicit inline Mat3x3(const Quat& unitQuat);
@@ -1742,7 +1742,7 @@ namespace basecross {
 			inline Mat3x3& scale(const Vec3& scaleVec);
 			//--------------------------------------------------------------------------------------
 			/*!
-			@brief	クオータニオンによる回転行列を設定する
+			@brief	クォータニオンによる回転行列を設定する
 			@param[in]	unitQuat	値
 			@return	*thisの参照
 			*/
@@ -1857,7 +1857,7 @@ namespace basecross {
 			//--------------------------------------------------------------------------------------
 			/*!
 			@brief	コンストラクタ(Quat)
-			@param[in]	unitQuat	クオータニオン
+			@param[in]	unitQuat	クォータニオン
 			*/
 			//--------------------------------------------------------------------------------------
 			explicit inline Mat4x4(const Quat& unitQuat);
@@ -2212,7 +2212,7 @@ namespace basecross {
 			inline Mat4x4& scale(const Vec3& scaleVec);
 			//--------------------------------------------------------------------------------------
 			/*!
-			@brief	クオータニオンによる回転行列を設定する
+			@brief	クォータニオンによる回転行列を設定する
 			@param[in]	unitQuat	値
 			@return	*thisの参照
 			*/
@@ -2301,7 +2301,7 @@ namespace basecross {
 			//--------------------------------------------------------------------------------------
 			/*!
 			@brief	遠近法の行列を作成する(左手)
-			@param[in]	fovY　カメラ位画角
+			@param[in]	fovY　カメラ画角
 			@param[in]	aspectRatio　縦横比
 			@param[in]	nearPlane	手前位置
 			@param[in]	farPlane	奥位置
@@ -2317,7 +2317,7 @@ namespace basecross {
 			//--------------------------------------------------------------------------------------
 			/*!
 			@brief	遠近法の行列を作成する（右手）
-			@param[in]	fovY　カメラ位画角
+			@param[in]	fovY　カメラ画角
 			@param[in]	aspectRatio　縦横比
 			@param[in]	nearPlane	手前位置
 			@param[in]	farPlane	奥位置
@@ -2364,7 +2364,7 @@ namespace basecross {
 
 			//--------------------------------------------------------------------------------------
 			/*!
-			@brief	str変換(Scele,translation,rotation)を実装する
+			@brief	str変換(Scale,translation,rotation)を実装する
 			@param[in]	scaleVec　スケーリング
 			@param[in]	transVec	移動
 			@param[in]	unitQuat	クォータニオン

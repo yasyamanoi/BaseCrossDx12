@@ -14,7 +14,7 @@ namespace basecross {
 	//--------------------------------------------------------------------------------------
 	///	頂点関連のユーティリティ関数群(static呼び出しをする)
 	//--------------------------------------------------------------------------------------
-	class MeshUtill {
+	class MeshUtil {
 		static const float SQRT2;
 		static const float SQRT3;
 		static const float SQRT6;

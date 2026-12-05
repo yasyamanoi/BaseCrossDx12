@@ -282,7 +282,7 @@ namespace basecross {
 
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	衝突発生時時のイベント（デフォルトは何もしない）。複数あった場合は複数回呼ばれる
+		@brief	衝突発生時のイベント（デフォルトは何もしない）。複数あった場合は複数回呼ばれる
 		@param[in]	Other	新しく衝突した相手
 		@return	なし
 		*/
@@ -290,7 +290,7 @@ namespace basecross {
 		virtual void OnCollisionEnter(std::shared_ptr<GameObject>& Other) {}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	衝突発生時時のイベント（デフォルトは何もしない）。複数あった場合は複数回呼ばれる
+		@brief	衝突発生時のイベント（デフォルトは何もしない）。複数あった場合は複数回呼ばれる
 		@param[in]	Pair ペア
 		@return	なし
 		*/
@@ -303,7 +303,7 @@ namespace basecross {
 		@return	なし
 		*/
 		//--------------------------------------------------------------------------------------
-		virtual void OnCollisionExcute(std::shared_ptr<GameObject>& Other) {}
+		virtual void OnCollisionExecute(std::shared_ptr<GameObject>& Other) {}
 		//--------------------------------------------------------------------------------------
 		/*!
 		@brief	衝突し続ける相手があった場合のイベント（デフォルトは何もしない）。複数あった場合は複数回呼ばれる
@@ -311,7 +311,7 @@ namespace basecross {
 		@return	なし
 		*/
 		//--------------------------------------------------------------------------------------
-		virtual void OnCollisionExcute(const CollisionPair& Pair) {}
+		virtual void OnCollisionExecute(const CollisionPair& Pair) {}
 		//--------------------------------------------------------------------------------------
 		/*!
 		@brief	衝突を抜けた相手があった場合のイベント（デフォルトは何もしない）。複数あった場合は複数回呼ばれる

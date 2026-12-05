@@ -208,7 +208,7 @@ namespace basecross {
 				m_simpleConstant.projection = projMat;
 				//エミッシブ
 				m_simpleConstant.emissive = GetEmissive();
-				//デフィーズ
+				//ディフューズ
 				m_simpleConstant.diffuse = GetDiffuse();
 				//スペキュラー
 				m_simpleConstant.specular = GetSpecular();

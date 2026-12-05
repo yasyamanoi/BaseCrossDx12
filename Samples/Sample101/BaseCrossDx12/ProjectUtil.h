@@ -15,7 +15,7 @@ namespace basecross {
 	struct InputHandler {
 		void PushHandle(const std::shared_ptr<T>& Obj) {
 			//コントローラの取得
-			auto cntlVec = App::GetInputDevice().GetControlerVec();
+			auto cntlVec = App::GetInputDevice().GetControllerVec();
 			if (cntlVec[0].bConnected) {
 				//Aボタン
 				if (cntlVec[0].wPressedButtons & XINPUT_GAMEPAD_A) {

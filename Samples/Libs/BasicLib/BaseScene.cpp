@@ -196,7 +196,7 @@ namespace basecross {
 		// Create a root signature for the basecross scene and shadow
 		{
 
-			CD3DX12_DESCRIPTOR_RANGE1 ranges[12]; // Perfomance TIP: Order from most frequent to least frequent.
+			CD3DX12_DESCRIPTOR_RANGE1 ranges[12]; // Performance TIP: Order from most frequent to least frequent.
 
 			ranges[0].Init(D3D12_DESCRIPTOR_RANGE_TYPE_SRV, 1, 1, 0, D3D12_DESCRIPTOR_RANGE_FLAG_DESCRIPTORS_VOLATILE);	// t1.
 			ranges[1].Init(D3D12_DESCRIPTOR_RANGE_TYPE_SRV, 1, 2, 0, D3D12_DESCRIPTOR_RANGE_FLAG_DESCRIPTORS_VOLATILE);	// t2.
@@ -379,7 +379,7 @@ namespace basecross {
 		pDevice->CreateSampler(&linearClampSamplerDesc, handle2);
 		m_samplerMap[L"LinearClamp"] = index;
 		//ComparisonLinear
-		//影描画用コンパージョンリニア
+		//影描画用コンパリゾンリニア
 		index = GetSamplerNextIndex();
 		D3D12_SAMPLER_DESC ComparisonLinearSamplerDesc = {};
 		ComparisonLinearSamplerDesc.Filter = D3D12_FILTER_COMPARISON_MIN_MAG_MIP_LINEAR;

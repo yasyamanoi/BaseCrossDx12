@@ -62,7 +62,7 @@ namespace basecross {
 						src.width, src.height, DXGI_FORMAT_B8G8R8A8_UNORM, src.bytes.data(), static_cast<size_t>(src.width) * 4);
 					break;
 				case ModelTextureSource::Type::File:
-					texture = BaseTexture::CreateTextureFlomFile(pCommandList, src.filePath);
+					texture = BaseTexture::CreateTextureFromFile(pCommandList, src.filePath);
 					break;
 				default:
 					break;

@@ -173,7 +173,7 @@ namespace basecross {
 
 
 	void MyCamera::OnUpdate(double elapsedTime) {
-		auto cntlVec = App::GetInputDevice().GetControlerVec();
+		auto cntlVec = App::GetInputDevice().GetControllerVec();
 		//		auto keyData = App::GetInputDevice().GetKeyState();
 		//‘O‰ñ‚Ìƒ^[ƒ“‚©‚ç‚ÌŠÔ
 		Vec3 newEye = GetEye();

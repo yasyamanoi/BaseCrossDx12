@@ -10,13 +10,13 @@
 namespace basecross {
 
 
-	struct ParticleParem;
+	struct ParticleParam;
 	class Particle : public ObjectInterface {
 	public:
 		enum DrawOption {
 			Billboard,	//ビルボード
-			Faceing,	//フェイシング
-			FaceingY,	//フェイシング(Y軸のみ)
+			Facing,	//フェイシング
+			FacingY,	//フェイシング(Y軸のみ)
 			Normal		//通常(手動)
 		};
 		//構築時パラメータ
@@ -29,14 +29,14 @@ namespace basecross {
 		//ランタイム時パラメータ
 		float m_nowTime;
 
-		explicit Particle(const ParticleParem& param);
+		explicit Particle(const ParticleParam& param);
 
 		virtual void OnCreate()override {}
 		virtual void OnUpdate(double elapsedTime)override {}
 	};
 
 	//Particleを作り出すためのパラメータ
-	struct ParticleParem {
+	struct ParticleParam {
 		Particle::DrawOption m_drawOption;		//表示オプション
 		Vec3 m_emitterPos;			//エミッター位置
 		float m_totalTime;				//有効時間
