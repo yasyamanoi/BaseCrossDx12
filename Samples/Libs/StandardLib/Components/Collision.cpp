@@ -230,7 +230,7 @@ namespace basecross {
 	//構築と破棄
 	CollisionSphere::CollisionSphere(const std::shared_ptr<GameObject>& GameObjectPtr) :
 		Collision(GameObjectPtr),
-		m_MakedDiameter(1.0f),
+		m_BaseDiameter(1.0f),
 		m_IsHitVolumeIndex(0),
 		m_CalcScaling(CalcScaling::YScale)
 	{
@@ -242,17 +242,17 @@ namespace basecross {
 	}
 
 	//アクセサ
-	float CollisionSphere::GetMakedDiameter() const {
-		return m_MakedDiameter;
+	float CollisionSphere::GetBaseDiameter() const {
+		return m_BaseDiameter;
 	}
-	void CollisionSphere::SetMakedDiameter(float f) {
-		m_MakedDiameter = f;
+	void CollisionSphere::SetBaseDiameter(float f) {
+		m_BaseDiameter = f;
 	}
-	float CollisionSphere::GetMakedRadius() const {
-		return m_MakedDiameter * 0.5f;
+	float CollisionSphere::GetBaseRadius() const {
+		return m_BaseDiameter * 0.5f;
 	}
-	void CollisionSphere::SetMakedRadius(float f) {
-		m_MakedDiameter = f * 2.0f;
+	void CollisionSphere::SetBaseRadius(float f) {
+		m_BaseDiameter = f * 2.0f;
 	}
 
 	CalcScaling CollisionSphere::GetCalcScaling() const {
@@ -267,7 +267,7 @@ namespace basecross {
 	SPHERE CollisionSphere::GetSphere() const {
 		auto TransPtr = GetGameObject()->GetComponent<Transform>();
 		Mat4x4 MatBase;
-		MatBase.scale(Vec3(m_MakedDiameter, m_MakedDiameter, m_MakedDiameter));
+		MatBase.scale(Vec3(m_BaseDiameter, m_BaseDiameter, m_BaseDiameter));
 		MatBase *= ApplyCenterOffset(TransPtr->GetWorldMatrix());
 		//このオブジェクトのSPHEREを作成
 		SPHERE Ret(MatBase.transInMatrix(), MatBase.scaleInMatrix().x * 0.5f);
@@ -291,7 +291,7 @@ namespace basecross {
 	SPHERE CollisionSphere::GetBeforeSphere() const {
 		auto TransPtr = GetGameObject()->GetComponent<Transform>();
 		Mat4x4 MatBase;
-		MatBase.scale(Vec3(m_MakedDiameter, m_MakedDiameter, m_MakedDiameter));
+		MatBase.scale(Vec3(m_BaseDiameter, m_BaseDiameter, m_BaseDiameter));
 		MatBase *= ApplyCenterOffset(TransPtr->GetBeforeWorldMatrix());
 		//このオブジェクトのSPHEREを作成
 		SPHERE Ret(MatBase.transInMatrix(), MatBase.scaleInMatrix().x * 0.5f);
@@ -557,8 +557,8 @@ namespace basecross {
 	//構築と破棄
 	CollisionCapsule::CollisionCapsule(const std::shared_ptr<GameObject>& GameObjectPtr) :
 		Collision(GameObjectPtr),
-		m_MakedDiameter(1.0f),
-		m_MakedHeight(1.0f),
+		m_BaseDiameter(1.0f),
+		m_BaseHeight(1.0f),
 		m_IsHitVolumeIndex(0)
 	{
 	}
@@ -570,33 +570,33 @@ namespace basecross {
 	}
 
 	//アクセサ
-	float CollisionCapsule::GetMakedDiameter() const {
-		return m_MakedDiameter;
+	float CollisionCapsule::GetBaseDiameter() const {
+		return m_BaseDiameter;
 	}
-	void CollisionCapsule::SetMakedDiameter(float f) {
-		m_MakedDiameter = f;
+	void CollisionCapsule::SetBaseDiameter(float f) {
+		m_BaseDiameter = f;
 	}
-	float CollisionCapsule::GetMakedRadius() const {
-		return m_MakedDiameter * 0.5f;
+	float CollisionCapsule::GetBaseRadius() const {
+		return m_BaseDiameter * 0.5f;
 	}
-	void CollisionCapsule::SetMakedRadius(float f) {
-		m_MakedDiameter = f * 2.0f;
+	void CollisionCapsule::SetBaseRadius(float f) {
+		m_BaseDiameter = f * 2.0f;
 	}
 
-	float CollisionCapsule::GetMakedHeight() const {
-		return m_MakedHeight;
+	float CollisionCapsule::GetBaseHeight() const {
+		return m_BaseHeight;
 	}
-	void CollisionCapsule::SetMakedHeight(float f) {
-		m_MakedHeight = f;
+	void CollisionCapsule::SetBaseHeight(float f) {
+		m_BaseHeight = f;
 	}
 
 	CAPSULE CollisionCapsule::GetCapsule()const {
 		auto TransPtr = GetGameObject()->GetComponent<Transform>();
 		auto WorldMatrix = TransPtr->GetWorldMatrix();
 		auto WorldCapsule = CAPSULE(
-			m_MakedDiameter * 0.5f,
-			Vec3(0, m_MakedHeight * -0.5f, 0),
-			Vec3(0, m_MakedHeight * 0.5f, 0),
+			m_BaseDiameter * 0.5f,
+			Vec3(0, m_BaseHeight * -0.5f, 0),
+			Vec3(0, m_BaseHeight * 0.5f, 0),
 			ApplyCenterOffset(WorldMatrix));
 		return WorldCapsule;
 	}
@@ -606,9 +606,9 @@ namespace basecross {
 		auto TransPtr = GetGameObject()->GetComponent<Transform>();
 		auto BeforeWorldMatrix = TransPtr->GetBeforeWorldMatrix();
 		auto BeforeWorldCapsule = CAPSULE(
-			m_MakedDiameter * 0.5f,
-			Vec3(0, m_MakedHeight * -0.5f, 0),
-			Vec3(0, m_MakedHeight * 0.5f, 0),
+			m_BaseDiameter * 0.5f,
+			Vec3(0, m_BaseHeight * -0.5f, 0),
+			Vec3(0, m_BaseHeight * 0.5f, 0),
 			ApplyCenterOffset(BeforeWorldMatrix));
 		return BeforeWorldCapsule;
 	}
@@ -885,10 +885,10 @@ namespace basecross {
 
 
 	//アクセサ
-	float CollisionObb::GetMakedSize() const {
+	float CollisionObb::GetBaseSize() const {
 		return m_Size;
 	}
-	void CollisionObb::SetMakedSize(float f) {
+	void CollisionObb::SetBaseSize(float f) {
 		m_Size = f;
 	}
 
@@ -1195,22 +1195,22 @@ namespace basecross {
 
 
 
-	float CollisionRect::GetMakedSize() const {
+	float CollisionRect::GetBaseSize() const {
 		return m_Size;
 	}
-	void CollisionRect::SetMakedSize(float f) {
+	void CollisionRect::SetBaseSize(float f) {
 		m_Size = f;
 	}
 
 	COLRECT CollisionRect::GetColRect() const {
 		auto TransPtr = GetGameObject()->GetComponent<Transform>();
-		COLRECT rect(GetMakedSize(), GetMakedSize(), ApplyCenterOffset(TransPtr->GetWorldMatrix()));
+		COLRECT rect(GetBaseSize(), GetBaseSize(), ApplyCenterOffset(TransPtr->GetWorldMatrix()));
 		return rect;
 	}
 
 	COLRECT CollisionRect::GetBeforeColRect() const {
 		auto TransPtr = GetGameObject()->GetComponent<Transform>();
-		COLRECT rect(GetMakedSize(), GetMakedSize(), ApplyCenterOffset(TransPtr->GetBeforeWorldMatrix()));
+		COLRECT rect(GetBaseSize(), GetBaseSize(), ApplyCenterOffset(TransPtr->GetBeforeWorldMatrix()));
 		return rect;
 	}
 

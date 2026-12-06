@@ -1393,17 +1393,17 @@ namespace basecross {
 		//--------------------------------------------------------------------------------------
 		/*!
 		@brief	コンストラクタ
-		@param[in]	MakedRadius	作成時の半径
-		@param[in]	MakedPointBottom	作成時の中間部線分の開始点
-		@param[in]	MakedPointTop	作成時の中間部線分の終了点
+		@param[in]	BaseRadius	作成時の半径
+		@param[in]	BasePointBottom	作成時の中間部線分の開始点
+		@param[in]	BasePointTop	作成時の中間部線分の終了点
 		@param[in]	Matrix	変換行列
 		*/
 		//--------------------------------------------------------------------------------------
-		CAPSULE(float MakedRadius, const bsm::Vec3& MakedPointBottom, const bsm::Vec3& MakedPointTop,
+		CAPSULE(float BaseRadius, const bsm::Vec3& BasePointBottom, const bsm::Vec3& BasePointTop,
 			const bsm::Mat4x4& Matrix) :
-			m_Radius(MakedRadius),
-			m_PointBottom(MakedPointBottom),
-			m_PointTop(MakedPointTop)
+			m_Radius(BaseRadius),
+			m_PointBottom(BasePointBottom),
+			m_PointTop(BasePointTop)
 		{
 			m_PointBottom *= Matrix;
 			m_PointTop *= Matrix;
@@ -1666,13 +1666,13 @@ namespace basecross {
 			//表面上に3つの点を使ってPLANEを作成
 			//1つ目の点は中心
 			bsm::Vec3 Point0 = m_Center;
-			float MakedHalfX = m_BaseXSize * 0.5f;
-			float MakedHalfY = m_BaseYSize * 0.5f;
+			float BaseHalfX = m_BaseXSize * 0.5f;
+			float BaseHalfY = m_BaseYSize * 0.5f;
 			//2つ目は-0.5,-0.5,0の点をワールド変換したもの
-			bsm::Vec3 Point1(-MakedHalfX, -MakedHalfY, 0);
+			bsm::Vec3 Point1(-BaseHalfX, -BaseHalfY, 0);
 			Point1 = m_Matrix * Point1;
 			//3つ目は-0.5,0.5,0の点をワールド変換したもの
-			bsm::Vec3 Point2(MakedHalfX, -MakedHalfY, 0);
+			bsm::Vec3 Point2(BaseHalfX, -BaseHalfY, 0);
 			Point2 = m_Matrix * Point2;
 			//3点を使って面を作成
 			PLANE ret(Point0, Point1, Point2);
