@@ -21,12 +21,17 @@
     <ClInclude Include="$(MSBuildThisFileDirectory)Components\Collision.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)Components\Component.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)Components\Gravity.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)Components\PCTStaticDraw.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)Components\PNTStaticDraw.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)Components\PNTBoneDraw.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)Components\PNTModelDraw.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)Components\PhysicsBody.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)Components\PhysicsCharacter.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)Components\RigidBody.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)Components\Shadowmap.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)Components\SpSpriteDraw.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)Components\SpStaticDraw.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)Components\StaticDrawCommon.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)Components\SteeringBehavior.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)Components\Transform.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)Objects\CollisionManager.h" />
@@ -46,12 +51,17 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)Components\Collision.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)Components\Component.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)Components\Gravity.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)Components\PCTStaticDraw.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)Components\PNTStaticDraw.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)Components\PNTBoneDraw.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)Components\PNTModelDraw.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)Components\PhysicsBody.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)Components\PhysicsCharacter.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)Components\RigidBody.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)Components\Shadowmap.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)Components\SpSpriteDraw.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)Components\SpStaticDraw.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)Components\StaticDrawCommon.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)Components\SteeringBehavior.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)Components\Transform.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)Objects\CollisionManager.cpp" />
@@ -65,6 +75,8 @@
     <None Include="$(MSBuildThisFileDirectory)Shaders\BcINCLighting.hlsli" />
     <None Include="$(MSBuildThisFileDirectory)Shaders\BcINCShadow.hlsli" />
     <None Include="$(MSBuildThisFileDirectory)Shaders\BcINCStructs.hlsli" />
+    <None Include="$(MSBuildThisFileDirectory)Shaders\INCPNTConstant.hlsli" />
+    <None Include="$(MSBuildThisFileDirectory)Shaders\INCPNTLighting.hlsli" />
     <None Include="$(MSBuildThisFileDirectory)Shaders\INCShadowmap.hlsli" />
     <None Include="$(MSBuildThisFileDirectory)Shaders\SpINC2dConstant.hlsli" />
     <None Include="$(MSBuildThisFileDirectory)Shaders\SpINCConstant.hlsli" />
@@ -105,6 +117,18 @@
     <FxCompile Include="$(MSBuildThisFileDirectory)Shaders\BcVSPNTStaticPLShadow.hlsl">
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
+      <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(SolutionDir)media\Shaders\%(Filename).cso</ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="$(MSBuildThisFileDirectory)Shaders\PSPCTStatic.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
+      <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(SolutionDir)media\Shaders\%(Filename).cso</ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="$(MSBuildThisFileDirectory)Shaders\PSPNTStatic.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
       <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
       <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(SolutionDir)media\Shaders\%(Filename).cso</ObjectFileOutput>
     </FxCompile>
@@ -229,6 +253,24 @@
       <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(SolutionDir)media\Shaders\%(Filename).cso</ObjectFileOutput>
     </FxCompile>
     <FxCompile Include="$(MSBuildThisFileDirectory)Shaders\VSShadowmapBone.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
+      <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(SolutionDir)media\Shaders\%(Filename).cso</ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="$(MSBuildThisFileDirectory)Shaders\VSPCTStatic.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
+      <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(SolutionDir)media\Shaders\%(Filename).cso</ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="$(MSBuildThisFileDirectory)Shaders\VSPNTStatic.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
+      <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(SolutionDir)media\Shaders\%(Filename).cso</ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="$(MSBuildThisFileDirectory)Shaders\VSPNTBone.hlsl">
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
       <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>

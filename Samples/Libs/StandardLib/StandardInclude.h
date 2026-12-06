@@ -22,10 +22,15 @@
 
 #include "Components/BcStaticDraw.h"
 #include "Components/SpStaticDraw.h"
+#include "Components/StaticDrawCommon.h"
+#include "Components/PCTStaticDraw.h"
+#include "Components/PNTStaticDraw.h"
 #include "Components/SpSpriteDraw.h"
 #include "Components/BcBoneDraw.h"
 #include "Components/Animator.h"
 #include "Components/BcModelDraw.h"
+#include "Components/PNTBoneDraw.h"
+#include "Components/PNTModelDraw.h"
 #include "Objects/Particle.h"
 #include "Objects/ParticleManager.h"
 

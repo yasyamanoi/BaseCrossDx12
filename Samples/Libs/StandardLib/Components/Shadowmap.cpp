@@ -220,7 +220,7 @@ namespace basecross {
 		if (!gameObject) {
 			return;
 		}
-		//ボーン行列：Animatorを優先して、無ければボーン描画コンポーネントのもの
+		//ボーン行列：Animatorを優先して、無ければボーン描画コンポーネント(BcPNTBoneDraw、PNTBoneDraw)のもの
 		const std::vector<Mat4x4>* bones = nullptr;
 		auto animator = gameObject->GetComponent<Animator>(false);
 		if (animator) {
@@ -230,6 +230,14 @@ namespace basecross {
 			auto draw = gameObject->GetComponent<BcPNTBoneDraw>(false);
 			if (draw) {
 				bones = &draw->GetBoneTransforms();
+			}
+			else {
+				//PNTBoneDraw(PNTModelDraw を含む)の行列
+				auto pntDraw = gameObject->GetComponent<PNTBoneDraw>(false);
+				if (pntDraw) {
+					//骨が1本もないときは単位行列(PNTBoneDraw の見た目と同じ)
+					PNTBoneDraw::FillBoneRows(m_shadowConstantBuffer.bones, pntDraw->GetBoneTransforms());
+				}
 			}
 		}
 		if (bones) {

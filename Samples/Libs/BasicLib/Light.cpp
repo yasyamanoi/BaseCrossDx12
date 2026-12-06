@@ -11,7 +11,9 @@ namespace basecross {
 
 	LightSet::LightSet() :
 		ObjectInterface(),
-		m_mainIndex(0)
+		m_mainIndex(0),
+		m_hemisphereSky(0.20f, 0.22f, 0.30f, 1.0f),
+		m_hemisphereGround(0.15f, 0.14f, 0.13f, 1.0f)
 	{
 	}
 
