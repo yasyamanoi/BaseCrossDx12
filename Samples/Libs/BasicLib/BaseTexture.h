@@ -55,7 +55,7 @@ namespace basecross {
 		//サブリソースのアップデートとシェーダリソースビューの作成
 		void UpdateSRAndCreateSRV(ID3D12GraphicsCommandList* pCommandList);
 		//ファイルからテクスチャ作成(SRVも作成する)
-		static std::shared_ptr<BaseTexture> CreateTextureFlomFile(ID3D12GraphicsCommandList* pCommandList, const std::wstring& filename);
+		static std::shared_ptr<BaseTexture> CreateTextureFromFile(ID3D12GraphicsCommandList* pCommandList, const std::wstring& filename);
 		//--------------------------------------------------------------------------------------
 		/*!
 		@brief	メモリ上の画像データ（PNG、JPG、DDS、TGA、HDRなどのファイルの中身）からテクスチャを作成する(SRVも作成する)。

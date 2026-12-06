@@ -25,17 +25,17 @@ namespace basecross {
 	{
 		//テクスチャ
 		auto texFile = App::GetRelativeAssetsDir() + L"wall.jpg";
-		auto texture = BaseTexture::CreateTextureFlomFile(pCommandList, texFile);
+		auto texture = BaseTexture::CreateTextureFromFile(pCommandList, texFile);
 		RegisterTexture(L"WALL_TX", texture);
 		texFile = App::GetRelativeAssetsDir() + L"sky.jpg";
-		texture = BaseTexture::CreateTextureFlomFile(pCommandList, texFile);
+		texture = BaseTexture::CreateTextureFromFile(pCommandList, texFile);
 		RegisterTexture(L"SKY_TX", texture);
 		texFile = App::GetRelativeAssetsDir() + L"trace.png";
-		texture = BaseTexture::CreateTextureFlomFile(pCommandList, texFile);
+		texture = BaseTexture::CreateTextureFromFile(pCommandList, texFile);
 		RegisterTexture(L"TRACE_TX", texture);
 
 		texFile = App::GetRelativeAssetsDir() + L"trace3.png";
-		texture = BaseTexture::CreateTextureFlomFile(pCommandList, texFile);
+		texture = BaseTexture::CreateTextureFromFile(pCommandList, texFile);
 		RegisterTexture(L"TRACE3_TX", texture);
 
 		//サウンド

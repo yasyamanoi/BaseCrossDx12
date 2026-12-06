@@ -490,8 +490,8 @@ namespace basecross {
 				auto ShSrcObj = ShSrc->GetGameObject();
 				auto ShDestObj = ShDest->GetGameObject();
 				if (ShSrcObj && ShDestObj) {
-					ShSrcObj->OnCollisionExcute(ShDestObj);
-					ShSrcObj->OnCollisionExcute(v);
+					ShSrcObj->OnCollisionExecute(ShDestObj);
+					ShSrcObj->OnCollisionExecute(v);
 				}
 			}
 		}

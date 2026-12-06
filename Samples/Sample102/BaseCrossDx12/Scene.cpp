@@ -25,10 +25,10 @@ namespace basecross {
 	{	
 		//テクスチャ
 		auto texFile = App::GetRelativeAssetsDir() + L"sky.jpg";
-		auto texture = BaseTexture::CreateTextureFlomFile(pCommandList, texFile);
+		auto texture = BaseTexture::CreateTextureFromFile(pCommandList, texFile);
 		RegisterTexture(L"SKY_TX", texture);
 		texFile = App::GetRelativeAssetsDir() + L"trace.png";
-		texture = BaseTexture::CreateTextureFlomFile(pCommandList, texFile);
+		texture = BaseTexture::CreateTextureFromFile(pCommandList, texFile);
 		RegisterTexture(L"TRACE_TX", texture);
 
 		//ステージ作成
