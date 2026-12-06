@@ -18,8 +18,6 @@ namespace basecross {
 		std::shared_ptr<BaseMesh> m_mesh;
 		double m_totalTime;
 		TransParam m_param;
-		std::shared_ptr<Camera> m_camera;
-		std::shared_ptr<LightSet> m_lightSet;
 	public:
 		Scene(UINT frameCount, PrimDevice* pPrimDevice);
 		virtual ~Scene();

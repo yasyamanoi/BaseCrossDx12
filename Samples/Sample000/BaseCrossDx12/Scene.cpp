@@ -14,10 +14,13 @@ namespace basecross {
 		BaseScene(frameCount, pPrimDevice)
 	{
 	}
+
 	Scene::~Scene()
 	{
 	}
-	void Scene::UpdateUI(std::unique_ptr<UILayer>& uiLayer) {
+
+	void Scene::UpdateUI(std::unique_ptr<UILayer>& uiLayer)
+	{
 		auto device = BaseDevice::GetBaseDevice();
 		//1•bŠÔ‚É‚P‰ñXV‚³‚ê‚éˆÀ’è‚µ‚½fps‚ð“¾‚é
 		auto fps = device->GetStableFps();
