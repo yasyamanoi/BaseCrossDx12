@@ -282,9 +282,9 @@ namespace basecross {
 
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	T型の内部機器別名を得る（wstring）
+		@brief	T型の内部識別名を得る（wstring）
 		@tparam T	型名を得る型
-		@return	T型の内部機器別名
+		@return	T型の内部識別名
 		*/
 		//--------------------------------------------------------------------------------------
 		template<typename T>
@@ -295,9 +295,9 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	T型の内部機器別名を得る（string）
+		@brief	T型の内部識別名を得る（string）
 		@tparam T	型名を得る型
-		@return	T型の内部機器別名
+		@return	T型の内部識別名
 		*/
 		//--------------------------------------------------------------------------------------
 		template<typename T>
@@ -796,7 +796,7 @@ namespace basecross {
 		@return	アクティブならtrue
 		*/
 		//--------------------------------------------------------------------------------------
-		bool IsAvtive() const {
+		bool IsActive() const {
 			return m_isActive;
 		}
 		//--------------------------------------------------------------------------------------
@@ -816,7 +816,7 @@ namespace basecross {
 		*/
 		//--------------------------------------------------------------------------------------
 		void Start() {
-			if (IsAvtive() && !m_isStarted) {
+			if (IsActive() && !m_isStarted) {
 				// m_PerformanceTimeはStart時は初期化しない
 				// m_PerformanceTime = 0.0f;
 				m_freq = {};
@@ -848,7 +848,7 @@ namespace basecross {
 		*/
 		//--------------------------------------------------------------------------------------
 		void End() {
-			if (IsAvtive() && m_isStarted) {
+			if (IsActive() && m_isStarted) {
 				if (!QueryPerformanceCounter(&m_after))
 				{
 					throw BaseException(
@@ -870,7 +870,7 @@ namespace basecross {
 		*/
 		//--------------------------------------------------------------------------------------
 		float GetPerformanceTime() const {
-			if (IsAvtive()) {
+			if (IsActive()) {
 				return m_performanceTime;
 			}
 			else {

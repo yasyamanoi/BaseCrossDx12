@@ -105,7 +105,7 @@ Assimp::Importer importer;
 
 	}
 
-	bool BaseAssimp::InitMuliScene(std::vector <SkinningMeshSet>& meshSetVec) {
+	bool BaseAssimp::InitMultiScene(std::vector <SkinningMeshSet>& meshSetVec) {
 
 		m_Meshes.resize(m_pScene->mNumMeshes);
 		unsigned int NumVertices = 0;
@@ -401,7 +401,7 @@ Assimp::Importer importer;
 				Transform.Scaling.z
 			));
 			//ScalingM.InitScaleTransform(Transform.Scaling.x, Transform.Scaling.y, Transform.Scaling.z);
-			//        printf("Scaling %f %f %f\n", Transoform.Scaling.x, Transform.Scaling.y, Transform.Scaling.z);
+			//        printf("Scaling %f %f %f\n", Transform.Scaling.x, Transform.Scaling.y, Transform.Scaling.z);
 			Mat4x4 RotationM;
 			Quat qt;
 			qt.x = Transform.Rotation.x;
@@ -805,21 +805,21 @@ Assimp::Importer importer;
 	std::shared_ptr<BaseMesh> BaseMesh::CreateSquare(ID3D12GraphicsCommandList* pCommandList, float size) {
 		std::vector<VertexPositionNormalTexture> vertices;
 		std::vector<uint32_t> indices;
-		MeshUtill::CreateSquare(size, vertices, indices);
+		MeshUtil::CreateSquare(size, vertices, indices);
 		return BaseMesh::CreateBaseMesh<VertexPositionNormalTexture>(pCommandList, vertices, indices);
 	}
 
 	std::shared_ptr<BaseMesh> BaseMesh::CreateCube(ID3D12GraphicsCommandList* pCommandList, float size) {
 		std::vector<VertexPositionNormalTexture> vertices;
 		std::vector<uint32_t> indices;
-		MeshUtill::CreateCube(size, vertices, indices);
+		MeshUtil::CreateCube(size, vertices, indices);
 		return BaseMesh::CreateBaseMesh<VertexPositionNormalTexture>(pCommandList, vertices, indices);
 	}
 
 	std::shared_ptr<BaseMesh> BaseMesh::CreateSphere(ID3D12GraphicsCommandList* pCommandList, float diameter, size_t tessellation) {
 		std::vector<VertexPositionNormalTexture> vertices;
 		std::vector<uint32_t> indices;
-		MeshUtill::CreateSphere(diameter, tessellation, vertices, indices);
+		MeshUtil::CreateSphere(diameter, tessellation, vertices, indices);
 		return BaseMesh::CreateBaseMesh<VertexPositionNormalTexture>(pCommandList, vertices, indices);
 	}
 
@@ -829,56 +829,56 @@ Assimp::Importer importer;
 		XMFLOAT3 pointA(0, -height / 2.0f, 0);
 		XMFLOAT3 pointB(0, height / 2.0f, 0);
 		//CapsuleÇÃçÏê¨(ÉwÉãÉpÅ[ä÷êîÇóòóp)
-		MeshUtill::CreateCapsule(diameter, pointA, pointB, tessellation, vertices, indices);
+		MeshUtil::CreateCapsule(diameter, pointA, pointB, tessellation, vertices, indices);
 		return BaseMesh::CreateBaseMesh<VertexPositionNormalTexture>(pCommandList, vertices, indices);
 	}
 
 	std::shared_ptr<BaseMesh> BaseMesh::CreateCylinder(ID3D12GraphicsCommandList* pCommandList, float height, float diameter, size_t tessellation) {
 		std::vector<VertexPositionNormalTexture> vertices;
 		std::vector<uint32_t> indices;
-		MeshUtill::CreateCylinder(height, diameter, tessellation, vertices, indices);
+		MeshUtil::CreateCylinder(height, diameter, tessellation, vertices, indices);
 		return BaseMesh::CreateBaseMesh<VertexPositionNormalTexture>(pCommandList, vertices, indices);
 	}
 
 	std::shared_ptr<BaseMesh> BaseMesh::CreateCone(ID3D12GraphicsCommandList* pCommandList, float diameter, float height, size_t tessellation) {
 		std::vector<VertexPositionNormalTexture> vertices;
 		std::vector<uint32_t> indices;
-		MeshUtill::CreateCone(diameter,height,tessellation,vertices, indices);
+		MeshUtil::CreateCone(diameter,height,tessellation,vertices, indices);
 		return BaseMesh::CreateBaseMesh<VertexPositionNormalTexture>(pCommandList, vertices, indices);
 	}
 
 	std::shared_ptr<BaseMesh> BaseMesh::CreateTorus(ID3D12GraphicsCommandList* pCommandList, float diameter, float thickness, size_t tessellation) {
 		std::vector<VertexPositionNormalTexture> vertices;
 		std::vector<uint32_t> indices;
-		MeshUtill::CreateTorus( diameter, thickness, tessellation,vertices,indices);
+		MeshUtil::CreateTorus( diameter, thickness, tessellation,vertices,indices);
 		return BaseMesh::CreateBaseMesh<VertexPositionNormalTexture>(pCommandList, vertices, indices);
 	}
 
 	std::shared_ptr<BaseMesh> BaseMesh::CreateTetrahedron(ID3D12GraphicsCommandList* pCommandList, float size) {
 		std::vector<VertexPositionNormalTexture> vertices;
 		std::vector<uint32_t> indices;
-		MeshUtill::CreateTetrahedron(size, vertices, indices);
+		MeshUtil::CreateTetrahedron(size, vertices, indices);
 		return BaseMesh::CreateBaseMesh<VertexPositionNormalTexture>(pCommandList, vertices, indices);
 	}
 
 	std::shared_ptr<BaseMesh> BaseMesh::CreateOctahedron(ID3D12GraphicsCommandList* pCommandList, float size) {
 		std::vector<VertexPositionNormalTexture> vertices;
 		std::vector<uint32_t> indices;
-		MeshUtill::CreateOctahedron(size, vertices, indices);
+		MeshUtil::CreateOctahedron(size, vertices, indices);
 		return BaseMesh::CreateBaseMesh<VertexPositionNormalTexture>(pCommandList, vertices, indices);
 	}
 
 	std::shared_ptr<BaseMesh> BaseMesh::CreateDodecahedron(ID3D12GraphicsCommandList* pCommandList, float size) {
 		std::vector<VertexPositionNormalTexture> vertices;
 		std::vector<uint32_t> indices;
-		MeshUtill::CreateDodecahedron(size, vertices, indices);
+		MeshUtil::CreateDodecahedron(size, vertices, indices);
 		return BaseMesh::CreateBaseMesh<VertexPositionNormalTexture>(pCommandList, vertices, indices);
 	}
 
 	std::shared_ptr<BaseMesh> BaseMesh::CreateIcosahedron(ID3D12GraphicsCommandList* pCommandList, float size) {
 		std::vector<VertexPositionNormalTexture> vertices;
 		std::vector<uint32_t> indices;
-		MeshUtill::CreateIcosahedron(size, vertices, indices);
+		MeshUtil::CreateIcosahedron(size, vertices, indices);
 		return BaseMesh::CreateBaseMesh<VertexPositionNormalTexture>(pCommandList, vertices, indices);
 	}
 
@@ -902,7 +902,7 @@ Assimp::Importer importer;
 				ptrBaseAssimp->InitSingleScene(modelIndex,vertices, indices);
 
 				//std::vector < SkinningMeshSet> meshVec;
-				//ptrBaseAssimp->InitMuliScene(meshVec);
+				//ptrBaseAssimp->InitMultiScene(meshVec);
 
 				if (vertices.size() > 0 && indices.size() > 0) {
 					std::shared_ptr<BaseMesh> mesh = BaseMesh::CreateBaseMesh<VertexPositionNormalTextureSkinning>(pCommandList, vertices, indices);

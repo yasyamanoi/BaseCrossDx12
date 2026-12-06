@@ -60,27 +60,27 @@ namespace basecross {
 		Vec3 GetGravityVelocity() const;
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	重力加速度による速度をを設定する
-		@param[in]	GravityVerocity	重力加速度による速度
+		@brief	重力加速度による速度を設定する
+		@param[in]	GravityVelocity	重力加速度による速度
 		@return	なし
 		*/
 		//--------------------------------------------------------------------------------------
-		void SetGravityVerocity(const Vec3& GravityVerocity);
+		void SetGravityVelocity(const Vec3& GravityVelocity);
 		//--------------------------------------------------------------------------------------
 		/*!
 		@brief	重力加速度による速度を0にする
 		@return	なし
 		*/
 		//--------------------------------------------------------------------------------------
-		void SetGravityVerocityZero();
+		void SetGravityVelocityZero();
 		//--------------------------------------------------------------------------------------
 		/*!
 		@brief	ジャンプする
-		@param[in]	JumpVerocity	ジャンプによるによる初速度
+		@param[in]	JumpVelocity	ジャンプによる初速度
 		@return	なし
 		*/
 		//--------------------------------------------------------------------------------------
-		void StartJump(const Vec3& JumpVerocity);
+		void StartJump(const Vec3& JumpVelocity);
 		//--------------------------------------------------------------------------------------
 		/*!
 		@brief 更新処理

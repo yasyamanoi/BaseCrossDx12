@@ -33,7 +33,7 @@ namespace basecross {
 		Mat4x4 world;
 		/// エミッシブ色
 		Col4 emissive;
-		/// デフューズ色
+		/// ディフューズ色
 		Col4 diffuse;
 		SpriteConstant()
 		{
@@ -56,13 +56,13 @@ namespace basecross {
 		Mat4x4 projection;
 		/// エミッシブ色
 		Col4 emissive;
-		/// デフューズ色
+		/// ディフューズ色
 		Col4 diffuse;
 		/// スペキュラー
 		Col4 specular;
 		/// テクスチャ=xがアクティブかどうか
 		XMUINT4 activeFlg;
-		/// ライイト方向
+		/// ライト方向
 		Vec4 lightDir;
 		/// ライト位置
 		Vec4 lightPos;

@@ -16,7 +16,7 @@ namespace basecross {
 	//--------------------------------------------------------------------------------------
 	struct Light {
 		Vec3 m_directional;	//ライトの向き
-		Vec4 m_diffuseColor;	//ディフィーズ色
+		Vec4 m_diffuseColor;	//ディフューズ色
 		Vec4 m_specularColor;	//スペキュラー色
 		Vec3 m_position;	//位置（使用しない場合あり）
 		Vec3 m_at;		//指している場所（使用しない場合あり）
@@ -39,7 +39,7 @@ namespace basecross {
 		/*!
 		@brief	コンストラクタ
 		@param[in]	dir　ディレクショナル
-		@param[in]	def　ディフィーズ色
+		@param[in]	def　ディフューズ色
 		@param[in]	sp スペキュラー色
 		@return	なし
 		*/
