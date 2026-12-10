@@ -119,6 +119,34 @@ namespace basecross {
 	}
 	//--------------------------------------------------------------------------------------
 	/*!
+	@brief	乗算合成の取得
+	@return	ブレンド定義
+	*/
+	//--------------------------------------------------------------------------------------
+	D3D12_BLEND_DESC BlendState::GetMultiplyBlend() {
+		D3D12_BLEND_DESC blendDesc{};
+		blendDesc.AlphaToCoverageEnable = FALSE;
+		blendDesc.IndependentBlendEnable = FALSE;
+		//後ろの色に、描く色を掛ける(アルファは使わない。後ろのアルファはそのまま)
+		const D3D12_RENDER_TARGET_BLEND_DESC renderTargetBlendDesc =
+		{
+			TRUE,							//BOOL BlendEnable
+			FALSE,							//BOOL LogicOpEnable
+			D3D12_BLEND_DEST_COLOR,			//D3D12_BLEND SrcBlend
+			D3D12_BLEND_ZERO,				//D3D12_BLEND DestBlend
+			D3D12_BLEND_OP_ADD,				//D3D12_BLEND_OP BlendOp
+			D3D12_BLEND_ZERO,				//D3D12_BLEND SrcBlendAlpha
+			D3D12_BLEND_ONE,				//D3D12_BLEND DestBlendAlpha
+			D3D12_BLEND_OP_ADD,				//D3D12_BLEND_OP BlendOpAlpha
+			D3D12_LOGIC_OP_NOOP,			//D3D12_LOGIC_OP LogicOp
+			D3D12_COLOR_WRITE_ENABLE_ALL,	//UINT8 RenderTargetWriteMask
+		};
+		for (UINT i = 0; i < D3D12_SIMULTANEOUS_RENDER_TARGET_COUNT; ++i)
+			blendDesc.RenderTarget[i] = renderTargetBlendDesc;
+		return blendDesc;
+	}
+	//--------------------------------------------------------------------------------------
+	/*!
 	@brief	アルファを使用した元のデータと対象データをブレンド処理の取得
 	@return	ブレンド定義
 	*/

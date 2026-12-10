@@ -112,6 +112,9 @@ namespace basecross {
 		std::vector<Light> m_lights;
 		Vec4 m_ambient;
 		size_t m_mainIndex;
+		//半球の環境光(空の色と地面の色)。PNTStaticDraw などが使う。Bc の部品は使わない
+		Vec4 m_hemisphereSky;
+		Vec4 m_hemisphereGround;
 	public:
 		LightSet();
 		virtual ~LightSet() {}
@@ -164,6 +167,32 @@ namespace basecross {
 		*/
 		//--------------------------------------------------------------------------------------
 		virtual void SetAmbient(const Vec4& a) { m_ambient = a; }
+		//--------------------------------------------------------------------------------------
+		/*!
+		@brief 半球の環境光の設定。法線の上向き成分で、地面の色から空の色へ混ぜる
+		@param[in]	sky	空の色(真上を向く面の環境光)
+		@param[in]	ground	地面の色(真下を向く面の環境光)
+		@return	なし
+		*/
+		//--------------------------------------------------------------------------------------
+		virtual void SetHemisphereAmbient(const Vec4& sky, const Vec4& ground) {
+			m_hemisphereSky = sky;
+			m_hemisphereGround = ground;
+		}
+		//--------------------------------------------------------------------------------------
+		/*!
+		@brief 半球の環境光の空の色の取得
+		@return	空の色
+		*/
+		//--------------------------------------------------------------------------------------
+		virtual const Vec4 GetHemisphereSkyColor() const { return m_hemisphereSky; }
+		//--------------------------------------------------------------------------------------
+		/*!
+		@brief 半球の環境光の地面の色の取得
+		@return	地面の色
+		*/
+		//--------------------------------------------------------------------------------------
+		virtual const Vec4 GetHemisphereGroundColor() const { return m_hemisphereGround; }
 		//--------------------------------------------------------------------------------------
 		/*!
 		@brief メインライトインデックスの取得
