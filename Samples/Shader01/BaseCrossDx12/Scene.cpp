@@ -1,0 +1,251 @@
+/*!
+@file Scene.cpp
+@brief シーンクラス　実体
+*/
+#include "stdafx.h"
+#include "GameStage.h"
+// テクスチャとモデルのキー
+#include "ResourceKeys.h"
+#include <iomanip>
+#include <sstream>
+// std::vector を使う
+#include <vector>
+
+namespace basecross
+{
+	using namespace SceneEnums;
+
+	// STEP5: 板の格子の分割数(縦も横も同じ。マス目の数)。
+	// 波は板の幅に1.5個入るので、波1個あたり約21個の頂点が並び、なめらかな曲線になる。
+	// 頂点は 33 x 33 = 1089 個、三角形は 2048 枚で、1枚の板としては十分に軽い
+	constexpr uint32_t BoardGridDivisions = 32;
+	// STEP5: 1マス目に使うインデックスの数(三角形2枚 x 3頂点)
+	constexpr uint32_t IndicesPerCell = 6;
+
+	//--------------------------------------------------------------------------------------
+	// シーン
+	//--------------------------------------------------------------------------------------
+	Scene::Scene(UINT frameCount, PrimDevice* pPrimDevice) :
+		BaseScene(frameCount, pPrimDevice)
+	{
+	}
+
+	Scene::~Scene()
+	{
+	}
+
+	void Scene::CreateAssetResources(ID3D12Device* pDevice, ID3D12GraphicsCommandList* pCommandList)
+	{
+		// テクスチャを登録する。ステージが作られるときに使うので、ステージ作成より前に行う
+		// 登録の手順は LoadTexture にまとめ、ここはキーとファイル名の対応だけを並べる
+		LoadTexture(pCommandList, TextureKey::Wall, L"wall.jpg");
+		LoadTexture(pCommandList, TextureKey::Floor, L"Floor.png");
+		LoadTexture(pCommandList, TextureKey::Ball, L"trace3.png");
+
+		// プレイヤーのモデルを登録する。ステージが作られるときに使うので、ステージ作成より前に行う。
+		// モデルの作成にはコマンドリストが要り、これは CreateAssetResources が呼ばれている間しか有効でないため、
+		// この関数の中でしか作れない
+		LoadPlayerModel(pCommandList);
+
+		// STEP1: 板のメッシュを登録する。ステージが作られるときに使うので、ステージ作成より前に行う。
+		// メッシュの作成にもコマンドリストが要るので、この関数の中で作る
+		LoadBoardMesh(pCommandList);
+
+		//ステージ作成
+		ResetActiveStage<GameStage>(pDevice);
+	}
+
+	// 画像ファイルを読み込み、キーを付けてテクスチャとして登録する
+	void Scene::LoadTexture(ID3D12GraphicsCommandList* pCommandList, const std::wstring& key, const std::wstring& fileName)
+	{
+		// このプロジェクトの media/Textures フォルダの中のファイルを指す
+		const std::wstring filePath = App::GetMediaDir() + L"Textures\\" + fileName;
+		const std::shared_ptr<BaseTexture> texture = BaseTexture::CreateTextureFromFile(pCommandList, filePath);
+		RegisterTexture(key, texture);
+	}
+
+	// プレイヤーのモデル(騎士)とアニメーションを読み込み、キーを付けて登録する
+	void Scene::LoadPlayerModel(ID3D12GraphicsCommandList* pCommandList)
+	{
+		// モデルの素材は、このサンプルの media/Models フォルダの中に置いてある
+		const std::wstring modelDir = App::GetMediaDir() + L"Models\\";
+
+		// Knight.fbx の中には、模様の画像の場所が作者のパソコンの絶対パスで書かれていて、この PC では見つからない。
+		// そこで、モデルを読むときは模様を読まず(loadTextures = false)、模様はあとで別に読み込んで貼る
+		ModelLoadOptions options;
+		options.loadTextures = false;
+		const std::shared_ptr<BaseModel> model = BaseModel::CreateFromFile(pCommandList, modelDir + L"Knight.fbx", options);
+
+		// 動き(アニメーション)は別のファイルに入っている。同じ骨格(Rig_Medium)のモデルなら、そのまま使える
+		model->AddAnimationsFromFile(modelDir + L"Rig_Medium_General.fbx");
+		model->AddAnimationsFromFile(modelDir + L"Rig_Medium_MovementBasic.fbx");
+
+		// 同じモデルをもう一度作るとアニメーションの追加も必要になるので、1つだけ登録して使い回す
+		RegisterModel(ModelKey::Player, model);
+
+		// 騎士の模様を読み込んで登録する。モデルの画像はモデルと同じ media/Models にあるので、ここで直接読み込む
+		const std::shared_ptr<BaseTexture> texture = BaseTexture::CreateTextureFromFile(pCommandList, modelDir + L"knight_texture.png");
+		RegisterTexture(TextureKey::Player, texture);
+	}
+
+	// 板のメッシュ(頂点とインデックス)を作り、キーを付けて登録する
+	void Scene::LoadBoardMesh(ID3D12GraphicsCommandList* pCommandList)
+	{
+		// STEP5: 正方形1枚(頂点4個)では、頂点シェーダーで動かせる点が四隅だけで、波にならない。
+		// そこで、板を格子状に細かく分けたメッシュを、頂点とインデックスを自分で並べて作る。
+		// 板は XY 平面に立っていて、中心が原点、一辺 1m。法線は -Z を向く。大きさは、Board が Transform の倍率で決める
+		const std::vector<VertexPositionNormalTexture> vertices = CreateGridVertices(BoardGridDivisions);
+		const std::vector<uint32_t> indices = CreateGridIndices(BoardGridDivisions);
+
+		// 頂点とインデックスから、GPU に置くメッシュを作って登録する
+		const std::shared_ptr<BaseMesh> mesh = BaseMesh::CreateBaseMesh<VertexPositionNormalTexture>(pCommandList, vertices, indices);
+		RegisterMesh(MeshKey::Board, mesh);
+	}
+
+	// STEP5: 一辺 1m の板を、縦横 divisions 個ずつのマス目に分けたときの、頂点を並べて返す。
+	// 頂点は、縦横とも divisions + 1 個ずつ並ぶ。並べる順は、左上から右へ、右端まで来たら1段下へ。
+	// 引数で vector を受け取って中に足す形にしないのは、呼ぶ側が1行で済んで const にできること、
+	// 中身の入った vector を渡して、古いデータに足してしまう誤りが起きないことの2つのため。
+	// 返すときは、ムーブかコピーの省略になるので、中身のコピーは起きず重くない。
+	// (ライブラリの MeshUtil::CreateSquare は参照で受け取る形のままだが、自分で作る関数は戻り値で返す形にした)
+	std::vector<VertexPositionNormalTexture> Scene::CreateGridVertices(uint32_t divisions)
+	{
+		const uint32_t countPerSide = divisions + 1;
+		std::vector<VertexPositionNormalTexture> vertices;
+		vertices.reserve(static_cast<size_t>(countPerSide) * countPerSide);
+		for (uint32_t row = 0; row < countPerSide; ++row)
+		{
+			for (uint32_t column = 0; column < countPerSide; ++column)
+			{
+				// UV は、左上が (0, 0)、右下が (1, 1)。uint32_t のままだと整数の割り算になるので、float に変換してから割る
+				const float u = static_cast<float>(column) / static_cast<float>(divisions);
+				const float v = static_cast<float>(row) / static_cast<float>(divisions);
+				// 位置は、UV から 0.5 を引いて、中心を原点にする。上(v = 0)が +Y。法線は MeshUtil の正方形と同じ -Z
+				vertices.push_back(VertexPositionNormalTexture(XMFLOAT3(u - 0.5f, 0.5f - v, 0.0f), XMFLOAT3(0.0f, 0.0f, -1.0f), XMFLOAT2(u, v)));
+			}
+		}
+		return vertices;
+	}
+
+	// STEP5: 格子のマス目ごとに、三角形2つぶんのインデックスを並べて返す。
+	// 三角形の表裏は、MeshUtil の正方形と同じ向き(-Z 側から見て時計回りが表)にそろえる
+	std::vector<uint32_t> Scene::CreateGridIndices(uint32_t divisions)
+	{
+		const uint32_t countPerSide = divisions + 1;
+		std::vector<uint32_t> indices;
+		indices.reserve(static_cast<size_t>(divisions) * divisions * IndicesPerCell);
+		for (uint32_t row = 0; row < divisions; ++row)
+		{
+			for (uint32_t column = 0; column < divisions; ++column)
+			{
+				// マス目の四隅の頂点の番号
+				const uint32_t topLeft = row * countPerSide + column;
+				const uint32_t topRight = topLeft + 1;
+				const uint32_t bottomLeft = topLeft + countPerSide;
+				const uint32_t bottomRight = bottomLeft + 1;
+				// 左上の三角形と、右下の三角形
+				indices.push_back(topLeft);
+				indices.push_back(topRight);
+				indices.push_back(bottomLeft);
+				indices.push_back(topRight);
+				indices.push_back(bottomRight);
+				indices.push_back(bottomLeft);
+			}
+		}
+		return indices;
+	}
+
+	void Scene::UpdateConstantBuffers()
+	{
+		if (m_activeStage)
+		{
+			m_activeStage->OnUpdateConstantBuffers();
+		}
+	}
+
+	void Scene::CommitConstantBuffers()
+	{
+		if (m_activeStage)
+		{
+			m_activeStage->OnCommitConstantBuffers();
+		}
+	}
+
+
+	void Scene::UpdateUI(std::unique_ptr<UILayer>& uiLayer)
+	{
+		auto device = BaseDevice::GetBaseDevice();
+		//1秒間に１回更新される安定したfpsを得る
+		auto fps = device->GetStableFps();
+		//1秒間に１回更新される安定したelapsedTimeを得る
+		auto elapsedTime = device->GetStableElapsedTime();
+
+		// 数値を混ぜた文字列は、wstringstream に << で流し込んで組み立てる
+		std::wstringstream uiText;
+		// 小数を、決まった桁数で表示する(fixed)
+		uiText << std::fixed;
+		uiText << L"FPS: " << std::setprecision(1) << fps << std::endl;
+		uiText << L"ElapsedTime: " << std::setprecision(6) << elapsedTime << std::endl;
+		uiLayer->UpdateLabels(uiText.str());
+	}
+
+	void Scene::Update(double elapsedTime)
+	{
+		//親クラスのstatic変数にelapsedTimeをコピー
+		s_elapsedTime = elapsedTime;
+		if (m_activeStage)
+		{
+			m_activeStage->UpdateStage(elapsedTime);
+			UpdateConstantBuffers();
+			CommitConstantBuffers();
+		}
+	}
+
+
+	void Scene::ShadowPass(ID3D12GraphicsCommandList* pCommandList)
+	{
+		auto rootSignature = RootSignaturePool::GetRootSignature(L"BaseCrossDefault", true);
+		pCommandList->SetGraphicsRootSignature(rootSignature.Get());
+
+		auto shadowPipeline = PipelineStatePool::GetPipelineState(L"PNTShadowmap", false);
+		if (shadowPipeline)
+		{
+			pCommandList->SetPipelineState(shadowPipeline.Get());
+		}
+
+		pCommandList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+		pCommandList->RSSetViewports(1, &m_viewport);
+		pCommandList->RSSetScissorRects(1, &m_scissorRect);
+		pCommandList->OMSetRenderTargets(0, nullptr, FALSE, &m_depthDsvs[DepthGenPass::Shadow]);
+
+		if (m_activeStage)
+		{
+			m_pTgtCommandList = pCommandList;
+			m_activeStage->OnShadowDraw(pCommandList);
+		}
+	}
+
+	void Scene::ScenePass(ID3D12GraphicsCommandList* pCommandList)
+	{
+		auto& viewport = GetViewport();
+		auto& scissorRect = GetScissorRect();
+		auto depthDsvs = GetDepthDsvs();
+		auto rootSignature = RootSignaturePool::GetRootSignature(L"BaseCrossDefault", true);
+
+		pCommandList->SetGraphicsRootSignature(rootSignature.Get());
+		pCommandList->RSSetViewports(1, &viewport);
+		pCommandList->RSSetScissorRects(1, &scissorRect);
+		pCommandList->OMSetRenderTargets(1, &GetCurrentBackBufferRtvCpuHandle(), FALSE, &depthDsvs[DepthGenPass::Scene]);
+		if (m_activeStage)
+		{
+			m_pTgtCommandList = pCommandList;
+			m_activeStage->OnSceneDraw(pCommandList);
+		}
+	}
+
+}
+// end namespace basecross
+
+
+
+

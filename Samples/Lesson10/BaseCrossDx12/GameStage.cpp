@@ -1,0 +1,167 @@
+/*!
+@file GameStage.cpp
+@brief ゲームステージクラス　実体
+*/
+
+#include "stdafx.h"
+#include "GameStage.h"
+// 使うクラスのヘッダを読み込む
+#include "Box.h"
+#include "Ball.h"
+// プレイヤー
+#include "Player.h"
+// テクスチャのキー
+#include "ResourceKeys.h"
+// cos, sin を使う
+#include <cmath>
+// std::vector を使う
+#include <vector>
+
+namespace basecross
+{
+	// カメラの設定(単位はm)。全体が見えるように少し引いた位置から見る
+	constexpr float CameraEyeY = 7.0f;
+	constexpr float CameraEyeZ = -14.0f;
+	constexpr float CameraAtY = 0.0f;
+
+	// 床の設定(単位はm)。上面が Y=0 になるよう、中心の Y は厚さの半分だけ下げる
+	constexpr float FloorWidth = 20.0f;
+	constexpr float FloorDepth = 14.0f;
+	constexpr float FloorThickness = 0.2f;
+
+	// 壁の設定。箱は一辺 1m で、すき間なく並べる
+	constexpr int WallColumns = 7;				// 横に並べる個数(個)
+	constexpr int WallRows = 3;					// 縦に積む段数(段)
+	constexpr float WallBoxSize = 1.0f;			// 箱の一辺(m)
+	constexpr float WallBoxSpacing = 1.0f;		// 箱の中心どうしの間隔(m)
+	constexpr float WallPositionZ = 5.0f;		// 壁の奥行き方向の位置(m)
+
+	// 階段の設定
+	constexpr int StairsStepCount = 5;			// 段数(段)
+	constexpr float StairsStartX = -9.0f;		// 一番低い段の X 位置(m)
+	constexpr float StairsPositionZ = 2.0f;		// 階段の奥行き方向の位置(m)
+	constexpr float StairsStepWidth = 1.0f;		// 1段の幅(X方向。m)で、隣の段との間隔でもある
+	constexpr float StairsStepHeight = 0.5f;	// 1段ぶんの高さ(m)
+	constexpr float StairsStepDepth = 2.0f;		// 1段の奥行き(Z方向。m)
+
+	// 輪の設定
+	constexpr int RingBoxCount = 12;			// 輪を作る箱の個数(個)
+	constexpr float RingRadius = 2.5f;			// 輪の半径(m)
+	constexpr float RingCenterZ = -1.0f;		// 輪の中心の Z 位置(m)
+	constexpr float RingBoxThickness = 0.3f;	// 箱の厚み(半径方向。m)
+	constexpr float RingBoxHeight = 0.5f;		// 箱の高さ(m)
+	constexpr float RingBoxLength = 0.8f;		// 箱の長さ(円周方向。m)
+
+	// 球1個ぶんの設定(位置と速度)
+	struct BallParam
+	{
+		Vec3 position;	// 最初の位置(m)
+		Vec3 velocity;	// 速度(m/秒)
+	};
+
+	// 回さない箱に指定する回転速度(度/秒)
+	constexpr float NoSpin = 0.0f;
+
+	// ゲームステージの初期化処理
+	void GameStage::OnCreate()
+	{
+		//カメラとライトの設定
+		m_camera = ObjectFactory::Create<PerspecCamera>();
+		m_camera->SetEye(Vec3(0.0f, CameraEyeY, CameraEyeZ));
+		m_camera->SetAt(Vec3(0.0f, CameraAtY, 0.0f));
+		m_lightSet = ObjectFactory::Create<LightSet>();
+
+		// ステージの中身を、役割ごとの関数で順に作る
+		CreateFloor();
+		CreateWall();
+		CreateStairs();
+		CreateRing();
+		CreateBalls();
+		// プレイヤーを置く
+		CreatePlayer();
+	}
+
+	// 床を作る(同じ Box クラスで、薄くて大きな箱を置く)
+	void GameStage::CreateFloor()
+	{
+		// 第1引数は箱に貼るテクスチャのキー。床には床用の模様を貼る
+		AddGameObject<Box>(TextureKey::Floor, Vec3(0.0f, -FloorThickness / 2.0f, 0.0f), Vec3(FloorWidth, FloorThickness, FloorDepth), 0.0f, NoSpin);
+	}
+
+	// 箱を縦横に並べて壁を作る(二重ループ)
+	void GameStage::CreateWall()
+	{
+		// 横列の真ん中が X=0 になるよう、一番左の箱の X を求める
+		const float startX = -static_cast<float>(WallColumns - 1) * WallBoxSpacing / 2.0f;
+
+		for (int row = 0; row < WallRows; ++row)
+		{
+			for (int column = 0; column < WallColumns; ++column)
+			{
+				// int のままだと整数の計算になるので、float に変換してから掛ける
+				const float x = startX + static_cast<float>(column) * WallBoxSpacing;
+				// 一番下の段の箱が床(Y=0)に乗るよう、箱の高さの半分を足す
+				const float y = WallBoxSize / 2.0f + static_cast<float>(row) * WallBoxSpacing;
+				AddGameObject<Box>(TextureKey::Wall, Vec3(x, y, WallPositionZ), Vec3(WallBoxSize, WallBoxSize, WallBoxSize), 0.0f, NoSpin);
+			}
+		}
+	}
+
+	// 段ごとに高い箱を並べて、階段を作る
+	void GameStage::CreateStairs()
+	{
+		for (int step = 0; step < StairsStepCount; ++step)
+		{
+			// 何段目かに比例して高くする(0段目でも高さ0にならないよう +1 する)
+			const float height = static_cast<float>(step + 1) * StairsStepHeight;
+			const float x = StairsStartX + static_cast<float>(step) * StairsStepWidth;
+			// 箱の中心は高さの半分なので、どの段も下の面が床(Y=0)に着く
+			AddGameObject<Box>(TextureKey::Wall, Vec3(x, height / 2.0f, StairsPositionZ), Vec3(StairsStepWidth, height, StairsStepDepth), 0.0f, NoSpin);
+		}
+	}
+
+	// 円周上に箱を並べて、輪を作る
+	void GameStage::CreateRing()
+	{
+		for (int index = 0; index < RingBoxCount; ++index)
+		{
+			// 1周(2π ラジアン)を個数で割った角度ずつ進める
+			const float angleRadians = XM_2PI * static_cast<float>(index) / static_cast<float>(RingBoxCount);
+			// 円周上の点: 中心 + 半径 × (cos, sin)。XZ 平面に並べるので sin は Z に使う
+			const float x = RingRadius * std::cos(angleRadians);
+			const float z = RingCenterZ + RingRadius * std::sin(angleRadians);
+			// 箱の X 軸(厚み)を円の中心へ向ける。Y軸まわりの回転は X 軸を Z のマイナス側へ回すので、符号を逆にする
+			// Box のコンストラクタは度で受け取るので、ラジアンから度に変換する
+			const float rotationYDegrees = -XMConvertToDegrees(angleRadians);
+			AddGameObject<Box>(TextureKey::Wall, Vec3(x, RingBoxHeight / 2.0f, z), Vec3(RingBoxThickness, RingBoxHeight, RingBoxLength), rotationYDegrees, NoSpin);
+		}
+	}
+
+	// 球を置く。位置と速度の組を vector に入れておき、範囲 for で順に取り出して作る
+	void GameStage::CreateBalls()
+	{
+		// 球の直径は1なので、床に乗せるには中心の Y を0.5にする
+		const std::vector<BallParam> ballParams =
+		{
+			{ Vec3(0.0f, 0.5f, -4.5f), Vec3(2.0f, 0.0f, 0.0f) },
+			{ Vec3(-3.0f, 0.5f, -5.5f), Vec3(-1.5f, 0.0f, 0.0f) },
+			{ Vec3(2.0f, 0.5f, -6.5f), Vec3(1.0f, 0.0f, 0.0f) },
+		};
+
+		// const 参照で受けると、コピーせずに読み取り専用で使える
+		for (const BallParam& param : ballParams)
+		{
+			AddGameObject<Ball>(param.position, param.velocity);
+		}
+	}
+
+	// プレイヤーを置く
+	void GameStage::CreatePlayer()
+	{
+		// STEP2: モデルの原点は足元なので、床に立たせるには Y を0にする。
+		// 輪の中心(X=0、Z=-1)に置くと、輪の箱や動く球と重ならない
+		AddGameObject<Player>(Vec3(0.0f, 0.0f, RingCenterZ));
+	}
+
+}
+// end namespace basecross

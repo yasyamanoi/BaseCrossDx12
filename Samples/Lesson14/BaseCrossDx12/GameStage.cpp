@@ -1,0 +1,278 @@
+/*!
+@file GameStage.cpp
+@brief ゲームステージクラス　実体
+*/
+
+#include "stdafx.h"
+#include "GameStage.h"
+// 使うクラスのヘッダを読み込む
+#include "Box.h"
+#include "Ball.h"
+// STEP1: コイン
+#include "Coin.h"
+// プレイヤー
+#include "Player.h"
+// 自作のカメラ
+#include "FollowCamera.h"
+// テクスチャとタグのキー
+#include "ResourceKeys.h"
+// 床の大きさ(GameStage だけが読む)
+#include "StageSettings.h"
+// cos, sin を使う
+#include <cmath>
+// std::vector を使う
+#include <vector>
+// STEP4: 文字列の組み立てに std::wstringstream を使う
+#include <sstream>
+
+namespace basecross
+{
+	// 壁の設定。箱は一辺 1m で、すき間なく並べる
+	constexpr int WallColumns = 7;				// 横に並べる個数(個)
+	constexpr int WallRows = 3;					// 縦に積む段数(段)
+	constexpr float WallBoxSize = 1.0f;			// 箱の一辺(m)
+	constexpr float WallBoxSpacing = 1.0f;		// 箱の中心どうしの間隔(m)
+	constexpr float WallPositionZ = 5.0f;		// 壁の奥行き方向の位置(m)
+
+	// 階段の設定
+	constexpr int StairsStepCount = 5;			// 段数(段)
+	constexpr float StairsStartX = -9.0f;		// 一番低い段の X 位置(m)
+	constexpr float StairsPositionZ = 2.0f;		// 階段の奥行き方向の位置(m)
+	constexpr float StairsStepWidth = 1.0f;		// 1段の幅(X方向。m)で、隣の段との間隔でもある
+	constexpr float StairsStepHeight = 0.5f;	// 1段ぶんの高さ(m)
+	constexpr float StairsStepDepth = 2.0f;		// 1段の奥行き(Z方向。m)
+
+	// 輪の設定
+	constexpr int RingBoxCount = 12;			// 輪を作る箱の個数(個)
+	constexpr float RingRadius = 2.5f;			// 輪の半径(m)
+	constexpr float RingCenterZ = -1.0f;		// 輪の中心の Z 位置(m)
+	constexpr float RingBoxThickness = 0.3f;	// 箱の厚み(半径方向。m)
+	constexpr float RingBoxHeight = 0.5f;		// 箱の高さ(m)
+	constexpr float RingBoxLength = 0.8f;		// 箱の長さ(円周方向。m)
+
+	// 門の設定。2本の柱と、その上に渡した横木でできる。下は歩いてくぐれるが、下でジャンプすると横木に頭が当たる
+	constexpr float GatePositionX = 7.0f;		// 門の X 位置(m)
+	constexpr float GatePositionZ = -1.0f;		// 門の中心の Z 位置(m)。プレイヤーの最初の位置と同じ Z
+	constexpr float GatePostSpacing = 3.0f;		// 2本の柱の中心どうしの間隔(Z方向。m)
+	constexpr float GatePostSize = 0.5f;		// 柱の太さ(X方向とZ方向。m)
+	// 横木の下面の高さ(m)。柱の高さでもある。
+	// 身長 2.54m より高ければ歩いてくぐれ、ジャンプの最高点 2.54 + 1.0 = 3.54m より低ければ、ジャンプで頭が当たる
+	constexpr float GateBeamBottomY = 3.0f;
+	constexpr float GateBeamHeight = 0.5f;		// 横木の厚み(Y方向。m)
+
+	// STEP1: コインの設定
+	// 床の上のコインの中心の高さ(m)。歩いてきたプレイヤーの体(高さ 0 から 2.54m)に触れる高さにする
+	constexpr float CoinGroundY = 1.0f;
+	// ジャンプしないと取れないコインの中心の高さ(m)。立ったままの頭の高さ 2.54m にコインの触れる半径 0.4m を足した 2.94m より高く、
+	// ジャンプの最高点(約 0.95m 上がる)で届く 2.54 + 0.95 + 0.4 = 3.89m より低い値にする
+	constexpr float CoinJumpY = 3.4f;
+	// 階段の上のコインの、段の上面からの高さ(m)
+	constexpr float CoinAboveStepY = 0.6f;
+
+	// プレイヤーの最初の高さ(m)。床より高い所から始めて、起動のたびに落ちて着地する様子が見えるようにする。
+	// 高すぎると着地まで待たされるので、3m にした
+	constexpr float PlayerStartY = 3.0f;
+
+	// 球1個ぶんの設定(位置と速度)
+	struct BallParam
+	{
+		Vec3 position;	// 最初の位置(m)
+		Vec3 velocity;	// 速度(m/秒)
+	};
+
+	// 回さない箱に指定する回転速度(度/秒)
+	constexpr float NoSpin = 0.0f;
+
+	// ゲームステージの初期化処理
+	void GameStage::OnCreate()
+	{
+		//カメラとライトの設定
+		// PerspecCamera の代わりに、それを継承した FollowCamera を作る。
+		// FollowCamera は Camera の一種なので、Camera 型の m_camera に入れてよい。
+		// 追いかける相手はプレイヤーなので、プレイヤーを作ったあとで教える
+		const std::shared_ptr<FollowCamera> camera = ObjectFactory::Create<FollowCamera>();
+		m_camera = camera;
+		m_lightSet = ObjectFactory::Create<LightSet>();
+
+		// ステージの中身を、役割ごとの関数で順に作る
+		CreateFloor();
+		CreateWall();
+		CreateStairs();
+		CreateRing();
+		CreateGate();
+		CreateBalls();
+		CreateCoins();
+		// プレイヤーを置く
+		const std::shared_ptr<GameObject> player = CreatePlayer();
+		// カメラに、プレイヤーを追いかけさせる
+		camera->SetTarget(player);
+	}
+
+	// 床を作る(同じ Box クラスで、薄くて大きな箱を置く)
+	void GameStage::CreateFloor()
+	{
+		// 第1引数は箱に貼るテクスチャのキー。床には床用の模様を貼る。
+		// 大きさは StageSettings.h の値。上面が FloorSetting::TopY になるよう、中心の Y は厚さの半分だけ下げる
+		const float centerY = FloorSetting::TopY - FloorSetting::Thickness / 2.0f;
+		AddGameObject<Box>(TextureKey::Floor, Vec3(0.0f, centerY, 0.0f), Vec3(FloorSetting::Width, FloorSetting::Thickness, FloorSetting::Depth), 0.0f, NoSpin);
+	}
+
+	// 箱を縦横に並べて壁を作る(二重ループ)
+	void GameStage::CreateWall()
+	{
+		// 横列の真ん中が X=0 になるよう、一番左の箱の X を求める
+		const float startX = -static_cast<float>(WallColumns - 1) * WallBoxSpacing / 2.0f;
+
+		for (int row = 0; row < WallRows; ++row)
+		{
+			for (int column = 0; column < WallColumns; ++column)
+			{
+				// int のままだと整数の計算になるので、float に変換してから掛ける
+				const float x = startX + static_cast<float>(column) * WallBoxSpacing;
+				// 一番下の段の箱が床(Y=0)に乗るよう、箱の高さの半分を足す
+				const float y = WallBoxSize / 2.0f + static_cast<float>(row) * WallBoxSpacing;
+				AddGameObject<Box>(TextureKey::Wall, Vec3(x, y, WallPositionZ), Vec3(WallBoxSize, WallBoxSize, WallBoxSize), 0.0f, NoSpin);
+			}
+		}
+	}
+
+	// 段ごとに高い箱を並べて、階段を作る
+	void GameStage::CreateStairs()
+	{
+		for (int step = 0; step < StairsStepCount; ++step)
+		{
+			// 何段目かに比例して高くする(0段目でも高さ0にならないよう +1 する)
+			const float height = static_cast<float>(step + 1) * StairsStepHeight;
+			const float x = StairsStartX + static_cast<float>(step) * StairsStepWidth;
+			// 箱の中心は高さの半分なので、どの段も下の面が床(Y=0)に着く
+			AddGameObject<Box>(TextureKey::Wall, Vec3(x, height / 2.0f, StairsPositionZ), Vec3(StairsStepWidth, height, StairsStepDepth), 0.0f, NoSpin);
+		}
+	}
+
+	// 円周上に箱を並べて、輪を作る
+	void GameStage::CreateRing()
+	{
+		for (int index = 0; index < RingBoxCount; ++index)
+		{
+			// 1周(2π ラジアン)を個数で割った角度ずつ進める
+			const float angleRadians = XM_2PI * static_cast<float>(index) / static_cast<float>(RingBoxCount);
+			// 円周上の点: 中心 + 半径 × (cos, sin)。XZ 平面に並べるので sin は Z に使う
+			const float x = RingRadius * std::cos(angleRadians);
+			const float z = RingCenterZ + RingRadius * std::sin(angleRadians);
+			// 箱の X 軸(厚み)を円の中心へ向ける。Y軸まわりの回転は X 軸を Z のマイナス側へ回すので、符号を逆にする
+			// Box のコンストラクタは度で受け取るので、ラジアンから度に変換する
+			const float rotationYDegrees = -XMConvertToDegrees(angleRadians);
+			AddGameObject<Box>(TextureKey::Wall, Vec3(x, RingBoxHeight / 2.0f, z), Vec3(RingBoxThickness, RingBoxHeight, RingBoxLength), rotationYDegrees, NoSpin);
+		}
+	}
+
+	// 2本の柱と横木で、門を作る
+	void GameStage::CreateGate()
+	{
+		// 2本の柱を、門の中心から前後(Z方向)に、間隔の半分ずつ離して置く。柱の高さは横木の下面まで(中心は高さの半分)
+		const float postCenterY = GateBeamBottomY / 2.0f;
+		for (const float direction : { -1.0f, 1.0f })
+		{
+			const float postZ = GatePositionZ + direction * GatePostSpacing / 2.0f;
+			AddGameObject<Box>(TextureKey::Wall, Vec3(GatePositionX, postCenterY, postZ), Vec3(GatePostSize, GateBeamBottomY, GatePostSize), 0.0f, NoSpin);
+		}
+
+		// 横木は、2本の柱の外側の端から端まで渡す。下面が GateBeamBottomY になるよう、中心は厚みの半分だけ上げる
+		const float beamCenterY = GateBeamBottomY + GateBeamHeight / 2.0f;
+		const float beamLength = GatePostSpacing + GatePostSize;
+		AddGameObject<Box>(TextureKey::Wall, Vec3(GatePositionX, beamCenterY, GatePositionZ), Vec3(GatePostSize, GateBeamHeight, beamLength), 0.0f, NoSpin);
+	}
+
+	// 球を置く。位置と速度の組を vector に入れておき、範囲 for で順に取り出して作る
+	void GameStage::CreateBalls()
+	{
+		// 球の直径は1なので、床に乗せるには中心の Y を0.5にする
+		const std::vector<BallParam> ballParams =
+		{
+			{ Vec3(0.0f, 0.5f, -4.5f), Vec3(2.0f, 0.0f, 0.0f) },
+			{ Vec3(-3.0f, 0.5f, -5.5f), Vec3(-1.5f, 0.0f, 0.0f) },
+			{ Vec3(2.0f, 0.5f, -6.5f), Vec3(1.0f, 0.0f, 0.0f) },
+		};
+
+		// const 参照で受けると、コピーせずに読み取り専用で使える
+		for (const BallParam& param : ballParams)
+		{
+			AddGameObject<Ball>(param.position, param.velocity);
+		}
+	}
+
+	// STEP1: 階段の stepNumber 段目(1 から数える)の上に置くコインの位置(m)を返す
+	Vec3 GameStage::CalculateStairsCoinPosition(int stepNumber) const
+	{
+		// X は、1段目が StairsStartX で、1段ごとに StairsStepWidth ずつ進む。
+		// Y は、段の上面(何段目か × 1段の高さ)から CoinAboveStepY だけ上げる
+		const float x = StairsStartX + static_cast<float>(stepNumber - 1) * StairsStepWidth;
+		const float y = static_cast<float>(stepNumber) * StairsStepHeight + CoinAboveStepY;
+		return Vec3(x, y, StairsPositionZ);
+	}
+
+	// STEP1: コインを置く。位置を vector に入れておき、範囲 for で順に取り出して作る
+	void GameStage::CreateCoins()
+	{
+		const std::vector<Vec3> coinPositions =
+		{
+			// 床の上
+			Vec3(4.0f, CoinGroundY, -1.0f),		// 輪の外(東)
+			Vec3(-4.0f, CoinGroundY, -1.0f),	// 輪の外(西)
+			Vec3(0.0f, CoinGroundY, 3.2f),		// 輪と壁のあいだ
+			Vec3(0.0f, CoinGroundY, 6.2f),		// 壁の裏側(まわりこむ)
+			Vec3(7.0f, CoinGroundY, -1.0f),		// 門の下
+			// 階段の1段目・3段目・5段目の上
+			CalculateStairsCoinPosition(1),
+			CalculateStairsCoinPosition(3),
+			CalculateStairsCoinPosition(5),
+			// ジャンプしないと取れない高さ
+			Vec3(3.5f, CoinJumpY, 3.0f),
+			Vec3(-5.0f, CoinJumpY, -3.0f),
+		};
+
+		// const 参照で受けると、コピーせずに読み取り専用で使える
+		for (const Vec3& position : coinPositions)
+		{
+			AddGameObject<Coin>(position);
+		}
+
+		// STEP6: 置いた枚数は、タグ(コインの印)を頼りに、ステージに探してもらって数える。
+		// 上の vector の長さで数えると、別の場所で足したコインが数に入らない。タグで数えれば、数はいつも実際の枚数と合う
+		std::vector<std::shared_ptr<GameObject>> coins;
+		GetUsedTagObjectVec(TagKey::Coin, coins);
+		m_coinTotal = static_cast<int>(coins.size());
+	}
+
+	// 集めたコインの数を、画面に出す文字列にして返す
+	std::wstring GameStage::GetCoinText() const
+	{
+		// プレイヤーを置く前は、聞く相手がいない(早期リターン)
+		if (!m_player)
+		{
+			return L"";
+		}
+
+		const int coinCount = m_player->GetCoinCount();
+		std::wstringstream text;
+		text << L"Coins: " << coinCount << L" / " << m_coinTotal;
+		// STEP6: 全部集めたら、文字を足して知らせる
+		if (coinCount == m_coinTotal)
+		{
+			text << L"  ALL CLEAR!";
+		}
+		return text.str();
+	}
+
+	// プレイヤーを置いて、置いたプレイヤーを返す
+	std::shared_ptr<GameObject> GameStage::CreatePlayer()
+	{
+		// モデルの原点は足元なので、床に立たせるときは Y を0にする。
+		// 今回は床より高い所から落とすので、PlayerStartY の高さに置く。
+		// 輪の中心(X=0、Z=-1)に置くと、輪の箱や動く球と重ならない
+		m_player = AddGameObject<Player>(Vec3(0.0f, PlayerStartY, RingCenterZ));
+		return m_player;
+	}
+
+}
+// end namespace basecross

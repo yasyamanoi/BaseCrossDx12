@@ -1,0 +1,82 @@
+/*!
+@file Player.h
+@brief プレイヤー(コントローラで動かすキャラクター)
+*/
+
+
+#pragma once
+#include "stdafx.h"
+// PlayerInput をメンバ変数の型に使うので、ヘッダで読み込む
+#include "PlayerInput.h"
+
+namespace basecross
+{
+	class Player : public GameObject
+	{
+	public :
+		// コンストラクタとデストラクタ
+		// 最初の位置(単位はm)を受け取る
+		Player(const std::shared_ptr<Stage>& stage, const Vec3& position);
+		~Player() override = default;
+
+		// 生成時に1度だけ呼ばれる初期化用関数
+		void OnCreate() override;
+
+		// 毎フレーム呼ばれる更新用関数
+		void OnUpdate(double delta) override;
+
+	private:
+		// 影(シャドウマップ)を用意する
+		void SetupShadow();
+
+		// 見た目(描画コンポーネント)を用意する
+		void SetupDraw();
+
+		// アニメーションを再生する部品を用意し、最初は待機の動きにする
+		void SetupAnimator();
+
+		// 最初の位置を設定する
+		void SetupTransform();
+
+		// STEP6: 左スティックの入力を、カメラから見た向きに直した移動方向(XZ平面。長さ0から1)を返す
+		Vec3 CalculateMoveDirection() const;
+
+		// 移動方向と速さから、経過時間(秒)ぶんだけ位置を動かす
+		void Move(const Vec3& moveDirection, float deltaSeconds);
+
+		// 進む方向に体を向ける。方向の長さが0(止まっている)ときは、今の向きのままにする
+		void FaceDirection(const Vec3& direction);
+
+		// 今の状況から、再生すべきアニメーションのキーを1つ返す。切り替えの条件はここだけに書く
+		std::wstring SelectAnimation(const Vec3& moveDirection) const;
+
+		// 今再生しているものと違うときだけ、アニメーションを切り替える
+		void ChangeAnimation(const std::wstring& animationKey);
+
+		// アニメーションを再生する。ジャンプだけは、繰り返さずに1回だけ再生する
+		void PlayAnimation(const std::wstring& animationKey);
+
+		// ジャンプを始める。ジャンプ中のときは何もしない
+		void StartJump();
+
+		// ジャンプ中の高さを求めて位置に反映し、アニメーションが終わったらジャンプを終える
+		void UpdateJump();
+
+		// ジャンプを始めてからの時間(秒)から、ジャンプの高さ(m)を求める
+		float CalculateJumpHeight(float jumpSeconds) const;
+
+		// 最初の位置に戻す
+		void ResetPosition();
+
+		// 生成時に受け取った値を覚えておくメンバ変数
+		Vec3 m_startPosition;
+
+		// ジャンプ中のとき true。A を押した瞬間から、ジャンプのアニメーションが終わるまで
+		bool m_isJumping = false;
+
+		// プレイヤーが何をしたいか(移動・ダッシュ・ジャンプ・リセット)を答えてくれる部品。
+		// Player だけが使い、寿命も Player と同じなので、ポインタではなく、そのまま持つ
+		PlayerInput m_input;
+	};
+}
+// end namespace basecross

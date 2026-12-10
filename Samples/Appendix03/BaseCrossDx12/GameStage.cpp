@@ -1,0 +1,283 @@
+/*!
+@file GameStage.cpp
+@brief ゲームステージクラス　実体
+*/
+
+#include "stdafx.h"
+#include "GameStage.h"
+// 使うクラスのヘッダを読み込む
+#include "Box.h"
+#include "Ball.h"
+// STEP4: 床の下の、落ちた物を片付ける領域
+#include "FallZone.h"
+// 剣
+#include "Sword.h"
+// 樽
+#include "Barrel.h"
+// プレイヤー
+#include "Player.h"
+// 自作のカメラ
+#include "FollowCamera.h"
+// テクスチャのキー
+#include "ResourceKeys.h"
+// 床の大きさ(GameStage だけが読む)
+#include "StageSettings.h"
+// cos, sin を使う
+#include <cmath>
+// std::vector を使う
+#include <vector>
+
+namespace basecross
+{
+	// 壁の設定。壁の大きさ(横 7m × 高さ 3m)は、箱を小さくしても変えない。箱は立方体で、すき間なく並べる。
+	// 並べる個数は、壁の大きさを箱の一辺で割って決める。
+	// STEP3: 箱の一辺は、1m(横 7 個 × 縦 3 段 = 21 個)から 0.5m(横 14 個 × 縦 6 段 = 84 個)に小さくした。
+	// 剣で1回振って測ったところ(同じ重さ 10kg・同じ飛ばす速さ)、1m の箱は、叩かれた4個を含む14個が動き、高さ 1.9m 以上にあった箱は 7 個から 6 個に減っただけだった(壁の外へ落ちたのは1個)。
+	// 0.5m では、叩かれた9個を含む40個が動き、高さ 1.9m 以上にあった箱は 28 個から 20 個に減って(8個が崩れ落ち)、壁の外へ落ちたのは6個だった。
+	// 箱が小さいほど、叩かれた箱が壁から外れやすく、壁が崩れる。
+	// 0.25m(横 28 個 × 縦 12 段 = 336 個)も測ったが、物の数が増えて重すぎた(Debug ビルドの1フレームの時間: 1m で約 9ms、0.5m で約 20ms、0.25m で約 72ms)。
+	// 0.5m は、騎士が登れる段差(Player の MaxStepHeight = 0.5m)と同じ高さなので、軽いと壁の箱の上へ歩いて登られてしまった。重さで止める(WallBoxMass)
+	constexpr float WallWidth = 7.0f;			// 壁の横幅(m)
+	constexpr float WallHeight = 3.0f;			// 壁の高さ(m)
+	constexpr float WallBoxSize = 0.5f;			// 箱の一辺(m)。箱の中心どうしの間隔でもある(すき間なく並べる)
+	// 並べる個数。float の割り算は誤差が出るので、0.5 を足して int にする(四捨五入)
+	constexpr int WallColumns = static_cast<int>(WallWidth / WallBoxSize + 0.5f);	// 横に並べる個数(個)
+	constexpr int WallRows = static_cast<int>(WallHeight / WallBoxSize + 0.5f);		// 縦に積む段数(段)
+	constexpr float WallPositionZ = 5.0f;		// 壁の奥行き方向の位置(m)
+	// STEP3: 壁の箱 1 個の重さ(kg)。決めなければ、体積から決まる(0.5m の箱で 1.25kg)。
+	// 実測(騎士が壁へ向かって、押す強さ 100 で歩き続ける): 1.25kg・2.5kg・5kg では、騎士が壁の箱の上に登って、壁を越えた。
+	// 10kg では、騎士は壁の手前(z = 4.34)で止まった。1m の箱のときの 10kg を、0.5m の箱でも保った
+	constexpr float WallBoxMass = 10.0f;
+
+	// 階段の設定
+	constexpr int StairsStepCount = 5;			// 段数(段)
+	constexpr float StairsStartX = -9.0f;		// 一番低い段の X 位置(m)
+	constexpr float StairsPositionZ = 2.0f;		// 階段の奥行き方向の位置(m)
+	constexpr float StairsStepWidth = 1.0f;		// 1段の幅(X方向。m)で、隣の段との間隔でもある
+	constexpr float StairsStepDepth = 2.0f;		// 1段の奥行き(Z方向。m)
+
+	// 輪の設定
+	constexpr int RingBoxCount = 12;			// 輪を作る箱の個数(個)
+	constexpr float RingRadius = 2.5f;			// 輪の半径(m)
+	constexpr float RingCenterZ = -1.0f;		// 輪の中心の Z 位置(m)
+	constexpr float RingBoxThickness = 0.3f;	// 箱の厚み(半径方向。m)
+	// STEP1: 箱の高さ(m)。登れる段差(StairsSetting::StepHeight = 0.5m)より高くして、歩いては乗り越えられないようにする。
+	// 0.5m のままだと、段差と同じ高さなので、輪の箱も歩いて乗り越えてしまった(実測)。0.8m にすると、歩いては止められ、跳べば上に乗れる(実測: 跳んだ最高点の足の高さは 0.98m)
+	constexpr float RingBoxHeight = 0.8f;
+	constexpr float RingBoxLength = 0.8f;		// 箱の長さ(円周方向。m)
+
+	// 門の設定。2本の柱と、その上に渡した横木でできる。下は歩いてくぐれるが、下でジャンプすると横木に頭が当たる
+	constexpr float GatePositionX = 7.0f;		// 門の X 位置(m)
+	constexpr float GatePositionZ = -1.0f;		// 門の中心の Z 位置(m)。プレイヤーの最初の位置と同じ Z
+	constexpr float GatePostSpacing = 3.0f;		// 2本の柱の中心どうしの間隔(Z方向。m)
+	constexpr float GatePostSize = 0.5f;		// 柱の太さ(X方向とZ方向。m)
+	// 横木の下面の高さ(m)。柱の高さでもある。
+	// 身長 2.54m より高ければ歩いてくぐれ、ジャンプの最高点 2.54 + 1.0 = 3.54m より低ければ、ジャンプで頭が当たる
+	constexpr float GateBeamBottomY = 3.0f;
+	constexpr float GateBeamHeight = 0.5f;		// 横木の厚み(Y方向。m)
+
+	// プレイヤーの最初の高さ(m)。床より高い所から始めて、起動のたびに落ちて着地する様子が見えるようにする。
+	// 高すぎると着地まで待たされるので、3m にした
+	constexpr float PlayerStartY = 3.0f;
+
+	// 剣を置く位置(m)。床の点で、Player の通り道から離れた奥の右の角にした
+	const Vec3 SwordPosition(8.0f, 0.0f, 5.5f);
+
+	// STEP3: 物理で動く物(Dynamic のボディ)にかかる重力加速度(m/秒^2)。下向きなので負。
+	// 騎士の重力(Player の GravityAcceleration = -20)とは別の値にする。騎士の部品(物理のキャラクター)は世界の重力を受けないので、
+	// 騎士は自分の -20 で跳び、跳び方が変わらない。こちらは、箱や樽の落ち方と飛び方を決める。
+	// 実測(樽を剣で叩いて飛ばす。重さ 15kg、力積は横 80・上 45): -9.8 では空中に約 0.58 秒いて、最高 0.43m まで浮き、4.7m 先で止まった。
+	// -15 では約 0.37 秒・0.28m・3.1m、-20 では約 0.27 秒・0.20m・2.3m で、浮く時間が短く、飛んだことが見分けにくい。
+	// そこで、現実の重力に近い -9.8 にした
+	constexpr float PhysicsGravityY = -9.8f;
+
+	// STEP4: 床の下の、落ちた物を片付ける領域の設定。
+	// 領域の上の面は、床の下面(FloorSetting::TopY - Thickness = -0.2m)より十分下にして、床に乗っている物が触れないようにする。
+	// 床の端から落ちた物は、そこから横にも動くので、領域は床より広くする
+	constexpr float FallZoneCenterY = -3.0f;	// 領域の中心の高さ(m)
+	constexpr float FallZoneThickness = 1.0f;	// 領域の厚さ(m)。落ちる速さ(約 8m/秒)が1回の物理の更新(1/60 秒)で進む距離(約 0.13m)より十分厚くして、すり抜けないようにする
+	constexpr float FallZoneWidth = 60.0f;		// 領域の広さ(X と Z。m)。床(20m × 14m)より広い
+
+	// 球1個ぶんの設定(位置と速度)
+	struct BallParam
+	{
+		Vec3 position;	// 最初の位置(m)
+		Vec3 velocity;	// 速度(m/秒)
+	};
+
+	// ゲームステージの初期化処理
+	void GameStage::OnCreate()
+	{
+		//カメラとライトの設定
+		// PerspecCamera の代わりに、それを継承した FollowCamera を作る。
+		// FollowCamera は Camera の一種なので、Camera 型の m_camera に入れてよい。
+		// 追いかける相手はプレイヤーなので、プレイヤーを作ったあとで教える
+		const std::shared_ptr<FollowCamera> camera = ObjectFactory::Create<FollowCamera>();
+		m_camera = camera;
+		m_lightSet = ObjectFactory::Create<LightSet>();
+
+		// STEP1: このステージで、物理(PhysX)を進める。物理は、既定では止まっている(止まっていれば、ボディを付けても何も動かない)。
+		// 物理を進める処理は、1フレームの中の「各オブジェクトの更新」のあとに行われるので、ここで1度だけ指定すればよい
+		SetPhysicsActive(true);
+		// STEP3: 物理の重力を決める。決めなければ -9.0 になる(ライブラリの既定)
+		SetPhysicsGravity(Vec3(0.0f, PhysicsGravityY, 0.0f));
+
+		// ステージの中身を、役割ごとの関数で順に作る
+		CreateFloor();
+		CreateWall();
+		CreateStairs();
+		CreateRing();
+		CreateGate();
+		CreateBalls();
+		// 剣を置く
+		CreateSword();
+		// 樽を置く
+		CreateBarrels();
+		// STEP4: 床の下に、落ちた物を片付ける領域を置く
+		CreateFallZone();
+		// プレイヤーを置く
+		const std::shared_ptr<GameObject> player = CreatePlayer();
+		// カメラに、プレイヤーを追いかけさせる
+		camera->SetTarget(player);
+	}
+
+	// 床を作る(同じ Box クラスで、薄くて大きな箱を置く)
+	void GameStage::CreateFloor()
+	{
+		// 第1引数は箱に貼るテクスチャのキー。床には床用の模様を貼る。
+		// 大きさは StageSettings.h の値。上面が FloorSetting::TopY になるよう、中心の Y は厚さの半分だけ下げる
+		const float centerY = FloorSetting::TopY - FloorSetting::Thickness / 2.0f;
+		AddGameObject<Box>(TextureKey::Floor, Vec3(0.0f, centerY, 0.0f), Vec3(FloorSetting::Width, FloorSetting::Thickness, FloorSetting::Depth), 0.0f, PhysicsBodyType::Static);
+	}
+
+	// 箱を縦横に並べて壁を作る(二重ループ)
+	void GameStage::CreateWall()
+	{
+		// 横列の真ん中が X=0 になるよう、一番左の箱の X を求める
+		const float startX = -static_cast<float>(WallColumns - 1) * WallBoxSize / 2.0f;
+
+		for (int row = 0; row < WallRows; ++row)
+		{
+			for (int column = 0; column < WallColumns; ++column)
+			{
+				// int のままだと整数の計算になるので、float に変換してから掛ける
+				const float x = startX + static_cast<float>(column) * WallBoxSize;
+				// 一番下の段の箱が床(Y=0)に乗るよう、箱の高さの半分を足す
+				const float y = WallBoxSize / 2.0f + static_cast<float>(row) * WallBoxSize;
+				// STEP3: 壁の箱は Dynamic(物理で動く)にする。積んだ箱は、ぶつかられると崩れる
+				AddGameObject<Box>(TextureKey::Wall, Vec3(x, y, WallPositionZ), Vec3(WallBoxSize, WallBoxSize, WallBoxSize), 0.0f, PhysicsBodyType::Dynamic, WallBoxMass);
+			}
+		}
+	}
+
+	// 段ごとに高い箱を並べて、階段を作る
+	void GameStage::CreateStairs()
+	{
+		for (int step = 0; step < StairsStepCount; ++step)
+		{
+			// 何段目かに比例して高くする(0段目でも高さ0にならないよう +1 する)
+			const float height = static_cast<float>(step + 1) * StairsSetting::StepHeight;
+			const float x = StairsStartX + static_cast<float>(step) * StairsStepWidth;
+			// 箱の中心は高さの半分なので、どの段も下の面が床(Y=0)に着く
+			AddGameObject<Box>(TextureKey::Wall, Vec3(x, height / 2.0f, StairsPositionZ), Vec3(StairsStepWidth, height, StairsStepDepth), 0.0f, PhysicsBodyType::Static);
+		}
+	}
+
+	// 円周上に箱を並べて、輪を作る
+	void GameStage::CreateRing()
+	{
+		for (int index = 0; index < RingBoxCount; ++index)
+		{
+			// 1周(2π ラジアン)を個数で割った角度ずつ進める
+			const float angleRadians = XM_2PI * static_cast<float>(index) / static_cast<float>(RingBoxCount);
+			// 円周上の点: 中心 + 半径 × (cos, sin)。XZ 平面に並べるので sin は Z に使う
+			const float x = RingRadius * std::cos(angleRadians);
+			const float z = RingCenterZ + RingRadius * std::sin(angleRadians);
+			// 箱の X 軸(厚み)を円の中心へ向ける。Y軸まわりの回転は X 軸を Z のマイナス側へ回すので、符号を逆にする
+			// Box のコンストラクタは度で受け取るので、ラジアンから度に変換する
+			const float rotationYDegrees = -XMConvertToDegrees(angleRadians);
+			AddGameObject<Box>(TextureKey::Wall, Vec3(x, RingBoxHeight / 2.0f, z), Vec3(RingBoxThickness, RingBoxHeight, RingBoxLength), rotationYDegrees, PhysicsBodyType::Static);
+		}
+	}
+
+	// 2本の柱と横木で、門を作る
+	void GameStage::CreateGate()
+	{
+		// 2本の柱を、門の中心から前後(Z方向)に、間隔の半分ずつ離して置く。柱の高さは横木の下面まで(中心は高さの半分)
+		const float postCenterY = GateBeamBottomY / 2.0f;
+		for (const float direction : { -1.0f, 1.0f })
+		{
+			const float postZ = GatePositionZ + direction * GatePostSpacing / 2.0f;
+			AddGameObject<Box>(TextureKey::Wall, Vec3(GatePositionX, postCenterY, postZ), Vec3(GatePostSize, GateBeamBottomY, GatePostSize), 0.0f, PhysicsBodyType::Static);
+		}
+
+		// 横木は、2本の柱の外側の端から端まで渡す。下面が GateBeamBottomY になるよう、中心は厚みの半分だけ上げる
+		const float beamCenterY = GateBeamBottomY + GateBeamHeight / 2.0f;
+		const float beamLength = GatePostSpacing + GatePostSize;
+		AddGameObject<Box>(TextureKey::Wall, Vec3(GatePositionX, beamCenterY, GatePositionZ), Vec3(GatePostSize, GateBeamHeight, beamLength), 0.0f, PhysicsBodyType::Static);
+	}
+
+	// 球を置く。位置と速度の組を vector に入れておき、範囲 for で順に取り出して作る
+	void GameStage::CreateBalls()
+	{
+		// 球の直径は1なので、床に乗せるには中心の Y を0.5にする
+		const std::vector<BallParam> ballParams =
+		{
+			{ Vec3(0.0f, 0.5f, -4.5f), Vec3(2.0f, 0.0f, 0.0f) },
+			{ Vec3(-3.0f, 0.5f, -5.5f), Vec3(-1.5f, 0.0f, 0.0f) },
+			{ Vec3(2.0f, 0.5f, -6.5f), Vec3(1.0f, 0.0f, 0.0f) },
+		};
+
+		// const 参照で受けると、コピーせずに読み取り専用で使える
+		for (const BallParam& param : ballParams)
+		{
+			AddGameObject<Ball>(param.position, param.velocity);
+		}
+	}
+
+	// 樽を置く
+	void GameStage::CreateBarrels()
+	{
+		// 樽の原点は底なので、Y は床の上面の高さにする。
+		// どれも、これまでの動きの通り道や、動く球の通り道から離してある
+		const std::vector<Vec3> barrelPositions =
+		{
+			Vec3(-8.0f, FloorSetting::TopY, -5.0f),
+			Vec3(8.0f, FloorSetting::TopY, -5.0f),
+			Vec3(-6.0f, FloorSetting::TopY, 4.0f),
+			Vec3(8.5f, FloorSetting::TopY, 3.0f),
+		};
+
+		// const 参照で受けると、コピーせずに読み取り専用で使える
+		for (const Vec3& position : barrelPositions)
+		{
+			AddGameObject<Barrel>(position);
+		}
+	}
+
+	// STEP4: 床の下に、落ちた物を片付ける領域(トリガー)を置く
+	void GameStage::CreateFallZone()
+	{
+		// 領域は、Static のボディで、見た目は無い。入った物の片付けは、領域自身(FallZone)が決める
+		AddGameObject<FallZone>(Vec3(0.0f, FallZoneCenterY, 0.0f), Vec3(FallZoneWidth, FallZoneThickness, FallZoneWidth));
+	}
+
+	// 剣を置く
+	void GameStage::CreateSword()
+	{
+		// 置くだけ。剣は、自分で武器のグループに入る(剣の OnCreate)ので、ここで覚えなくてよい。
+		// 持ち主は、ステージの一覧のまま。剣が何本に増えても、このステージは変わらない
+		AddGameObject<Sword>(SwordPosition);
+	}
+
+	// プレイヤーを置いて、置いたプレイヤーを返す
+	std::shared_ptr<GameObject> GameStage::CreatePlayer()
+	{
+		// モデルの原点は足元なので、床に立たせるときは Y を0にする。
+		// 今回は床より高い所から落とすので、PlayerStartY の高さに置く。
+		// 輪の中心(X=0、Z=-1)に置くと、輪の箱や動く球と重ならない
+		return AddGameObject<Player>(Vec3(0.0f, PlayerStartY, RingCenterZ));
+	}
+
+}
+// end namespace basecross

@@ -1,0 +1,211 @@
+/*!
+@file Scene.cpp
+@brief シーンクラス　実体
+*/
+#include "stdafx.h"
+#include "GameStage.h"
+// テクスチャとモデルのキー
+#include "ResourceKeys.h"
+#include <iomanip>
+#include <sstream>
+
+namespace basecross
+{
+	using namespace SceneEnums;
+
+	//--------------------------------------------------------------------------------------
+	// シーン
+	//--------------------------------------------------------------------------------------
+	Scene::Scene(UINT frameCount, PrimDevice* pPrimDevice) :
+		BaseScene(frameCount, pPrimDevice)
+	{
+	}
+
+	Scene::~Scene()
+	{
+	}
+
+	void Scene::CreateAssetResources(ID3D12Device* pDevice, ID3D12GraphicsCommandList* pCommandList)
+	{
+		// テクスチャを登録する。ステージが作られるときに使うので、ステージ作成より前に行う
+		// 登録の手順は LoadTexture にまとめ、ここはキーとファイル名の対応だけを並べる
+		LoadTexture(pCommandList, TextureKey::Wall, L"wall.jpg");
+		LoadTexture(pCommandList, TextureKey::Floor, L"Floor.png");
+		LoadTexture(pCommandList, TextureKey::Ball, L"trace3.png");
+
+		// プレイヤーのモデルを登録する。ステージが作られるときに使うので、ステージ作成より前に行う。
+		// モデルの作成にはコマンドリストが要り、これは CreateAssetResources が呼ばれている間しか有効でないため、
+		// この関数の中でしか作れない
+		LoadPlayerModel(pCommandList);
+
+		// STEP1: 剣のモデルと模様を登録する
+		LoadSwordModel(pCommandList);
+
+		// STEP3: 樽のモデルと模様を登録する
+		LoadBarrelModel(pCommandList);
+
+		//ステージ作成
+		ResetActiveStage<GameStage>(pDevice);
+	}
+
+	// 画像ファイルを読み込み、キーを付けてテクスチャとして登録する
+	void Scene::LoadTexture(ID3D12GraphicsCommandList* pCommandList, const std::wstring& key, const std::wstring& fileName)
+	{
+		// このプロジェクトの media/Textures フォルダの中のファイルを指す
+		const std::wstring filePath = App::GetMediaDir() + L"Textures\\" + fileName;
+		const std::shared_ptr<BaseTexture> texture = BaseTexture::CreateTextureFromFile(pCommandList, filePath);
+		RegisterTexture(key, texture);
+	}
+
+	// プレイヤーのモデル(騎士)とアニメーションを読み込み、キーを付けて登録する
+	void Scene::LoadPlayerModel(ID3D12GraphicsCommandList* pCommandList)
+	{
+		// モデルの素材は、このサンプルの media/Models フォルダの中に置いてある
+		const std::wstring modelDir = App::GetMediaDir() + L"Models\\";
+
+		// Knight.fbx の中には、模様の画像の場所が作者のパソコンの絶対パスで書かれていて、この PC では見つからない。
+		// そこで、モデルを読むときは模様を読まず(loadTextures = false)、模様はあとで別に読み込んで貼る
+		ModelLoadOptions options;
+		options.loadTextures = false;
+		const std::shared_ptr<BaseModel> model = BaseModel::CreateFromFile(pCommandList, modelDir + L"Knight.fbx", options);
+
+		// 動き(アニメーション)は別のファイルに入っている。同じ骨格(Rig_Medium)のモデルなら、そのまま使える
+		model->AddAnimationsFromFile(modelDir + L"Rig_Medium_General.fbx");
+		model->AddAnimationsFromFile(modelDir + L"Rig_Medium_MovementBasic.fbx");
+		// STEP2: 武器で戦う動き(振り下ろしなど)
+		model->AddAnimationsFromFile(modelDir + L"Rig_Medium_CombatMelee.fbx");
+
+		// 同じモデルをもう一度作るとアニメーションの追加も必要になるので、1つだけ登録して使い回す
+		RegisterModel(ModelKey::Player, model);
+
+		// 騎士の模様を読み込んで登録する。モデルの画像はモデルと同じ media/Models にあるので、ここで直接読み込む
+		const std::shared_ptr<BaseTexture> texture = BaseTexture::CreateTextureFromFile(pCommandList, modelDir + L"knight_texture.png");
+		RegisterTexture(TextureKey::Player, texture);
+	}
+
+	// STEP1: 剣のモデルと模様を読み込み、キーを付けて登録する
+	void Scene::LoadSwordModel(ID3D12GraphicsCommandList* pCommandList)
+	{
+		const std::wstring modelDir = App::GetMediaDir() + L"Models\\";
+
+		// 騎士と同じく、模様はモデルを読むときには読まず、別に読み込んで貼る
+		ModelLoadOptions options;
+		options.loadTextures = false;
+		const std::shared_ptr<BaseModel> model = BaseModel::CreateFromFile(pCommandList, modelDir + L"sword_B.fbx", options);
+		RegisterModel(ModelKey::Sword, model);
+
+		// 剣の模様(KayKit の武器の素材は、どの武器も同じ1枚の画像を使う)
+		const std::shared_ptr<BaseTexture> texture = BaseTexture::CreateTextureFromFile(pCommandList, modelDir + L"weapons_bits_texture.png");
+		RegisterTexture(TextureKey::Weapons, texture);
+	}
+
+	// STEP3: 樽のモデルと模様を読み込み、キーを付けて登録する
+	void Scene::LoadBarrelModel(ID3D12GraphicsCommandList* pCommandList)
+	{
+		const std::wstring modelDir = App::GetMediaDir() + L"Models\\";
+
+		// 騎士・剣と同じく、模様はモデルを読むときには読まず、別に読み込んで貼る
+		ModelLoadOptions options;
+		options.loadTextures = false;
+		const std::shared_ptr<BaseModel> model = BaseModel::CreateFromFile(pCommandList, modelDir + L"barrel_small.fbx", options);
+		RegisterModel(ModelKey::Barrel, model);
+
+		// 樽の模様(KayKit のダンジョンの素材は、どの物も同じ1枚の画像を使う)
+		const std::shared_ptr<BaseTexture> texture = BaseTexture::CreateTextureFromFile(pCommandList, modelDir + L"dungeon_texture.png");
+		RegisterTexture(TextureKey::Dungeon, texture);
+	}
+
+	void Scene::UpdateConstantBuffers()
+	{
+		if (m_activeStage)
+		{
+			m_activeStage->OnUpdateConstantBuffers();
+		}
+	}
+
+	void Scene::CommitConstantBuffers()
+	{
+		if (m_activeStage)
+		{
+			m_activeStage->OnCommitConstantBuffers();
+		}
+	}
+
+
+	void Scene::UpdateUI(std::unique_ptr<UILayer>& uiLayer)
+	{
+		auto device = BaseDevice::GetBaseDevice();
+		//1秒間に１回更新される安定したfpsを得る
+		auto fps = device->GetStableFps();
+		//1秒間に１回更新される安定したelapsedTimeを得る
+		auto elapsedTime = device->GetStableElapsedTime();
+
+		// 数値を混ぜた文字列は、wstringstream に << で流し込んで組み立てる
+		std::wstringstream uiText;
+		// 小数を、決まった桁数で表示する(fixed)
+		uiText << std::fixed;
+		uiText << L"FPS: " << std::setprecision(1) << fps << std::endl;
+		uiText << L"ElapsedTime: " << std::setprecision(6) << elapsedTime << std::endl;
+		uiLayer->UpdateLabels(uiText.str());
+	}
+
+	void Scene::Update(double elapsedTime)
+	{
+		//親クラスのstatic変数にelapsedTimeをコピー
+		s_elapsedTime = elapsedTime;
+		if (m_activeStage)
+		{
+			m_activeStage->UpdateStage(elapsedTime);
+			UpdateConstantBuffers();
+			CommitConstantBuffers();
+		}
+	}
+
+
+	void Scene::ShadowPass(ID3D12GraphicsCommandList* pCommandList)
+	{
+		auto rootSignature = RootSignaturePool::GetRootSignature(L"BaseCrossDefault", true);
+		pCommandList->SetGraphicsRootSignature(rootSignature.Get());
+
+		auto shadowPipeline = PipelineStatePool::GetPipelineState(L"PNTShadowmap", false);
+		if (shadowPipeline)
+		{
+			pCommandList->SetPipelineState(shadowPipeline.Get());
+		}
+
+		pCommandList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+		pCommandList->RSSetViewports(1, &m_viewport);
+		pCommandList->RSSetScissorRects(1, &m_scissorRect);
+		pCommandList->OMSetRenderTargets(0, nullptr, FALSE, &m_depthDsvs[DepthGenPass::Shadow]);
+
+		if (m_activeStage)
+		{
+			m_pTgtCommandList = pCommandList;
+			m_activeStage->OnShadowDraw(pCommandList);
+		}
+	}
+
+	void Scene::ScenePass(ID3D12GraphicsCommandList* pCommandList)
+	{
+		auto& viewport = GetViewport();
+		auto& scissorRect = GetScissorRect();
+		auto depthDsvs = GetDepthDsvs();
+		auto rootSignature = RootSignaturePool::GetRootSignature(L"BaseCrossDefault", true);
+
+		pCommandList->SetGraphicsRootSignature(rootSignature.Get());
+		pCommandList->RSSetViewports(1, &viewport);
+		pCommandList->RSSetScissorRects(1, &scissorRect);
+		pCommandList->OMSetRenderTargets(1, &GetCurrentBackBufferRtvCpuHandle(), FALSE, &depthDsvs[DepthGenPass::Scene]);
+		if (m_activeStage)
+		{
+			m_pTgtCommandList = pCommandList;
+			m_activeStage->OnSceneDraw(pCommandList);
+		}
+	}
+
+}
+// end namespace basecross
+
+
+
+

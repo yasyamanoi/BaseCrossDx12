@@ -1,0 +1,89 @@
+/*!
+@file GameStage.h
+@brief ゲームステージクラス
+*/
+
+
+#pragma once
+#include "stdafx.h"
+
+
+namespace basecross {
+
+	// 集めたコインの数を聞くために持つ。詳しい中身は GameStage.cpp で読み込む
+	class Player;
+
+	//--------------------------------------------------------------------------------------
+	// ゲームステージ
+	//--------------------------------------------------------------------------------------
+	class GameStage : public Stage
+	{
+	public:
+		GameStage(ID3D12Device* pDevice) :
+			Stage(pDevice)
+		{
+		}
+
+		virtual ~GameStage() {}
+
+		//構築時処理
+		virtual void OnCreate()override;
+
+		//カメラをを得る
+		virtual std::shared_ptr<Camera> GetCamera() const override
+		{
+			return m_camera;
+		}
+
+		//ライトセットを得る
+		virtual std::shared_ptr<LightSet> GetLightSet() const override
+		{
+			return m_lightSet;
+		}
+
+		//カメラとライト更新
+		virtual void UpdateCameraLight(double elapsedTime)override
+		{
+			m_camera->OnUpdate(elapsedTime);
+			m_lightSet->OnUpdate(elapsedTime);
+		}
+
+		// 集めたコインの数を、画面に出す文字列にして返す(例: "Coins: 3 / 10")。Scene が呼ぶ
+		std::wstring GetCoinText() const;
+
+	private :
+		// ステージを役割ごとに分けた関数(OnCreate から順に呼ぶ)
+		// 床を作る
+		void CreateFloor();
+		// 箱の壁を作る
+		void CreateWall();
+		// 階段を作る
+		void CreateStairs();
+		// 円周上に並ぶ箱の輪を作る
+		void CreateRing();
+		// 2本の柱と横木でできた門を作る
+		void CreateGate();
+		// 球を置く
+		void CreateBalls();
+		// コインを置く
+		void CreateCoins();
+		// 階段の stepNumber 段目(1 から数える)の上に置くコインの位置(m)を返す
+		Vec3 CalculateStairsCoinPosition(int stepNumber) const;
+		// STEP4: 樽を置く
+		void CreateBarrels();
+		// プレイヤーを置く。カメラに追いかけさせるため、作ったプレイヤーを返す
+		std::shared_ptr<GameObject> CreatePlayer();
+
+		std::shared_ptr<Camera> m_camera;
+		std::shared_ptr<LightSet> m_lightSet;
+
+		// 集めた数を聞くために覚えておく。プレイヤーの持ち主はステージの一覧で、GameStage は見ているだけなので weak_ptr にする
+		// (STEP5: 以前は shared_ptr で、一覧と同じものを指して持っていた)
+		std::weak_ptr<Player> m_player;
+
+		// 置いたコインの枚数(枚)
+		int m_coinTotal = 0;
+	};
+
+}
+//end namespace basecross

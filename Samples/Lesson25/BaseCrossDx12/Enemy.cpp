@@ -1,0 +1,285 @@
+/*!
+@file Enemy.cpp
+@brief 敵(スケルトン)。プレイヤーを追いかける 実体
+*/
+
+#include "stdafx.h"
+#include "Enemy.h"
+// モデル・テクスチャ・アニメーションのキー
+#include "ResourceKeys.h"
+// 角度を目標へ近づける割合を 1 までに収める std::min を使う。STEP3: 残り時間を範囲に収める std::clamp も使う
+#include <algorithm>
+// STEP1: 進む向きと力の計算(自由関数)
+#include "Steering.h"
+// STEP3: 床の大きさ(FloorSetting)。逃げる敵が床の外へ出ないように、位置を収める範囲を求めるのに使う
+#include "StageSettings.h"
+
+namespace basecross
+{
+	// スケルトンのモデルのマテリアル(模様を貼る単位)の番号。マテリアルは2つある。0 番が skeleton(体全体)、1 番が Glow(目の部分。顔の前の、高さ 1.58m から 1.70m のごく小さな範囲)。
+	// GetMaterials() の名前と、マテリアルごとの頂点の範囲を調べて決めた。模様(skeleton_texture.png)を貼るのは体の 0 番。Glow には貼らない(模様なしの灰色のまま)
+	constexpr size_t SkeletonMaterialIndex = 0;
+
+	// STEP1: この速さ(m/秒)より遅いときは、止まっているとみなす。向きを変えず、待機の動きにする。
+	// 速度が 0 に近いと、向きを決められない(長さ 0 のベクトルに向きは無い)ため
+	constexpr float WalkSpeedThreshold = 0.1f;
+
+	// アニメーションを切り替えるとき、前の動きと混ぜ合わせる秒数(0なら即座に切り替わる)
+	constexpr float AnimationFadeSeconds = 0.2f;
+	// 体の衝突判定(カプセル)の大きさ。カプセルは、円柱の上下に半球を付けた形。
+	// スケルトンの身長は 2.17m(モデルの頂点の高さの範囲を測った。騎士は 2.54m)で、騎士の約 0.85 倍。
+	// 太さ(直径)も、騎士の 0.8m に 0.85 を掛けた 0.68m を丸めて 0.7m にした(胴の幅は約 0.74m なので、胴に収まる)
+	constexpr float BodyDiameter = 0.7f;
+	// 円柱の部分の高さ(m)。上下の半球の中心どうしの距離で、半球は含まない。全高 2.17m から直径 0.7m を引いた値
+	constexpr float BodyCylinderHeight = 1.47f;
+	// 足元(Transform の位置)から、カプセルの中心までの高さ(m)。全高 2.17m の半分
+	constexpr float BodyCenterHeight = 1.085f;
+
+	// 体の向きの変わりやすさ(1/秒)。騎士と同じ値。1フレームで、目標までの角度の差のうち、「この値 × 経過時間(秒)」の割合だけ近づく。
+	// 60fps(1フレーム 1/60秒)なら、15 × 1/60 = 0.25 で、差の4分の1ずつ近づく
+	constexpr float TurnSharpness = 15.0f;
+
+	// コンストラクタ
+	// 受け取った値を、初期化子リストでメンバ変数に入れる
+	// STEP5: 動きの設定(settings)も受け取って、メンバ変数にコピーして持つ。受け取る側は const 参照なので、コピーは1回だけ
+	Enemy::Enemy(const std::shared_ptr<Stage>& stage, const Vec3& position, const EnemyMovementSettings& settings) :
+		GameObject(stage),
+		m_startPosition(position),
+		m_settings(settings)
+	{
+	}
+
+	// 初期化処理
+	void Enemy::OnCreate()
+	{
+		SetupShadow();
+		SetupDraw();
+		SetupAnimator();
+		SetupTransform();
+		SetupCollision();
+	}
+
+	// 更新処理。STEP1: 力 → 速度 → 位置の順に、毎フレーム更新する
+	void Enemy::OnUpdate(double delta)
+	{
+		const float deltaSeconds = static_cast<float>(delta);
+
+		// STEP3: 逃げている残り時間を減らす。0 から逃げる時間の範囲に収める(0 になったら、また追いかける)
+		m_scaredSeconds = std::clamp(m_scaredSeconds - deltaSeconds, 0.0f, m_settings.fleeSeconds);
+
+		// STEP1: 力を求めて、速度に加え、速度で位置を動かす
+		const Vec3 force = CalculateForce();
+		UpdateVelocity(force, deltaSeconds);
+		Move(deltaSeconds);
+		// 速度の向きへ、体を向ける
+		FaceVelocity(deltaSeconds);
+
+		// 動いていれば歩き、止まっていれば待機の動きにする
+		ChangeAnimation(SelectAnimation());
+	}
+
+	// 影(シャドウマップ)を用意する
+	void Enemy::SetupShadow()
+	{
+		// 騎士と同じ。アニメーションの姿勢に合わせて影も動くよう、ShadowmapBone を使う。影の形に使うメッシュは、モデルが持っている
+		const std::shared_ptr<BaseModel> model = BaseScene::Get()->GetModel(ModelKey::Enemy);
+		auto shadow = AddComponent<ShadowmapBone>();
+		shadow->SetBaseMesh(model->GetMesh());
+	}
+
+	// 見た目(描画コンポーネント)を用意する
+	void Enemy::SetupDraw()
+	{
+		// 描画コンポーネントを付けて、Scene に登録したモデルを指定する
+		auto draw = AddComponent<PNTModelDraw>();
+		draw->SetModel(ModelKey::Enemy);
+		// モデルを読むときに模様は読まなかったので、Scene に登録した模様をここで貼る
+		draw->SetMaterialTexture(SkeletonMaterialIndex, BaseScene::Get()->GetTexture(TextureKey::Skeleton));
+	}
+
+	// アニメーションを再生する部品を用意し、最初は待機の動きにする
+	void Enemy::SetupAnimator()
+	{
+		// 付けた部品は、メンバ変数に覚える
+		m_animator = AddComponent<Animator>();
+		m_animator->SetModel(ModelKey::Enemy);
+		m_animator->Play(AnimationKey::Idle);
+	}
+
+	// 最初の位置を設定する
+	void Enemy::SetupTransform()
+	{
+		// Transform は最初から付いているので、GetComponent で取り出してメンバ変数に覚える
+		m_transform = GetComponent<Transform>();
+		m_transform->SetPosition(m_startPosition);
+	}
+
+	// 衝突判定(体の形)を用意する
+	void Enemy::SetupCollision()
+	{
+		// 騎士と同じ、カプセルの衝突判定。壁や箱を通り抜けないようにする
+		auto collision = AddComponent<CollisionCapsule>();
+		collision->SetBaseDiameter(BodyDiameter);
+		collision->SetBaseHeight(BodyCylinderHeight);
+		// 形の中心は、ふつう Transform の位置(足元)に置かれる。そのままだと、形の下半分が足元より下にはみ出すので、体の真ん中の高さへずらす
+		collision->SetCenterOffset(Vec3(0.0f, BodyCenterHeight, 0.0f));
+		// 敵は壁や箱にぶつかったら押し戻される側なので、Fixed にしない
+		collision->SetFixed(false);
+	}
+
+	// STEP1: 望む速度(水平だけ。m/秒)を返す
+	Vec3 Enemy::CalculateDesiredVelocity() const
+	{
+		// 騎士を、共有オブジェクトとして探す。GameStage が、SharedKey::Player の名前で登録してある。
+		// 第2引数の false は「見つからなくても例外にしない」という意味(見つからなければ nullptr が返る)。
+		// 探すのは OnCreate ではなく、毎フレームの OnUpdate にする。OnCreate で探すと、騎士より前に敵を作ったとき、まだ登録されていなくて例外になる
+		const std::shared_ptr<GameObject> player = GetStage()->GetSharedGameObject(SharedKey::Player, false);
+		if (!player)
+		{
+			return Vec3(0.0f, 0.0f, 0.0f);
+		}
+
+		const Vec3 myPosition = m_transform->GetPosition();
+		const Vec3 playerPosition = player->GetComponent<Transform>()->GetPosition();
+
+		// STEP3: 逃げている間は、騎士から離れる向きに、最高速度で逃げたい。騎士の位置から自分へ向かう向きが、離れる向き。
+		// 向きの計算は、追いかけるときと同じ関数(from と to を入れ替えるだけ)
+		if (m_scaredSeconds > 0.0f)
+		{
+			return Steering::GetSeekVelocity(playerPosition, myPosition, m_settings.maxSpeed);
+		}
+
+		// STEP2: 騎士へ向かう。近づくと遅くなり、騎士の位置で止まりたい(STEP1 は、近くても最高速度のままだった)
+		return Steering::GetArrivalVelocity(myPosition, playerPosition, m_settings.maxSpeed, m_settings.slowRadius);
+	}
+
+	// STEP4: 仲間から離れる力(m/秒^2)を返す
+	Vec3 Enemy::CalculateSeparationForce() const
+	{
+		// 仲間の一覧は、GameStage が SharedKey::Enemies の名前で作ったグループ。
+		// 騎士を探すとき(GetSharedGameObject)と同じく、ステージに名前で聞く。名前が違うと、ここで例外になる
+		const std::shared_ptr<GameObjectGroup> group = GetStage()->GetSharedObjectGroup(SharedKey::Enemies);
+		const Vec3 myPosition = m_transform->GetPosition();
+
+		Vec3 totalForce(0.0f, 0.0f, 0.0f);
+		// グループは weak_ptr の一覧。範囲 for で順に取り出し、lock() で shared_ptr にする(相手が消えていたら nullptr)
+		for (const std::weak_ptr<GameObject>& weakOther : group->GetGroupVector())
+		{
+			const std::shared_ptr<GameObject> other = weakOther.lock();
+			// 自分もグループの一員なので、飛ばす。飛ばさないと、自分との距離は 0 になる(距離 0 は GetSeparationForce が弾くので、飛ばさなくても動きは変わらなかった。実測)
+			if (!other || other.get() == this)
+			{
+				continue;
+			}
+			const Vec3 otherPosition = other->GetComponent<Transform>()->GetPosition();
+			totalForce += Steering::GetSeparationForce(myPosition, otherPosition, m_settings.separationRadius, m_settings.separationStrength);
+		}
+		return totalForce;
+	}
+
+	// STEP1: 速度に加える力(m/秒^2)を返す。STEP4: 仲間から離れる力も足す
+	Vec3 Enemy::CalculateForce() const
+	{
+		// 望む速度に、今の速度を近づける力。望む速度との差が大きいほど、強い力になる
+		const Vec3 steeringForce = Steering::GetSteeringForce(CalculateDesiredVelocity(), m_velocity, m_settings.reactionSeconds);
+		// STEP4: 仲間から離れる力。力は足し合わせられる(足し算で、2つの向きが混ざる)
+		const Vec3 separationForce = CalculateSeparationForce();
+
+		// 力の上限で切る。合計に対して切るので、力を何個足しても、1フレームに変えられる速度の量は上限を超えない
+		return Steering::ClampLength(steeringForce + separationForce, m_settings.maxForce);
+	}
+
+	// STEP1: 力を速度に加える
+	void Enemy::UpdateVelocity(const Vec3& force, float deltaSeconds)
+	{
+		// 速度 += 力 × 経過時間。力(m/秒^2) × 秒 = 速度の変化(m/秒)
+		m_velocity += force * deltaSeconds;
+		// 速さの上限で切る。力は毎フレーム足されるので、切らないと、速度は大きくなりうる。
+		// 実測: STEP1 の力だけなら、切らなくても 1.5 m/秒を超えなかった(望む速度に引かれるため)が、仲間から離れる力を足すと、切らない形では 2.75 m/秒まで伸びた場面があった
+		m_velocity = Steering::ClampLength(m_velocity, m_settings.maxSpeed);
+	}
+
+	// STEP1: 速度で位置を動かす
+	void Enemy::Move(float deltaSeconds)
+	{
+		// 速度(m/秒) × 経過時間(秒) = このフレームの移動量(m)
+		Vec3 position = m_transform->GetPosition() + m_velocity * deltaSeconds;
+
+		// 重力は無いので、高さは最初の位置(床の上面)のままにする。
+		// この行を外して測ったところ(輪や壁へ押し付けたとき、敵どうしが押し合うとき、騎士が頭に乗ったとき)、高さは 0.0000 のままで、ずれは起きなかった。
+		// それでも残すのは、重力が無いので、もしずれても元へ戻る力が働かず、ずれたままになるため(保険。ずれた場面は見つかっていない)
+		position.y = m_startPosition.y;
+
+		// STEP3: 逃げると床の端に届く。床の外には壁も落ちる処理も無く、Y を固定しているので、収めないと宙に浮いて歩き続ける(実測: X が -10.6 まで出た)。
+		// 範囲は床の設定(FloorSetting)から求める。床の中心は (0, 0)。体の半径(直径の半分)だけ内側にして、体が床からはみ出さないようにする
+		const float limitX = FloorSetting::Width / 2.0f - BodyDiameter / 2.0f;
+		const float limitZ = FloorSetting::Depth / 2.0f - BodyDiameter / 2.0f;
+		position.x = std::clamp(position.x, -limitX, limitX);
+		position.z = std::clamp(position.z, -limitZ, limitZ);
+		m_transform->SetPosition(position);
+	}
+
+	// 最初の位置と向きに戻す
+	void Enemy::ResetPosition()
+	{
+		// Player::ResetPosition と同じ。SetPosition だと、前のフレームの位置から一気に動いてきた扱いになり、
+		// 衝突判定が間違った向きに押し戻すことがある。Transform::ResetPosition は、今の位置と前の位置の両方を設定する
+		m_transform->ResetPosition(m_startPosition);
+		// 向きも最初に戻す(覚えている角度と、Transform の回転の両方)
+		m_yawRadians = 0.0f;
+		m_transform->SetRotation(0.0f, m_yawRadians, 0.0f);
+		// STEP1: 速度も 0 に戻す(戻さないと、最初の位置から、前の速度のまま動き出す)
+		m_velocity = Vec3(0.0f, 0.0f, 0.0f);
+		// STEP3: 逃げている途中だったら、それもやめる
+		m_scaredSeconds = 0.0f;
+	}
+
+	// STEP3: 弾が当たったとき。残り時間を決めると、その間は CalculateDesiredVelocity が、騎士から逃げる速度を返す
+	void Enemy::Scare()
+	{
+		// 逃げている間にもう一度当たったら、また最初から数える
+		m_scaredSeconds = m_settings.fleeSeconds;
+	}
+
+	// STEP1: 速度の向きに、なめらかに体を向ける
+	void Enemy::FaceVelocity(float deltaSeconds)
+	{
+		// ほとんど止まっているときは、速度の向きが決まらないので、今の向きのままにする
+		if (m_velocity.length() <= WalkSpeedThreshold)
+		{
+			return;
+		}
+
+		// 目標の向きと、そこへ近づく計算は、Steering にまとめてある。Player::FaceDirection と同じ関数を使う。
+		// 向きを覚えている m_yawRadians を書き換えるのは、このクラスの仕事なので、メンバ関数に残す。
+		// STEP1: 第24回は、騎士へ向かう向きを向いた。今回は、実際に動いている向き(速度の向き)を向く
+		const float targetYawRadians = Steering::GetYawRadians(m_velocity);
+		// 1フレームで差のどれだけを詰めるか(0 から 1)。経過時間が長いフレームほど大きい。1 を超えると目標を行き過ぎるので、1 までに収める
+		const float turnRatio = std::min(1.0f, TurnSharpness * deltaSeconds);
+		m_yawRadians = Steering::TurnTowards(m_yawRadians, targetYawRadians, turnRatio);
+		m_transform->SetRotation(0.0f, m_yawRadians, 0.0f);
+	}
+
+	// STEP1: 今の状況から、再生すべきアニメーションのキーを1つ返す
+	std::wstring Enemy::SelectAnimation() const
+	{
+		// 速さが WalkSpeedThreshold 以下なら待機、それより速ければ歩き
+		if (m_velocity.length() <= WalkSpeedThreshold)
+		{
+			return AnimationKey::Idle;
+		}
+		return AnimationKey::Walk;
+	}
+
+	// 今再生しているものと違うときだけ、アニメーションを切り替える
+	void Enemy::ChangeAnimation(const std::wstring& animationKey)
+	{
+		// Play は呼ぶたびに最初から再生し直すので、毎フレーム呼ぶと最初の姿勢で止まって見える(Player と同じ)
+		if (m_animator->GetCurrentClipName() != animationKey)
+		{
+			m_animator->Play(animationKey, AnimationFadeSeconds);
+		}
+	}
+
+}
+// end namespace basecross
