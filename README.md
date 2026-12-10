@@ -2,6 +2,11 @@
 DirectX12用のBaseCrossフレームワークで作る、授業のサンプルです。  
 このブランチには、授業で使うものだけが入っています。  
   
+## テキスト
+授業のテキストはこちらです。サンプルはテキストと合わせて使ってください。  
+https://wiztamura.github.io/basecross-textbook/index.html  
+  
+## 入っているもの
 - `Samples/Libs` …… BaseCrossDx12 のライブラリ  
 - `Samples/Assets` …… 画像・モデルなどの素材  
 - `Samples/Lesson00` 〜 `Samples/Lesson28` …… 各回のサンプル  
