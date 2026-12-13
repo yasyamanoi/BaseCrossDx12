@@ -196,7 +196,7 @@ namespace basecross {
 		// Create a root signature for the basecross scene and shadow
 		{
 
-			CD3DX12_DESCRIPTOR_RANGE1 ranges[12]; // Performance TIP: Order from most frequent to least frequent.
+			CD3DX12_DESCRIPTOR_RANGE1 ranges[16]; // Performance TIP: Order from most frequent to least frequent.
 
 			ranges[0].Init(D3D12_DESCRIPTOR_RANGE_TYPE_SRV, 1, 1, 0, D3D12_DESCRIPTOR_RANGE_FLAG_DESCRIPTORS_VOLATILE);	// t1.
 			ranges[1].Init(D3D12_DESCRIPTOR_RANGE_TYPE_SRV, 1, 2, 0, D3D12_DESCRIPTOR_RANGE_FLAG_DESCRIPTORS_VOLATILE);	// t2.
@@ -210,23 +210,32 @@ namespace basecross {
 			ranges[9].Init(D3D12_DESCRIPTOR_RANGE_TYPE_SAMPLER, 1, 2, 0, D3D12_DESCRIPTOR_RANGE_FLAG_DESCRIPTORS_VOLATILE);	// s2
 			ranges[10].Init(D3D12_DESCRIPTOR_RANGE_TYPE_SAMPLER, 1, 3, 0, D3D12_DESCRIPTOR_RANGE_FLAG_DESCRIPTORS_VOLATILE); // s3
 			ranges[11].Init(D3D12_DESCRIPTOR_RANGE_TYPE_SAMPLER, 1, 4, 0, D3D12_DESCRIPTOR_RANGE_FLAG_DESCRIPTORS_VOLATILE); // s4
+			ranges[12].Init(D3D12_DESCRIPTOR_RANGE_TYPE_SRV, 1, 5, 0, D3D12_DESCRIPTOR_RANGE_FLAG_DESCRIPTORS_VOLATILE);	// t5.
+			ranges[13].Init(D3D12_DESCRIPTOR_RANGE_TYPE_SRV, 1, 6, 0, D3D12_DESCRIPTOR_RANGE_FLAG_DESCRIPTORS_VOLATILE);	// t6.
+			ranges[14].Init(D3D12_DESCRIPTOR_RANGE_TYPE_SRV, 1, 7, 0, D3D12_DESCRIPTOR_RANGE_FLAG_DESCRIPTORS_VOLATILE);	// t7.
+			ranges[15].Init(D3D12_DESCRIPTOR_RANGE_TYPE_SRV, 1, 8, 0, D3D12_DESCRIPTOR_RANGE_FLAG_DESCRIPTORS_VOLATILE);	// t8.
 
-			CD3DX12_ROOT_PARAMETER1 rootParameters[12];
+			CD3DX12_ROOT_PARAMETER1 rootParameters[16];
 
 
-			rootParameters[0].InitAsDescriptorTable(1, &ranges[0], D3D12_SHADER_VISIBILITY_PIXEL); //t1
-			rootParameters[1].InitAsDescriptorTable(1, &ranges[1], D3D12_SHADER_VISIBILITY_PIXEL); //t2
-			rootParameters[2].InitAsDescriptorTable(1, &ranges[2], D3D12_SHADER_VISIBILITY_PIXEL); //t3
-			rootParameters[3].InitAsDescriptorTable(1, &ranges[3], D3D12_SHADER_VISIBILITY_PIXEL); //t4
+			rootParameters[0].InitAsDescriptorTable(1, &ranges[0], D3D12_SHADER_VISIBILITY_ALL); //t1
+			rootParameters[1].InitAsDescriptorTable(1, &ranges[1], D3D12_SHADER_VISIBILITY_ALL); //t2
+			rootParameters[2].InitAsDescriptorTable(1, &ranges[2], D3D12_SHADER_VISIBILITY_ALL); //t3
+			rootParameters[3].InitAsDescriptorTable(1, &ranges[3], D3D12_SHADER_VISIBILITY_ALL); //t4
 			// 1 frequently changed constant buffer.
 			rootParameters[4].InitAsConstantBufferView(0, 0, D3D12_ROOT_DESCRIPTOR_FLAG_DATA_STATIC, D3D12_SHADER_VISIBILITY_ALL);
 			rootParameters[5].InitAsDescriptorTable(1, &ranges[5], D3D12_SHADER_VISIBILITY_ALL); //b1
-			rootParameters[6].InitAsDescriptorTable(1, &ranges[6], D3D12_SHADER_VISIBILITY_PIXEL); //t0
-			rootParameters[7].InitAsDescriptorTable(1, &ranges[7], D3D12_SHADER_VISIBILITY_PIXEL); //s0
-			rootParameters[8].InitAsDescriptorTable(1, &ranges[8], D3D12_SHADER_VISIBILITY_PIXEL); //s1
-			rootParameters[9].InitAsDescriptorTable(1, &ranges[9], D3D12_SHADER_VISIBILITY_PIXEL); //s2
-			rootParameters[10].InitAsDescriptorTable(1, &ranges[10], D3D12_SHADER_VISIBILITY_PIXEL); //s3
-			rootParameters[11].InitAsDescriptorTable(1, &ranges[11], D3D12_SHADER_VISIBILITY_PIXEL); //s4
+			rootParameters[6].InitAsDescriptorTable(1, &ranges[6], D3D12_SHADER_VISIBILITY_ALL); //t0
+			rootParameters[7].InitAsDescriptorTable(1, &ranges[7], D3D12_SHADER_VISIBILITY_ALL); //s0
+			rootParameters[8].InitAsDescriptorTable(1, &ranges[8], D3D12_SHADER_VISIBILITY_ALL); //s1
+			rootParameters[9].InitAsDescriptorTable(1, &ranges[9], D3D12_SHADER_VISIBILITY_ALL); //s2
+			rootParameters[10].InitAsDescriptorTable(1, &ranges[10], D3D12_SHADER_VISIBILITY_ALL); //s3
+			rootParameters[11].InitAsDescriptorTable(1, &ranges[11], D3D12_SHADER_VISIBILITY_ALL); //s4
+			// t5～t8。頂点シェーダーからも読める、自由に使うテクスチャの席(番号 0～11 の後ろに置く)
+			rootParameters[12].InitAsDescriptorTable(1, &ranges[12], D3D12_SHADER_VISIBILITY_ALL); //t5
+			rootParameters[13].InitAsDescriptorTable(1, &ranges[13], D3D12_SHADER_VISIBILITY_ALL); //t6
+			rootParameters[14].InitAsDescriptorTable(1, &ranges[14], D3D12_SHADER_VISIBILITY_ALL); //t7
+			rootParameters[15].InitAsDescriptorTable(1, &ranges[15], D3D12_SHADER_VISIBILITY_ALL); //t8
 
 			SetGpuSlot(L"t0", 6);
 			SetGpuSlot(L"t1", 0);
@@ -240,6 +249,10 @@ namespace basecross {
 			SetGpuSlot(L"s4", 11);
 			SetGpuSlot(L"b0", 4);
 			SetGpuSlot(L"b1", 5);
+			SetGpuSlot(L"t5", 12);
+			SetGpuSlot(L"t6", 13);
+			SetGpuSlot(L"t7", 14);
+			SetGpuSlot(L"t8", 15);
 
 			CD3DX12_VERSIONED_ROOT_SIGNATURE_DESC rootSignatureDesc;
 			//HULL_SHADERとDOMAIN_SHADERとGEOMETRY_SHADERをアクセスできない設定
