@@ -39,7 +39,7 @@ namespace basecross
 		// 見た目(描画コンポーネント)を用意する
 		void SetupDraw();
 
-		// 大きさを決めて、Transform の部品を覚える
+		// 大きさを決めて、Transform のコンポーネントを覚える
 		void SetupTransform();
 
 		// 使用中か隠れているかを切り替える。更新と描画をそろえて切り替える(SparkBoard と同じ)
@@ -48,7 +48,7 @@ namespace basecross
 		// 今の向き(Y軸まわりの角度。ラジアン)。Transform から読み戻すことはできないので、自分で覚える(GaugeBoard の m_yawRadians と同じ理由)
 		float m_yawRadians = 0.0f;
 
-		// Transform の部品。毎フレーム使うので、作ったときに1回だけ覚える
+		// Transform のコンポーネント。毎フレーム使うので、作ったときに1回だけ覚える
 		std::shared_ptr<Transform> m_transform;
 	};
 }

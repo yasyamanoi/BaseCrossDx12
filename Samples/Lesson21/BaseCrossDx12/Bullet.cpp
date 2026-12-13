@@ -119,7 +119,7 @@ namespace basecross
 	// 見た目(描画コンポーネント)を用意する
 	void Bullet::SetupDraw()
 	{
-		// 球ではなく、光の板にする。頂点の色を持つ正方形の板のメッシュに、光の画像を貼る。付けた部品はメンバ変数に覚える。
+		// 球ではなく、光の板にする。頂点の色を持つ正方形の板のメッシュに、光の画像を貼る。付けたコンポーネントはメンバ変数に覚える。
 		// 影(Shadowmap)は付けない。影の形は板のメッシュ(正方形)で決まり、画像の模様は関係しない。光の影が四角く落ちても、光らしくない
 		m_draw = AddComponent<PCTStaticDraw>();
 		m_draw->SetBaseMesh(MeshKey::ColorSquare);
@@ -128,7 +128,7 @@ namespace basecross
 		// 普通の半透明では、「描く色をそのまま足したうえで、もとの色を(1 - アルファ)倍する」。point.png のアルファは 1 なので、
 		// もとの色が 0 倍になり、黒い部分も黒く塗られて、四角い黒が残る
 		m_draw->SetBlendAdditive(true);
-		// 色は SetDiffuse で付ける。この部品は光を受けないので、板の向きや光の向きに関係なく、付けた色がそのまま出る。
+		// 色は SetDiffuse で付ける。このコンポーネントは光を受けないので、板の向きや光の向きに関係なく、付けた色がそのまま出る。
 		// 4つ目(アルファ)は、加算で描くときに色へ掛けられるので 1 にする
 		m_draw->SetDiffuse(Col4(BulletGlowRed, BulletGlowGreen, BulletGlowBlue, 1.0f));
 		// 加算の物にも SetAlphaActive(true) を付ける。付けないと不透明の物と同じ組(作った順)で描かれ、

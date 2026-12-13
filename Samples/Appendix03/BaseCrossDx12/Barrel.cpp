@@ -108,7 +108,7 @@ namespace basecross
 	// 影(シャドウマップ)を用意する
 	void Barrel::SetupShadow()
 	{
-		// 影の形に使うメッシュは、モデルが持っている(見た目と同じ)。骨の無い物の影は Shadowmap でよい。物理で動いても、毎フレームの位置と向きで描かれる
+		// 影の形に使うメッシュは、モデルが持っている(見た目と同じ)。ボーンの無い物の影は Shadowmap でよい。物理で動いても、毎フレームの位置と向きで描かれる
 		const std::shared_ptr<BaseModel> model = BaseScene::Get()->GetModel(ModelKey::Barrel);
 		auto shadow = AddComponent<Shadowmap>();
 		shadow->SetBaseMesh(model->GetMesh());
@@ -117,7 +117,7 @@ namespace basecross
 	// 見た目(描画コンポーネント)を用意する
 	void Barrel::SetupDraw()
 	{
-		// 樽は骨を持たない静的な形なので、静的な描画コンポーネントにモデルのメッシュを渡す
+		// 樽はボーンを持たない静的な形なので、静的な描画コンポーネントにモデルのメッシュを渡す
 		const std::shared_ptr<BaseModel> model = BaseScene::Get()->GetModel(ModelKey::Barrel);
 		auto draw = AddComponent<PNTStaticDraw>();
 		draw->SetBaseMesh(model->GetMesh());

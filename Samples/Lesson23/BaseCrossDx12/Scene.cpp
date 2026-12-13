@@ -115,7 +115,7 @@ namespace basecross
 		options.loadTextures = false;
 		const std::shared_ptr<BaseModel> model = BaseModel::CreateFromFile(pCommandList, modelDir + L"Knight.fbx", options);
 
-		// 動き(アニメーション)は別のファイルに入っている。同じ骨格(Rig_Medium)のモデルなら、そのまま使える
+		// 動き(アニメーション)は別のファイルに入っている。同じボーン構成(Rig_Medium)のモデルなら、そのまま使える
 		model->AddAnimationsFromFile(modelDir + L"Rig_Medium_General.fbx");
 		model->AddAnimationsFromFile(modelDir + L"Rig_Medium_MovementBasic.fbx");
 

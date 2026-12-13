@@ -65,7 +65,7 @@ namespace basecross
 		std::vector<uint32_t> indices = { 0, 1, 2, 1, 3, 2 };
 
 		// 頂点とインデックスを渡して、スプライトの描画コンポーネントを付ける。貼る画像は、Scene に登録した数字の画像
-		// STEP2: 付けた部品はメンバ変数に覚える(SetDigit で使う)
+		// STEP2: 付けたコンポーネントはメンバ変数に覚える(SetDigit で使う)
 		m_draw = AddComponent<SpPCTSpriteDraw>(vertices, indices);
 		m_draw->SetBaseTexture(TextureKey::Number);
 		// 数字の画像は、文字のまわりが透明。透明を生かすため、半透明の物として描く(3D の物より後に描かれる)

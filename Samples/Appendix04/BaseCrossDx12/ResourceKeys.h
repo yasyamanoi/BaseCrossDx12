@@ -56,13 +56,13 @@ namespace basecross
 		inline const std::wstring Weapons = L"WEAPONS_GROUP";
 	}
 
-	// ボーン(骨)の名前。モデルのファイルの中に入っている名前そのもの。
+	// ボーンの名前。モデルのファイルの中に入っている名前そのもの。
 	// アニメーションのキーと同じく、書き間違えると実行したときに例外になるので、名前を書くのはここだけにする
 	namespace BoneKey
 	{
-		// 右手に物を持たせるための、手の位置にある骨
+		// 右手に物を持たせるための、手の位置にあるボーン
 		inline const std::wstring RightHand = L"handslot.r";
-		// 上半身の根もとの骨。この骨とその先(胸・両腕・頭)が上半身で、腰と両脚は含まれない
+		// 上半身の根もとのボーン。このボーンとその先(胸・両腕・頭)が上半身で、腰と両脚は含まれない
 		inline const std::wstring UpperBody = L"spine";
 	}
 

@@ -38,7 +38,7 @@ namespace basecross
 		// STEP5: カメラが相手の周りを回った角度(ラジアン)。0 のとき、相手の真後ろ(-Z 側)から +Z を向く
 		float m_angleYRadians = 0.0f;
 
-		// STEP5: 右スティックの入力を聞く部品。PlayerInput は状態を持たないので、Player とカメラが別々に持ってよい
+		// STEP5: 右スティックの入力を読むクラス。PlayerInput は状態を持たないので、Player とカメラが別々に持ってよい
 		PlayerInput m_input;
 	};
 }

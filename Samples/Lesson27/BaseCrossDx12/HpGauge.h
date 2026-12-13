@@ -14,7 +14,7 @@ namespace basecross
 
 	// 背景の板と、残りを表す板の2枚をまとめて扱う入れ物。
 	// GameObject ではない普通のクラスで、樽が持つ(BulletPool や NumberDisplay と同じ立場)。
-	// 板1枚が GameObject なのは、Transform と描画の部品を持つ物は GameObject だけだから。
+	// 板1枚が GameObject なのは、Transform と描画のコンポーネントを持つ物は GameObject だけだから。
 	// ゲージが「何の」体力かは知らない(樽でも、敵でもよい)。割合を受け取って出すだけ
 	class HpGauge
 	{

@@ -83,7 +83,7 @@ namespace basecross
 		// 開く音と閉まる音は同時には鳴らさないので、1 つで足りる。鳴らしていないときは nullptr
 		std::shared_ptr<SoundItem> m_doorSound;
 
-		// Transform の部品。毎フレーム使うので、作ったときに1回だけ覚える(Player の m_transform と同じ。理由は Player.h に書いた)。
+		// Transform のコンポーネント。毎フレーム使うので、作ったときに1回だけ覚える(Player の m_transform と同じ。理由は Player.h に書いた)。
 		// 覚えるのは GetComponent のあと(SetupTransform の中)
 		std::shared_ptr<Transform> m_transform;
 	};

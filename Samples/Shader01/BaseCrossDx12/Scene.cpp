@@ -47,6 +47,12 @@ namespace basecross
 		// この関数の中でしか作れない
 		LoadPlayerModel(pCommandList);
 
+		// 剣のモデルと模様を登録する
+		LoadSwordModel(pCommandList);
+
+		// 樽のモデルと模様を登録する
+		LoadBarrelModel(pCommandList);
+
 		// STEP1: 板のメッシュを登録する。ステージが作られるときに使うので、ステージ作成より前に行う。
 		// メッシュの作成にもコマンドリストが要るので、この関数の中で作る
 		LoadBoardMesh(pCommandList);
@@ -76,9 +82,11 @@ namespace basecross
 		options.loadTextures = false;
 		const std::shared_ptr<BaseModel> model = BaseModel::CreateFromFile(pCommandList, modelDir + L"Knight.fbx", options);
 
-		// 動き(アニメーション)は別のファイルに入っている。同じ骨格(Rig_Medium)のモデルなら、そのまま使える
+		// 動き(アニメーション)は別のファイルに入っている。同じボーン構成(Rig_Medium)のモデルなら、そのまま使える
 		model->AddAnimationsFromFile(modelDir + L"Rig_Medium_General.fbx");
 		model->AddAnimationsFromFile(modelDir + L"Rig_Medium_MovementBasic.fbx");
+		// 武器で戦う動き(振り下ろしなど)
+		model->AddAnimationsFromFile(modelDir + L"Rig_Medium_CombatMelee.fbx");
 
 		// 同じモデルをもう一度作るとアニメーションの追加も必要になるので、1つだけ登録して使い回す
 		RegisterModel(ModelKey::Player, model);
@@ -86,6 +94,38 @@ namespace basecross
 		// 騎士の模様を読み込んで登録する。モデルの画像はモデルと同じ media/Models にあるので、ここで直接読み込む
 		const std::shared_ptr<BaseTexture> texture = BaseTexture::CreateTextureFromFile(pCommandList, modelDir + L"knight_texture.png");
 		RegisterTexture(TextureKey::Player, texture);
+	}
+
+	// 剣のモデルと模様を読み込み、キーを付けて登録する
+	void Scene::LoadSwordModel(ID3D12GraphicsCommandList* pCommandList)
+	{
+		const std::wstring modelDir = App::GetMediaDir() + L"Models\\";
+
+		// 騎士と同じく、模様はモデルを読むときには読まず、別に読み込んで貼る
+		ModelLoadOptions options;
+		options.loadTextures = false;
+		const std::shared_ptr<BaseModel> model = BaseModel::CreateFromFile(pCommandList, modelDir + L"sword_B.fbx", options);
+		RegisterModel(ModelKey::Sword, model);
+
+		// 剣の模様(KayKit の武器の素材は、どの武器も同じ1枚の画像を使う)
+		const std::shared_ptr<BaseTexture> texture = BaseTexture::CreateTextureFromFile(pCommandList, modelDir + L"weapons_bits_texture.png");
+		RegisterTexture(TextureKey::Weapons, texture);
+	}
+
+	// 樽のモデルと模様を読み込み、キーを付けて登録する
+	void Scene::LoadBarrelModel(ID3D12GraphicsCommandList* pCommandList)
+	{
+		const std::wstring modelDir = App::GetMediaDir() + L"Models\\";
+
+		// 騎士・剣と同じく、模様はモデルを読むときには読まず、別に読み込んで貼る
+		ModelLoadOptions options;
+		options.loadTextures = false;
+		const std::shared_ptr<BaseModel> model = BaseModel::CreateFromFile(pCommandList, modelDir + L"barrel_small.fbx", options);
+		RegisterModel(ModelKey::Barrel, model);
+
+		// 樽の模様(KayKit のダンジョンの素材は、どの物も同じ1枚の画像を使う)
+		const std::shared_ptr<BaseTexture> texture = BaseTexture::CreateTextureFromFile(pCommandList, modelDir + L"dungeon_texture.png");
+		RegisterTexture(TextureKey::Dungeon, texture);
 	}
 
 	// 板のメッシュ(頂点とインデックス)を作り、キーを付けて登録する

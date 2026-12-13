@@ -41,7 +41,7 @@ namespace basecross
 		// 速度(単位はm/秒)。端で折り返すときに向きを変えるので、毎フレーム値が変わる
 		Vec3 m_velocity;
 
-		// Transform の部品。毎フレーム使うので、作ったときに1回だけ覚える(Player の m_transform と同じ。理由は Player.h に書いた)。
+		// Transform のコンポーネント。毎フレーム使うので、作ったときに1回だけ覚える(Player の m_transform と同じ。理由は Player.h に書いた)。
 		// 覚えるのは GetComponent のあと(SetupTransform の中)
 		std::shared_ptr<Transform> m_transform;
 	};

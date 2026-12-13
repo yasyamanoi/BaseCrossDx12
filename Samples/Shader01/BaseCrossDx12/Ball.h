@@ -6,10 +6,12 @@
 
 #pragma once
 #include "stdafx.h"
+// 土台のクラスを継承するので、ヘッダで読み込む
+#include "GameObjectEx.h"
 
 namespace basecross
 {
-	class Ball : public GameObject
+	class Ball : public GameObjectEx
 	{
 	public :
 		// コンストラクタとデストラクタ
@@ -33,7 +35,7 @@ namespace basecross
 		// 最初の位置を設定する
 		void SetupTransform();
 
-		// 衝突判定を用意する
+		// 物理のボディを用意する
 		void SetupCollision();
 
 		// 生成時に受け取った値を覚えておくメンバ変数

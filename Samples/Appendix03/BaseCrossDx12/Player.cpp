@@ -192,14 +192,14 @@ namespace basecross
 		draw->SetMaterialTexture(KnightMaterialIndex, BaseScene::Get()->GetTexture(TextureKey::Player));
 	}
 
-	// アニメーションを再生する部品を用意し、最初は待機の動きにする
+	// アニメーションを再生するコンポーネントを用意し、最初は待機の動きにする
 	void Player::SetupAnimator()
 	{
 		auto animator = AddComponent<Animator>();
 		animator->SetModel(ModelKey::Player);
 		animator->Play(AnimationKey::Idle);
 
-		// 上半身だけに効く層を、ベース層の上に足す。マスクは上半身の骨だけを 1(全部効かせる)にした物で、腰と両脚は 0。
+		// 上半身だけに効く層を、ベース層の上に足す。マスクは上半身のボーンだけを 1(全部効かせる)にした物で、腰と両脚は 0。
 		// マスクが無いと、振る動きが全身を上書きして、歩いている脚が止まる。
 		// 層は作った時点では重みが 1 なので、重みを 0 に戻す(Stop)。Play すると、重みが 1 に戻って動き出す
 		const BoneMask upperBodyMask = BoneMask::Subtree(animator->GetModel()->GetLoader(), BoneKey::UpperBody);
@@ -217,7 +217,7 @@ namespace basecross
 	// STEP1: 物理のキャラクター(ボディとシェイプ)を用意する
 	void Player::SetupPhysics()
 	{
-		// 物理のキャラクターの部品を付ける。人が歩くための動きに向いた部品で、縦向きのカプセル(円柱の上下に半球を付けた形)を持つ。
+		// 物理のキャラクターのコンポーネントを付ける。人が歩くための動きに向いたコンポーネントで、縦向きのカプセル(円柱の上下に半球を付けた形)を持つ。
 		// 箱や樽のボディ(PhysicsBody)と違い、重力も持たない(落ちる速さは、Player が縦の速さとして決めて、Move で渡す)。
 		// 大きさは Transform の大きさから決まるが、騎士の Transform の大きさは 1 のままなので、ここで指定する。
 		// シェイプや段差の設定は、最初の Move(アクターができる前)までに済ませる。あとから変えると作り直しになる
@@ -226,7 +226,7 @@ namespace basecross
 		// シェイプの中心は、ふつう Transform の位置(騎士の足元)に置かれる。そのままだと、シェイプの下半分が足元より下にはみ出し、
 		// そのぶんボディが床から浮いてしまうので、シェイプの中心を騎士の真ん中の高さへずらす
 		character->SetCenterOffset(Vec3(0.0f, BodyCenterHeight, 0.0f));
-		// 立っているときの足元の高さは 0.03m になる(実測)。部品が床との間に空ける隙間(SetSkinWidth。既定は 0.03m)の分だけ浮く。
+		// 立っているときの足元の高さは 0.03m になる(実測)。コンポーネントが床との間に空ける隙間(SetSkinWidth。既定は 0.03m)の分だけ浮く。
 		// これまでの衝突判定では 0.003m だった。0.03m は見た目では分からないので、既定のままにした
 		// 登れる段差の高さ。既定は 0.3m で、階段の1段(0.5m)より低く、歩いて登れない
 		character->SetStepOffset(MaxStepHeight);
@@ -276,12 +276,12 @@ namespace basecross
 		Vec3 displacement = moveDirection * (speed * deltaSeconds);
 		displacement.y = m_verticalSpeed * deltaSeconds;
 
-		// 位置を直接足す代わりに、部品に動かしてもらう。壁や箱にぶつかったときは、部品が止めたり、壁に沿って滑らせたりして、
+		// 位置を直接足す代わりに、コンポーネントに動かしてもらう。壁や箱にぶつかったときは、コンポーネントが止めたり、壁に沿って滑らせたりして、
 		// 動いた結果を Transform に書き戻してくれる。床の端を越えて出たら、床が無いので落ちる
 		const std::shared_ptr<PhysicsCharacter> character = GetComponent<PhysicsCharacter>();
 		character->Move(displacement, deltaSeconds);
 
-		// 床に立ったとき・頭をぶつけたときの処理は、部品の答えを見て決める(これまでは、衝突の面の向きを自分で調べていた)
+		// 床に立ったとき・頭をぶつけたときの処理は、コンポーネントの答えを見て決める(これまでは、衝突の面の向きを自分で調べていた)
 		m_isGrounded = character->IsGrounded();
 		if (m_isGrounded && m_verticalSpeed < 0.0f)
 		{
@@ -431,9 +431,9 @@ namespace basecross
 			return;
 		}
 
-		// 右手の骨に取り付ける。取り付けると、剣の位置と向きは、毎フレーム Animator が骨に合わせて上書きする。
-		// どの骨で持つか(BoneKey::RightHand)は持つ側の Player が決め、骨からのずらし方(GetGripOffset)は剣が教えてくれる。
-		// 最後の false は「骨の大きさを引き継がない」。剣は自分の大きさ(Sword が決めた倍率)のまま持たれる
+		// 右手のボーンに取り付ける。取り付けると、剣の位置と向きは、毎フレーム Animator がボーンに合わせて上書きする。
+		// どのボーンで持つか(BoneKey::RightHand)は持つ側の Player が決め、ボーンからのずらし方(GetGripOffset)は剣が教えてくれる。
+		// 最後の false は「ボーンの大きさを引き継がない」。剣は自分の大きさ(Sword が決めた倍率)のまま持たれる
 		const auto animator = GetComponent<Animator>();
 		animator->AttachObject(BoneKey::RightHand, sword, sword->GetGripOffset(), false);
 		sword->SetHeld(true);
@@ -587,7 +587,7 @@ namespace basecross
 		// 足元の高さのまま前へ動かした点が、置く場所(床の点)になる。箱の上に立っていれば、箱の上に置かれる
 		const Vec3 floorPosition = GetPosition() + forward * PutDownDistance;
 
-		// 手の骨から外す。外さないと、Animator が毎フレーム、剣を手の位置に戻してしまう
+		// 手のボーンから外す。外さないと、Animator が毎フレーム、剣を手の位置に戻してしまう
 		GetComponent<Animator>()->DetachObject(sword);
 		sword->PutDown(floorPosition);
 		// 借りるのをやめる。もう手に無いので、持っていない状態に戻る

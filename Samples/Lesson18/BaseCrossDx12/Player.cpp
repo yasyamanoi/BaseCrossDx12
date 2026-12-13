@@ -177,10 +177,10 @@ namespace basecross
 		draw->SetMaterialTexture(KnightMaterialIndex, BaseScene::Get()->GetTexture(TextureKey::Player));
 	}
 
-	// アニメーションを再生する部品を用意し、最初は待機の動きにする
+	// アニメーションを再生するコンポーネントを用意し、最初は待機の動きにする
 	void Player::SetupAnimator()
 	{
-		// STEP2: 付けた部品は、メンバ変数に覚える
+		// STEP2: 付けたコンポーネントは、メンバ変数に覚える
 		m_animator = AddComponent<Animator>();
 		m_animator->SetModel(ModelKey::Player);
 		m_animator->Play(AnimationKey::Idle);

@@ -110,7 +110,12 @@ xcopy /y /d "$(SolutionDir)..\Libs\Assimp\dlls\" "$(SolutionDir)$(Configuration)
     <ClInclude Include="Box.h" />
     <ClInclude Include="Board.h" />
     <ClInclude Include="BoardDraw.h" />
+    <ClInclude Include="GameObjectEx.h" />
+    <ClInclude Include="Sword.h" />
+    <ClInclude Include="Barrel.h" />
+    <ClInclude Include="Hittable.h" />
     <ClInclude Include="Ball.h" />
+    <ClInclude Include="FallZone.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="PlayerInput.h" />
     <ClInclude Include="FollowCamera.h" />
@@ -133,7 +138,11 @@ xcopy /y /d "$(SolutionDir)..\Libs\Assimp\dlls\" "$(SolutionDir)$(Configuration)
     <ClCompile Include="Box.cpp" />
     <ClCompile Include="Board.cpp" />
     <ClCompile Include="BoardDraw.cpp" />
+    <ClCompile Include="GameObjectEx.cpp" />
+    <ClCompile Include="Sword.cpp" />
+    <ClCompile Include="Barrel.cpp" />
     <ClCompile Include="Ball.cpp" />
+    <ClCompile Include="FallZone.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="PlayerInput.cpp" />
     <ClCompile Include="FollowCamera.cpp" />

@@ -105,7 +105,7 @@ namespace basecross
 		// 見た目(描画コンポーネント)を用意する
 		void SetupDraw();
 
-		// アニメーションを再生する部品を用意し、最初は待機の動きにする
+		// アニメーションを再生するコンポーネントを用意し、最初は待機の動きにする
 		void SetupAnimator();
 
 		// 最初の位置を設定する
@@ -160,7 +160,7 @@ namespace basecross
 		// 第25回の「逃げ続ける残り時間」の代わり。逃げる状態が fleeSeconds だけ続いたかを、これで調べる
 		float m_stateSeconds = 0.0f;
 
-		// Transform と Animator の部品。Player と同じく、作ったときに1回だけ覚える
+		// Transform と Animator のコンポーネント。Player と同じく、作ったときに1回だけ覚える
 		std::shared_ptr<Transform> m_transform;
 		std::shared_ptr<Animator> m_animator;
 	};

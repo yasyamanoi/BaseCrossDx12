@@ -76,7 +76,7 @@ namespace basecross
 		// 時間に比例して増えたり減ったりするので、前のフレームの値を覚えておくメンバ変数にする
 		float m_openRatio = 0.0f;
 
-		// STEP4: Transform の部品。毎フレーム使うので、作ったときに1回だけ覚える(Player の m_transform と同じ。理由は Player.h に書いた)。
+		// STEP4: Transform のコンポーネント。毎フレーム使うので、作ったときに1回だけ覚える(Player の m_transform と同じ。理由は Player.h に書いた)。
 		// 覚えるのは GetComponent のあと(SetupTransform の中)
 		std::shared_ptr<Transform> m_transform;
 	};

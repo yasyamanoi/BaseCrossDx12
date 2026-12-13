@@ -7,20 +7,28 @@
 #include "Box.h"
 // テクスチャとメッシュのキー
 #include "ResourceKeys.h"
-// 角度の折り返しに std::fmod を使う
-#include <cmath>
 
 namespace basecross
 {
+	// 剣で叩かれたとき、箱に飛ばす速さ(m/秒)。横向き(叩いた側から箱へ)と、上向きに分ける。
+	// 力積(N*s)は、この速さに箱の重さを掛けて決める。力積を固定にすると、箱の重さを変えたときに、飛び方まで変わってしまう。
+	// 樽(Barrel)は、重さ 15kg に合わせて力積を 80・45 と決めたので、速さにすると、横が約 5.3、上が 3.0。箱も同じ速さにして、同じ振りで、樽と箱が同じように飛ぶようにした(上は横の約 0.56 倍)。
+	// 実測(m_wallhit: 重さ 10kg の箱を 14 列 × 6 段に積んだ壁を、剣で1回振る。振り始めから 70 フレーム後に、動いた箱の数 / 高さ 1.9m 以上にある箱の数(最初は 28) / 箱が飛んだ最も奥の z(m。床の端は 7)):
+	// 横 3・上 2 では 36 / 25 / 6.4、横 5.3・上 3(これ)では 52 / 24 / 8.6、横 8・上 4 では 50 / 19 / 10.8、横 12・上 5 では 64 / 16 / 14.0。
+	// 速いほど崩れるが、箱がばらばらに遠くまで飛ぶ。樽と同じ速さで、壁が崩れて上の段の箱が落ちたので、これにした
+	constexpr float LaunchSpeedHorizontal = 5.3f;
+	constexpr float LaunchSpeedUpward = 3.0f;
+
 	// コンストラクタ
 	// 受け取った値を、初期化子リストでメンバ変数に入れる(初期化の順番は、ヘッダでの宣言の順番にそろえる)
-	Box::Box(const std::shared_ptr<Stage>& stage, const std::wstring& textureKey, const Vec3& position, const Vec3& scale, float rotationYDegrees, float spinSpeedDegrees) :
-		GameObject(stage),
+	Box::Box(const std::shared_ptr<Stage>& stage, const std::wstring& textureKey, const Vec3& position, const Vec3& scale, float rotationYDegrees, PhysicsBodyType bodyType, float mass) :
+		GameObjectEx(stage),
 		m_textureKey(textureKey),
 		m_startPosition(position),
 		m_startScale(scale),
-		m_spinSpeedDegrees(spinSpeedDegrees),
-		m_rotationYDegrees(rotationYDegrees)
+		m_startRotationYDegrees(rotationYDegrees),
+		m_bodyType(bodyType),
+		m_mass(mass)
 	{
 	}
 
@@ -36,23 +44,46 @@ namespace basecross
 	// 更新処理
 	void Box::OnUpdate(double delta)
 	{
-		// 回らない箱は、毎フレーム向きを設定し直しても何も変わらないので何もしない
-		// (0 を代入したものを 0 と比べるのは、計算誤差が混ざらないので問題ない)
-		if (m_spinSpeedDegrees == 0.0f)
+		// 箱は、自分では動かない。Static の箱は動かず、Dynamic の箱は、物理が位置と向きを Transform に書き戻す。
+		// 純粋仮想関数なので、中身が空でも書く必要がある
+	}
+
+	// 叩かれる物かどうかを返す。物理で動く(Dynamic の)箱だけ
+	bool Box::CanBeHit() const
+	{
+		return m_bodyType == PhysicsBodyType::Dynamic;
+	}
+
+	// 箱の真ん中の位置を返す。箱の原点は真ん中にある(樽と違い、ずらさなくてよい)
+	Vec3 Box::GetHitCenter() const
+	{
+		return GetPosition();
+	}
+
+	// 箱の大きさを表す半径を返す。大きさ(Transform の大きさ)の、いちばん長い辺の半分
+	float Box::GetHitRadius() const
+	{
+		const Vec3 scale = GetScale();
+		float longest = scale.x;
+		if (scale.y > longest)
 		{
-			return;
+			longest = scale.y;
 		}
+		if (scale.z > longest)
+		{
+			longest = scale.z;
+		}
+		return longest / 2.0f;
+	}
 
-		// delta は前のフレームからの経過時間(単位は秒)。float に合わせて型変換する
-		const float deltaSeconds = static_cast<float>(delta);
-		// 1秒あたりの回転量 × 経過時間。FPS が違っても、1秒間に回る角度は同じになる
-		m_rotationYDegrees += m_spinSpeedDegrees * deltaSeconds;
-
-		// 角度が増え続けないよう、1周(360度)ごとに折り返す。fmod は負の値(逆回転)でも使える
-		constexpr float FullTurnDegrees = 360.0f;
-		m_rotationYDegrees = std::fmod(m_rotationYDegrees, FullTurnDegrees);
-
-		ApplyRotation();
+	// 叩かれたときの処理。箱は壊さず、力積を1度だけ加えて飛ばす
+	void Box::TakeHit(const Vec3& direction)
+	{
+		// 叩いた側から離れる向き(横)に、少し上向きを足す。樽(Barrel::TakeHit)と同じ向きの決め方で、
+		// 力積 = 速さ × 重さ。重さは、決めたとき(コンストラクタ)の値でなく、ボディに聞く(省略したときは、大きさから決まった値になっている)
+		const auto body = GetComponent<PhysicsBody>();
+		const Vec3 speed = direction * LaunchSpeedHorizontal + Vec3(0.0f, LaunchSpeedUpward, 0.0f);
+		body->AddImpulse(speed * body->GetMass());
 	}
 
 	// 影(シャドウマップ)を用意する
@@ -78,28 +109,36 @@ namespace basecross
 	// 位置・大きさ・向きを設定する
 	void Box::SetupTransform()
 	{
-		auto transform = GetComponent<Transform>();
-		transform->SetPosition(m_startPosition);
-		// 大きさと向きも設定する
-		transform->SetScale(m_startScale);
-		ApplyRotation();
+		// 土台の SetPosition と SetScale で設定する
+		SetPosition(m_startPosition);
+		// 大きさと向きも設定する。度のまま渡せる(ラジアンへの変換は、土台の SetYawDegrees がする)
+		SetScale(m_startScale);
+		SetYawDegrees(m_startRotationYDegrees);
 	}
 
-	// 衝突判定を用意する
+	// 物理のボディを用意する
 	void Box::SetupCollision()
 	{
-		// 箱の形の衝突判定を付ける。形の大きさと向きは、Transform の大きさと向きがそのまま使われる
-		auto collision = AddComponent<CollisionObb>();
-		// 箱は動かない側なので Fixed(固定)にする。Fixed の箱は押されず、ぶつかった相手だけが押し戻される
-		collision->SetFixed(true);
-	}
+		// ボディの種類は、作る側(GameStage)が決めて渡す。箱のシェイプは、どの種類でも同じ「Transform の大きさの直方体」なので、
+		// 箱が持つのは種類だけにして、Static の箱と Dynamic の箱を別のクラスに分けない(コンストラクタの引数を1つ足すだけで済む)。
+		// シェイプは指定しない。指定しなければ、Transform の大きさと向きがそのまま箱のシェイプになる。
+		// シェイプやボディの設定は、物理が最初に進む前(ここ)で済ませる。あとから変えると、ボディが作り直されて速さが 0 に戻る。
+		// 回る速さの引数をやめた理由: Static のボディは、置いたあとに Transform を動かしても物理の側が追いかけない。
+		// 回すなら Kinematic にする必要があり、Dynamic の箱は物理が向きを決めるので、コードで回すと物理と喧嘩する。
+		// 今の箱はどれも回らず、回る箱を足す予定も無いので、回るコードごと外した
+		auto body = AddComponent<PhysicsBody>(m_bodyType);
+		// 重さを決める(Dynamic のときだけ。0 のままなら、大きさから決まる)
+		if (m_bodyType == PhysicsBodyType::Dynamic && m_mass > 0.0f)
+		{
+			body->SetMass(m_mass);
+		}
 
-	// 今の向きを Transform に設定する
-	void Box::ApplyRotation()
-	{
-		auto transform = GetComponent<Transform>();
-		// SetRotation は角度をラジアンで受け取るので、度から変換する
-		transform->SetRotation(Vec3(0.0f, XMConvertToRadians(m_rotationYDegrees), 0.0f));
+		// 物理で動く(Dynamic の)箱には、落ちたら片付ける物の印(タグ)を付ける。
+		// 動かない箱(Static。床・階段など)は、落ちることが無いので付けない
+		if (m_bodyType == PhysicsBodyType::Dynamic)
+		{
+			AddTag(TagKey::RemoveOnFall);
+		}
 	}
 
 }

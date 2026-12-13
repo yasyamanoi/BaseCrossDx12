@@ -54,7 +54,7 @@ namespace basecross
 		// 見た目(描画コンポーネント)を用意する
 		void SetupDraw();
 
-		// アニメーションを再生する部品を用意し、最初は待機の動きにする
+		// アニメーションを再生するコンポーネントを用意し、最初は待機の動きにする
 		void SetupAnimator();
 
 		// 最初の位置を設定する
@@ -140,11 +140,11 @@ namespace basecross
 		// 着地するまで、この速さのまま水平に進み続ける(慣性)。床ではない物の上に立つと、0 に戻す
 		Vec3 m_inheritedVelocity = Vec3(0.0f, 0.0f, 0.0f);
 
-		// STEP2: Transform と Animator の部品。毎フレーム使うので、OnCreate で1回だけ覚える(DigitSprite の m_draw と同じ考え方)。
-		// GetComponent は、部品の入れ物(map)を端から1つずつ dynamic_pointer_cast で調べて探す(GameObject.h の SearchDynamicComponent)ので、
+		// STEP2: Transform と Animator のコンポーネント。毎フレーム使うので、OnCreate で1回だけ覚える(DigitSprite の m_draw と同じ考え方)。
+		// GetComponent は、コンポーネントの入れ物(map)を端から1つずつ dynamic_pointer_cast で調べて探す(GameObject.h の SearchDynamicComponent)ので、
 		// 毎フレーム何度も呼ぶより、作ったときに1回覚えるほうがよい。
-		// 自分の部品を shared_ptr で覚えても循環参照にならない(部品は持ち主を weak_ptr で見ている。Component.h の m_gameObject)。
-		// 覚えるのは AddComponent / GetComponent のあと(SetupTransform と SetupAnimator の中)。RemoveComponent すると古い部品が残る
+		// 自分のコンポーネントを shared_ptr で覚えても循環参照にならない(コンポーネントは持ち主を weak_ptr で見ている。Component.h の m_gameObject)。
+		// 覚えるのは AddComponent / GetComponent のあと(SetupTransform と SetupAnimator の中)。RemoveComponent すると古いコンポーネントが残る
 		std::shared_ptr<Transform> m_transform;
 		std::shared_ptr<Animator> m_animator;
 
@@ -152,7 +152,7 @@ namespace basecross
 		// Player だけが使い、寿命も Player と同じなので、ポインタではなく、そのまま持つ(PlayerInput と同じ)
 		BulletPool m_bulletPool;
 
-		// プレイヤーが何をしたいか(移動・ダッシュ・ジャンプ・リセット・撃つ)を答えてくれる部品。
+		// プレイヤーが何をしたいか(移動・ダッシュ・ジャンプ・リセット・撃つ)を答えてくれるクラス。
 		// Player だけが使い、寿命も Player と同じなので、ポインタではなく、そのまま持つ
 		PlayerInput m_input;
 	};

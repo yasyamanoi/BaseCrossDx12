@@ -50,7 +50,7 @@ namespace basecross
 		// 今の向き(Y軸まわりの角度。単位は度)。前のフレームの値を覚えておくのでメンバ変数にする
 		float m_rotationYDegrees;
 
-		// STEP4: Transform の部品。毎フレーム使うので、作ったときに1回だけ覚える(Player の m_transform と同じ。理由は Player.h に書いた)。
+		// STEP4: Transform のコンポーネント。毎フレーム使うので、作ったときに1回だけ覚える(Player の m_transform と同じ。理由は Player.h に書いた)。
 		// 覚えるのは GetComponent のあと(SetupTransform の中)
 		std::shared_ptr<Transform> m_transform;
 	};

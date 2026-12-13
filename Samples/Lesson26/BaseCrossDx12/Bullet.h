@@ -75,7 +75,7 @@ namespace basecross
 		// 今の向き(x がピッチ、y がヨー、z がロール。ラジアン)。Transform から読み戻すことはできないので、自分で覚える(Player の m_yawRadians と同じ理由)
 		Vec3 m_rotationRadians = Vec3(0.0f, 0.0f, 0.0f);
 
-		// Transform と描画の部品。毎フレーム使うので、作ったときに1回だけ覚える(Player の m_transform と同じ考え方。GetComponent は呼ぶたびに部品を探すため)。
+		// Transform と描画のコンポーネント。毎フレーム使うので、作ったときに1回だけ覚える(Player の m_transform と同じ考え方。GetComponent は呼ぶたびにコンポーネントを探すため)。
 		// 覚えるのは AddComponent / GetComponent のあと(SetupTransform と SetupDraw の中)
 		std::shared_ptr<Transform> m_transform;
 		std::shared_ptr<PCTStaticDraw> m_draw;

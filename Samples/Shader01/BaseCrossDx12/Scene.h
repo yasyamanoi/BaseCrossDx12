@@ -32,6 +32,12 @@ namespace basecross {
 		// プレイヤーのモデル(騎士)とアニメーションを読み込み、キーを付けて登録する
 		void LoadPlayerModel(ID3D12GraphicsCommandList* pCommandList);
 
+		// 剣のモデルと模様を読み込み、キーを付けて登録する
+		void LoadSwordModel(ID3D12GraphicsCommandList* pCommandList);
+
+		// 樽のモデルと模様を読み込み、キーを付けて登録する
+		void LoadBarrelModel(ID3D12GraphicsCommandList* pCommandList);
+
 		// STEP1: 板のメッシュ(頂点とインデックス)を作り、キーを付けて登録する
 		void LoadBoardMesh(ID3D12GraphicsCommandList* pCommandList);
 

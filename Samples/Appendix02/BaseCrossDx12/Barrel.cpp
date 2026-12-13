@@ -69,7 +69,7 @@ namespace basecross
 	// 見た目(描画コンポーネント)を用意する
 	void Barrel::SetupDraw()
 	{
-		// 樽は骨を持たない静的な形なので、静的な描画コンポーネントにモデルのメッシュを渡す
+		// 樽はボーンを持たない静的な形なので、静的な描画コンポーネントにモデルのメッシュを渡す
 		const std::shared_ptr<BaseModel> model = BaseScene::Get()->GetModel(ModelKey::Barrel);
 		auto draw = AddComponent<PNTStaticDraw>();
 		draw->SetBaseMesh(model->GetMesh());

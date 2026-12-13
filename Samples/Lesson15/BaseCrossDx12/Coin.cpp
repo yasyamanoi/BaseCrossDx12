@@ -69,7 +69,7 @@ namespace basecross
 	// 影(シャドウマップ)を用意する
 	void Coin::SetupShadow()
 	{
-		// コインのモデルは骨を1つだけ持つが、動かさないので、箱と同じ静的な影でよい。
+		// コインのモデルはボーンを1つだけ持つが、動かさないので、箱と同じ静的な影でよい。
 		// 影の形に使うメッシュは、モデルが持っている(見た目と同じ)
 		const std::shared_ptr<BaseModel> model = BaseScene::Get()->GetModel(ModelKey::Coin);
 		auto shadow = AddComponent<Shadowmap>();
@@ -79,7 +79,7 @@ namespace basecross
 	// 見た目(描画コンポーネント)を用意する
 	void Coin::SetupDraw()
 	{
-		// 箱と同じ静的な描画コンポーネントに、モデルのメッシュを渡す。コインは骨のアニメーションを使わない
+		// 箱と同じ静的な描画コンポーネントに、モデルのメッシュを渡す。コインはボーンのアニメーションを使わない
 		const std::shared_ptr<BaseModel> model = BaseScene::Get()->GetModel(ModelKey::Coin);
 		auto draw = AddComponent<PNTStaticDraw>();
 		draw->SetBaseMesh(model->GetMesh());

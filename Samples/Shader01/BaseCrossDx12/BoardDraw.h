@@ -1,6 +1,6 @@
 /*!
 @file BoardDraw.h
-@brief 板を自作のシェーダーで描く描画部品
+@brief 板を自作のシェーダーで描く描画コンポーネント
 */
 
 
@@ -66,7 +66,7 @@ namespace basecross
 	static_assert(offsetof(BoardConstant, waveAmplitude) == 17 * 16, "waveAmplitude は c17 の x に置く(INCBoard.hlsli と合わせる)");
 	static_assert(offsetof(BoardConstant, waveSpeed) == 17 * 16 + 12, "waveSpeed は c17 の w に置く(INCBoard.hlsli と合わせる)");
 
-	// 板を自作のシェーダー(VSBoard・PSBoard)で描く描画部品。
+	// 板を自作のシェーダー(VSBoard・PSBoard)で描く描画コンポーネント。
 	// Component の派生クラスで、GameObject に AddComponent で付ける。描くメッシュは SetBaseMesh で指定する。
 	// メッシュは、頂点に位置・法線・UV を持つ形(VertexPositionNormalTexture)にする
 	class BoardDraw : public Component
@@ -100,9 +100,9 @@ namespace basecross
 
 		// このフレームの定数バッファの中身。OnUpdateConstantBuffers で作り、OnCommitConstantBuffers で GPU 側へ写す
 		BoardConstant m_constant{};
-		// フレームリソースの中の、この部品の定数バッファの番号
+		// フレームリソースの中の、このコンポーネントの定数バッファの番号
 		size_t m_constantIndex = 0;
-		// STEP2: この部品ができてからの時間(秒)。シェーダーに渡して、色を変える元にする
+		// STEP2: このコンポーネントができてからの時間(秒)。シェーダーに渡して、色を変える元にする
 		float m_time = 0.0f;
 	};
 }

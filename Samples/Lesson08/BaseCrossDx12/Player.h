@@ -60,7 +60,7 @@ namespace basecross
 		// STEP3: 通常ではない見た目(もう1つのテクスチャ)にしているとき true。最初は通常の見た目
 		bool m_isAlternateLook = false;
 
-		// STEP5: A と B を押した瞬間を調べて、OnPushA / OnPushB を呼んでくれる部品
+		// STEP5: A と B を押した瞬間を調べて、OnPushA / OnPushB を呼んでくれるクラス
 		InputHandler<Player> m_inputHandler;
 	};
 }

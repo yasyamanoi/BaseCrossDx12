@@ -56,12 +56,12 @@ namespace basecross
 		// 板の高さ(ピクセル)
 		float m_height;
 
-		// スプライトの描画部品。OnCreate で付けたときに、戻り値をここに覚えておく。
+		// スプライトの描画コンポーネント。OnCreate で付けたときに、戻り値をここに覚えておく。
 		// 数字を変えるたびに使うので、そのたびに GetComponent で探さなくてすむ。
-		// GetComponent は、部品の入れ物(map)を端から1つずつ dynamic_pointer_cast で調べて探す(GameObject.h の SearchDynamicComponent)ので、
+		// GetComponent は、コンポーネントの入れ物(map)を端から1つずつ dynamic_pointer_cast で調べて探す(GameObject.h の SearchDynamicComponent)ので、
 		// 毎フレームのように何度も呼ぶ所では、作ったときに1回だけ覚えておくほうがよい。
-		// 自分の部品を shared_ptr で覚えても、お互いに持ち合う(循環参照)にはならない。部品は持ち主の GameObject を weak_ptr で見ているため(Component.h の m_gameObject)。
-		// 注意: AddComponent より前には覚えられない。RemoveComponent で部品を外すと、ここに古い部品が残る
+		// 自分のコンポーネントを shared_ptr で覚えても、お互いに持ち合う(循環参照)にはならない。コンポーネントは持ち主の GameObject を weak_ptr で見ているため(Component.h の m_gameObject)。
+		// 注意: AddComponent より前には覚えられない。RemoveComponent でコンポーネントを外すと、ここに古いコンポーネントが残る
 		std::shared_ptr<SpPCTSpriteDraw> m_draw;
 	};
 }

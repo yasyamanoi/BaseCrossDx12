@@ -57,7 +57,7 @@ namespace basecross
 		// このフレームに動いた量(m)。毎フレーム、OnUpdate で動かす前の位置との差を覚える
 		Vec3 m_movement = Vec3(0.0f, 0.0f, 0.0f);
 
-		// Transform の部品。毎フレーム使うので、作ったときに1回だけ覚える(Player の m_transform と同じ。理由は Player.h に書いた)。
+		// Transform のコンポーネント。毎フレーム使うので、作ったときに1回だけ覚える(Player の m_transform と同じ。理由は Player.h に書いた)。
 		// 覚えるのは GetComponent のあと(SetupTransform の中)
 		std::shared_ptr<Transform> m_transform;
 	};

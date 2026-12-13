@@ -63,7 +63,7 @@ namespace basecross
 		// 今の向き(Y軸まわりの角度。ラジアン)。Transform から読み戻すことはできないので、自分で覚える(Player の m_yawRadians と同じ理由)
 		float m_yawRadians = 0.0f;
 
-		// Transform と描画の部品。毎フレーム使うので、作ったときに1回だけ覚える
+		// Transform と描画のコンポーネント。毎フレーム使うので、作ったときに1回だけ覚える
 		std::shared_ptr<Transform> m_transform;
 		std::shared_ptr<PCTStaticDraw> m_draw;
 	};

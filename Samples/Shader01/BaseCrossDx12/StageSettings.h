@@ -25,5 +25,14 @@ namespace basecross
 		// 床の上面の高さ。床の上に立つ足元の高さでもある
 		inline constexpr float TopY = 0.0f;
 	}
+
+	// 階段の設定(単位はm)。GameStage が階段を作るときと、Player が登れる段差の高さを決めるときの両方が読む。
+	// 同じ値を2か所に書くと、片方だけ直したときに、階段が登れなくなる(実測: 登れる高さが 0.45m だと、2段目で止まった)。
+	// そこで、ここに1つにまとめた
+	namespace StairsSetting
+	{
+		// 1段ぶんの高さ(m)
+		inline constexpr float StepHeight = 0.5f;
+	}
 }
 // end namespace basecross

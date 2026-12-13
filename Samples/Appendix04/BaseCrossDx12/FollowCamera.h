@@ -85,7 +85,7 @@ namespace basecross
 		// 判定の幅を変える(RevealMargin)。そのために、前のフレームの状態を覚えておく
 		bool m_targetHidden = false;
 
-		// 右スティックの入力を聞く部品。PlayerInput は状態を持たないので、Player とカメラが別々に持ってよい
+		// 右スティックの入力を読むクラス。PlayerInput は状態を持たないので、Player とカメラが別々に持ってよい
 		PlayerInput m_input;
 	};
 }

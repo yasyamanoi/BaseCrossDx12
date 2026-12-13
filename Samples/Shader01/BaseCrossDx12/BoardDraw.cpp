@@ -1,6 +1,6 @@
 /*!
 @file BoardDraw.cpp
-@brief 板を自作のシェーダーで描く描画部品 実体
+@brief 板を自作のシェーダーで描く描画コンポーネント 実体
 */
 
 #include "stdafx.h"

@@ -59,6 +59,13 @@ namespace basecross {
 		void CreateGate();
 		// 球を置く
 		void CreateBalls();
+		// 床の下に、落ちた物を片付ける領域を置く
+		void CreateFallZone();
+
+		// 剣を置く。置いた剣は、自分で武器のグループに入るので、ステージは覚えない
+		void CreateSword();
+		// 樽を置く
+		void CreateBarrels();
 		// プレイヤーを置く。カメラに追いかけさせるため、作ったプレイヤーを返す
 		std::shared_ptr<GameObject> CreatePlayer();
 		// STEP1: 自作のシェーダーで描く板を置く

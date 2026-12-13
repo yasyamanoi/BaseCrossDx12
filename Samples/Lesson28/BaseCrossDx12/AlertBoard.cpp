@@ -68,7 +68,7 @@ namespace basecross
 	void AlertBoard::SetupDraw()
 	{
 		// 頂点の色が白の正方形の板のメッシュに、「!」の画像を貼る。
-		// 光を受けない部品なので、色は何も付けなくても、画像の色がそのまま出る(画像のアルファ(「!」の外は 0)もそのまま効く)
+		// 光を受けないコンポーネントなので、色は何も付けなくても、画像の色がそのまま出る(画像のアルファ(「!」の外は 0)もそのまま効く)
 		const std::shared_ptr<PCTStaticDraw> draw = AddComponent<PCTStaticDraw>();
 		draw->SetBaseMesh(MeshKey::ColorSquare);
 		draw->SetBaseTexture(TextureKey::Alert);
@@ -76,7 +76,7 @@ namespace basecross
 		SetAlphaActive(true);
 	}
 
-	// 大きさを決めて、Transform の部品を覚える
+	// 大きさを決めて、Transform のコンポーネントを覚える
 	void AlertBoard::SetupTransform()
 	{
 		// Transform は最初から付いているので、GetComponent で取り出してメンバ変数に覚える。位置は、Show で渡される

@@ -120,8 +120,8 @@ namespace basecross
 	void Bullet::SetupDraw()
 	{
 		// レビュー1: 光の板の設定は、火花の粒(SparkBoard)と同じなので、AddGlowDraw にまとめた(GlowDraw.cpp に、理由も書いてある)。
-		// 付けた部品はメンバ変数に覚える。弾が自分で決めるのは、光の色だけ。
-		// 色は SetDiffuse で付ける。光を受けない部品なので、色がそのまま出る。
+		// 付けたコンポーネントはメンバ変数に覚える。弾が自分で決めるのは、光の色だけ。
+		// 色は SetDiffuse で付ける。光を受けないコンポーネントなので、色がそのまま出る。
 		// 4つ目(アルファ)は、加算で描くときに色へ掛けられるので 1 にする
 		m_draw = AddGlowDraw(*this);
 		m_draw->SetDiffuse(Col4(BulletGlowRed, BulletGlowGreen, BulletGlowBlue, 1.0f));

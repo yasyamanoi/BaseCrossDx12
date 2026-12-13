@@ -34,7 +34,7 @@ namespace basecross
 		const float deltaSeconds = static_cast<float>(delta);
 
 		// 速度(m/秒) × 経過時間(秒) = このフレームで進む距離(m)。
-		// 毎フレーム呼ばれるので、GetComponent で探さず、覚えておいた部品を使う
+		// 毎フレーム呼ばれるので、GetComponent で探さず、覚えておいたコンポーネントを使う
 		Vec3 position = m_transform->GetPosition();
 		position += m_velocity * deltaSeconds;
 

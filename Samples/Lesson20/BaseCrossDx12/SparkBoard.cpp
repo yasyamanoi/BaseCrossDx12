@@ -50,7 +50,7 @@ namespace basecross
 		m_transform->SetPosition(position);
 		// 板のメッシュは一辺 1m なので、一辺の長さをそのまま大きさ(倍率)にする
 		m_transform->SetScale(Vec3(size, size, size));
-		// 色は SetDiffuse で付ける。光を受けない部品なので、色がそのまま出る。
+		// 色は SetDiffuse で付ける。光を受けないコンポーネントなので、色がそのまま出る。
 		// 4つ目(アルファ)は、加算では色に掛けられるので、渡す側で 1 にする
 		m_draw->SetDiffuse(color);
 		SetActive(true);
@@ -75,7 +75,7 @@ namespace basecross
 		SetAlphaActive(true);
 	}
 
-	// Transform の部品を覚える
+	// Transform のコンポーネントを覚える
 	void SparkBoard::SetupTransform()
 	{
 		// Transform は最初から付いているので、GetComponent で取り出してメンバ変数に覚える。大きさと位置は、Show で渡される

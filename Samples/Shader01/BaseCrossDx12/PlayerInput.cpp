@@ -12,12 +12,34 @@ namespace basecross
 	constexpr int ControllerIndex = 0;
 
 	// ボタンの割り当て。割り当てを変えるときは、ここだけ直せばよい
-	constexpr WORD DashButton = XINPUT_GAMEPAD_X;
-	constexpr WORD JumpButton = XINPUT_GAMEPAD_A;
-	constexpr WORD ResetButton = XINPUT_GAMEPAD_B;
-	// STEP4: 板を右へ回すボタンと、左へ回すボタン(押している間、回る)
-	constexpr WORD BoardTurnRightButton = XINPUT_GAMEPAD_RIGHT_SHOULDER;
-	constexpr WORD BoardTurnLeftButton = XINPUT_GAMEPAD_LEFT_SHOULDER;
+	// 拾う・振るために、押しやすい X と A を空けた。ジャンプは B、ダッシュは右の肩の RB、リセットは中央右の Start にした
+	constexpr WORD PickUpButton = XINPUT_GAMEPAD_X;
+	constexpr WORD AttackButton = XINPUT_GAMEPAD_A;
+	constexpr WORD JumpButton = XINPUT_GAMEPAD_B;
+	constexpr WORD DashButton = XINPUT_GAMEPAD_RIGHT_SHOULDER;
+	constexpr WORD ResetButton = XINPUT_GAMEPAD_START;
+	// STEP4: 板を右へ回すボタンと、左へ回すボタン(押している間、回る)。十字キーの右と左にした。
+	// 肩のボタン(RB・LB)は、RB がダッシュに割り当て済みで、LB だけでは左右の2つに足りないため使わない
+	constexpr WORD BoardTurnRightButton = XINPUT_GAMEPAD_DPAD_RIGHT;
+	constexpr WORD BoardTurnLeftButton = XINPUT_GAMEPAD_DPAD_LEFT;
+
+	// ボタンの切り替えの状態を、このフレームの入力に合わせて進める
+	void PlayerInput::Update()
+	{
+		// RB を押した瞬間に、走る・歩くを入れ替える。走っている間にもう一度押すと、歩きに戻る
+		if (IsButtonPressed(DashButton))
+		{
+			m_isDashing = !m_isDashing;
+		}
+
+		// スティックを離したら、歩きに戻す。「離した」の判定は、移動の不感帯と同じ。
+		// 遊び(デッドゾーン)の中は GetMoveDirection がちょうど長さ 0 を返すので、その値で調べる。
+		// 立ち止まったまま RB を押しても、この行で同じフレームのうちに解けるので、何も起きない(走り出すには、スティックを倒してから押す)
+		if (GetMoveDirection().length() == 0.0f)
+		{
+			m_isDashing = false;
+		}
+	}
 
 	// 左スティックの入力を、XZ平面の移動方向にして返す
 	Vec3 PlayerInput::GetMoveDirection() const
@@ -59,10 +81,22 @@ namespace basecross
 		return controller.fThumbRX;
 	}
 
-	// ダッシュは「押している間」の入力
+	// ダッシュは「ボタンで切り替えた状態」の入力。押している間ではなく、Update が覚えている状態を答える
 	bool PlayerInput::IsDashing() const
 	{
-		return IsButtonDown(DashButton);
+		return m_isDashing;
+	}
+
+	// 拾う・置くのも「押した瞬間」の入力。押しっぱなしで毎フレーム拾おうとしたり、置いてすぐ拾い直したりしないようにする
+	bool PlayerInput::IsPickUpTriggered() const
+	{
+		return IsButtonPressed(PickUpButton);
+	}
+
+	// 振るのも「押した瞬間」の入力。押しっぱなしで毎フレーム振り始めないようにする
+	bool PlayerInput::IsAttackTriggered() const
+	{
+		return IsButtonPressed(AttackButton);
 	}
 
 	// ジャンプは「押した瞬間」の入力。押しっぱなしで毎フレーム始まらないようにする
@@ -77,7 +111,7 @@ namespace basecross
 		return IsButtonPressed(ResetButton);
 	}
 
-	// STEP4: 板を回したい向きを、肩のボタン2つ(右・左)から決める
+	// STEP4: 板を回したい向きを、十字キーの右・左から決める
 	float PlayerInput::GetBoardTurn() const
 	{
 		float turn = 0.0f;
@@ -100,7 +134,7 @@ namespace basecross
 		return controllers[ControllerIndex];
 	}
 
-	// ボタンを押している間 true を返す
+	// STEP4: ボタンを押している間 true を返す
 	bool PlayerInput::IsButtonDown(WORD button) const
 	{
 		const CONTROLLER_STATE& controller = GetController();
@@ -113,6 +147,8 @@ namespace basecross
 	bool PlayerInput::IsButtonPressed(WORD button) const
 	{
 		const CONTROLLER_STATE& controller = GetController();
+		// 接続されていないときは、ボタンの値が古いまま残るので、必ず接続を確かめる。
+		// ビット演算の結果は0かどうかで比べて、bool にする
 		return controller.bConnected && (controller.wPressedButtons & button) != 0;
 	}
 

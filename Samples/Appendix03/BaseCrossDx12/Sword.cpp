@@ -25,10 +25,10 @@ namespace basecross
 	constexpr float BladeBaseModelY = 23.43f;
 	// 床の上で回る速さ(度/秒)
 	constexpr float SpinDegreesPerSecond = 60.0f;
-	// 剣を手に持たせるときの、手の骨からの位置(m。骨の向きに沿った軸で測る)と向き(度。X・Y・Z軸まわり)。
-	// 何も補正しないと、剣のモデルの原点(柄の先のほう。柄尻までは 0.37m、刃先までは 1.42m)が骨の位置に付く。
-	// 手の骨の Y 軸は、剣の長い向き(Y 軸)と同じ向きなので、向きは補正しない。柄の真ん中あたり(原点の 0.08m 後ろ)を手に合わせるため、骨の Y 軸に沿って 0.08m ずらす。
-	// この値はモデルの形で決まるので、Player ではなく剣が持つ(どの骨で持つかは、Player が決める)
+	// 剣を手に持たせるときの、手のボーンからの位置(m。ボーンの向きに沿った軸で測る)と向き(度。X・Y・Z軸まわり)。
+	// 何も補正しないと、剣のモデルの原点(柄の先のほう。柄尻までは 0.37m、刃先までは 1.42m)がボーンの位置に付く。
+	// 手のボーンの Y 軸は、剣の長い向き(Y 軸)と同じ向きなので、向きは補正しない。柄の真ん中あたり(原点の 0.08m 後ろ)を手に合わせるため、ボーンの Y 軸に沿って 0.08m ずらす。
+	// この値はモデルの形で決まるので、Player ではなく剣が持つ(どのボーンで持つかは、Player が決める)
 	const Vec3 SwordGripPosition(0.0f, 0.08f, 0.0f);
 	const Vec3 SwordGripRotationDegrees(0.0f, 0.0f, 0.0f);
 
@@ -95,7 +95,7 @@ namespace basecross
 		return Vec3(XMVector3TransformCoord(XMVectorSet(0.0f, modelY, 0.0f, 1.0f), (XMMATRIX)world));
 	}
 
-	// 手の骨に取り付けるときの、骨からの相対の行列を作る
+	// 手のボーンに取り付けるときの、ボーンからの相対の行列を作る
 	Mat4x4 Sword::GetGripOffset() const
 	{
 		Quat rotation;
@@ -104,7 +104,7 @@ namespace basecross
 			XMConvertToRadians(SwordGripRotationDegrees.y),
 			XMConvertToRadians(SwordGripRotationDegrees.z)));
 		Mat4x4 offset;
-		// 大きさは 1 倍(取り付けるときに、骨の大きさは引き継がない設定にしている)
+		// 大きさは 1 倍(取り付けるときに、ボーンの大きさは引き継がない設定にしている)
 		offset.affineTransformation(Vec3(1.0f, 1.0f, 1.0f), Vec3(0.0f, 0.0f, 0.0f), rotation, SwordGripPosition);
 		return offset;
 	}
@@ -149,7 +149,7 @@ namespace basecross
 	// 見た目(描画コンポーネント)を用意する
 	void Sword::SetupDraw()
 	{
-		// 剣は骨を持たない静的な形なので、静的な描画コンポーネントにモデルのメッシュを渡す
+		// 剣はボーンを持たない静的な形なので、静的な描画コンポーネントにモデルのメッシュを渡す
 		const std::shared_ptr<BaseModel> model = BaseScene::Get()->GetModel(ModelKey::Sword);
 		auto draw = AddComponent<PNTStaticDraw>();
 		draw->SetBaseMesh(model->GetMesh());

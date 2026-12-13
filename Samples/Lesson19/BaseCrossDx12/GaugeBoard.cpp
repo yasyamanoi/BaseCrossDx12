@@ -61,7 +61,7 @@ namespace basecross
 	// 板の色を決める
 	void GaugeBoard::SetColor(const Col4& color)
 	{
-		// 色は SetDiffuse で付ける。光を受けない部品なので、光の向きに左右されず、いつも同じ色で見える。
+		// 色は SetDiffuse で付ける。光を受けないコンポーネントなので、光の向きに左右されず、いつも同じ色で見える。
 		// 4つ目(アルファ)は 1 にして渡す(ゲージは不透明な板)
 		m_draw->SetDiffuse(color);
 	}
@@ -69,7 +69,7 @@ namespace basecross
 	// 見た目(描画コンポーネント)を用意する
 	void GaugeBoard::SetupDraw()
 	{
-		// 付けた部品はメンバ変数に覚える。メッシュは頂点の色が白の正方形の板。画像は貼らない(色は SetColor で付ける)
+		// 付けたコンポーネントはメンバ変数に覚える。メッシュは頂点の色が白の正方形の板。画像は貼らない(色は SetColor で付ける)
 		m_draw = AddComponent<PCTStaticDraw>();
 		m_draw->SetBaseMesh(MeshKey::ColorSquare);
 		SetColor(m_color);

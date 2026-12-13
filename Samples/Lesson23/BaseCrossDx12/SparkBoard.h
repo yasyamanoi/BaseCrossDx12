@@ -39,7 +39,7 @@ namespace basecross
 		// 見た目(描画コンポーネント)を用意する
 		void SetupDraw();
 
-		// Transform の部品を覚える
+		// Transform のコンポーネントを覚える
 		void SetupTransform();
 
 		// 使用中か空きかを切り替える。更新と描画をそろえて切り替える(Bullet::SetActive と同じ)
@@ -48,7 +48,7 @@ namespace basecross
 		// 今の向き(x がピッチ、y がヨー、z がロール。ラジアン)。Transform から読み戻すことはできないので、自分で覚える(Bullet の m_rotationRadians と同じ理由)
 		Vec3 m_rotationRadians = Vec3(0.0f, 0.0f, 0.0f);
 
-		// Transform と描画の部品。粒は100個以上になり、毎フレーム全部が Show と OnUpdate2 で使うので、作ったときに1回だけ覚える(Bullet と同じ)。
+		// Transform と描画のコンポーネント。粒は100個以上になり、毎フレーム全部が Show と OnUpdate2 で使うので、作ったときに1回だけ覚える(Bullet と同じ)。
 		// 覚えるのは AddComponent / GetComponent のあと(SetupDraw と SetupTransform の中)。
 		// 覚える効果を測った。Debug ビルドで、1フレームの更新(UpdateStage)の時間を測った(3回の中央値)。
 		// 粒の板を 1024 枚用意して約 940 粒を同時に飛ばすと、毎回 GetComponent で探す形が 15.7ms、覚える形が 10.9ms。

@@ -52,7 +52,7 @@ namespace basecross
 		// 見た目(描画コンポーネント)を用意する
 		void SetupDraw();
 
-		// アニメーションを再生する部品を用意し、最初は待機の動きにする
+		// アニメーションを再生するコンポーネントを用意し、最初は待機の動きにする
 		void SetupAnimator();
 
 		// 最初の位置を設定する
@@ -118,7 +118,7 @@ namespace basecross
 		// Player だけが使い、寿命も Player と同じなので、ポインタではなく、そのまま持つ(PlayerInput と同じ)
 		BulletPool m_bulletPool;
 
-		// プレイヤーが何をしたいか(移動・ダッシュ・ジャンプ・リセット・撃つ)を答えてくれる部品。
+		// プレイヤーが何をしたいか(移動・ダッシュ・ジャンプ・リセット・撃つ)を答えてくれるクラス。
 		// Player だけが使い、寿命も Player と同じなので、ポインタではなく、そのまま持つ
 		PlayerInput m_input;
 	};

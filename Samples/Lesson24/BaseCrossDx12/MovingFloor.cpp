@@ -53,7 +53,7 @@ namespace basecross
 		const float deltaSeconds = static_cast<float>(delta);
 		m_elapsedSeconds = std::fmod(m_elapsedSeconds + deltaSeconds, CycleSeconds);
 
-		// 毎フレーム呼ばれるので、GetComponent で探さず、覚えておいた部品を使う
+		// 毎フレーム呼ばれるので、GetComponent で探さず、覚えておいたコンポーネントを使う
 		const Vec3 previousPosition = m_transform->GetPosition();
 		const Vec3 position = Interpolation::Lerp(m_startPosition, m_endPosition, CalculateRatio());
 		// SetPosition は1フレームに1回だけ呼ぶ。フレームの最初の位置と、ここで決めた位置の差が、そのフレームでの床の速さになり、衝突判定が使う

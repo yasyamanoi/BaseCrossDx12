@@ -98,7 +98,7 @@ namespace basecross
 	// 今の向きを Transform に設定する
 	void Box::ApplyRotation()
 	{
-		// STEP4: 回る箱は毎フレーム呼ばれるので、GetComponent で探さず、覚えておいた部品を使う
+		// STEP4: 回る箱は毎フレーム呼ばれるので、GetComponent で探さず、覚えておいたコンポーネントを使う
 		// SetRotation は角度をラジアンで受け取るので、度から変換する
 		m_transform->SetRotation(Vec3(0.0f, XMConvertToRadians(m_rotationYDegrees), 0.0f));
 	}

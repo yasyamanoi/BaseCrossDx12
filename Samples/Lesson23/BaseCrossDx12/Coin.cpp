@@ -77,7 +77,7 @@ namespace basecross
 	// 影(シャドウマップ)を用意する
 	void Coin::SetupShadow()
 	{
-		// コインのモデルは骨を1つだけ持つが、動かさないので、箱と同じ静的な影でよい。
+		// コインのモデルはボーンを1つだけ持つが、動かさないので、箱と同じ静的な影でよい。
 		// 影の形に使うメッシュは、モデルが持っている(見た目と同じ)
 		const std::shared_ptr<BaseModel> model = BaseScene::Get()->GetModel(ModelKey::Coin);
 		auto shadow = AddComponent<Shadowmap>();
@@ -87,7 +87,7 @@ namespace basecross
 	// 見た目(描画コンポーネント)を用意する
 	void Coin::SetupDraw()
 	{
-		// 箱と同じ静的な描画コンポーネントに、モデルのメッシュを渡す。コインは骨のアニメーションを使わない
+		// 箱と同じ静的な描画コンポーネントに、モデルのメッシュを渡す。コインはボーンのアニメーションを使わない
 		const std::shared_ptr<BaseModel> model = BaseScene::Get()->GetModel(ModelKey::Coin);
 		auto draw = AddComponent<PNTStaticDraw>();
 		draw->SetBaseMesh(model->GetMesh());
@@ -129,7 +129,7 @@ namespace basecross
 		// SetRotation の (X, Y, Z) は、X 軸まわりに回して立たせたあと、世界の Y 軸まわりに回る順に効く(実測)。
 		// だから、立ったまま、縦の軸のまわりをくるくる回る。SetRotation はラジアンで受け取るので、度から変換する
 		const Vec3 rotation(XMConvertToRadians(StandUpDegrees), XMConvertToRadians(m_spinDegrees), 0.0f);
-		// 毎フレーム呼ばれるので、GetComponent で探さず、覚えておいた部品を使う
+		// 毎フレーム呼ばれるので、GetComponent で探さず、覚えておいたコンポーネントを使う
 		m_transform->SetRotation(rotation);
 	}
 

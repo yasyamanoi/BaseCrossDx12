@@ -107,7 +107,7 @@ namespace basecross
 		}
 
 		// STEP4: 相手(騎士)の Transform は、覚えずに、使うたびに lock() した相手から GetComponent で取り出す。
-		// 相手の部品を shared_ptr で覚えると、相手が消えても部品が残り続けて、消えたことに気づけない。自分の部品なら、自分と寿命が同じなので覚えてよい
+		// 相手のコンポーネントを shared_ptr で覚えると、相手が消えてもコンポーネントが残り続けて、消えたことに気づけない。自分のコンポーネントなら、自分と寿命が同じなので覚えてよい
 		// 扉の中心から相手までの向きと距離。高さ(Y)は入れず、水平の距離だけで測る
 		Vec3 toTarget = target->GetComponent<Transform>()->GetPosition() - m_closedPosition;
 		toTarget.y = 0.0f;
@@ -177,7 +177,7 @@ namespace basecross
 		const float easedRatio = Interpolation::EaseInOut(m_openRatio);
 		// 閉じた位置と開いた位置のあいだを、補間する
 		const Vec3 position = Interpolation::Lerp(m_closedPosition, m_openPosition, easedRatio);
-		// STEP4: 毎フレーム呼ばれるので、GetComponent で探さず、覚えておいた部品を使う
+		// STEP4: 毎フレーム呼ばれるので、GetComponent で探さず、覚えておいたコンポーネントを使う
 		m_transform->SetPosition(position);
 	}
 

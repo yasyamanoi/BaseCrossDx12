@@ -56,7 +56,7 @@ namespace basecross
 		// 見た目(描画コンポーネント)を用意する
 		void SetupDraw();
 
-		// アニメーションを再生する部品を用意し、最初は待機の動きにする
+		// アニメーションを再生するコンポーネントを用意し、最初は待機の動きにする
 		void SetupAnimator();
 
 		// 最初の位置を設定する
@@ -147,7 +147,7 @@ namespace basecross
 		// 物の持ち主はステージなので、weak_ptr で借りるだけにする。振り始めに空にする
 		std::vector<std::weak_ptr<GameObject>> m_hitObjects;
 
-		// プレイヤーが何をしたいか(移動・ダッシュ・拾う・振る・ジャンプ・リセット)を答えてくれる部品。
+		// プレイヤーが何をしたいか(移動・ダッシュ・拾う・振る・ジャンプ・リセット)を答えてくれるクラス。
 		// Player だけが使い、寿命も Player と同じなので、ポインタではなく、そのまま持つ
 		PlayerInput m_input;
 	};
