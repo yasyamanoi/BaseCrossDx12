@@ -192,43 +192,49 @@ namespace basecross {
 		}
 		catch (BaseException& e) {
 			//デバッグ出力をする。
-			std::string str = e.what_m() + "\n";
+			//デバッグレイヤーの文は、デバイスを壊す前に取る
+			std::string mess = e.what_m() + GetD3D12ErrorText(pPrimDevice->GetD3D12Device());
+			std::string str = mess + "\n";
 			OutputDebugStringA(str.c_str());
 			if (primDeviceActive) {
 				pPrimDevice->OnDestroy();
 			}
 			if (GetWindowInfo(m_hwnd, &winInfo)) {
 				//実行失敗した
-				MessageBoxA(m_hwnd, e.what_m().c_str(), "エラー", MB_OK);
+				MessageBoxA(m_hwnd, mess.c_str(), "エラー", MB_OK);
 			}
 			else {
 				//実行失敗した
-				MessageBoxA(nullptr, e.what_m().c_str(), "エラー", MB_OK);
+				MessageBoxA(nullptr, mess.c_str(), "エラー", MB_OK);
 			}
 			retCode = 1;
 		}
 		catch (std::runtime_error& e) {
 			//デバッグ出力をする。
-			std::string str(e.what());
-			str += "\n";
+			//デバッグレイヤーの文は、デバイスを壊す前に取る
+			std::string mess(e.what());
+			mess += GetD3D12ErrorText(pPrimDevice->GetD3D12Device());
+			std::string str = mess + "\n";
 			OutputDebugStringA(str.c_str());
 			if (primDeviceActive) {
 				pPrimDevice->OnDestroy();
 			}
 			if (GetWindowInfo(m_hwnd, &winInfo)) {
 				//実行失敗した
-				MessageBoxA(m_hwnd, e.what(), "エラー", MB_OK);
+				MessageBoxA(m_hwnd, mess.c_str(), "エラー", MB_OK);
 			}
 			else {
 				//実行失敗した
-				MessageBoxA(nullptr, e.what(), "エラー", MB_OK);
+				MessageBoxA(nullptr, mess.c_str(), "エラー", MB_OK);
 			}
 			retCode = 1;
 		}
 		catch (std::exception& e) {
 			//デバッグ出力をする。
-			std::string str(e.what());
-			str += "\n";
+			//デバッグレイヤーの文は、デバイスを壊す前に取る
+			std::string mess(e.what());
+			mess += GetD3D12ErrorText(pPrimDevice->GetD3D12Device());
+			std::string str = mess + "\n";
 			OutputDebugStringA(str.c_str());
 			if (primDeviceActive) {
 				pPrimDevice->OnDestroy();
@@ -236,25 +242,29 @@ namespace basecross {
 			//STLエラー
 			//マルチバイトバージョンのメッセージボックスを呼ぶ
 			if (GetWindowInfo(m_hwnd, &winInfo)) {
-				MessageBoxA(m_hwnd, e.what(), "エラー", MB_OK);
+				MessageBoxA(m_hwnd, mess.c_str(), "エラー", MB_OK);
 			}
 			else {
-				MessageBoxA(nullptr, e.what(), "エラー", MB_OK);
+				MessageBoxA(nullptr, mess.c_str(), "エラー", MB_OK);
 			}
 			retCode = 1;
 		}
 		catch (...) {
 			//デバッグ出力をする。
-			OutputDebugStringA("原因不明のエラー\n");
+			//デバッグレイヤーの文は、デバイスを壊す前に取る
+			std::string mess = "原因不明のエラーです";
+			mess += GetD3D12ErrorText(pPrimDevice->GetD3D12Device());
+			std::string str = mess + "\n";
+			OutputDebugStringA(str.c_str());
 			if (primDeviceActive) {
 				pPrimDevice->OnDestroy();
 			}
 			//原因不明失敗した
 			if (GetWindowInfo(m_hwnd, &winInfo)) {
-				MessageBox(m_hwnd, L"原因不明のエラーです", L"エラー", MB_OK);
+				MessageBoxA(m_hwnd, mess.c_str(), "エラー", MB_OK);
 			}
 			else {
-				MessageBox(nullptr, L"原因不明のエラーです", L"エラー", MB_OK);
+				MessageBoxA(nullptr, mess.c_str(), "エラー", MB_OK);
 			}
 			retCode = 1;
 		}

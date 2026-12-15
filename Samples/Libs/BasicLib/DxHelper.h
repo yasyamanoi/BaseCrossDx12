@@ -50,13 +50,49 @@ private:
 
 #define SAFE_RELEASE(p) if (p) (p)->Release()
 
-inline void ThrowIfFailed(HRESULT hr)
+//--------------------------------------------------------------------------------------
+///	失敗したHRESULTを例外にする(中身の関数)。ThrowIfFailedマクロから呼ばれる。
+///	失敗したときだけ、コードの意味・場所(ファイル名と行)・呼び出しの式を文にする。
+//--------------------------------------------------------------------------------------
+inline void ThrowIfFailedAt(HRESULT hr, const char* file, int line, const char* expr)
 {
 	if (FAILED(hr))
 	{
-		throw HrException(hr);
+		std::string mess;
+		//コードの意味(システムのメッセージ)
+		char sysMess[512] = {};
+		DWORD len = FormatMessageA(
+			FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS,
+			nullptr, static_cast<DWORD>(hr), 0, sysMess, static_cast<DWORD>(sizeof(sysMess)), nullptr);
+		//末尾の改行と空白を取る
+		while (len > 0 && (sysMess[len - 1] == '\r' || sysMess[len - 1] == '\n' || sysMess[len - 1] == ' ')) {
+			sysMess[--len] = '\0';
+		}
+		if (len > 0) {
+			mess += "(";
+			mess += sysMess;
+			mess += ")";
+		}
+		//場所(フルパスから最後の\より後ろだけ)
+		const char* name = file;
+		for (const char* p = file; *p; ++p) {
+			if (*p == '\\' || *p == '/') {
+				name = p + 1;
+			}
+		}
+		mess += "\n場所: ";
+		mess += name;
+		mess += " ";
+		mess += std::to_string(line);
+		mess += " 行\n呼び出し: ";
+		mess += expr;
+		throw HrException(hr, mess);
 	}
 }
+
+//呼び出し側は今までどおり ThrowIfFailed(式) と書く。
+//__VA_ARGS__ にするのは、引数の中にかっこで囲まれていないカンマがあっても通すため。
+#define ThrowIfFailed(...) ThrowIfFailedAt((__VA_ARGS__), __FILE__, __LINE__, #__VA_ARGS__)
 
 
 

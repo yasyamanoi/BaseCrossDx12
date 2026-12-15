@@ -100,5 +100,11 @@ namespace basecross {
 		// Window title.
 		std::wstring m_title;
 	};
+
+	//--------------------------------------------------------------------------------------
+	///	デバッグレイヤーにたまっている文のうち、最後のERROR・CORRUPTIONを3件まで文にして返す(実体はPrimDevice.cpp)。
+	///	App::RunのcatchとPrimDevice::OnUpdateDrawのcatchの両方から呼ぶ。Releaseでは空の文を返す。
+	//--------------------------------------------------------------------------------------
+	std::string GetD3D12ErrorText(ID3D12Device* pDevice);
 }
 // end namespace basecross
