@@ -45,7 +45,7 @@ namespace basecross {
 			::MultiByteToWideChar(CP_UTF8, 0, src.c_str(), static_cast<int>(src.size()), &dest[0], len);
 			return dest;
 		}
-		//wstringからUTF-8
+		//wstringからUTF-8（Assimp に渡すファイルパスもこれ。Assimp は UTF-8 として開く）
 		inline std::string ToUtf8(const std::wstring& src) {
 			if (src.empty()) {
 				return std::string();
@@ -55,7 +55,7 @@ namespace basecross {
 			::WideCharToMultiByte(CP_UTF8, 0, src.c_str(), static_cast<int>(src.size()), &dest[0], len, nullptr, nullptr);
 			return dest;
 		}
-		//wstringからシステムの文字コード（ファイルパス用。BaseAssimpと同じ扱い）
+		//wstringからシステムの文字コード
 		inline std::string ToAnsi(const std::wstring& src) {
 			if (src.empty()) {
 				return std::string();
@@ -506,7 +506,7 @@ namespace basecross {
 			if (options.convertToLeftHanded) {
 				flags |= aiProcess_ConvertToLeftHanded;
 			}
-			const aiScene* pScene = importer.ReadFile(ModelUtil::ToAnsi(modelFile), flags);
+			const aiScene* pScene = importer.ReadFile(ModelUtil::ToUtf8(modelFile), flags);
 			if (!pScene || !pScene->mRootNode || pScene->mNumMeshes == 0) {
 				errorText = ModelUtil::ToWide(importer.GetErrorString());
 				if (errorText.empty()) {
@@ -682,7 +682,7 @@ namespace basecross {
 			if (m_leftHanded) {
 				flags |= aiProcess_ConvertToLeftHanded;
 			}
-			const aiScene* pScene = importer.ReadFile(ModelUtil::ToAnsi(animFile), flags);
+			const aiScene* pScene = importer.ReadFile(ModelUtil::ToUtf8(animFile), flags);
 			if (!pScene || pScene->mNumAnimations == 0) {
 				errorText = ModelUtil::ToWide(importer.GetErrorString());
 				if (errorText.empty()) {
