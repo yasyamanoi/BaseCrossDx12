@@ -1,6 +1,6 @@
 /*!
 @file Scene.cpp
-@brief ƒV[ƒ“ƒNƒ‰ƒX@À‘Ì
+@brief ã‚·ãƒ¼ãƒ³ã‚¯ãƒ©ã‚¹ã€€å®Ÿä½“
 */
 #include "stdafx.h"
 #include "Project.h"
@@ -10,7 +10,7 @@
 namespace basecross {
 
 	//--------------------------------------------------------------------------------------
-	// ƒV[ƒ“
+	// ã‚·ãƒ¼ãƒ³
 	//--------------------------------------------------------------------------------------
 	Scene::Scene(UINT frameCount, PrimDevice* pPrimDevice) :
 	BaseScene(frameCount, pPrimDevice)
@@ -21,12 +21,12 @@ namespace basecross {
 	}
 
 	void Scene::CreateAssetResources(ID3D12Device* pDevice, ID3D12GraphicsCommandList* pCommandList) {
-		//ƒJƒƒ‰‚Æƒ‰ƒCƒg‚Ìİ’è
+		//ã‚«ãƒ¡ãƒ©ã¨ãƒ©ã‚¤ãƒˆã®è¨­å®š
 		m_camera = ObjectFactory::Create<PerspecCamera>();
 		m_camera->SetEye(Vec3(0, 5.0f, -10.0f));
 		m_camera->SetAt(Vec3(0, 0, 0));
 		m_lightSet = ObjectFactory::Create<LightSet>();
-		//ƒ‚ƒfƒ‹‚Ìì¬
+		//ãƒ¢ãƒ‡ãƒ«ã®ä½œæˆ
 		m_model = ObjectFactory::Create<Model>();
 	}
 
@@ -47,9 +47,9 @@ namespace basecross {
 
 	void Scene::UpdateUI(std::unique_ptr<UILayer>& uiLayer) {
 		auto device = BaseDevice::GetBaseDevice();
-		//1•bŠÔ‚É‚P‰ñXV‚³‚ê‚éˆÀ’è‚µ‚½fps‚ğ“¾‚é
+		//1ç§’é–“ã«ï¼‘å›æ›´æ–°ã•ã‚Œã‚‹å®‰å®šã—ãŸfpsã‚’å¾—ã‚‹
 		auto fps = device->GetStableFps();
-		//1•bŠÔ‚É‚P‰ñXV‚³‚ê‚éˆÀ’è‚µ‚½elapsedTime‚ğ“¾‚é
+		//1ç§’é–“ã«ï¼‘å›æ›´æ–°ã•ã‚Œã‚‹å®‰å®šã—ãŸelapsedTimeã‚’å¾—ã‚‹
 		auto elapsedTime = device->GetStableElapsedTime();
 		std::wstring uiText = L"";
 		wchar_t buff[512];
@@ -62,15 +62,15 @@ namespace basecross {
 
 	void Scene::ScenePass(ID3D12GraphicsCommandList* pCommandList)
 	{
-		//Viewports‚ÆScissorRects‚Ìİ’è
+		//Viewportsã¨ScissorRectsã®è¨­å®š
 		auto& viewport = GetViewport();
 		auto& scissorRect = GetScissorRect();
 		pCommandList->RSSetViewports(1, &viewport);
 		pCommandList->RSSetScissorRects(1, &scissorRect);
-		//RootSignature‚Ìİ’è
+		//RootSignatureã®è¨­å®š
 		auto rootSignature = RootSignaturePool::GetRootSignature(L"BaseCrossDefault", true);
 		pCommandList->SetGraphicsRootSignature(rootSignature.Get());
-		//RenderTargets‚Ìİ’è
+		//RenderTargetsã®è¨­å®š
 		auto depthDsvs = GetDepthDsvs();
 		pCommandList->OMSetRenderTargets(1, &GetCurrentBackBufferRtvCpuHandle(), FALSE, &depthDsvs[SceneEnums::DepthGenPass::Scene]);
 		m_model->ScenePass(pCommandList);

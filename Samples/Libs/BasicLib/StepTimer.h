@@ -11,7 +11,7 @@
 
 /*!
 @file StepTimer.h
-@brief ƒXƒeƒbƒvƒ^ƒCƒ}[ƒNƒ‰ƒX
+@brief ã‚¹ãƒ†ãƒƒãƒ—ã‚¿ã‚¤ãƒžãƒ¼ã‚¯ãƒ©ã‚¹
 @copyright WiZ Tamura Hiroki,Yamanoi Yasushi MIT License (MIT).
  MIT License URL: https://opensource.org/license/mit
 */

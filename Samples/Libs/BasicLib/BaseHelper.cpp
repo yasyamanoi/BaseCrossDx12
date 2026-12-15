@@ -11,7 +11,7 @@
 
 /*!
 @file BaseHelper.cpp
-@brief ƒ†[ƒeƒBƒŠƒeƒBƒNƒ‰ƒXAŠÖ”ŒQ
+@brief ãƒ¦ãƒ¼ãƒ†ã‚£ãƒªãƒ†ã‚£ã‚¯ãƒ©ã‚¹ã€é–¢æ•°ç¾¤
 @copyright WiZ Tamura Hiroki,Yamanoi Yasushi MIT License (MIT).
  MIT License URL: https://opensource.org/license/mit
 */
@@ -25,17 +25,17 @@ namespace basecross {
 
 	namespace Dx12ShaderHelper {
 		//--------------------------------------------------------------------------------------
-		//@void CreateShaderFromCso(
-		//		const wstring& fileName,	//csoƒtƒ@ƒCƒ‹
+		//ã€€void CreateShaderFromCso(
+		//		const wstring& fileName,	//csoãƒ•ã‚¡ã‚¤ãƒ«
 		//		ID3DBlob** pResult	//Blob
 		//	);
-		//	—p“r: CSOƒf[ƒ^‚©‚çƒVƒF[ƒ_—p‚ÌBlob‚ğì¬‚·‚é
+		//	ç”¨é€”: CSOãƒ‡ãƒ¼ã‚¿ã‹ã‚‰ã‚·ã‚§ãƒ¼ãƒ€ç”¨ã®Blobã‚’ä½œæˆã™ã‚‹
 		//--------------------------------------------------------------------------------------
 		void CreateShaderFromCso(const std::wstring& fileName, ID3DBlob** pResult) {
 			try {
 				if (fileName == L"") {
 					throw BaseException(
-						L"ƒtƒ@ƒCƒ‹‚ªw’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñ\n",
+						L"ãƒ•ã‚¡ã‚¤ãƒ«ãŒæŒ‡å®šã•ã‚Œã¦ã„ã¾ã›ã‚“\n",
 						L"if(fileName == L\"\")\n",
 						L"Dx12ShaderResource::CreateShaderFromCso()"
 					);
@@ -44,14 +44,14 @@ namespace basecross {
 				RetCode = GetFileAttributes(fileName.c_str());
 				if (RetCode == -1) {
 					throw BaseException(
-						L"ƒtƒ@ƒCƒ‹‚ª‘¶İ‚µ‚Ü‚¹‚ñ\n",
+						L"ãƒ•ã‚¡ã‚¤ãƒ«ãŒå­˜åœ¨ã—ã¾ã›ã‚“\n",
 						fileName,
 						L"\nDx12ShaderResource::CreateShaderFromCso()"
 					);
 				}
 				ThrowIfFailedEx(
 					D3DReadFileToBlob(fileName.c_str(), pResult),
-					L"Blob‚Ìì¬‚É¸”s‚µ‚Ü‚µ‚½B\n",
+					L"Blobã®ä½œæˆã«å¤±æ•—ã—ã¾ã—ãŸã€‚\n",
 					fileName,
 					L"\nDx12ShaderResource::CreateShaderFromCso()"
 				);
@@ -66,17 +66,17 @@ namespace basecross {
 
 	//--------------------------------------------------------------------------------------
 	//	class Dx12ShaderResource;
-	//	—p“r: ƒVƒF[ƒ_ŠÖ˜AƒŠƒ\[ƒX‚ÌƒCƒ“ƒ^[ƒtƒFƒCƒX
+	//	ç”¨é€”: ã‚·ã‚§ãƒ¼ãƒ€é–¢é€£ãƒªã‚½ãƒ¼ã‚¹ã®ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ã‚¤ã‚¹
 	//--------------------------------------------------------------------------------------
 	Dx12ShaderResource::Dx12ShaderResource() {}
 	Dx12ShaderResource::~Dx12ShaderResource() {}
 
 
-	//ƒVƒF[ƒ_ƒAƒNƒZƒbƒT
+	//ã‚·ã‚§ãƒ¼ãƒ€ã‚¢ã‚¯ã‚»ãƒƒã‚µ
 	ID3DBlob* Dx12ShaderResource::GetShaderBlob(const std::wstring& fileName, ComPtr<ID3DBlob>& shaderComPtr) {
-		//ƒ~ƒ…[ƒeƒbƒNƒX
+		//ãƒŸãƒ¥ãƒ¼ãƒ†ãƒƒã‚¯ã‚¹
 		std::mutex Mutex;
-		//ƒ‰ƒ€ƒ_®—˜—p
+		//ãƒ©ãƒ ãƒ€å¼åˆ©ç”¨
 		return Util::DemandCreate(shaderComPtr, Mutex, [&](ID3DBlob** pResult)
 			{
 				Dx12ShaderHelper::CreateShaderFromCso(fileName, pResult);
@@ -84,9 +84,9 @@ namespace basecross {
 	}
 
 	ComPtr<ID3DBlob>& Dx12ShaderResource::GetShaderBlobComPtr(const std::wstring& fileName, ComPtr<ID3DBlob>& shaderComPtr) {
-		//ƒ~ƒ…[ƒeƒbƒNƒX
+		//ãƒŸãƒ¥ãƒ¼ãƒ†ãƒƒã‚¯ã‚¹
 		std::mutex mutex;
-		//ƒ‰ƒ€ƒ_®—˜—p
+		//ãƒ©ãƒ ãƒ€å¼åˆ©ç”¨
 		Util::DemandCreate(shaderComPtr, mutex, [&](ID3DBlob** pResult)
 			{
 				Dx12ShaderHelper::CreateShaderFromCso(fileName, pResult);

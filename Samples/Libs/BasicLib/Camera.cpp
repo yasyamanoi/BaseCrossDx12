@@ -1,6 +1,6 @@
 /*!
 @file BaseCamera.cpp
-@brief カメラクラス
+@brief 繧ｫ繝｡繝ｩ繧ｯ繝ｩ繧ｹ
 */
 
 
@@ -13,7 +13,7 @@ namespace basecross {
 	//--------------------------------------------------------------------------------------
 
 	Camera::Camera() :
-		m_eye(0, 10.0f, -20.0f),	//デフォルトは後方
+		m_eye(0, 10.0f, -20.0f),	//繝�繝輔か繝ｫ繝医�ｯ蠕梧婿
 		m_at(0, 0, 0),
 		m_up(0, 1.0f, 0),
 		m_near(0.5f),
@@ -23,7 +23,7 @@ namespace basecross {
 	{
 	}
 
-	//アクセサ
+	//繧｢繧ｯ繧ｻ繧ｵ
 	const Vec3& Camera::GetEye() const { return m_eye; }
 	void Camera::SetEye(const Vec3& eye) {
 		m_eye = eye;

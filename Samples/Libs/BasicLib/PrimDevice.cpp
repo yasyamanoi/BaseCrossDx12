@@ -11,7 +11,7 @@
 
 /*!
 @file PrimDevice.cpp
-@brief ƒfƒoƒCƒXeƒNƒ‰ƒX@À‘Ì
+@brief ãƒ‡ãƒã‚¤ã‚¹è¦ªã‚¯ãƒ©ã‚¹ã€€å®Ÿä½“
 @copyright WiZ Tamura Hiroki,Yamanoi Yasushi MIT License (MIT).
  MIT License URL: https://opensource.org/license/mit
 */
@@ -176,16 +176,16 @@ namespace basecross {
 	}
 
 
-	//ƒXƒŒƒbƒh—p‚Ì•Ï”
+	//ã‚¹ãƒ¬ãƒƒãƒ‰ç”¨ã®å¤‰æ•°
 	static bool g_threadEnded;
 	static std::string g_msg;
-	//ƒ~ƒ…[ƒeƒbƒNƒX
+	//ãƒŸãƒ¥ãƒ¼ãƒ†ãƒƒã‚¯ã‚¹
 	static std::mutex g_mtx;
 
 	//--------------------------------------------------------------------------------------
-	///	ƒfƒoƒbƒOƒŒƒCƒ„[‚É‚½‚Ü‚Á‚Ä‚¢‚é•¶‚Ì‚¤‚¿AÅŒã‚ÌERRORECORRUPTION‚ğ3Œ‚Ü‚Å•¶‚É‚µ‚Ä•Ô‚·B
-	///	Debugƒrƒ‹ƒh‚¾‚¯BƒfƒoƒCƒX‚ªnullptr‚Ì‚Æ‚«AInfoQueue‚ªæ‚ê‚È‚¢‚Æ‚«(Graphics Tools‚ª–³‚¢‚Æ‚«)‚Í‹ó‚Ì•¶‚ğ•Ô‚·B
-	///	ƒfƒoƒCƒX‚ğ‰ó‚·‘O(OnDestroy‚Ì‘O)‚ÉŒÄ‚Ô‚±‚ÆB
+	///	ãƒ‡ãƒãƒƒã‚°ãƒ¬ã‚¤ãƒ¤ãƒ¼ã«ãŸã¾ã£ã¦ã„ã‚‹æ–‡ã®ã†ã¡ã€æœ€å¾Œã®ERRORãƒ»CORRUPTIONã‚’3ä»¶ã¾ã§æ–‡ã«ã—ã¦è¿”ã™ã€‚
+	///	Debugãƒ“ãƒ«ãƒ‰ã ã‘ã€‚ãƒ‡ãƒã‚¤ã‚¹ãŒnullptrã®ã¨ãã€InfoQueueãŒå–ã‚Œãªã„ã¨ã(Graphics ToolsãŒç„¡ã„ã¨ã)ã¯ç©ºã®æ–‡ã‚’è¿”ã™ã€‚
+	///	ãƒ‡ãƒã‚¤ã‚¹ã‚’å£Šã™å‰(OnDestroyã®å‰)ã«å‘¼ã¶ã“ã¨ã€‚
 	//--------------------------------------------------------------------------------------
 	std::string GetD3D12ErrorText(ID3D12Device* pDevice)
 	{
@@ -201,7 +201,7 @@ namespace basecross {
 		const int maxCount = 3;
 		std::vector<std::string> found;
 		UINT64 num = infoQueue->GetNumStoredMessages();
-		//V‚µ‚¢•û‚©‚ç’T‚µ‚ÄAERRORECORRUPTION‚ğ3Œ‚Ü‚ÅW‚ß‚é
+		//æ–°ã—ã„æ–¹ã‹ã‚‰æ¢ã—ã¦ã€ERRORãƒ»CORRUPTIONã‚’3ä»¶ã¾ã§é›†ã‚ã‚‹
 		for (UINT64 i = num; i > 0 && static_cast<int>(found.size()) < maxCount; --i) {
 			SIZE_T msgLen = 0;
 			if (FAILED(infoQueue->GetMessage(i - 1, nullptr, &msgLen)) || msgLen == 0) {
@@ -218,7 +218,7 @@ namespace basecross {
 				found.push_back(str);
 			}
 		}
-		//ŒÃ‚¢‡‚É•À‚×‚Ä•Ô‚·
+		//å¤ã„é †ã«ä¸¦ã¹ã¦è¿”ã™
 		for (auto it = found.rbegin(); it != found.rend(); ++it) {
 			result += "\n";
 			result += *it;
@@ -229,13 +229,13 @@ namespace basecross {
 		return result;
 	}
 
-	//ƒƒbƒZ[ƒWƒ{ƒbƒNƒX—p‚ÌƒXƒŒƒbƒh
+	//ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãƒœãƒƒã‚¯ã‚¹ç”¨ã®ã‚¹ãƒ¬ãƒƒãƒ‰
 	static void MsgBoxFunc() {
 		g_mtx.lock();
 		g_threadEnded = false;
 		g_mtx.unlock();
 
-		MessageBoxA(nullptr, g_msg.c_str(), "ƒGƒ‰[", MB_OK);
+		MessageBoxW(nullptr, Util::Utf8toRetWstring(g_msg).c_str(), L"ã‚¨ãƒ©ãƒ¼", MB_OK);
 		g_mtx.lock();
 		g_threadEnded = true;
 		g_mtx.unlock();
@@ -243,8 +243,8 @@ namespace basecross {
 
 
 
-	//ƒ‰ƒ“ƒ^ƒCƒ€ƒ‹[ƒ`ƒ“
-	//ƒGƒ‰[•\¦—p‚ÉAƒXƒŒƒbƒh‚ğV‚µ‚­Ø‚Á‚ÄƒƒbƒZ[ƒWƒ{ƒbƒNƒX‚ğ•\¦
+	//ãƒ©ãƒ³ã‚¿ã‚¤ãƒ ãƒ«ãƒ¼ãƒãƒ³
+	//ã‚¨ãƒ©ãƒ¼è¡¨ç¤ºç”¨ã«ã€ã‚¹ãƒ¬ãƒƒãƒ‰ã‚’æ–°ã—ãåˆ‡ã£ã¦ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãƒœãƒƒã‚¯ã‚¹ã‚’è¡¨ç¤º
 	void PrimDevice::OnUpdateDraw() {
 
 		int retCode = 0;
@@ -252,7 +252,7 @@ namespace basecross {
 #if defined(_DEBUG)
 			static bool loopStart = false;
 			if (!loopStart) {
-				OutputDebugStringA("loopStart\n");
+				OutputDebugStringW(L"loopStart\n");
 				loopStart = true;
 
 			}
@@ -263,55 +263,55 @@ namespace basecross {
 			SetToBefore();
 		}
 		catch (BaseException& e) {
-			//ƒƒbƒZ[ƒWƒ{ƒbƒNƒX
+			//ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãƒœãƒƒã‚¯ã‚¹
 			g_msg = e.what_m();
-			//ƒfƒoƒbƒOƒŒƒCƒ„[‚Ì•¶‚ÍAƒfƒoƒCƒX‚ğ‰ó‚µ‚½‚èAƒ_ƒCƒAƒƒO‚ğo‚µ‚½‚è‚·‚é‘O‚É‘«‚·
+			//ãƒ‡ãƒãƒƒã‚°ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®æ–‡ã¯ã€ãƒ‡ãƒã‚¤ã‚¹ã‚’å£Šã—ãŸã‚Šã€ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã‚’å‡ºã—ãŸã‚Šã™ã‚‹å‰ã«è¶³ã™
 			g_msg += GetD3D12ErrorText(GetD3D12Device());
 			g_msg += "\n";
-			//ƒfƒoƒbƒOo—Í‚ğ‚·‚éB
-			OutputDebugStringA(g_msg.c_str());
-			//ƒƒbƒZ[ƒWƒ{ƒbƒNƒXƒXƒŒƒbƒh‚ÌƒXƒ^[ƒg
+			//ãƒ‡ãƒãƒƒã‚°å‡ºåŠ›ã‚’ã™ã‚‹ã€‚
+			OutputDebugStringW(Util::Utf8toRetWstring(g_msg).c_str());
+			//ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãƒœãƒƒã‚¯ã‚¹ã‚¹ãƒ¬ãƒƒãƒ‰ã®ã‚¹ã‚¿ãƒ¼ãƒˆ
 			std::thread MsgThread(MsgBoxFunc);
 			MsgThread.join();
 			retCode = 1;
 		}
 		catch (std::runtime_error& e) {
-			//ƒƒbƒZ[ƒWƒ{ƒbƒNƒX
+			//ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãƒœãƒƒã‚¯ã‚¹
 			g_msg = e.what();
-			//ƒfƒoƒbƒOƒŒƒCƒ„[‚Ì•¶‚ÍAƒfƒoƒCƒX‚ğ‰ó‚µ‚½‚èAƒ_ƒCƒAƒƒO‚ğo‚µ‚½‚è‚·‚é‘O‚É‘«‚·
+			//ãƒ‡ãƒãƒƒã‚°ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®æ–‡ã¯ã€ãƒ‡ãƒã‚¤ã‚¹ã‚’å£Šã—ãŸã‚Šã€ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã‚’å‡ºã—ãŸã‚Šã™ã‚‹å‰ã«è¶³ã™
 			g_msg += GetD3D12ErrorText(GetD3D12Device());
 			g_msg += "\n";
-			//ƒfƒoƒbƒOo—Í‚ğ‚·‚éB
-			OutputDebugStringA(g_msg.c_str());
-			//ƒƒbƒZ[ƒWƒ{ƒbƒNƒXƒXƒŒƒbƒh‚ÌƒXƒ^[ƒg
+			//ãƒ‡ãƒãƒƒã‚°å‡ºåŠ›ã‚’ã™ã‚‹ã€‚
+			OutputDebugStringW(Util::Utf8toRetWstring(g_msg).c_str());
+			//ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãƒœãƒƒã‚¯ã‚¹ã‚¹ãƒ¬ãƒƒãƒ‰ã®ã‚¹ã‚¿ãƒ¼ãƒˆ
 			std::thread MsgThread(MsgBoxFunc);
 			MsgThread.join();
 			retCode = 1;
 		}
 		catch (std::exception& e) {
-			//STLƒGƒ‰[
-			//ƒƒbƒZ[ƒWƒ{ƒbƒNƒX
+			//STLã‚¨ãƒ©ãƒ¼
+			//ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãƒœãƒƒã‚¯ã‚¹
 			g_msg = e.what();
-			//ƒfƒoƒbƒOƒŒƒCƒ„[‚Ì•¶‚ÍAƒfƒoƒCƒX‚ğ‰ó‚µ‚½‚èAƒ_ƒCƒAƒƒO‚ğo‚µ‚½‚è‚·‚é‘O‚É‘«‚·
+			//ãƒ‡ãƒãƒƒã‚°ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®æ–‡ã¯ã€ãƒ‡ãƒã‚¤ã‚¹ã‚’å£Šã—ãŸã‚Šã€ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã‚’å‡ºã—ãŸã‚Šã™ã‚‹å‰ã«è¶³ã™
 			g_msg += GetD3D12ErrorText(GetD3D12Device());
 			g_msg += "\n";
-			//ƒfƒoƒbƒOo—Í‚ğ‚·‚éB
-			OutputDebugStringA(g_msg.c_str());
-			//ƒƒbƒZ[ƒWƒ{ƒbƒNƒXƒXƒŒƒbƒh‚ÌƒXƒ^[ƒg
+			//ãƒ‡ãƒãƒƒã‚°å‡ºåŠ›ã‚’ã™ã‚‹ã€‚
+			OutputDebugStringW(Util::Utf8toRetWstring(g_msg).c_str());
+			//ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãƒœãƒƒã‚¯ã‚¹ã‚¹ãƒ¬ãƒƒãƒ‰ã®ã‚¹ã‚¿ãƒ¼ãƒˆ
 			std::thread MsgThread(MsgBoxFunc);
 			MsgThread.join();
 
 			retCode = 1;
 		}
 		catch (...) {
-			//ƒƒbƒZ[ƒWƒ{ƒbƒNƒX
-			g_msg = "Œ´ˆö•s–¾‚ÌƒGƒ‰[";
-			//ƒfƒoƒbƒOƒŒƒCƒ„[‚Ì•¶‚ÍAƒfƒoƒCƒX‚ğ‰ó‚µ‚½‚èAƒ_ƒCƒAƒƒO‚ğo‚µ‚½‚è‚·‚é‘O‚É‘«‚·
+			//ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãƒœãƒƒã‚¯ã‚¹
+			g_msg = "åŸå› ä¸æ˜ã®ã‚¨ãƒ©ãƒ¼";
+			//ãƒ‡ãƒãƒƒã‚°ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®æ–‡ã¯ã€ãƒ‡ãƒã‚¤ã‚¹ã‚’å£Šã—ãŸã‚Šã€ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã‚’å‡ºã—ãŸã‚Šã™ã‚‹å‰ã«è¶³ã™
 			g_msg += GetD3D12ErrorText(GetD3D12Device());
 			g_msg += "\n";
-			//ƒfƒoƒbƒOo—Í‚ğ‚·‚éB
-			OutputDebugStringA(g_msg.c_str());
-			//ƒƒbƒZ[ƒWƒ{ƒbƒNƒXƒXƒŒƒbƒh‚ÌƒXƒ^[ƒg
+			//ãƒ‡ãƒãƒƒã‚°å‡ºåŠ›ã‚’ã™ã‚‹ã€‚
+			OutputDebugStringW(Util::Utf8toRetWstring(g_msg).c_str());
+			//ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãƒœãƒƒã‚¯ã‚¹ã‚¹ãƒ¬ãƒƒãƒ‰ã®ã‚¹ã‚¿ãƒ¼ãƒˆ
 			std::thread MsgThread(MsgBoxFunc);
 			MsgThread.join();
 

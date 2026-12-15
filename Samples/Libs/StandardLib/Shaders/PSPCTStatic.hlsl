@@ -1,7 +1,7 @@
 //--------------------------------------------------------------------------------------
 // File: PSPCTStatic.hlsl
-// PCTStaticDraw—p‚ÌƒsƒNƒZƒ‹ƒVƒF[ƒ_[
-// F = ’¸“_‚ÌF ~ ‘S‘Ì‚ÌF ~ ‰æ‘œ‚ÌF(“§–¾“x‚àŠ|‚¯‚é)BŒõE–¶‚È‚µ
+// PCTStaticDrawç”¨ã®ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼
+// è‰² = é ‚ç‚¹ã®è‰² Ã— å…¨ä½“ã®è‰² Ã— ç”»åƒã®è‰²(é€æ˜åº¦ã‚‚æ›ã‘ã‚‹)ã€‚å…‰ãƒ»éœ§ãªã—
 //--------------------------------------------------------------------------------------
 
 #include "SpINCStructs.hlsli"
@@ -12,8 +12,8 @@ cbuffer PCTStaticBuffer : register(b0)
 	float4x4 View : packoffset(c4);
 	float4x4 Projection : packoffset(c8);
 	float4 Diffuse : packoffset(c12);
-	float4 UvTransform : packoffset(c13);	//xy=‚¸‚ç‚µAzw=Šg‘å
-	uint4 Activeflags : packoffset(c14);	//x=‰æ‘œ‚ğ“Ç‚Ş‚©Ay=æZ‚©
+	float4 UvTransform : packoffset(c13);	//xy=ãšã‚‰ã—ã€zw=æ‹¡å¤§
+	uint4 Activeflags : packoffset(c14);	//x=ç”»åƒã‚’èª­ã‚€ã‹ã€y=ä¹—ç®—ã‹
 };
 
 Texture2D g_texture : register(t1);
@@ -22,11 +22,11 @@ SamplerState g_sampler : register(s0);
 float4 main(PSPCTInput input) : SV_TARGET
 {
 	float4 result = input.color * Diffuse;
-	//‰æ‘œ‚ª–³‚¢‚Æ‚«‚Í“Ç‚Ü‚È‚¢
+	//ç”»åƒãŒç„¡ã„ã¨ãã¯èª­ã¾ãªã„
 	if (Activeflags.x) {
 		result *= g_texture.Sample(g_sampler, input.tex);
 	}
-	//æZ‚ÍA“§–¾“x a ‚ª 1 ‚Å‚Ó‚Â‚¤‚ÌæZA0 ‚Å‰½‚à•Ï‚¦‚È‚¢(”’‚ğŠ|‚¯‚é)
+	//ä¹—ç®—ã¯ã€é€æ˜åº¦ a ãŒ 1 ã§ãµã¤ã†ã®ä¹—ç®—ã€0 ã§ä½•ã‚‚å¤‰ãˆãªã„(ç™½ã‚’æ›ã‘ã‚‹)
 	if (Activeflags.y) {
 		result.rgb = lerp(float3(1.0f, 1.0f, 1.0f), result.rgb, saturate(result.a));
 	}

@@ -11,7 +11,7 @@
 
 /*!
 @file BaseScene.cpp
-@brief ƒV[ƒ“eƒNƒ‰ƒX@À‘Ì
+@brief ã‚·ãƒ¼ãƒ³è¦ªã‚¯ãƒ©ã‚¹ã€€å®Ÿä½“
 @copyright WiZ Tamura Hiroki,Yamanoi Yasushi MIT License (MIT).
  MIT License URL: https://opensource.org/license/mit
 */
@@ -51,7 +51,7 @@ namespace basecross {
 
 	BaseScene::~BaseScene()
 	{
-		//PhysX‚Ì•”•i(ƒLƒƒƒ‰ƒNƒ^[‚ÌƒRƒ“ƒgƒ[ƒ‰[ ¨ ‘Ì)‚ğæ‚Éè•ú‚µA‘±‚¯‚ÄŠÇ—–ğ ¨ ¢ŠE‚Ì‡‚É‰ğ•ú‚·‚é
+		//PhysXã®éƒ¨å“(ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã®ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ãƒ¼ â†’ ä½“)ã‚’å…ˆã«æ‰‹æ”¾ã—ã€ç¶šã‘ã¦ç®¡ç†å½¹ â†’ ä¸–ç•Œã®é †ã«è§£æ”¾ã™ã‚‹
 		if (s_pxReleaseHook) {
 			s_pxReleaseHook();
 		}
@@ -87,7 +87,7 @@ namespace basecross {
 	UINT BaseScene::GetSrvNextIndex() {
 		if (m_srvSendIndex >= m_srvMax) {
 			throw BaseException(
-				L"‚±‚êˆÈãƒVƒF[ƒ_ƒŠƒ\[ƒX‚Í‘‚â‚¹‚Ü‚¹‚ñB\n",
+				L"ã“ã‚Œä»¥ä¸Šã‚·ã‚§ãƒ¼ãƒ€ãƒªã‚½ãƒ¼ã‚¹ã¯å¢—ã‚„ã›ã¾ã›ã‚“ã€‚\n",
 				L"Scene::GetSrvNextIndex()"
 			);
 		}
@@ -98,7 +98,7 @@ namespace basecross {
 	UINT BaseScene::GetSamplerNextIndex() {
 		if (m_samplerSendIndex >= m_samplerMax) {
 			throw BaseException(
-				L"‚±‚êˆÈãƒTƒ“ƒvƒ‰[‚Í‘‚â‚¹‚Ü‚¹‚ñB",
+				L"ã“ã‚Œä»¥ä¸Šã‚µãƒ³ãƒ—ãƒ©ãƒ¼ã¯å¢—ã‚„ã›ã¾ã›ã‚“ã€‚",
 				L"BaseScene::GetSamplerNextIndex()"
 			);
 		}
@@ -111,7 +111,7 @@ namespace basecross {
 			return it->second;
 		}
 		throw BaseException(
-			L"w’è‚ÌƒTƒ“ƒvƒ‰[‚ÍŒ©‚Â‚©‚è‚Ü‚¹‚ñB",
+			L"æŒ‡å®šã®ã‚µãƒ³ãƒ—ãƒ©ãƒ¼ã¯è¦‹ã¤ã‹ã‚Šã¾ã›ã‚“ã€‚",
 			key,
 			L"BaseScene::GetSamplerNextIndex()"
 		);
@@ -173,7 +173,7 @@ namespace basecross {
 		ThrowIfFailed(pDevice->CreateDescriptorHeap(&samplerHeapDesc, IID_PPV_ARGS(&m_samplerHeap)));
 		NAME_D3D12_OBJECT(m_samplerHeap);
 
-		//ƒCƒ“ƒNƒŠƒƒ“ƒgƒTƒCƒY‚Ìæ“¾
+		//ã‚¤ãƒ³ã‚¯ãƒªãƒ¡ãƒ³ãƒˆã‚µã‚¤ã‚ºã®å–å¾—
 		m_rtvDescriptorSize = pDevice->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_RTV);
 		m_dsvDescriptorSize = pDevice->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_DSV);
 		m_cbvSrvDescriptorSize = pDevice->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV);
@@ -231,7 +231,7 @@ namespace basecross {
 			rootParameters[9].InitAsDescriptorTable(1, &ranges[9], D3D12_SHADER_VISIBILITY_ALL); //s2
 			rootParameters[10].InitAsDescriptorTable(1, &ranges[10], D3D12_SHADER_VISIBILITY_ALL); //s3
 			rootParameters[11].InitAsDescriptorTable(1, &ranges[11], D3D12_SHADER_VISIBILITY_ALL); //s4
-			// t5`t8B’¸“_ƒVƒF[ƒ_[‚©‚ç‚à“Ç‚ß‚éA©—R‚Ég‚¤ƒeƒNƒXƒ`ƒƒ‚ÌÈ(”Ô† 0`11 ‚ÌŒã‚ë‚É’u‚­)
+			// t5ï½t8ã€‚é ‚ç‚¹ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã‹ã‚‰ã‚‚èª­ã‚ã‚‹ã€è‡ªç”±ã«ä½¿ã†ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®å¸­(ç•ªå· 0ï½11 ã®å¾Œã‚ã«ç½®ã)
 			rootParameters[12].InitAsDescriptorTable(1, &ranges[12], D3D12_SHADER_VISIBILITY_ALL); //t5
 			rootParameters[13].InitAsDescriptorTable(1, &ranges[13], D3D12_SHADER_VISIBILITY_ALL); //t6
 			rootParameters[14].InitAsDescriptorTable(1, &ranges[14], D3D12_SHADER_VISIBILITY_ALL); //t7
@@ -255,7 +255,7 @@ namespace basecross {
 			SetGpuSlot(L"t8", 15);
 
 			CD3DX12_VERSIONED_ROOT_SIGNATURE_DESC rootSignatureDesc;
-			//HULL_SHADER‚ÆDOMAIN_SHADER‚ÆGEOMETRY_SHADER‚ğƒAƒNƒZƒX‚Å‚«‚È‚¢İ’è
+			//HULL_SHADERã¨DOMAIN_SHADERã¨GEOMETRY_SHADERã‚’ã‚¢ã‚¯ã‚»ã‚¹ã§ããªã„è¨­å®š
 			D3D12_ROOT_SIGNATURE_FLAGS rootSignatureFlags =
 				D3D12_ROOT_SIGNATURE_FLAG_ALLOW_INPUT_ASSEMBLER_INPUT_LAYOUT |
 				D3D12_ROOT_SIGNATURE_FLAG_DENY_HULL_SHADER_ROOT_ACCESS |
@@ -272,7 +272,7 @@ namespace basecross {
 			ThrowIfFailed(D3DX12SerializeVersionedRootSignature(&rootSignatureDesc, featureData.HighestVersion, &signature, &error));
 			ThrowIfFailed(pDevice->CreateRootSignature(0, signature->GetBufferPointer(), signature->GetBufferSize(), IID_PPV_ARGS(&rootSignature)));
 			NAME_D3D12_OBJECT(rootSignature);
-			//ƒv[ƒ‹‚É“o˜^
+			//ãƒ—ãƒ¼ãƒ«ã«ç™»éŒ²
 			RootSignaturePool::AddRootSignature(L"BaseCrossDefault", rootSignature);
 
 		}
@@ -304,7 +304,7 @@ namespace basecross {
 			ThrowIfFailed(pDevice->CreateRootSignature(0, signature->GetBufferPointer(), signature->GetBufferSize(), IID_PPV_ARGS(&rootSignature)));
 			NAME_D3D12_OBJECT(rootSignature);
 
-			//ƒv[ƒ‹‚É“o˜^
+			//ãƒ—ãƒ¼ãƒ«ã«ç™»éŒ²
 			RootSignaturePool::AddRootSignature(L"PostProcess", rootSignature);
 		}
 
@@ -314,7 +314,7 @@ namespace basecross {
 	void BaseScene::CreateSamplers(ID3D12Device* pDevice)
 	{
 		//LinearWrap
-		// ’Êí•`‰æƒŠƒjƒAƒ‰ƒbƒvƒTƒ“ƒvƒ‰[
+		// é€šå¸¸æç”»ãƒªãƒ‹ã‚¢ãƒ©ãƒƒãƒ—ã‚µãƒ³ãƒ—ãƒ©ãƒ¼
 		UINT index = GetSamplerNextIndex();
 		D3D12_SAMPLER_DESC base_wrapSamplerDesc = {};
 		base_wrapSamplerDesc.Filter = D3D12_FILTER_MIN_MAG_MIP_LINEAR;
@@ -367,7 +367,7 @@ namespace basecross {
 
 
 		//LinearClamp
-		// ’Êí•`‰æƒŠƒjƒAƒNƒ‰ƒ“ƒvƒTƒ“ƒvƒ‰[
+		// é€šå¸¸æç”»ãƒªãƒ‹ã‚¢ã‚¯ãƒ©ãƒ³ãƒ—ã‚µãƒ³ãƒ—ãƒ©ãƒ¼
 		index = GetSamplerNextIndex();
 		D3D12_SAMPLER_DESC linearClampSamplerDesc = {};
 		linearClampSamplerDesc.Filter = D3D12_FILTER_MIN_MAG_MIP_LINEAR;
@@ -392,7 +392,7 @@ namespace basecross {
 		pDevice->CreateSampler(&linearClampSamplerDesc, handle2);
 		m_samplerMap[L"LinearClamp"] = index;
 		//ComparisonLinear
-		//‰e•`‰æ—pƒRƒ“ƒpƒŠƒ]ƒ“ƒŠƒjƒA
+		//å½±æç”»ç”¨ã‚³ãƒ³ãƒ‘ãƒªã‚¾ãƒ³ãƒªãƒ‹ã‚¢
 		index = GetSamplerNextIndex();
 		D3D12_SAMPLER_DESC ComparisonLinearSamplerDesc = {};
 		ComparisonLinearSamplerDesc.Filter = D3D12_FILTER_COMPARISON_MIN_MAG_MIP_LINEAR;
@@ -490,7 +490,7 @@ namespace basecross {
 	void BaseScene::CreateDefaultResources(ID3D12Device* pDevice, ID3D12GraphicsCommandList* pCommandList) {
 		m_pTgtCommandList = pCommandList;
 
-		//PhysXŠÖ˜A
+		//PhysXé–¢é€£
 		m_pFoundation = PxCreateFoundation(PX_PHYSICS_VERSION, m_defaultAllocator, m_defaultErrorCallback);
 		if (!m_pFoundation) {
 			return;
@@ -502,7 +502,7 @@ namespace basecross {
 		m_pDispatcher = physx::PxDefaultCpuDispatcherCreate(8);
 		physx::PxSceneDesc scene_desc(m_pPhysics->getTolerancesScale());
 		scene_desc.gravity = physx::PxVec3(0, -9, 0);
-		//StandardLib‚ÌV‚µ‚¢•”•i(PhysicsBodyEPhysicsCharacter)‚ª“o˜^‚³‚ê‚Ä‚¢‚ê‚ÎAˆó‚ğ•t‚¯‚½Œ`‚¾‚¯AÚG‚ÆƒgƒŠƒK[‚Ì’Ê’m‚ğo‚·Bˆó‚Ì–³‚¢Œ`‚ÍA¡‚Ü‚Å‚Æ“¯‚¶“®‚«
+		//StandardLibã®æ–°ã—ã„éƒ¨å“(PhysicsBodyãƒ»PhysicsCharacter)ãŒç™»éŒ²ã•ã‚Œã¦ã„ã‚Œã°ã€å°ã‚’ä»˜ã‘ãŸå½¢ã ã‘ã€æ¥è§¦ã¨ãƒˆãƒªã‚¬ãƒ¼ã®é€šçŸ¥ã‚’å‡ºã™ã€‚å°ã®ç„¡ã„å½¢ã¯ã€ä»Šã¾ã§ã¨åŒã˜å‹•ã
 		if (s_pxFilterShader) {
 			scene_desc.filterShader = s_pxFilterShader;
 			scene_desc.simulationEventCallback = s_pxEventCallback;
@@ -695,7 +695,7 @@ namespace basecross {
 			auto it = m_meshMap.find(key);
 			if (it != m_meshMap.end()) {
 				throw BaseException(
-					L"w’è‚ÌƒL[‚ÌƒƒbƒVƒ…‚ª‚·‚Å‚É‘¶İ‚µ‚Ü‚·",
+					L"æŒ‡å®šã®ã‚­ãƒ¼ã®ãƒ¡ãƒƒã‚·ãƒ¥ãŒã™ã§ã«å­˜åœ¨ã—ã¾ã™",
 					key,
 					L"BaseScene::RegisterMesh()"
 				);
@@ -711,7 +711,7 @@ namespace basecross {
 		}
 		else {
 			throw BaseException(
-				L"w’è‚ÌƒL[‚ÌƒƒbƒVƒ…‚ªŒ©‚Â‚©‚è‚Ü‚¹‚ñ",
+				L"æŒ‡å®šã®ã‚­ãƒ¼ã®ãƒ¡ãƒƒã‚·ãƒ¥ãŒè¦‹ã¤ã‹ã‚Šã¾ã›ã‚“",
 				key,
 				L"BaseScene::GetMesh()"
 			);
@@ -724,14 +724,14 @@ namespace basecross {
 			auto it = m_textureMap.find(key);
 			if (it != m_textureMap.end()) {
 				throw BaseException(
-					L"w’è‚ÌƒL[‚ÌƒeƒNƒXƒ`ƒƒ‚ª‚·‚Å‚É‘¶İ‚µ‚Ü‚·",
+					L"æŒ‡å®šã®ã‚­ãƒ¼ã®ãƒ†ã‚¯ã‚¹ãƒãƒ£ãŒã™ã§ã«å­˜åœ¨ã—ã¾ã™",
 					key,
 					L"BaseScene::RegisterTexture()"
 				);
 			}
 		}
 		m_textureMap[key] = texture;
-		//texture‚É–¼‘O‚ğ•t‚¯‚é
+		//textureã«åå‰ã‚’ä»˜ã‘ã‚‹
 		auto texRes = texture->GetTexture();
 		texRes->SetName(key.c_str());
 	}
@@ -743,7 +743,7 @@ namespace basecross {
 		}
 		else {
 			throw BaseException(
-				L"w’è‚ÌƒL[‚ÌƒeƒNƒXƒ`ƒƒ‚ªŒ©‚Â‚©‚è‚Ü‚¹‚ñ",
+				L"æŒ‡å®šã®ã‚­ãƒ¼ã®ãƒ†ã‚¯ã‚¹ãƒãƒ£ãŒè¦‹ã¤ã‹ã‚Šã¾ã›ã‚“",
 				key,
 				L"BaseScene::GetTexture()"
 			);
@@ -755,7 +755,7 @@ namespace basecross {
 	void BaseScene::RegisterModel(const std::wstring& key, const std::shared_ptr<BaseModel>& model, bool keyCheck) {
 		if (!model) {
 			throw BaseException(
-				L"ƒ‚ƒfƒ‹‚ªnull‚Å‚·",
+				L"ãƒ¢ãƒ‡ãƒ«ãŒnullã§ã™",
 				key,
 				L"BaseScene::RegisterModel()"
 			);
@@ -764,14 +764,14 @@ namespace basecross {
 			auto it = m_modelMap.find(key);
 			if (it != m_modelMap.end()) {
 				throw BaseException(
-					L"w’è‚ÌƒL[‚Ìƒ‚ƒfƒ‹‚ª‚·‚Å‚É‘¶İ‚µ‚Ü‚·",
+					L"æŒ‡å®šã®ã‚­ãƒ¼ã®ãƒ¢ãƒ‡ãƒ«ãŒã™ã§ã«å­˜åœ¨ã—ã¾ã™",
 					key,
 					L"BaseScene::RegisterModel()"
 				);
 			}
 		}
 		m_modelMap[key] = model;
-		//ƒƒbƒVƒ…‚ÆƒeƒNƒXƒ`ƒƒ‚àA©“®‚ÌƒL[‚Å“o˜^‚·‚é
+		//ãƒ¡ãƒƒã‚·ãƒ¥ã¨ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚‚ã€è‡ªå‹•ã®ã‚­ãƒ¼ã§ç™»éŒ²ã™ã‚‹
 		RegisterMesh(key + L"#MESH", model->GetMesh());
 		const auto& textures = model->GetTextures();
 		for (size_t i = 0; i < textures.size(); i++) {
@@ -788,7 +788,7 @@ namespace basecross {
 		}
 		else {
 			throw BaseException(
-				L"w’è‚ÌƒL[‚Ìƒ‚ƒfƒ‹‚ªŒ©‚Â‚©‚è‚Ü‚¹‚ñ",
+				L"æŒ‡å®šã®ã‚­ãƒ¼ã®ãƒ¢ãƒ‡ãƒ«ãŒè¦‹ã¤ã‹ã‚Šã¾ã›ã‚“",
 				key,
 				L"BaseScene::GetModel()"
 			);
@@ -801,7 +801,7 @@ namespace basecross {
 			auto it = m_audioMap.find(key);
 			if (it != m_audioMap.end()) {
 				throw BaseException(
-					L"w’è‚ÌƒL[‚ÌƒI[ƒfƒBƒI‚ª‚·‚Å‚É‘¶İ‚µ‚Ü‚·",
+					L"æŒ‡å®šã®ã‚­ãƒ¼ã®ã‚ªãƒ¼ãƒ‡ã‚£ã‚ªãŒã™ã§ã«å­˜åœ¨ã—ã¾ã™",
 					key,
 					L"BaseScene::RegisterAudio()"
 				);
@@ -817,7 +817,7 @@ namespace basecross {
 		}
 		else {
 			throw BaseException(
-				L"w’è‚ÌƒL[‚ÌƒI[ƒfƒBƒI‚ªŒ©‚Â‚©‚è‚Ü‚¹‚ñ",
+				L"æŒ‡å®šã®ã‚­ãƒ¼ã®ã‚ªãƒ¼ãƒ‡ã‚£ã‚ªãŒè¦‹ã¤ã‹ã‚Šã¾ã›ã‚“",
 				key,
 				L"BaseScene::GetAudio()"
 			);
@@ -828,7 +828,7 @@ namespace basecross {
 	{
 		if (Key == L"") {
 			throw BaseException(
-				L"ƒL[‚ª‹ó”’‚Å‚·",
+				L"ã‚­ãƒ¼ãŒç©ºç™½ã§ã™",
 				L"if(Key == L\"\")",
 				L"BaseScene::CheckAudioResource()"
 			);
@@ -836,14 +836,14 @@ namespace basecross {
 		std::map<std::wstring, std::shared_ptr<AudioResource> >::const_iterator it;
 		it = m_audioMap.find(Key);
 		if (it != m_audioMap.end()) {
-			//w’è‚Ì–¼‘O‚ªŒ©‚Â‚©‚Á‚½
+			//æŒ‡å®šã®åå‰ãŒè¦‹ã¤ã‹ã£ãŸ
 			return true;
 		}
 		return false;
 	}
 
-	//Wav‚Ì“o˜^(“¯‚¶ƒL[‚ÌWav‚ª‚È‚¯‚ê‚Îƒtƒ@ƒCƒ‹–¼‚Åì¬‚µA“o˜^)
-	//“¯‚¶–¼‘O‚ÌWav‚ª‚ ‚ê‚Î‚»‚Ìƒ|ƒCƒ“ƒ^‚ğ•Ô‚·
+	//Wavã®ç™»éŒ²(åŒã˜ã‚­ãƒ¼ã®WavãŒãªã‘ã‚Œã°ãƒ•ã‚¡ã‚¤ãƒ«åã§ä½œæˆã—ã€ç™»éŒ²)
+	//åŒã˜åå‰ã®WavãŒã‚ã‚Œã°ãã®ãƒã‚¤ãƒ³ã‚¿ã‚’è¿”ã™
 	std::shared_ptr<AudioResource> BaseScene::RegisterWav(const std::wstring& Key, const std::wstring& WavFileName) {
 		if (CheckAudioResource(Key)) {
 			return GetAudio(Key);

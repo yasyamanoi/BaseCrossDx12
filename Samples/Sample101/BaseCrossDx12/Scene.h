@@ -1,6 +1,6 @@
 /*!
 @file Scene.h
-@brief シーンクラス
+@brief 繧ｷ繝ｼ繝ｳ繧ｯ繝ｩ繧ｹ
 */
 #pragma once
 #include "stdafx.h"
@@ -13,7 +13,7 @@ namespace basecross {
 //	DECLARE_DX12SHADER(SpPSPCStatic)
 
 	//--------------------------------------------------------------------------------------
-	// シーン
+	// 繧ｷ繝ｼ繝ｳ
 	//--------------------------------------------------------------------------------------
 	class Scene : public BaseScene
 	{

@@ -11,7 +11,7 @@
 
 /*!
 @file BaseHelper.h
-@brief ƒ†[ƒeƒBƒŠƒeƒBƒNƒ‰ƒXAŠÖ”ŒQ
+@brief ãƒ¦ãƒ¼ãƒ†ã‚£ãƒªãƒ†ã‚£ã‚¯ãƒ©ã‚¹ã€é–¢æ•°ç¾¤
 @copyright WiZ Tamura Hiroki,Yamanoi Yasushi MIT License (MIT).
  MIT License URL: https://opensource.org/license/mit
 */
@@ -23,16 +23,16 @@
 namespace basecross {
 
 	//--------------------------------------------------------------------------------------
-	///	ƒ†[ƒeƒBƒŠƒeƒB
+	///	ãƒ¦ãƒ¼ãƒ†ã‚£ãƒªãƒ†ã‚£
 	//--------------------------------------------------------------------------------------
 	struct 	Util {
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	‘å‚«‚¢•û‚ğ‹‚ß‚é.
-		@tparam	T	”äŠr‚·‚éŒ^
-		@param[in]	v1	TŒ^‚Ì’l1
-		@param[in]	v2	TŒ^‚Ì’l2
-		@return	TŒ^‚Ì‘å‚«‚¢•û
+		@brief	å¤§ãã„æ–¹ã‚’æ±‚ã‚ã‚‹.
+		@tparam	T	æ¯”è¼ƒã™ã‚‹å‹
+		@param[in]	v1	Tå‹ã®å€¤1
+		@param[in]	v2	Tå‹ã®å€¤2
+		@return	Tå‹ã®å¤§ãã„æ–¹
 		*/
 		//--------------------------------------------------------------------------------------
 		template<typename T>
@@ -41,11 +41,11 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	¬‚³‚¢•û‚ğ‹‚ß‚é.
-		@tparam	T	”äŠr‚·‚éŒ^
-		@param[in]	v1	TŒ^‚Ì’l1
-		@param[in]	v2	TŒ^‚Ì’l2
-		@return	TŒ^‚Ì¬‚³‚¢•û
+		@brief	å°ã•ã„æ–¹ã‚’æ±‚ã‚ã‚‹.
+		@tparam	T	æ¯”è¼ƒã™ã‚‹å‹
+		@param[in]	v1	Tå‹ã®å€¤1
+		@param[in]	v2	Tå‹ã®å€¤2
+		@return	Tå‹ã®å°ã•ã„æ–¹
 		*/
 		//--------------------------------------------------------------------------------------
 		template<typename T>
@@ -54,20 +54,20 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ˆÀ‘S‚ÉCOMƒCƒ“ƒ^[ƒtƒFƒCƒX‚Ìƒ|ƒCƒ“ƒ^‚ğæ“¾‚·‚éƒwƒ‹ƒp[ŠÖ”.
-		@tparam	T	æ“¾‚·‚éŒ^
-		@tparam	TCreateFunc	ì¬ŠÖ”‚ÌŒ^
-		@param[in,out]	comPtr	COMƒ|ƒCƒ“ƒ^
-		@param[in]	mutex	ƒ~ƒ…[ƒeƒbƒNƒX
-		@param[in]	createFunc	ì¬ŠÖ”
-		@return	COM‚ª–³Œø‚Ìê‡‚ÍV‚µ‚­ì¬‚µ‚ÄA‚»‚êˆÈŠO‚ÍCOM‚©‚ç“¾‚½COMƒCƒ“ƒ^[ƒtƒFƒCƒX‚Ìƒ|ƒCƒ“ƒ^
+		@brief	å®‰å…¨ã«COMã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ã‚¤ã‚¹ã®ãƒã‚¤ãƒ³ã‚¿ã‚’å–å¾—ã™ã‚‹ãƒ˜ãƒ«ãƒ‘ãƒ¼é–¢æ•°.
+		@tparam	T	å–å¾—ã™ã‚‹å‹
+		@tparam	TCreateFunc	ä½œæˆé–¢æ•°ã®å‹
+		@param[in,out]	comPtr	COMãƒã‚¤ãƒ³ã‚¿
+		@param[in]	mutex	ãƒŸãƒ¥ãƒ¼ãƒ†ãƒƒã‚¯ã‚¹
+		@param[in]	createFunc	ä½œæˆé–¢æ•°
+		@return	COMãŒç„¡åŠ¹ã®å ´åˆã¯æ–°ã—ãä½œæˆã—ã¦ã€ãã‚Œä»¥å¤–ã¯COMã‹ã‚‰å¾—ãŸCOMã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ã‚¤ã‚¹ã®ãƒã‚¤ãƒ³ã‚¿
 		*/
 		//--------------------------------------------------------------------------------------
 		template<typename T, typename TCreateFunc>
 		static T* DemandCreate(ComPtr<T>& comPtr, std::mutex& mutex, TCreateFunc createFunc)
 		{
 			T* result = comPtr.Get();
-			//ƒƒbƒNó‘Ô‚ğƒ`ƒFƒbƒN
+			//ãƒ­ãƒƒã‚¯çŠ¶æ…‹ã‚’ãƒã‚§ãƒƒã‚¯
 			MemoryBarrier();
 			if (!result)
 			{
@@ -85,23 +85,23 @@ namespace basecross {
 
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ˆÀ‘S‚ÉCOMƒCƒ“ƒ^[ƒtƒFƒCƒX‚Ìƒ|ƒCƒ“ƒ^‚ğæ“¾‚·‚éƒwƒ‹ƒp[ŠÖ”.<br />
-		–³Œø‚Ìê‡‚Í—áŠO‚ğo‚·
-		@tparam	T	æ“¾‚·‚éŒ^
-		@param[in]	comPtr	COMƒ|ƒCƒ“ƒ^
-		@return@COM‚ª–³Œø‚Ìê‡‚Í—áŠO‚ğo‚µ‚ÄA‚»‚êˆÈŠO‚ÍCOM‚©‚ç“¾‚½COMƒCƒ“ƒ^[ƒtƒFƒCƒX‚Ìƒ|ƒCƒ“ƒ^
+		@brief	å®‰å…¨ã«COMã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ã‚¤ã‚¹ã®ãƒã‚¤ãƒ³ã‚¿ã‚’å–å¾—ã™ã‚‹ãƒ˜ãƒ«ãƒ‘ãƒ¼é–¢æ•°.<br />
+		ç„¡åŠ¹ã®å ´åˆã¯ä¾‹å¤–ã‚’å‡ºã™
+		@tparam	T	å–å¾—ã™ã‚‹å‹
+		@param[in]	comPtr	COMãƒã‚¤ãƒ³ã‚¿
+		@returnã€€COMãŒç„¡åŠ¹ã®å ´åˆã¯ä¾‹å¤–ã‚’å‡ºã—ã¦ã€ãã‚Œä»¥å¤–ã¯COMã‹ã‚‰å¾—ãŸCOMã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ã‚¤ã‚¹ã®ãƒã‚¤ãƒ³ã‚¿
 		*/
 		//--------------------------------------------------------------------------------------
 		template<typename T>
 		static T* GetComPtr(ComPtr<T>& comPtr) {
 			T* result = comPtr.Get();
-			//ƒƒbƒNó‘Ô‚ğƒ`ƒFƒbƒN
+			//ãƒ­ãƒƒã‚¯çŠ¶æ…‹ã‚’ãƒã‚§ãƒƒã‚¯
 			MemoryBarrier();
 			if (!result)
 			{
-				//¸”s
+				//å¤±æ•—
 				throw BaseException(
-					L"‚±‚ÌCOMƒCƒ“ƒ^[ƒtƒFƒCƒX‚ğæ“¾‚Å‚«‚Ü‚¹‚ñ",
+					L"ã“ã®COMã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ã‚¤ã‚¹ã‚’å–å¾—ã§ãã¾ã›ã‚“",
 					Util::GetWSTypeName<T>(),
 					L"Util::GetComPtr()"
 				);
@@ -110,11 +110,11 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	—¼’[‚©‚ç‹ó”’‚ğæ‚èœ‚­<br/>
-		Œ³‚É‚È‚é•¶š—ñ‚©‚çæ‚èœ‚­
-		@param[in,out]	wstr	‚à‚Æ‚É‚È‚é•¶š—ñiƒŠƒ^[ƒ“‚É‚àg—p‚³‚ê‚éj
-		@param[in]	trimCharacterList = L" \t\v\r\n"	æ‚èœ‚­•¶š
-		@return@‚È‚µ
+		@brief	ä¸¡ç«¯ã‹ã‚‰ç©ºç™½ã‚’å–ã‚Šé™¤ã<br/>
+		å…ƒã«ãªã‚‹æ–‡å­—åˆ—ã‹ã‚‰å–ã‚Šé™¤ã
+		@param[in,out]	wstr	ã‚‚ã¨ã«ãªã‚‹æ–‡å­—åˆ—ï¼ˆãƒªã‚¿ãƒ¼ãƒ³ã«ã‚‚ä½¿ç”¨ã•ã‚Œã‚‹ï¼‰
+		@param[in]	trimCharacterList = L" \t\v\r\n"	å–ã‚Šé™¤ãæ–‡å­—
+		@returnã€€ãªã—
 		*/
 		//--------------------------------------------------------------------------------------
 		static void WStrTrim(std::wstring& wstr, const wchar_t* TrimCharList = L" \t\v\r\n") {
@@ -132,10 +132,10 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ƒƒCƒh•¶š—ñ‚©‚çƒ}ƒ‹ƒ`ƒoƒCƒg•¶š—ñ•ÏŠ·<br />
-		ƒƒP[ƒ‹ˆË‘¶‚Ì‚½‚ßAWinMain()“™‚ÅAsetlocale( LC_ALL, "JPN" );‚ª•K—v
-		@param[in] src	•ÏŠ·‚·‚é•¶š—ñiƒƒCƒhƒLƒƒƒ‰j
-		@return	•ÏŠ·Œã‚Ì•¶š—ñiƒ}ƒ‹ƒ`ƒoƒCƒgj
+		@brief	ãƒ¯ã‚¤ãƒ‰æ–‡å­—åˆ—ã‹ã‚‰ãƒãƒ«ãƒãƒã‚¤ãƒˆæ–‡å­—åˆ—å¤‰æ›<br />
+		ãƒãƒ«ãƒãƒã‚¤ãƒˆã¯UTF-8(AppãŒsetlocale( LC_ALL, ".UTF-8" )ã‚’å‘¼ã¶)
+		@param[in] src	å¤‰æ›ã™ã‚‹æ–‡å­—åˆ—ï¼ˆãƒ¯ã‚¤ãƒ‰ã‚­ãƒ£ãƒ©ï¼‰
+		@return	å¤‰æ›å¾Œã®æ–‡å­—åˆ—ï¼ˆãƒãƒ«ãƒãƒã‚¤ãƒˆï¼‰
 		*/
 		//--------------------------------------------------------------------------------------
 		static std::string WStoRetMB(const std::wstring& src) {
@@ -146,7 +146,7 @@ namespace basecross {
 				pMBstr,
 				src.length() * MB_CUR_MAX + 1,
 				src.c_str(),
-				_TRUNCATE	//‚·‚×‚Ä•ÏŠ·‚Å‚«‚È‚©‚Á‚½‚çØ‚èÌ‚Ä
+				_TRUNCATE	//ã™ã¹ã¦å¤‰æ›ã§ããªã‹ã£ãŸã‚‰åˆ‡ã‚Šæ¨ã¦
 			);
 			std::string ret = pMBstr;
 			delete[] pMBstr;
@@ -155,10 +155,10 @@ namespace basecross {
 
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ƒ}ƒ‹ƒ`ƒoƒCƒg•¶š—ñ‚©‚çƒƒCƒh•¶š—ñ•ÏŠ·<br />
-		ƒƒP[ƒ‹ˆË‘¶‚Ì‚½‚ßAWinMain()“™‚ÅAsetlocale( LC_ALL, "JPN" );‚ª•K—v
-		@param[in]	src	•ÏŠ·‚·‚é•¶š—ñiƒ}ƒ‹ƒ`ƒoƒCƒgj
-		@return	•ÏŠ·Œã‚Ì•¶š—ñiƒƒCƒh•¶š—ñj
+		@brief	ãƒãƒ«ãƒãƒã‚¤ãƒˆæ–‡å­—åˆ—ã‹ã‚‰ãƒ¯ã‚¤ãƒ‰æ–‡å­—åˆ—å¤‰æ›<br />
+		ãƒãƒ«ãƒãƒã‚¤ãƒˆã¯UTF-8(AppãŒsetlocale( LC_ALL, ".UTF-8" )ã‚’å‘¼ã¶)
+		@param[in]	src	å¤‰æ›ã™ã‚‹æ–‡å­—åˆ—ï¼ˆãƒãƒ«ãƒãƒã‚¤ãƒˆï¼‰
+		@return	å¤‰æ›å¾Œã®æ–‡å­—åˆ—ï¼ˆãƒ¯ã‚¤ãƒ‰æ–‡å­—åˆ—ï¼‰
 		*/
 		//--------------------------------------------------------------------------------------
 		static std::wstring MBtoRetWS(const std::string& src) {
@@ -169,7 +169,7 @@ namespace basecross {
 				WCstr,
 				src.length() + 1,
 				src.c_str(),
-				_TRUNCATE //‚·‚×‚Ä•ÏŠ·‚Å‚«‚È‚©‚Á‚½‚çØ‚èÌ‚Ä
+				_TRUNCATE //ã™ã¹ã¦å¤‰æ›ã§ããªã‹ã£ãŸã‚‰åˆ‡ã‚Šæ¨ã¦
 			);
 			std::wstring ret = WCstr;
 			delete[] WCstr;
@@ -177,11 +177,11 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ƒƒCƒh•¶š—ñ‚©‚çƒ}ƒ‹ƒ`ƒoƒCƒg•¶š—ñ•ÏŠ·<br />
-		ƒƒP[ƒ‹ˆË‘¶‚Ì‚½‚ßAWinMain()“™‚ÅAsetlocale( LC_ALL, "JPN" );‚ª•K—v
-		@param[in] src	•ÏŠ·‚·‚é•¶š—ñiƒƒCƒhƒLƒƒƒ‰j
-		@param[out]	dest	•ÏŠ·Œã‚Ì•¶š—ñiƒ}ƒ‹ƒ`ƒoƒCƒgj
-		@return	‚È‚µ
+		@brief	ãƒ¯ã‚¤ãƒ‰æ–‡å­—åˆ—ã‹ã‚‰ãƒãƒ«ãƒãƒã‚¤ãƒˆæ–‡å­—åˆ—å¤‰æ›<br />
+		ãƒãƒ«ãƒãƒã‚¤ãƒˆã¯UTF-8(AppãŒsetlocale( LC_ALL, ".UTF-8" )ã‚’å‘¼ã¶)
+		@param[in] src	å¤‰æ›ã™ã‚‹æ–‡å­—åˆ—ï¼ˆãƒ¯ã‚¤ãƒ‰ã‚­ãƒ£ãƒ©ï¼‰
+		@param[out]	dest	å¤‰æ›å¾Œã®æ–‡å­—åˆ—ï¼ˆãƒãƒ«ãƒãƒã‚¤ãƒˆï¼‰
+		@return	ãªã—
 		*/
 		//--------------------------------------------------------------------------------------
 		static void WStoMB(const std::wstring& src, std::string& dest) {
@@ -192,7 +192,7 @@ namespace basecross {
 				pMBstr,
 				src.length() * MB_CUR_MAX + 1,
 				src.c_str(),
-				_TRUNCATE	//‚·‚×‚Ä•ÏŠ·‚Å‚«‚È‚©‚Á‚½‚çØ‚èÌ‚Ä
+				_TRUNCATE	//ã™ã¹ã¦å¤‰æ›ã§ããªã‹ã£ãŸã‚‰åˆ‡ã‚Šæ¨ã¦
 			);
 			dest = pMBstr;
 			delete[] pMBstr;
@@ -200,11 +200,11 @@ namespace basecross {
 
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ƒƒCƒh•¶š—ñ‚©‚çƒ}ƒ‹ƒ`ƒoƒCƒgUTF8•¶š—ñ•ÏŠ·<br />
-		ƒƒP[ƒ‹ˆË‘¶‚Ì‚½‚ßAWinMain()“™‚ÅAsetlocale( LC_ALL, "JPN" );‚ª•K—v
-		@param[in]	src	•ÏŠ·‚·‚é•¶š—ñiƒƒCƒhƒLƒƒƒ‰j
-		@param[out]	dest	•ÏŠ·Œã‚Ì•¶š—ñiƒ}ƒ‹ƒ`ƒoƒCƒgj
-		@return	‚È‚µ
+		@brief	ãƒ¯ã‚¤ãƒ‰æ–‡å­—åˆ—ã‹ã‚‰ãƒãƒ«ãƒãƒã‚¤ãƒˆUTF8æ–‡å­—åˆ—å¤‰æ›<br />
+		UTF-8å›ºå®šã§ãƒ­ã‚±ãƒ¼ãƒ«ã«ä¾å­˜ã—ãªã„
+		@param[in]	src	å¤‰æ›ã™ã‚‹æ–‡å­—åˆ—ï¼ˆãƒ¯ã‚¤ãƒ‰ã‚­ãƒ£ãƒ©ï¼‰
+		@param[out]	dest	å¤‰æ›å¾Œã®æ–‡å­—åˆ—ï¼ˆãƒãƒ«ãƒãƒã‚¤ãƒˆï¼‰
+		@return	ãªã—
 		*/
 		//--------------------------------------------------------------------------------------
 		static void ConvertWstringtoUtf8(const std::wstring& src, std::string& dest) {
@@ -217,11 +217,11 @@ namespace basecross {
 
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ƒ}ƒ‹ƒ`ƒoƒCƒgUTF8•¶š‚©‚çƒƒCƒh•¶š—ñ•ÏŠ·<br />
-		ƒƒP[ƒ‹ˆË‘¶‚Ì‚½‚ßAWinMain()“™‚ÅAsetlocale( LC_ALL, "JPN" );‚ª•K—v
-		@param[in]	src	•ÏŠ·‚·‚é•¶š—ñiƒ}ƒ‹ƒ`ƒoƒCƒgUTF8j
-		@param[out]	dest	•ÏŠ·Œã•¶š—ñiƒƒCƒhƒLƒƒƒ‰j
-		@return	‚È‚µ
+		@brief	ãƒãƒ«ãƒãƒã‚¤ãƒˆUTF8æ–‡å­—ã‹ã‚‰ãƒ¯ã‚¤ãƒ‰æ–‡å­—åˆ—å¤‰æ›<br />
+		UTF-8å›ºå®šã§ãƒ­ã‚±ãƒ¼ãƒ«ã«ä¾å­˜ã—ãªã„
+		@param[in]	src	å¤‰æ›ã™ã‚‹æ–‡å­—åˆ—ï¼ˆãƒãƒ«ãƒãƒã‚¤ãƒˆUTF8ï¼‰
+		@param[out]	dest	å¤‰æ›å¾Œæ–‡å­—åˆ—ï¼ˆãƒ¯ã‚¤ãƒ‰ã‚­ãƒ£ãƒ©ï¼‰
+		@return	ãªã—
 		*/
 		//--------------------------------------------------------------------------------------
 		static void ConvertUtf8toWstring(const std::string& src, std::wstring& dest) {
@@ -233,11 +233,24 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ƒ}ƒ‹ƒ`ƒoƒCƒg•¶š—ñ‚©‚çƒƒCƒh•¶š—ñ•ÏŠ·<br />
-		ƒƒP[ƒ‹ˆË‘¶‚Ì‚½‚ßAWinMain()“™‚ÅAsetlocale( LC_ALL, "JPN" );‚ª•K—v
-		@param[in]	src	•ÏŠ·‚·‚é•¶š—ñiƒ}ƒ‹ƒ`ƒoƒCƒgj
-		@param[out]	dest	•ÏŠ·Œã‚Ì•¶š—ñiƒƒCƒhƒLƒƒƒ‰j
-		@return	‚È‚µ
+		@brief	ãƒãƒ«ãƒãƒã‚¤ãƒˆUTF8æ–‡å­—ã‹ã‚‰ãƒ¯ã‚¤ãƒ‰æ–‡å­—åˆ—å¤‰æ›(æˆ»ã‚Šå€¤ç‰ˆ)<br />
+		MessageBoxW()ã‚„OutputDebugStringW()ã«æ¸¡ã™ã¨ããªã©ã«ä½¿ã†
+		@param[in]	src	å¤‰æ›ã™ã‚‹æ–‡å­—åˆ—ï¼ˆãƒãƒ«ãƒãƒã‚¤ãƒˆUTF8ï¼‰
+		@return	å¤‰æ›å¾Œæ–‡å­—åˆ—ï¼ˆãƒ¯ã‚¤ãƒ‰ã‚­ãƒ£ãƒ©ï¼‰
+		*/
+		//--------------------------------------------------------------------------------------
+		static std::wstring Utf8toRetWstring(const std::string& src) {
+			std::wstring ret;
+			ConvertUtf8toWstring(src, ret);
+			return ret;
+		}
+		//--------------------------------------------------------------------------------------
+		/*!
+		@brief	ãƒãƒ«ãƒãƒã‚¤ãƒˆæ–‡å­—åˆ—ã‹ã‚‰ãƒ¯ã‚¤ãƒ‰æ–‡å­—åˆ—å¤‰æ›<br />
+		ãƒãƒ«ãƒãƒã‚¤ãƒˆã¯UTF-8(AppãŒsetlocale( LC_ALL, ".UTF-8" )ã‚’å‘¼ã¶)
+		@param[in]	src	å¤‰æ›ã™ã‚‹æ–‡å­—åˆ—ï¼ˆãƒãƒ«ãƒãƒã‚¤ãƒˆï¼‰
+		@param[out]	dest	å¤‰æ›å¾Œã®æ–‡å­—åˆ—ï¼ˆãƒ¯ã‚¤ãƒ‰ã‚­ãƒ£ãƒ©ï¼‰
+		@return	ãªã—
 		*/
 		//--------------------------------------------------------------------------------------
 		static void MBtoWS(const std::string& src, std::wstring& dest) {
@@ -248,7 +261,7 @@ namespace basecross {
 				WCstr,
 				src.length() + 1,
 				src.c_str(),
-				_TRUNCATE //‚·‚×‚Ä•ÏŠ·‚Å‚«‚È‚©‚Á‚½‚çØ‚èÌ‚Ä
+				_TRUNCATE //ã™ã¹ã¦å¤‰æ›ã§ããªã‹ã£ãŸã‚‰åˆ‡ã‚Šæ¨ã¦
 			);
 			dest = WCstr;
 			delete[] WCstr;
@@ -256,11 +269,11 @@ namespace basecross {
 
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	•¶š—ñ‚ğƒfƒŠƒ~ƒ^•¶š‚É‚æ‚è‹æØ‚Á‚Ä”z—ñ‚É•Û‘¶
-		@param[out]	wstrvec	•Û‘¶‚³‚ê‚é”z—ñ
-		@param[in]	line	Œ³‚Æ‚È‚é•¶š—ñ
-		@param[in]	delimiter	ƒfƒŠƒ~ƒ^
-		@return	‚È‚µ
+		@brief	æ–‡å­—åˆ—ã‚’ãƒ‡ãƒªãƒŸã‚¿æ–‡å­—ã«ã‚ˆã‚ŠåŒºåˆ‡ã£ã¦é…åˆ—ã«ä¿å­˜
+		@param[out]	wstrvec	ä¿å­˜ã•ã‚Œã‚‹é…åˆ—
+		@param[in]	line	å…ƒã¨ãªã‚‹æ–‡å­—åˆ—
+		@param[in]	delimiter	ãƒ‡ãƒªãƒŸã‚¿
+		@return	ãªã—
 		*/
 		//--------------------------------------------------------------------------------------
 		static void WStrToTokenVector(std::vector<std::wstring>& wstrvec, const std::wstring& line, wchar_t delimiter) {
@@ -282,9 +295,9 @@ namespace basecross {
 
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	TŒ^‚Ì“à•”¯•Ê–¼‚ğ“¾‚éiwstringj
-		@tparam T	Œ^–¼‚ğ“¾‚éŒ^
-		@return	TŒ^‚Ì“à•”¯•Ê–¼
+		@brief	Tå‹ã®å†…éƒ¨è­˜åˆ¥åã‚’å¾—ã‚‹ï¼ˆwstringï¼‰
+		@tparam T	å‹åã‚’å¾—ã‚‹å‹
+		@return	Tå‹ã®å†…éƒ¨è­˜åˆ¥å
 		*/
 		//--------------------------------------------------------------------------------------
 		template<typename T>
@@ -295,9 +308,9 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	TŒ^‚Ì“à•”¯•Ê–¼‚ğ“¾‚éistringj
-		@tparam T	Œ^–¼‚ğ“¾‚éŒ^
-		@return	TŒ^‚Ì“à•”¯•Ê–¼
+		@brief	Tå‹ã®å†…éƒ¨è­˜åˆ¥åã‚’å¾—ã‚‹ï¼ˆstringï¼‰
+		@tparam T	å‹åã‚’å¾—ã‚‹å‹
+		@return	Tå‹ã®å†…éƒ¨è­˜åˆ¥å
 		*/
 		//--------------------------------------------------------------------------------------
 		template<typename T>
@@ -307,31 +320,31 @@ namespace basecross {
 		}
 
 		//--------------------------------------------------------------------------------------
-		/// floatŒ^‚ğ•¶š—ñ‚É•ÏŠ·‚·‚éê‡‚ÌŒ`®
+		/// floatå‹ã‚’æ–‡å­—åˆ—ã«å¤‰æ›ã™ã‚‹å ´åˆã®å½¢å¼
 		//--------------------------------------------------------------------------------------
 		enum class FloatModify {
-			Default = 0,	///< ƒfƒtƒHƒ‹ƒgi•‚“®¬”“_j
-			Fixed,	///< ”š‚ğo—Í
-			Scientific,	///< e+09‚È‚Ç‚ÌŒ`®
-			Count ///<ƒJƒEƒ“ƒg
+			Default = 0,	///< ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆï¼ˆæµ®å‹•å°æ•°ç‚¹ï¼‰
+			Fixed,	///< æ•°å­—ã‚’å‡ºåŠ›
+			Scientific,	///< e+09ãªã©ã®å½¢å¼
+			Count ///<ã‚«ã‚¦ãƒ³ãƒˆ
 		};
 
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	•‚“®¬”“_‚ğ•¶š—ñ‚É•ÏŠ·‚·‚éiwstring”Åj
-		@param[in]	Val	•‚“®¬”“_’l
-		@param[in]	Precision = 0	¸“x0‚ÅƒfƒtƒHƒ‹ƒg
-		@param[in]	Modify = FloatModify::Default	•\¦Œ`®
-		@return	•ÏŠ·‚µ‚½•¶š—ñ
+		@brief	æµ®å‹•å°æ•°ç‚¹ã‚’æ–‡å­—åˆ—ã«å¤‰æ›ã™ã‚‹ï¼ˆwstringç‰ˆï¼‰
+		@param[in]	Val	æµ®å‹•å°æ•°ç‚¹å€¤
+		@param[in]	Precision = 0	ç²¾åº¦0ã§ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆ
+		@param[in]	Modify = FloatModify::Default	è¡¨ç¤ºå½¢å¼
+		@return	å¤‰æ›ã—ãŸæ–‡å­—åˆ—
 		*/
 		//--------------------------------------------------------------------------------------
 		static std::wstring FloatToWStr(float Val, std::streamsize Precision = 0,
 			FloatModify Modify = FloatModify::Default) {
-			//•Ô‚·•¶š—ñ
+			//è¿”ã™æ–‡å­—åˆ—
 			std::wstring str;
-			//‘®‚ğ®‚¦‚éƒXƒgƒŠ[ƒ€
+			//æ›¸å¼ã‚’æ•´ãˆã‚‹ã‚¹ãƒˆãƒªãƒ¼ãƒ 
 			std::wostringstream stream;
-			//•‚“®¬”“_‚Ì¸“x‚ğŒˆ‚ß‚é
+			//æµ®å‹•å°æ•°ç‚¹ã®ç²¾åº¦ã‚’æ±ºã‚ã‚‹
 			if (Precision > 0) {
 				stream.precision(Precision);
 			}
@@ -353,20 +366,20 @@ namespace basecross {
 
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	•‚“®¬”“_‚ğ•¶š—ñ‚É•ÏŠ·‚·‚éistring”Åj
-		@param[in]	Val	•‚“®¬”“_’l
-		@param[in]	Precision = 0	¸“x0‚ÅƒfƒtƒHƒ‹ƒg
-		@param[in]	Modify = FloatModify::Default	•\¦Œ`®
-		@return	•ÏŠ·‚µ‚½•¶š—ñ
+		@brief	æµ®å‹•å°æ•°ç‚¹ã‚’æ–‡å­—åˆ—ã«å¤‰æ›ã™ã‚‹ï¼ˆstringç‰ˆï¼‰
+		@param[in]	Val	æµ®å‹•å°æ•°ç‚¹å€¤
+		@param[in]	Precision = 0	ç²¾åº¦0ã§ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆ
+		@param[in]	Modify = FloatModify::Default	è¡¨ç¤ºå½¢å¼
+		@return	å¤‰æ›ã—ãŸæ–‡å­—åˆ—
 		*/
 		//--------------------------------------------------------------------------------------
 		static std::string FloatToStr(float Val, std::streamsize Precision = 0,
 			FloatModify Modify = FloatModify::Default) {
-			//•Ô‚·•¶š—ñ
+			//è¿”ã™æ–‡å­—åˆ—
 			std::string str;
-			//‘®‚ğ®‚¦‚éƒXƒgƒŠ[ƒ€
+			//æ›¸å¼ã‚’æ•´ãˆã‚‹ã‚¹ãƒˆãƒªãƒ¼ãƒ 
 			std::ostringstream stream;
-			//•‚“®¬”“_‚Ì¸“x‚ğŒˆ‚ß‚é
+			//æµ®å‹•å°æ•°ç‚¹ã®ç²¾åº¦ã‚’æ±ºã‚ã‚‹
 			if (Precision > 0) {
 				stream.precision(Precision);
 			}
@@ -388,28 +401,28 @@ namespace basecross {
 
 
 		//--------------------------------------------------------------------------------------
-		/// ®”Œ^‚ğ•¶š—ñ‚É•ÏŠ·‚·‚éê‡‚ÌŒ`®
+		/// æ•´æ•°å‹ã‚’æ–‡å­—åˆ—ã«å¤‰æ›ã™ã‚‹å ´åˆã®å½¢å¼
 		//--------------------------------------------------------------------------------------
 		enum class NumModify {
-			Dec = 0,	///< 10i”
-			Hex,	///< 16i”
-			Oct,	///< 8i”
-			Count ///<ƒJƒEƒ“ƒg
+			Dec = 0,	///< 10é€²æ•°
+			Hex,	///< 16é€²æ•°
+			Oct,	///< 8é€²æ•°
+			Count ///<ã‚«ã‚¦ãƒ³ãƒˆ
 		};
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	unsigned”’l‚ğ•¶š—ñ‚É•ÏŠ·‚·‚éiwstring”Åj
-		@param[in]	num	unsigned”’l
-		@param[in]	Modify = NumModify::Dec	i”
-		@return	•ÏŠ·‚µ‚½•¶š—ñ
+		@brief	unsignedæ•°å€¤ã‚’æ–‡å­—åˆ—ã«å¤‰æ›ã™ã‚‹ï¼ˆwstringç‰ˆï¼‰
+		@param[in]	num	unsignedæ•°å€¤
+		@param[in]	Modify = NumModify::Dec	é€²æ•°
+		@return	å¤‰æ›ã—ãŸæ–‡å­—åˆ—
 		*/
 		//--------------------------------------------------------------------------------------
 		static std::wstring UintToWStr(UINT num, NumModify Modify = NumModify::Dec) {
-			//•Ô‚·•¶š—ñ
+			//è¿”ã™æ–‡å­—åˆ—
 			std::wstring str;
-			//‘®‚ğ®‚¦‚éƒXƒgƒŠ[ƒ€
+			//æ›¸å¼ã‚’æ•´ãˆã‚‹ã‚¹ãƒˆãƒªãƒ¼ãƒ 
 			std::wostringstream stream;
-			//•\¦Œ`®‚ğŒˆ‚ß‚é
+			//è¡¨ç¤ºå½¢å¼ã‚’æ±ºã‚ã‚‹
 			switch (Modify) {
 			case NumModify::Oct:
 				stream << std::oct << num;
@@ -427,18 +440,18 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	size_t”’l‚ğ•¶š—ñ‚É•ÏŠ·‚·‚éiwstring”Åj(UINT)‚ÉƒLƒƒƒXƒg‚·‚é‚¾‚¯‚È‚Ì‚ÅA32ƒrƒbƒg‚ğ’´‚¦‚éê‡‚Í’ˆÓ‚ª•K—v
-		@param[in]	num	unsigned”’l
-		@param[in]	Modify = NumModify::Dec	i”
-		@return	•ÏŠ·‚µ‚½•¶š—ñ
+		@brief	size_tæ•°å€¤ã‚’æ–‡å­—åˆ—ã«å¤‰æ›ã™ã‚‹ï¼ˆwstringç‰ˆï¼‰(UINT)ã«ã‚­ãƒ£ã‚¹ãƒˆã™ã‚‹ã ã‘ãªã®ã§ã€32ãƒ“ãƒƒãƒˆã‚’è¶…ãˆã‚‹å ´åˆã¯æ³¨æ„ãŒå¿…è¦
+		@param[in]	num	unsignedæ•°å€¤
+		@param[in]	Modify = NumModify::Dec	é€²æ•°
+		@return	å¤‰æ›ã—ãŸæ–‡å­—åˆ—
 		*/
 		//--------------------------------------------------------------------------------------
 		static std::wstring SizeTToWStr(size_t num, NumModify Modify = NumModify::Dec) {
-			//•Ô‚·•¶š—ñ
+			//è¿”ã™æ–‡å­—åˆ—
 			std::wstring str;
-			//‘®‚ğ®‚¦‚éƒXƒgƒŠ[ƒ€
+			//æ›¸å¼ã‚’æ•´ãˆã‚‹ã‚¹ãƒˆãƒªãƒ¼ãƒ 
 			std::wostringstream stream;
-			//•\¦Œ`®‚ğŒˆ‚ß‚é
+			//è¡¨ç¤ºå½¢å¼ã‚’æ±ºã‚ã‚‹
 			switch (Modify) {
 			case NumModify::Oct:
 				stream << std::oct << num;
@@ -456,18 +469,18 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	unsigned”’l‚ğ•¶š—ñ‚É•ÏŠ·‚·‚éistring”Åj
-		@param[in]	num	unsigned”’l
-		@param[in]	Modify = NumModify::Dec	i”
-		@return	•ÏŠ·‚µ‚½•¶š—ñ
+		@brief	unsignedæ•°å€¤ã‚’æ–‡å­—åˆ—ã«å¤‰æ›ã™ã‚‹ï¼ˆstringç‰ˆï¼‰
+		@param[in]	num	unsignedæ•°å€¤
+		@param[in]	Modify = NumModify::Dec	é€²æ•°
+		@return	å¤‰æ›ã—ãŸæ–‡å­—åˆ—
 		*/
 		//--------------------------------------------------------------------------------------
 		static std::string UintToStr(UINT num, NumModify Modify = NumModify::Dec) {
-			//•Ô‚·•¶š—ñ
+			//è¿”ã™æ–‡å­—åˆ—
 			std::string str;
-			//‘®‚ğ®‚¦‚éƒXƒgƒŠ[ƒ€
+			//æ›¸å¼ã‚’æ•´ãˆã‚‹ã‚¹ãƒˆãƒªãƒ¼ãƒ 
 			std::ostringstream stream;
-			//•\¦Œ`®‚ğŒˆ‚ß‚é
+			//è¡¨ç¤ºå½¢å¼ã‚’æ±ºã‚ã‚‹
 			switch (Modify) {
 			case NumModify::Oct:
 				stream << std::oct << num;
@@ -485,10 +498,10 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	unsigned”’l‚ğ•¶š—ñ‚É•ÏŠ·‚·‚éistring”Åj(UINT)‚ÉƒLƒƒƒXƒg‚·‚é‚¾‚¯‚È‚Ì‚ÅA32ƒrƒbƒg‚ğ’´‚¦‚éê‡‚Í’ˆÓ‚ª•K—v
-		@param[in]	num	unsigned”’l
-		@param[in]	Modify = NumModify::Dec	i”
-		@return	•ÏŠ·‚µ‚½•¶š—ñ
+		@brief	unsignedæ•°å€¤ã‚’æ–‡å­—åˆ—ã«å¤‰æ›ã™ã‚‹ï¼ˆstringç‰ˆï¼‰(UINT)ã«ã‚­ãƒ£ã‚¹ãƒˆã™ã‚‹ã ã‘ãªã®ã§ã€32ãƒ“ãƒƒãƒˆã‚’è¶…ãˆã‚‹å ´åˆã¯æ³¨æ„ãŒå¿…è¦
+		@param[in]	num	unsignedæ•°å€¤
+		@param[in]	Modify = NumModify::Dec	é€²æ•°
+		@return	å¤‰æ›ã—ãŸæ–‡å­—åˆ—
 		*/
 		//--------------------------------------------------------------------------------------
 		static std::string SizeTToStr(UINT num, NumModify Modify = NumModify::Dec) {
@@ -496,18 +509,18 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	signed”’l‚ğ•¶š—ñ‚É•ÏŠ·‚·‚éiwstring”Åj
-		@param[in]	num	signed”’l
-		@param[in]	Modify = NumModify::Dec	i”
-		@return	•ÏŠ·‚µ‚½•¶š—ñ
+		@brief	signedæ•°å€¤ã‚’æ–‡å­—åˆ—ã«å¤‰æ›ã™ã‚‹ï¼ˆwstringç‰ˆï¼‰
+		@param[in]	num	signedæ•°å€¤
+		@param[in]	Modify = NumModify::Dec	é€²æ•°
+		@return	å¤‰æ›ã—ãŸæ–‡å­—åˆ—
 		*/
 		//--------------------------------------------------------------------------------------
 		static std::wstring IntToWStr(int num, NumModify Modify = NumModify::Dec) {
-			//•Ô‚·•¶š—ñ
+			//è¿”ã™æ–‡å­—åˆ—
 			std::wstring str;
-			//‘®‚ğ®‚¦‚éƒXƒgƒŠ[ƒ€
+			//æ›¸å¼ã‚’æ•´ãˆã‚‹ã‚¹ãƒˆãƒªãƒ¼ãƒ 
 			std::wostringstream stream;
-			//•\¦Œ`®‚ğŒˆ‚ß‚é
+			//è¡¨ç¤ºå½¢å¼ã‚’æ±ºã‚ã‚‹
 			switch (Modify) {
 			case NumModify::Oct:
 				stream << std::oct << num;
@@ -526,18 +539,18 @@ namespace basecross {
 
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	signed”’l‚ğ•¶š—ñ‚É•ÏŠ·‚·‚éistring”Åj
-		@param[in]	num	signed”’l
-		@param[in]	Modify = NumModify::Dec	i”
-		@return	•ÏŠ·‚µ‚½•¶š—ñ
+		@brief	signedæ•°å€¤ã‚’æ–‡å­—åˆ—ã«å¤‰æ›ã™ã‚‹ï¼ˆstringç‰ˆï¼‰
+		@param[in]	num	signedæ•°å€¤
+		@param[in]	Modify = NumModify::Dec	é€²æ•°
+		@return	å¤‰æ›ã—ãŸæ–‡å­—åˆ—
 		*/
 		//--------------------------------------------------------------------------------------
 		static std::string IntToStr(int num, NumModify Modify = NumModify::Dec) {
-			//•Ô‚·•¶š—ñ
+			//è¿”ã™æ–‡å­—åˆ—
 			std::string str;
-			//‘®‚ğ®‚¦‚éƒXƒgƒŠ[ƒ€
+			//æ›¸å¼ã‚’æ•´ãˆã‚‹ã‚¹ãƒˆãƒªãƒ¼ãƒ 
 			std::ostringstream stream;
-			//•\¦Œ`®‚ğŒˆ‚ß‚é
+			//è¡¨ç¤ºå½¢å¼ã‚’æ±ºã‚ã‚‹
 			switch (Modify) {
 			case NumModify::Oct:
 				stream << std::oct << num;
@@ -556,10 +569,10 @@ namespace basecross {
 
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	Probability•ª‚Ì1‚ÌŠm—¦‚ÅAtrue‚ğ•Ô‚·<br />
-		Probability‚Í0‚æ‚è‘å‚«‚­‚È‚¯‚ê‚Î‚È‚ç‚È‚¢i0œZ‚Í‚Å‚«‚È‚¢j
-		@param[in]	Probability	Šm—¦B‰½•ª‚Ì1‚©‚ğw’è‚·‚é
-		@return	Probability•ª‚Ì1‚ÌŠm—¦‚É‚È‚ê‚Îtrue
+		@brief	Probabilityåˆ†ã®1ã®ç¢ºç‡ã§ã€trueã‚’è¿”ã™<br />
+		Probabilityã¯0ã‚ˆã‚Šå¤§ãããªã‘ã‚Œã°ãªã‚‰ãªã„ï¼ˆ0é™¤ç®—ã¯ã§ããªã„ï¼‰
+		@param[in]	Probability	ç¢ºç‡ã€‚ä½•åˆ†ã®1ã‹ã‚’æŒ‡å®šã™ã‚‹
+		@return	Probabilityåˆ†ã®1ã®ç¢ºç‡ã«ãªã‚Œã°true
 		*/
 		//--------------------------------------------------------------------------------------
 		static bool DivProbability(UINT Probability) {
@@ -576,10 +589,10 @@ namespace basecross {
 
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	0‚©‚ç1.0f‚ÌŠÔ‚Ì—”‚ğ•Ô‚·<br />
-		ZeroOK‚ªfalse‚Ìê‡A0‚ª•Ô‚é‰Â”\«‚Í‚È‚¢i0.00001f‚É‚È‚éj
-		@param[in]	ZeroOK = false	0‚ª•Ô‚Á‚Ä‚¢‚¢‚©‚Ç‚¤‚©‚Ìw’è
-		@return	0‚©‚ç1.0f‚ÌŠÔ‚Ì—”
+		@brief	0ã‹ã‚‰1.0fã®é–“ã®ä¹±æ•°ã‚’è¿”ã™<br />
+		ZeroOKãŒfalseã®å ´åˆã€0ãŒè¿”ã‚‹å¯èƒ½æ€§ã¯ãªã„ï¼ˆ0.00001fã«ãªã‚‹ï¼‰
+		@param[in]	ZeroOK = false	0ãŒè¿”ã£ã¦ã„ã„ã‹ã©ã†ã‹ã®æŒ‡å®š
+		@return	0ã‹ã‚‰1.0fã®é–“ã®ä¹±æ•°
 		*/
 		//--------------------------------------------------------------------------------------
 		static float RandZeroToOne(bool ZeroOK = false) {
@@ -596,10 +609,10 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	Ø‚èã‚°
-		@param[in]	dSrc	Œ³‚Ì”’l
-		@param[in]	iLen	¬”“_ˆÈ‰º‚ÌŒ…”
-		@return	ˆ—Œã‚Ì”’l
+		@brief	åˆ‡ã‚Šä¸Šã’
+		@param[in]	dSrc	å…ƒã®æ•°å€¤
+		@param[in]	iLen	å°æ•°ç‚¹ä»¥ä¸‹ã®æ¡æ•°
+		@return	å‡¦ç†å¾Œã®æ•°å€¤
 		*/
 		//--------------------------------------------------------------------------------------
 		static double Ceil(double dSrc, int iLen)
@@ -613,10 +626,10 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	Ø‚è‰º‚°
-		@param[in]	dSrc	Œ³‚Ì”’l
-		@param[in]	iLen	¬”“_ˆÈ‰º‚ÌŒ…”
-		@return	ˆ—Œã‚Ì”’l
+		@brief	åˆ‡ã‚Šä¸‹ã’
+		@param[in]	dSrc	å…ƒã®æ•°å€¤
+		@param[in]	iLen	å°æ•°ç‚¹ä»¥ä¸‹ã®æ¡æ•°
+		@return	å‡¦ç†å¾Œã®æ•°å€¤
 		*/
 		//--------------------------------------------------------------------------------------
 		static double Floor(double dSrc, int iLen)
@@ -630,10 +643,10 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	lÌŒÜ“ü
-		@param[in]	dSrc	Œ³‚Ì”’l
-		@param[in]	iLen	¬”“_ˆÈ‰º‚ÌŒ…”
-		@return	ˆ—Œã‚Ì”’l
+		@brief	å››æ¨äº”å…¥
+		@param[in]	dSrc	å…ƒã®æ•°å€¤
+		@param[in]	iLen	å°æ•°ç‚¹ä»¥ä¸‹ã®æ¡æ•°
+		@return	å‡¦ç†å¾Œã®æ•°å€¤
 		*/
 		//--------------------------------------------------------------------------------------
 		static double Round(double dSrc, int iLen)
@@ -651,12 +664,12 @@ namespace basecross {
 
 	//--------------------------------------------------------------------------------------
 	/*!
-	@brief	ƒJƒXƒ^ƒ€”ÅThrowIfFailediwstring”Åj
+	@brief	ã‚«ã‚¹ã‚¿ãƒ ç‰ˆThrowIfFailedï¼ˆwstringç‰ˆï¼‰
 	@param[in]	hr	HRESULT
-	@param[in]	wstr1	ƒGƒ‰[•¶š—ñ1
-	@param[in]	wstr2	ƒGƒ‰[•¶š—ñ2
-	@param[in]	wstr3	ƒGƒ‰[•¶š—ñ3
-	@return	‚È‚µi•¶š—ñ‚ğ‚ ‚í‚¹‚Äthrowj
+	@param[in]	wstr1	ã‚¨ãƒ©ãƒ¼æ–‡å­—åˆ—1
+	@param[in]	wstr2	ã‚¨ãƒ©ãƒ¼æ–‡å­—åˆ—2
+	@param[in]	wstr3	ã‚¨ãƒ©ãƒ¼æ–‡å­—åˆ—3
+	@return	ãªã—ï¼ˆæ–‡å­—åˆ—ã‚’ã‚ã‚ã›ã¦throwï¼‰
 	*/
 	//--------------------------------------------------------------------------------------
 	inline void ThrowIfFailedEx(HRESULT hr,
@@ -683,12 +696,12 @@ namespace basecross {
 
 	//--------------------------------------------------------------------------------------
 	/*!
-	@brief	ƒJƒXƒ^ƒ€”ÅThrowIfFailedistring”Åj
+	@brief	ã‚«ã‚¹ã‚¿ãƒ ç‰ˆThrowIfFailedï¼ˆstringç‰ˆï¼‰
 	@param[in]	hr	HRESULT
-	@param[in]	str1	ƒGƒ‰[•¶š—ñ1
-	@param[in]	str2	ƒGƒ‰[•¶š—ñ2
-	@param[in]	str3	ƒGƒ‰[•¶š—ñ3
-	@return	‚È‚µi•¶š—ñ‚ğ‚ ‚í‚¹‚Äthrowj
+	@param[in]	str1	ã‚¨ãƒ©ãƒ¼æ–‡å­—åˆ—1
+	@param[in]	str2	ã‚¨ãƒ©ãƒ¼æ–‡å­—åˆ—2
+	@param[in]	str3	ã‚¨ãƒ©ãƒ¼æ–‡å­—åˆ—3
+	@return	ãªã—ï¼ˆæ–‡å­—åˆ—ã‚’ã‚ã‚ã›ã¦throwï¼‰
 	*/
 	//--------------------------------------------------------------------------------------
 	inline void ThrowIfFailedEx(HRESULT hr,
@@ -715,20 +728,20 @@ namespace basecross {
 
 
 	//--------------------------------------------------------------------------------------
-	/// Base—áŠOƒNƒ‰ƒX
+	/// Baseä¾‹å¤–ã‚¯ãƒ©ã‚¹
 	//--------------------------------------------------------------------------------------
 	class BaseException : std::runtime_error
 	{
-		// ƒƒbƒZ[ƒW•Ï”
+		// ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸å¤‰æ•°
 		std::string m_Message;
 	public:
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	Base—áŠO‚Ìì¬iwstring”Åj
-		@param[in]	m1	ƒGƒ‰[•¶š—ñ1
-		@param[in]	m2	ƒGƒ‰[•¶š—ñ2
-		@param[in]	m3	ƒGƒ‰[•¶š—ñ3
-		@return	‚È‚µi•¶š—ñ‚ğ‚ ‚í‚¹‚Ä•Ûj
+		@brief	Baseä¾‹å¤–ã®ä½œæˆï¼ˆwstringç‰ˆï¼‰
+		@param[in]	m1	ã‚¨ãƒ©ãƒ¼æ–‡å­—åˆ—1
+		@param[in]	m2	ã‚¨ãƒ©ãƒ¼æ–‡å­—åˆ—2
+		@param[in]	m3	ã‚¨ãƒ©ãƒ¼æ–‡å­—åˆ—3
+		@return	ãªã—ï¼ˆæ–‡å­—åˆ—ã‚’ã‚ã‚ã›ã¦ä¿æŒï¼‰
 		*/
 		//--------------------------------------------------------------------------------------
 		BaseException(const std::wstring& m1, const std::wstring& m2 = std::wstring(L""), const std::wstring& m3 = std::wstring(L"")) :
@@ -745,11 +758,11 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	Base—áŠO‚Ìì¬istring”Åj
-		@param[in]	m1	ƒGƒ‰[•¶š—ñ1
-		@param[in]	m2	ƒGƒ‰[•¶š—ñ2
-		@param[in]	m3	ƒGƒ‰[•¶š—ñ3
-		@return	‚È‚µi•¶š—ñ‚ğ‚ ‚í‚¹‚Ä•Ûj
+		@brief	Baseä¾‹å¤–ã®ä½œæˆï¼ˆstringç‰ˆï¼‰
+		@param[in]	m1	ã‚¨ãƒ©ãƒ¼æ–‡å­—åˆ—1
+		@param[in]	m2	ã‚¨ãƒ©ãƒ¼æ–‡å­—åˆ—2
+		@param[in]	m3	ã‚¨ãƒ©ãƒ¼æ–‡å­—åˆ—3
+		@return	ãªã—ï¼ˆæ–‡å­—åˆ—ã‚’ã‚ã‚ã›ã¦ä¿æŒï¼‰
 		*/
 		//--------------------------------------------------------------------------------------
 		BaseException(const std::string& m1, const std::string& m2 = std::string(""), const std::string& m3 = std::string("")) :
@@ -770,7 +783,7 @@ namespace basecross {
 	};
 
 	//--------------------------------------------------------------------------------------
-	///	ƒpƒtƒH[ƒ}ƒ“ƒXƒJƒEƒ“ƒ^[
+	///	ãƒ‘ãƒ•ã‚©ãƒ¼ãƒãƒ³ã‚¹ã‚«ã‚¦ãƒ³ã‚¿ãƒ¼
 	//--------------------------------------------------------------------------------------
 	class PerformanceCounter {
 		bool m_isActive;
@@ -792,8 +805,8 @@ namespace basecross {
 		~PerformanceCounter() {}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ƒAƒNƒeƒBƒu‚©‚Ç‚¤‚©
-		@return	ƒAƒNƒeƒBƒu‚È‚çtrue
+		@brief	ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ã‹ã©ã†ã‹
+		@return	ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ãªã‚‰true
 		*/
 		//--------------------------------------------------------------------------------------
 		bool IsActive() const {
@@ -801,9 +814,9 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ƒAƒNƒeƒBƒu‚©‚Ç‚¤‚©İ’è
-		@param[in]	b	ƒAƒNƒeƒBƒu‚©‚Ç‚¤‚©
-		@return	‚È‚µ
+		@brief	ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ã‹ã©ã†ã‹è¨­å®š
+		@param[in]	b	ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ã‹ã©ã†ã‹
+		@return	ãªã—
 		*/
 		//--------------------------------------------------------------------------------------
 		void SetActive(bool b) {
@@ -811,13 +824,13 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ŒŸØ‚ÌŠJn
-		@return	‚È‚µ
+		@brief	æ¤œè¨¼ã®é–‹å§‹
+		@return	ãªã—
 		*/
 		//--------------------------------------------------------------------------------------
 		void Start() {
 			if (IsActive() && !m_isStarted) {
-				// m_PerformanceTime‚ÍStart‚Í‰Šú‰»‚µ‚È‚¢
+				// m_PerformanceTimeã¯Startæ™‚ã¯åˆæœŸåŒ–ã—ãªã„
 				// m_PerformanceTime = 0.0f;
 				m_freq = {};
 				m_before = {};
@@ -826,7 +839,7 @@ namespace basecross {
 				if (!QueryPerformanceFrequency(&m_freq))
 				{
 					throw BaseException(
-						L"ƒVƒXƒeƒ€ü”g”‚ğæ“¾‚Å‚«‚Ü‚¹‚ñB",
+						L"ã‚·ã‚¹ãƒ†ãƒ å‘¨æ³¢æ•°ã‚’å–å¾—ã§ãã¾ã›ã‚“ã€‚",
 						L"if (!QueryPerformanceFrequency(&m_freq))",
 						L"PerformanceCounter::Start()"
 					);
@@ -834,7 +847,7 @@ namespace basecross {
 				if (!QueryPerformanceCounter(&m_before))
 				{
 					throw BaseException(
-						L"ƒpƒtƒH[ƒ}ƒ“ƒXƒJƒEƒ“ƒ^iˆ—‘Oj‚ğæ“¾‚Å‚«‚Ü‚¹‚ñB",
+						L"ãƒ‘ãƒ•ã‚©ãƒ¼ãƒãƒ³ã‚¹ã‚«ã‚¦ãƒ³ã‚¿ï¼ˆå‡¦ç†å‰ï¼‰ã‚’å–å¾—ã§ãã¾ã›ã‚“ã€‚",
 						L"if (!QueryPerformanceCounter(&m_before))",
 						L"PerformanceCounter::Start()"
 					);
@@ -843,8 +856,8 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ŒŸØ‚ÌI—¹
-		@return	‚È‚µ
+		@brief	æ¤œè¨¼ã®çµ‚äº†
+		@return	ãªã—
 		*/
 		//--------------------------------------------------------------------------------------
 		void End() {
@@ -852,7 +865,7 @@ namespace basecross {
 				if (!QueryPerformanceCounter(&m_after))
 				{
 					throw BaseException(
-						L"ƒpƒtƒH[ƒ}ƒ“ƒXƒJƒEƒ“ƒ^iˆ—Œãj‚ğæ“¾‚Å‚«‚Ü‚¹‚ñB",
+						L"ãƒ‘ãƒ•ã‚©ãƒ¼ãƒãƒ³ã‚¹ã‚«ã‚¦ãƒ³ã‚¿ï¼ˆå‡¦ç†å¾Œï¼‰ã‚’å–å¾—ã§ãã¾ã›ã‚“ã€‚",
 						L"if (!QueryPerformanceCounter(&m_after))",
 						L"PerformanceCounter::Start()"
 					);
@@ -865,8 +878,8 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	‚©‚©‚Á‚½ƒpƒtƒH[ƒ}ƒ“ƒXŠÔiƒ~ƒŠ•bj‚ğ•Ô‚·
-		@return	‚È‚µ
+		@brief	ã‹ã‹ã£ãŸãƒ‘ãƒ•ã‚©ãƒ¼ãƒãƒ³ã‚¹æ™‚é–“ï¼ˆãƒŸãƒªç§’ï¼‰ã‚’è¿”ã™
+		@return	ãªã—
 		*/
 		//--------------------------------------------------------------------------------------
 		float GetPerformanceTime() const {
@@ -880,46 +893,46 @@ namespace basecross {
 	};
 
 	//--------------------------------------------------------------------------------------
-	///	ƒVƒF[ƒ_ŠÖ˜AƒŠƒ\[ƒX‚ÌƒCƒ“ƒ^[ƒtƒFƒCƒX
+	///	ã‚·ã‚§ãƒ¼ãƒ€é–¢é€£ãƒªã‚½ãƒ¼ã‚¹ã®ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ã‚¤ã‚¹
 	//--------------------------------------------------------------------------------------
 	class Dx12ShaderResource {
 	protected:
 		Dx12ShaderResource();
 		virtual ~Dx12ShaderResource();
-		//ƒVƒF[ƒ_ƒAƒNƒZƒT
+		//ã‚·ã‚§ãƒ¼ãƒ€ã‚¢ã‚¯ã‚»ã‚µ
 		ID3DBlob* GetShaderBlob(const std::wstring& fileName, ComPtr<ID3DBlob>& shaderComPtr);
 		ComPtr<ID3DBlob>& GetShaderBlobComPtr(const std::wstring& fileName, ComPtr<ID3DBlob>& shaderComPtr);
 	private:
-		//ƒRƒs[‹Ö~
+		//ã‚³ãƒ”ãƒ¼ç¦æ­¢
 		Dx12ShaderResource(const Dx12ShaderResource&) = delete;
 		Dx12ShaderResource& operator=(const Dx12ShaderResource&) = delete;
-		//ƒ€[ƒu‹Ö~
+		//ãƒ ãƒ¼ãƒ–ç¦æ­¢
 		Dx12ShaderResource(const Dx12ShaderResource&&) = delete;
 		Dx12ShaderResource& operator=(const Dx12ShaderResource&&) = delete;
 	};
 
 	//--------------------------------------------------------------------------------------
-	///	ƒVƒ“ƒOƒ‹ƒgƒ“ƒVƒF[ƒ_‚ÌeƒNƒ‰ƒX(ƒVƒF[ƒ_‚Ìí—Ş‚É‚©‚©‚í‚ç‚¸“¯‚¶ƒNƒ‰ƒXg—p)
+	///	ã‚·ãƒ³ã‚°ãƒ«ãƒˆãƒ³ã‚·ã‚§ãƒ¼ãƒ€ã®è¦ªã‚¯ãƒ©ã‚¹(ã‚·ã‚§ãƒ¼ãƒ€ã®ç¨®é¡ã«ã‹ã‹ã‚ã‚‰ãšåŒã˜ã‚¯ãƒ©ã‚¹ä½¿ç”¨)
 	//--------------------------------------------------------------------------------------
 	template<typename ShaderType>
 	class Dx12Shader : public Dx12ShaderResource {
 		std::wstring m_fileName;
 	protected:
-		//ƒfƒŠ[ƒ^[
+		//ãƒ‡ãƒªãƒ¼ã‚¿ãƒ¼
 		struct Deleter
 		{
 			void operator()(ShaderType* p) { delete p; }
 		};
 		ComPtr<ID3DBlob> m_shaderPtr;
-		//\’z‚Æ”jŠü
+		//æ§‹ç¯‰ã¨ç ´æ£„
 		Dx12Shader<ShaderType>(const std::wstring& fileName) : Dx12ShaderResource(), m_fileName(fileName) {}
 		virtual ~Dx12Shader() {}
 		static std::unique_ptr<ShaderType, Deleter> m_ptr;
 	public:
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief ƒVƒF[ƒ_[‚Ìblobæ“¾
-		@return@ƒVƒF[ƒ_[‚Ìblob
+		@brief ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®blobå–å¾—
+		@returnã€€ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®blob
 		*/
 		//--------------------------------------------------------------------------------------
 		ID3DBlob* GetShader() {
@@ -927,8 +940,8 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief ƒVƒF[ƒ_[‚ÌComPtræ“¾
-		@return@ƒVƒF[ƒ_[‚ÌComPtr
+		@brief ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®ComPtrå–å¾—
+		@returnã€€ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®ComPtr
 		*/
 		//--------------------------------------------------------------------------------------
 		ComPtr<ID3DBlob>& GetShaderComPtr() {
@@ -936,8 +949,8 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief ƒVƒF[ƒ_[‚ÌƒCƒ“ƒXƒ^ƒ“ƒXæ“¾
-		@return@ƒVƒF[ƒ_[‚ÌƒCƒ“ƒXƒ^ƒ“ƒX
+		@brief ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹å–å¾—
+		@returnã€€ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹
 		*/
 		//--------------------------------------------------------------------------------------
 		static std::unique_ptr<ShaderType, Deleter>& GetPtr() {
@@ -949,13 +962,13 @@ namespace basecross {
 	};
 
 
-	//‚±‚ê‚æ‚èŒÂ•ÊƒVƒF[ƒ_[
-	//ƒVƒF[ƒ_éŒ¾—pƒ}ƒNƒ
+	//ã“ã‚Œã‚ˆã‚Šå€‹åˆ¥ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼
+	//ã‚·ã‚§ãƒ¼ãƒ€å®£è¨€ç”¨ãƒã‚¯ãƒ­
 #define DECLARE_DX12SHADER(ShaderName) class ShaderName : public Dx12Shader<ShaderName>{ \
 	public: \
 		ShaderName(); \
 	};
-	//ƒVƒF[ƒ_À‘Ì—pƒ}ƒNƒ
+	//ã‚·ã‚§ãƒ¼ãƒ€å®Ÿä½“ç”¨ãƒã‚¯ãƒ­
 #define IMPLEMENT_DX12SHADER(ShaderName,CsoFilename) std::unique_ptr<ShaderName, ShaderName::Deleter> ShaderName::m_ptr; \
 	ShaderName::ShaderName() : \
 	Dx12Shader(CsoFilename){}

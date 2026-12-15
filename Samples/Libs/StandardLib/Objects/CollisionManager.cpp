@@ -1,6 +1,6 @@
 /*!
 @file CollisionManager.cpp
-@brief Õ“Ë”»’èƒ}ƒl[ƒWƒƒƒNƒ‰ƒXÀ‘Ì
+@brief è¡çªåˆ¤å®šãƒãƒãƒ¼ã‚¸ãƒ£ã‚¯ãƒ©ã‚¹å®Ÿä½“
 */
 
 
@@ -12,7 +12,7 @@ namespace basecross {
 		CollisionPiece* m_Children[4];
 		AABB m_AABB;
 		std::vector<std::shared_ptr<GameObject>> m_ObjVec;
-		std::vector<AABB> m_AABBVec;	//m_ObjVec ‚Æ“¯‚¶‡‚ÌŠeƒIƒuƒWƒFƒNƒg‚ÌAABB(“o˜^‚Ì‚½‚Ñ‚É‹‚ß’¼‚³‚È‚¢‚½‚ß)
+		std::vector<AABB> m_AABBVec;	//m_ObjVec ã¨åŒã˜é †ã®å„ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®AABB(ç™»éŒ²ã®ãŸã³ã«æ±‚ã‚ç›´ã•ãªã„ãŸã‚)
 		CollisionPiece() :
 			m_AABB()
 		{
@@ -64,34 +64,34 @@ namespace basecross {
 		void SetCollisionBlockSub(CollisionPiece& tgt, const std::shared_ptr<GameObject>& Obj, const AABB& colAABB) {
 			if (HitTest::AABB_AABB(tgt.m_AABB, colAABB)) {
 				if (tgt.m_Children[0]) {
-					//q‹Ÿƒs[ƒX‚ª‚ ‚Á‚½‚ç
+					//å­ä¾›ãƒ”ãƒ¼ã‚¹ãŒã‚ã£ãŸã‚‰
 					for (int i = 0; i < 4; i++) {
 						SetCollisionBlockSub(*tgt.m_Children[i], Obj, colAABB);
 					}
 				}
 				else {
-					//q‹Ÿƒs[ƒX‚ª‚È‚©‚Á‚½
-					//AABB‚ª¬‚³‚¢ê‡‚Í‚±‚êˆÈã‘‚â‚³‚È‚¢
+					//å­ä¾›ãƒ”ãƒ¼ã‚¹ãŒãªã‹ã£ãŸ
+					//AABBãŒå°ã•ã„å ´åˆã¯ã“ã‚Œä»¥ä¸Šå¢—ã‚„ã•ãªã„
 					if (tgt.m_AABB.GetWidth() < 0.125f) {
 						tgt.m_ObjVec.push_back(Obj);
 						tgt.m_AABBVec.push_back(colAABB);
 					}
 					else {
 						if (tgt.m_ObjVec.size() < 5) {
-							//AABB‚Ì•‚ª’è”–¢–‚©
-							//‚ ‚é‚¢‚Í‚Ü‚¾—]—T‚ª‚ ‚é
+							//AABBã®å¹…ãŒå®šæ•°æœªæº€ã‹
+							//ã‚ã‚‹ã„ã¯ã¾ã ä½™è£•ãŒã‚ã‚‹
 							tgt.m_ObjVec.push_back(Obj);
 							tgt.m_AABBVec.push_back(colAABB);
 						}
 						else {
-							//—]—T‚ª‚È‚¢q‹ŸƒuƒƒbƒN‚Ìì¬
+							//ä½™è£•ãŒãªã„å­ä¾›ãƒ–ãƒ­ãƒƒã‚¯ã®ä½œæˆ
 							for (int i = 0; i < 4; i++) {
 								tgt.m_Children[i] = &g_PiecePool[g_NextPoolIndex];
 								tgt.m_Children[i]->Clear();
 								g_NextPoolIndex++;
 								if (g_NextPoolIndex >= MAX_PIECE_COUNT) {
 									throw BaseException(
-										L"‚±‚êˆÈãÕ“Ë”»’è‚Ís‚¦‚Ü‚¹‚ñB",
+										L"ã“ã‚Œä»¥ä¸Šè¡çªåˆ¤å®šã¯è¡Œãˆã¾ã›ã‚“ã€‚",
 										L"if (g_NextPoolIndex >= MAX_PIECE_COUNT)",
 										L"CollisionBlocks::SetCollisionBlock2Sub()"
 									);
@@ -117,8 +117,8 @@ namespace basecross {
 								}
 								tgt.m_Children[i]->SetAABB(childAABB);
 							}
-							//q‹Ÿì¬I—¹
-							//ƒIƒuƒWƒFƒNƒg‚ğq‹Ÿ‚ÉU‚è•ª‚¯‚é
+							//å­ä¾›ä½œæˆçµ‚äº†
+							//ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’å­ä¾›ã«æŒ¯ã‚Šåˆ†ã‘ã‚‹
 							for (size_t k = 0; k < tgt.m_ObjVec.size(); k++) {
 								const AABB& objColAABB = tgt.m_AABBVec[k];
 								for (int i = 0; i < 4; i++) {
@@ -128,10 +128,10 @@ namespace basecross {
 									}
 								}
 							}
-							//U‚è•ª‚¯‚ªI‚í‚Á‚½‚Ì‚Å”z—ñ‚ÍƒNƒŠƒA
+							//æŒ¯ã‚Šåˆ†ã‘ãŒçµ‚ã‚ã£ãŸã®ã§é…åˆ—ã¯ã‚¯ãƒªã‚¢
 							tgt.m_ObjVec.clear();
 							tgt.m_AABBVec.clear();
-							//q‹Ÿƒs[ƒX‚ª‚Å‚«‚½‚Ì‚ÅA‚»‚±‚É’²¸
+							//å­ä¾›ãƒ”ãƒ¼ã‚¹ãŒã§ããŸã®ã§ã€ãã“ã«èª¿æŸ»
 							for (int i = 0; i < 4; i++) {
 								SetCollisionBlockSub(*tgt.m_Children[i], Obj, colAABB);
 							}
@@ -159,8 +159,8 @@ namespace basecross {
 					auto SrcColl = Src->GetComponent<Collision>();
 					auto DestColl = v->GetComponent<Collision>();
 					if (!manager->IsInPair(SrcColl, DestColl, true) && !manager->IsInPair(SrcColl, DestColl, false)) {
-						//ƒL[ƒv‚³‚ê‚Ä‚¢‚é’†‚É‚È‚©‚Á‚½‚ç
-						//Collision‚É‚æ‚éÕ“Ë”»’è
+						//ã‚­ãƒ¼ãƒ—ã•ã‚Œã¦ã„ã‚‹ä¸­ã«ãªã‹ã£ãŸã‚‰
+						//Collisionã«ã‚ˆã‚‹è¡çªåˆ¤å®š
 						m_CollisionCountOfTern++;
 						DestColl->CollisionCall(SrcColl);
 					}
@@ -172,7 +172,7 @@ namespace basecross {
 		void SetNewCollisionSub(CollisionPiece& tgt, const std::shared_ptr<CollisionManager>& manager) {
 			if (tgt.m_ObjVec.size() > 1) {
 				for (auto& v : tgt.m_ObjVec) {
-					//Fixed ‚Í Src ‚É‚È‚ê‚È‚¢(EnabledCollisionPair ‚ª false ‚ğ•Ô‚·)‚Ì‚ÅA‘g‚İ‡‚í‚¹‚ğ’²‚×‚È‚¢
+					//Fixed ã¯ Src ã«ãªã‚Œãªã„(EnabledCollisionPair ãŒ false ã‚’è¿”ã™)ã®ã§ã€çµ„ã¿åˆã‚ã›ã‚’èª¿ã¹ãªã„
 					auto SrcColl = v->GetComponent<Collision>(false);
 					if (SrcColl && !SrcColl->IsFixed()) {
 						SetNewCollisionSubSub(v, tgt, manager);
@@ -198,12 +198,12 @@ namespace basecross {
 
 	//--------------------------------------------------------------------------------------
 	//	struct CollisionManager::Impl;
-	//	—p“r: ImplƒCƒfƒBƒIƒ€
+	//	ç”¨é€”: Implã‚¤ãƒ‡ã‚£ã‚ªãƒ 
 	//--------------------------------------------------------------------------------------
 	struct CollisionManager::Impl {
-		//Õ“Ë”»’èƒ}ƒl[ƒWƒƒ‚Ì“à•”ˆ——pƒpƒtƒH[ƒ}ƒ“ƒX
+		//è¡çªåˆ¤å®šãƒãƒãƒ¼ã‚¸ãƒ£ã®å†…éƒ¨å‡¦ç†ç”¨ãƒ‘ãƒ•ã‚©ãƒ¼ãƒãƒ³ã‚¹
 		PerformanceCounter m_MiscPerformance;
-		//Õ“Ë”»’è•ªŠ„—p‚ÌƒuƒƒbƒN
+		//è¡çªåˆ¤å®šåˆ†å‰²ç”¨ã®ãƒ–ãƒ­ãƒƒã‚¯
 		CollisionBlocks m_CollisionBlocks;
 		Impl()
 		{
@@ -213,7 +213,7 @@ namespace basecross {
 
 
 	//--------------------------------------------------------------------------------------
-	//	Õ“Ë”»’èŠÇ—Ò
+	//	è¡çªåˆ¤å®šç®¡ç†è€…
 	//--------------------------------------------------------------------------------------
 	CollisionManager::CollisionManager(const std::shared_ptr<Stage>& StagePtr) :
 		GameObject(StagePtr),
@@ -312,12 +312,12 @@ namespace basecross {
 	void CollisionManager::SetNewCollision() {
 		pImpl->m_MiscPerformance.Start();
 		auto& ObjVec = GetStage()->GetGameObjectVec();
-		//ƒRƒŠƒWƒ‡ƒ“ƒuƒƒbƒN‚ÌƒNƒŠƒA
+		//ã‚³ãƒªã‚¸ãƒ§ãƒ³ãƒ–ãƒ­ãƒƒã‚¯ã®ã‚¯ãƒªã‚¢
 		pImpl->m_CollisionBlocks.AllClear();
 		for (auto& v : ObjVec) {
 			pImpl->m_CollisionBlocks.SetCollisionBlock(v);
 		}
-		//ŠeƒuƒƒbƒN‚²‚Æ‚É”»’è‚ğs‚¤
+		//å„ãƒ–ãƒ­ãƒƒã‚¯ã”ã¨ã«åˆ¤å®šã‚’è¡Œã†
 		pImpl->m_CollisionBlocks.SetNewCollision(GetThis<CollisionManager>());
 		pImpl->m_MiscPerformance.End();
 	}
@@ -326,8 +326,8 @@ namespace basecross {
 		m_CollisionPairVec[m_NewIndex].push_back(NewPair);
 	}
 
-	//Œ`‚Ì’†S‚ğ CenterNew ‚É“®‚©‚·‚½‚ß‚ÉATransform ‚ğ“®‚©‚·æ‚ğ•Ô‚·B
-	//CenterOffset ‚ª 0 ‚Ì‚Æ‚«‚Í CenterNew ‚»‚Ì‚à‚Ì(]—ˆ‚Æ“¯‚¶)
+	//å½¢ã®ä¸­å¿ƒã‚’ CenterNew ã«å‹•ã‹ã™ãŸã‚ã«ã€Transform ã‚’å‹•ã‹ã™å…ˆã‚’è¿”ã™ã€‚
+	//CenterOffset ãŒ 0 ã®ã¨ãã¯ CenterNew ãã®ã‚‚ã®(å¾“æ¥ã¨åŒã˜)
 	static Vec3 GetEscapeTransformPosition(const std::shared_ptr<Collision>& Coll, const Vec3& CenterOld, const Vec3& CenterNew) {
 		if (Coll->GetCenterOffset() == Vec3(0)) {
 			return CenterNew;
@@ -350,26 +350,26 @@ namespace basecross {
 		Vec3 SrcLocalVec = SrcCenter - Pair.m_SrcCalcHitCenter - DestMoveVec;
 		float SrcV = bsmUtil::dot(SrcLocalVec, Pair.m_SrcHitNormal);
 		if (SrcV < 0.0f) {
-			//‚Ü‚¾Õ“Ë‚µ‚Ä‚¢‚½‚ç
+			//ã¾ã è¡çªã—ã¦ã„ãŸã‚‰
 			float EscapeLen = abs(SrcV);
 			if (!ShDest->IsFixed()) {
 				EscapeLen *= 0.5f;
 			}
-			//Src‚ÌƒGƒXƒP[ƒv
+			//Srcã®ã‚¨ã‚¹ã‚±ãƒ¼ãƒ—
 			SrcCenter += Pair.m_SrcHitNormal * EscapeLen;
 			if (!ShDest->IsFixed()) {
-				//Dest‚ÌƒGƒXƒP[ƒv
+				//Destã®ã‚¨ã‚¹ã‚±ãƒ¼ãƒ—
 				DestCenter += -Pair.m_SrcHitNormal * EscapeLen;
 			}
 			SrcCenter.floor(GetEscapeFloor());
 			auto PtrSrcTransform = ShSrc->GetGameObject()->GetComponent<Transform>();
-			//Src‚ÌƒGƒXƒP[ƒv
+			//Srcã®ã‚¨ã‚¹ã‚±ãƒ¼ãƒ—
 			PtrSrcTransform->SetWorldPosition(GetEscapeTransformPosition(ShSrc, SrcCenterOld, SrcCenter));
 			if (!ShDest->IsFixed()) {
 				DestCenter.floor(GetEscapeFloor());
 				ShDest->WakeUp();
 				auto PtrDestTransform = ShDest->GetGameObject()->GetComponent<Transform>();
-				//Dest‚ÌƒGƒXƒP[ƒv
+				//Destã®ã‚¨ã‚¹ã‚±ãƒ¼ãƒ—
 				PtrDestTransform->SetWorldPosition(GetEscapeTransformPosition(ShDest, DestCenterOld, DestCenter));
 			}
 		}
@@ -390,22 +390,22 @@ namespace basecross {
 	}
 
 	void CollisionManager::OnUpdate(double elapsedTime) {
-		//keep‚Ìƒ`ƒFƒbƒN
+		//keepã®ãƒã‚§ãƒƒã‚¯
 		m_TempKeepVec.clear();
 		m_TempExitVec.clear();
 		for (auto& v : m_CollisionPairVec[m_KeepIndex]) {
 			if (SimpleCollisionPair(v)) {
-				//‚Ü‚¾Õ“Ë‚µ‚Ä‚¢‚é
+				//ã¾ã è¡çªã—ã¦ã„ã‚‹
 				m_TempKeepVec.push_back(v);
 			}
 			else {
 				m_TempExitVec.push_back(v);
 			}
 		}
-		//ƒeƒ“ƒ|ƒ‰ƒŠ‚Ì“à—e‚ğkeepƒyƒA‚ÉƒRƒs[
+		//ãƒ†ãƒ³ãƒãƒ©ãƒªã®å†…å®¹ã‚’keepãƒšã‚¢ã«ã‚³ãƒ”ãƒ¼
 		m_CollisionPairVec[m_KeepIndex].resize(m_TempKeepVec.size());
 		m_CollisionPairVec[m_KeepIndex] = m_TempKeepVec;
-		//ƒL[ƒv‚³‚ê‚Ä‚¢‚éƒyƒA‚ÌSrc‚É‚à‚µGravity‚ªƒZƒbƒg‚³‚ê‚Ä‚¢‚½‚ç0‚É‚·‚é
+		//ã‚­ãƒ¼ãƒ—ã•ã‚Œã¦ã„ã‚‹ãƒšã‚¢ã®Srcã«ã‚‚ã—GravityãŒã‚»ãƒƒãƒˆã•ã‚Œã¦ã„ãŸã‚‰0ã«ã™ã‚‹
 		for (auto& v : m_CollisionPairVec[m_KeepIndex]) {
 			auto ShSrc = v.m_Src.lock();
 			auto ShDest = v.m_Dest.lock();
@@ -420,13 +420,13 @@ namespace basecross {
 				}
 			}
 		}
-		//V‹K‚ÌƒyƒA”z—ñ‚ÌƒNƒŠƒA
+		//æ–°è¦ã®ãƒšã‚¢é…åˆ—ã®ã‚¯ãƒªã‚¢
 		m_CollisionPairVec[m_NewIndex].clear();
-		//V‹K‚ÌÕ“Ë”»’è
+		//æ–°è¦ã®è¡çªåˆ¤å®š
 		SetNewCollision();
-		//’Ç‰Á‚³‚ê‚½ƒyƒA‚ğƒL[ƒv‚É’Ç‰Á
+		//è¿½åŠ ã•ã‚ŒãŸãƒšã‚¢ã‚’ã‚­ãƒ¼ãƒ—ã«è¿½åŠ 
 		for (auto& v : m_CollisionPairVec[m_NewIndex]) {
-			//’Ç‰ÁƒyƒA‚ÌSrc‚É‚à‚µGravity‚ªƒZƒbƒg‚³‚ê‚Ä‚¢‚½‚ç0‚É‚·‚é
+			//è¿½åŠ ãƒšã‚¢ã®Srcã«ã‚‚ã—GravityãŒã‚»ãƒƒãƒˆã•ã‚Œã¦ã„ãŸã‚‰0ã«ã™ã‚‹
 			auto ShSrc = v.m_Src.lock();
 			if (ShSrc) {
 				auto Gr = ShSrc->GetGameObject()->GetComponent<Gravity>(false);
@@ -441,7 +441,7 @@ namespace basecross {
 		}
 
 		//--------------------------------------------------------
-		//ƒL[ƒv”z—ñ‚Ìƒ\[ƒg(IsPriorityUnderEscapeY())‚Ìê‡Y‚ª¬‚³‚¢—Dæ
+		//ã‚­ãƒ¼ãƒ—é…åˆ—ã®ã‚½ãƒ¼ãƒˆ(IsPriorityUnderEscapeY())ã®å ´åˆYãŒå°ã•ã„å„ªå…ˆ
 		//--------------------------------------------------------
 		auto func = [&](CollisionPair& Left, CollisionPair& Right)->bool {
 			if (IsPriorityUnderEscapeY()) {
@@ -456,9 +456,9 @@ namespace basecross {
 			}
 			return false;
 			};
-		//Õ“Ë“_‚Åƒ\[ƒg
+		//è¡çªç‚¹ã§ã‚½ãƒ¼ãƒˆ
 		std::sort(m_CollisionPairVec[m_KeepIndex].begin(), m_CollisionPairVec[m_KeepIndex].end(), func);
-		//ƒGƒXƒP[ƒv
+		//ã‚¨ã‚¹ã‚±ãƒ¼ãƒ—
 		for (auto& v : m_CollisionPairVec[m_KeepIndex]) {
 			auto SrcSh = v.m_Src.lock();
 			auto DestSh = v.m_Dest.lock();
@@ -468,7 +468,7 @@ namespace basecross {
 				}
 			}
 		}
-		//Õ“ËƒƒbƒZ[ƒW‚Ì‘—M
+		//è¡çªãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã®é€ä¿¡
 		//Exit
 		for (auto& v : m_TempExitVec) {
 			auto ShSrc = v.m_Src.lock();
@@ -482,7 +482,7 @@ namespace basecross {
 				}
 			}
 		}
-		//ƒL[ƒv
+		//ã‚­ãƒ¼ãƒ—
 		for (auto& v : m_TempKeepVec) {
 			auto ShSrc = v.m_Src.lock();
 			auto ShDest = v.m_Dest.lock();
@@ -495,7 +495,7 @@ namespace basecross {
 				}
 			}
 		}
-		//V‹K
+		//æ–°è¦
 		for (auto& v : m_CollisionPairVec[m_NewIndex]) {
 			auto ShSrc = v.m_Src.lock();
 			auto ShDest = v.m_Dest.lock();

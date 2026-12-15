@@ -1,6 +1,6 @@
 /*!
 @file BaseMesh.h
-@brief ƒƒbƒVƒ…ƒNƒ‰ƒX
+@brief ãƒ¡ãƒƒã‚·ãƒ¥ã‚¯ãƒ©ã‚¹
 @copyright Copyright (c) 2022 WiZ Tamura Hiroki,Yamanoi Yasushi.
  MIT License URL: https://opensource.org/license/mit
 */
@@ -128,7 +128,7 @@ namespace basecross {
 
 
 	//--------------------------------------------------------------------------------------
-	///	Assimpƒ[ƒ_[
+	///	Assimpãƒ­ãƒ¼ãƒ€ãƒ¼
 	//--------------------------------------------------------------------------------------
 	struct BaseAssimp {
 		BaseAssimp(const std::string& modelFile);
@@ -158,11 +158,11 @@ namespace basecross {
 		int GetBoneId(const aiBone* pBone);
 		void LoadSingleBone(uint32_t MeshIndex, const aiBone* pBone, std::vector<SkinnedVertex>& SkinnedVertices, int BaseVertex);
 		void LoadMeshBones(uint32_t MeshIndex, const aiMesh* paiMesh, std::vector<SkinnedVertex>& SkinnedVertices, int BaseVertex);
-		//ƒVƒ“ƒOƒ‹ƒƒbƒVƒ…—p
+		//ã‚·ãƒ³ã‚°ãƒ«ãƒ¡ãƒƒã‚·ãƒ¥ç”¨
 		bool InitSingleScene(UINT meshIndex,std::vector<VertexPositionNormalTextureSkinning>& vertices,
 				std::vector<uint32_t>& indices);
 
-		//ƒ}ƒ‹ƒ`ƒƒbƒVƒ…—p
+		//ãƒãƒ«ãƒãƒ¡ãƒƒã‚·ãƒ¥ç”¨
 		bool InitMultiScene(std::vector <SkinningMeshSet>& meshSetVec);
 
 
@@ -189,40 +189,40 @@ namespace basecross {
 
 
 	//--------------------------------------------------------------------------------------
-	///	ƒƒbƒVƒ…
+	///	ãƒ¡ãƒƒã‚·ãƒ¥
 	//--------------------------------------------------------------------------------------
 	class BaseMesh {
-		ComPtr<ID3D12Resource> m_vertexBuffer; //’¸“_ƒoƒbƒtƒ@
-		ComPtr<ID3D12Resource> m_indexBuffer; //ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@
-		ComPtr<ID3D12Resource> m_vertexBufferUploadHeap; //’¸“_ƒoƒbƒtƒ@‚ÌƒAƒbƒvƒ[ƒhƒq[ƒv
-		ComPtr<ID3D12Resource> m_indexBufferUploadHeap; //ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@‚ÌƒAƒbƒvƒ[ƒhƒq[ƒv
+		ComPtr<ID3D12Resource> m_vertexBuffer; //é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡
+		ComPtr<ID3D12Resource> m_indexBuffer; //ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡
+		ComPtr<ID3D12Resource> m_vertexBufferUploadHeap; //é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã®ã‚¢ãƒƒãƒ—ãƒ­ãƒ¼ãƒ‰ãƒ’ãƒ¼ãƒ—
+		ComPtr<ID3D12Resource> m_indexBufferUploadHeap; //ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ã®ã‚¢ãƒƒãƒ—ãƒ­ãƒ¼ãƒ‰ãƒ’ãƒ¼ãƒ—
 
-		D3D12_VERTEX_BUFFER_VIEW m_vertexBufferView; //’¸“_ƒoƒbƒtƒ@ƒrƒ…[
-		D3D12_INDEX_BUFFER_VIEW m_indexBufferView; //ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@ƒrƒ…[
-		UINT m_numVertices; //’¸“_”
-		UINT m_numIndices; //ƒCƒ“ƒfƒbƒNƒX”
+		D3D12_VERTEX_BUFFER_VIEW m_vertexBufferView; //é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ãƒ“ãƒ¥ãƒ¼
+		D3D12_INDEX_BUFFER_VIEW m_indexBufferView; //ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ãƒ“ãƒ¥ãƒ¼
+		UINT m_numVertices; //é ‚ç‚¹æ•°
+		UINT m_numIndices; //ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹æ•°
 
 		std::shared_ptr<BaseAssimp> m_BaseAssimp;
 
 		//--------------------------------------------------------------------------------------
-		//	–ˆƒtƒŒ[ƒ€‘‚«Š·‚¦‚ç‚ê‚éƒƒbƒVƒ…(“®“IƒƒbƒVƒ…)‚Ì‚¿•¨.
-		//	ƒtƒŒ[ƒ€”(BaseDevice::FrameCount)‚Ô‚ñ‚Ì UPLOAD ƒq[ƒv‚Ìƒoƒbƒtƒ@‚ğ‚¿AGPU ‚Í‚»‚±‚ğ’¼Ú“Ç‚ŞB
-		//	Map ‚µ‚½‚Ü‚Ü‚É‚·‚é‚Ì‚ÅAƒRƒ}ƒ“ƒhƒŠƒXƒg‚Íg‚í‚È‚¢
+		//	æ¯ãƒ•ãƒ¬ãƒ¼ãƒ æ›¸ãæ›ãˆã‚‰ã‚Œã‚‹ãƒ¡ãƒƒã‚·ãƒ¥(å‹•çš„ãƒ¡ãƒƒã‚·ãƒ¥)ã®æŒã¡ç‰©.
+		//	ãƒ•ãƒ¬ãƒ¼ãƒ æ•°(BaseDevice::FrameCount)ã¶ã‚“ã® UPLOAD ãƒ’ãƒ¼ãƒ—ã®ãƒãƒƒãƒ•ã‚¡ã‚’æŒã¡ã€GPU ã¯ãã“ã‚’ç›´æ¥èª­ã‚€ã€‚
+		//	Map ã—ãŸã¾ã¾ã«ã™ã‚‹ã®ã§ã€ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆã¯ä½¿ã‚ãªã„
 		//--------------------------------------------------------------------------------------
 		struct DynamicMeshData
 		{
-			UINT m_vertexStride = 0;	//’¸“_1ŒÂ‚ÌƒoƒCƒg”
-			size_t m_maxVertices = 0;	//Å‘å‚Ì’¸“_”
-			size_t m_maxIndices = 0;	//Å‘å‚ÌƒCƒ“ƒfƒbƒNƒX”
-			//ˆÈ‰º‚ÍƒtƒŒ[ƒ€‚²‚Æ(ƒtƒŒ[ƒ€ƒŠƒ\[ƒX‚Ì•À‚Ñ‚Ì‡)
+			UINT m_vertexStride = 0;	//é ‚ç‚¹1å€‹ã®ãƒã‚¤ãƒˆæ•°
+			size_t m_maxVertices = 0;	//æœ€å¤§ã®é ‚ç‚¹æ•°
+			size_t m_maxIndices = 0;	//æœ€å¤§ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹æ•°
+			//ä»¥ä¸‹ã¯ãƒ•ãƒ¬ãƒ¼ãƒ ã”ã¨(ãƒ•ãƒ¬ãƒ¼ãƒ ãƒªã‚½ãƒ¼ã‚¹ã®ä¸¦ã³ã®é †)
 			std::vector<ComPtr<ID3D12Resource>> m_vertexBuffers;
 			std::vector<ComPtr<ID3D12Resource>> m_indexBuffers;
-			std::vector<uint8_t*> m_pVertexBufferWOs;	//‘‚«‚İê—p‚Ì Map ‚µ‚½ƒAƒhƒŒƒX
+			std::vector<uint8_t*> m_pVertexBufferWOs;	//æ›¸ãè¾¼ã¿å°‚ç”¨ã® Map ã—ãŸã‚¢ãƒ‰ãƒ¬ã‚¹
 			std::vector<uint8_t*> m_pIndexBufferWOs;
 			std::vector<D3D12_VERTEX_BUFFER_VIEW> m_vertexBufferViews;
 			std::vector<D3D12_INDEX_BUFFER_VIEW> m_indexBufferViews;
-			std::vector<uint64_t> m_frameVersions;	//ŠeƒtƒŒ[ƒ€‚Ìƒoƒbƒtƒ@‚ÉÊ‚µ‚Ä‚ ‚é’†g‚Ì”Å
-			//ÅŒã‚É“n‚³‚ê‚½’†g‚ÆA‚»‚Ì”Å
+			std::vector<uint64_t> m_frameVersions;	//å„ãƒ•ãƒ¬ãƒ¼ãƒ ã®ãƒãƒƒãƒ•ã‚¡ã«å†™ã—ã¦ã‚ã‚‹ä¸­èº«ã®ç‰ˆ
+			//æœ€å¾Œã«æ¸¡ã•ã‚ŒãŸä¸­èº«ã¨ã€ãã®ç‰ˆ
 			std::vector<uint8_t> m_latestVertices;
 			std::vector<uint32_t> m_latestIndices;
 			uint64_t m_latestVersion = 1;
@@ -245,9 +245,9 @@ namespace basecross {
 		~BaseMesh() {}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	’¸“_ƒoƒbƒtƒ@‚Ìæ“¾.<br />
-		“®“IƒƒbƒVƒ…‚Ì‚Æ‚«‚ÍA¡‚ÌƒtƒŒ[ƒ€‚Ìƒoƒbƒtƒ@(’†g‚à¡‚ÌƒtƒŒ[ƒ€‚Ì•ª‚É‚»‚ë‚¦‚é)
-		@return	ƒŠƒ\[ƒX‚ÌComPtr
+		@brief	é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã®å–å¾—.<br />
+		å‹•çš„ãƒ¡ãƒƒã‚·ãƒ¥ã®ã¨ãã¯ã€ä»Šã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®ãƒãƒƒãƒ•ã‚¡(ä¸­èº«ã‚‚ä»Šã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®åˆ†ã«ãã‚ãˆã‚‹)
+		@return	ãƒªã‚½ãƒ¼ã‚¹ã®ComPtr
 		*/
 		//--------------------------------------------------------------------------------------
 		ComPtr<ID3D12Resource> GetVertexBuffer() const {
@@ -258,8 +258,8 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	’¸“_ƒoƒbƒtƒ@ƒAƒbƒvƒ[ƒhƒq[ƒv‚Ìæ“¾
-		@return	ƒŠƒ\[ƒX‚ÌComPtr
+		@brief	é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã‚¢ãƒƒãƒ—ãƒ­ãƒ¼ãƒ‰ãƒ’ãƒ¼ãƒ—ã®å–å¾—
+		@return	ãƒªã‚½ãƒ¼ã‚¹ã®ComPtr
 		*/
 		//--------------------------------------------------------------------------------------
 		ComPtr<ID3D12Resource> GetVertexBufferUploadHeap() const {
@@ -267,9 +267,9 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@‚Ìæ“¾.<br />
-		“®“IƒƒbƒVƒ…‚Ì‚Æ‚«‚ÍA¡‚ÌƒtƒŒ[ƒ€‚Ìƒoƒbƒtƒ@(’†g‚à¡‚ÌƒtƒŒ[ƒ€‚Ì•ª‚É‚»‚ë‚¦‚é)
-		@return	ƒŠƒ\[ƒX‚ÌComPtr
+		@brief	ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ã®å–å¾—.<br />
+		å‹•çš„ãƒ¡ãƒƒã‚·ãƒ¥ã®ã¨ãã¯ã€ä»Šã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®ãƒãƒƒãƒ•ã‚¡(ä¸­èº«ã‚‚ä»Šã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®åˆ†ã«ãã‚ãˆã‚‹)
+		@return	ãƒªã‚½ãƒ¼ã‚¹ã®ComPtr
 		*/
 		//--------------------------------------------------------------------------------------
 		ComPtr<ID3D12Resource> GetIndexBuffer() const {
@@ -280,8 +280,8 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@ƒAƒbƒvƒ[ƒhƒq[ƒv‚Ìæ“¾
-		@return	ƒŠƒ\[ƒX‚ÌComPtr
+		@brief	ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ã‚¢ãƒƒãƒ—ãƒ­ãƒ¼ãƒ‰ãƒ’ãƒ¼ãƒ—ã®å–å¾—
+		@return	ãƒªã‚½ãƒ¼ã‚¹ã®ComPtr
 		*/
 		//--------------------------------------------------------------------------------------
 		ComPtr<ID3D12Resource> GetIndexBufferUploadHeap() const {
@@ -289,8 +289,8 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	’¸“_ƒoƒbƒtƒ@‚Ì’¸“_”‚Ìæ“¾
-		@return	’¸“_ƒoƒbƒtƒ@‚Ì’¸“_”
+		@brief	é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã®é ‚ç‚¹æ•°ã®å–å¾—
+		@return	é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã®é ‚ç‚¹æ•°
 		*/
 		//--------------------------------------------------------------------------------------
 		UINT GetNumVertices()const {
@@ -298,8 +298,8 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@‚Ì”‚Ìæ“¾
-		@return	ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@‚Ì”
+		@brief	ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ã®æ•°ã®å–å¾—
+		@return	ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ã®æ•°
 		*/
 		//--------------------------------------------------------------------------------------
 		UINT GetNumIndices()const {
@@ -307,8 +307,8 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	’¸“_ƒoƒbƒtƒ@ƒrƒ…[‚Ìæ“¾
-		@return	’¸“_ƒoƒbƒtƒ@ƒrƒ…[‚ÌQÆ
+		@brief	é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ãƒ“ãƒ¥ãƒ¼ã®å–å¾—
+		@return	é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ãƒ“ãƒ¥ãƒ¼ã®å‚ç…§
 		*/
 		//--------------------------------------------------------------------------------------
 		const D3D12_VERTEX_BUFFER_VIEW& GetVertexBufferView() const {
@@ -319,8 +319,8 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@ƒrƒ…[‚Ìæ“¾
-		@return	ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@ƒrƒ…[‚ÌQÆ
+		@brief	ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ãƒ“ãƒ¥ãƒ¼ã®å–å¾—
+		@return	ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ãƒ“ãƒ¥ãƒ¼ã®å‚ç…§
 		*/
 		//--------------------------------------------------------------------------------------
 		const D3D12_INDEX_BUFFER_VIEW& GetIndexBufferView() const {
@@ -331,8 +331,8 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	Assimp‚Ìæ“¾
-		@return	Assimp‚Ìƒ|ƒCƒ“ƒ^
+		@brief	Assimpã®å–å¾—
+		@return	Assimpã®ãƒã‚¤ãƒ³ã‚¿
 		*/
 		//--------------------------------------------------------------------------------------
 		std::shared_ptr<BaseAssimp> GetBaseAssimp() {
@@ -343,20 +343,20 @@ namespace basecross {
 
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief ’¸“_‚Ì‚İ‚Å\¬‚³‚ê‚éƒƒbƒVƒ…‚Ìì¬
-		@tparam T	ì¬‚·‚é’¸“_‚ÌŒ^
-		@param[in]	pCommandList	ƒRƒ}ƒ“ƒhƒŠƒXƒg
-		@param[in]	vertices	’¸“_‚Ì”z—ñ
-		@return	BaseMesh‚Ìshared_ptr
+		@brief é ‚ç‚¹ã®ã¿ã§æ§‹æˆã•ã‚Œã‚‹ãƒ¡ãƒƒã‚·ãƒ¥ã®ä½œæˆ
+		@tparam T	ä½œæˆã™ã‚‹é ‚ç‚¹ã®å‹
+		@param[in]	pCommandList	ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆ
+		@param[in]	vertices	é ‚ç‚¹ã®é…åˆ—
+		@return	BaseMeshã®shared_ptr
 		*/
 		//--------------------------------------------------------------------------------------
 		template<typename T>
 		static std::shared_ptr<BaseMesh> CreateBaseMesh(ID3D12GraphicsCommandList* pCommandList,const std::vector<T>& vertices) {
-			//ƒfƒoƒCƒX‚Ìæ“¾
+			//ãƒ‡ãƒã‚¤ã‚¹ã®å–å¾—
 			auto device = App::GetD3D12Device();
 			std::shared_ptr<BaseMesh> ptrMesh = std::shared_ptr<BaseMesh>(new BaseMesh());
 			UINT vertexBufferSize = (UINT)(sizeof(T) * vertices.size());
-			//’¸“_ƒoƒbƒtƒ@‚Ìì¬
+			//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã®ä½œæˆ
 			{
 				ThrowIfFailedEx(device->CreateCommittedResource(
 					&CD3DX12_HEAP_PROPERTIES(D3D12_HEAP_TYPE_DEFAULT),
@@ -365,7 +365,7 @@ namespace basecross {
 					D3D12_RESOURCE_STATE_COPY_DEST,
 					nullptr,
 					IID_PPV_ARGS(&ptrMesh->m_vertexBuffer)),
-					L"’¸“_ƒoƒbƒtƒ@ì¬‚É¸”s‚µ‚Ü‚µ‚½B",
+					L"é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ä½œæˆã«å¤±æ•—ã—ã¾ã—ãŸã€‚",
 					L"if(FAILED(device->CreateCommittedResource())",
 					L"BaseMesh::CreateBaseMesh()"
 				);
@@ -376,11 +376,11 @@ namespace basecross {
 					D3D12_RESOURCE_STATE_COMMON,
 					nullptr,
 					IID_PPV_ARGS(&ptrMesh->m_vertexBufferUploadHeap)),
-					L"’¸“_ƒoƒbƒtƒ@ì¬‚É¸”s‚µ‚Ü‚µ‚½B",
+					L"é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ä½œæˆã«å¤±æ•—ã—ã¾ã—ãŸã€‚",
 					L"if(FAILED(device->CreateCommittedResource())",
 					L"BaseMesh::CreateBaseMesh()"
 				);
-				//’¸“_ƒoƒbƒtƒ@‚ÌXV
+				//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã®æ›´æ–°
 				D3D12_SUBRESOURCE_DATA vertexData = {};
 				vertexData.pData = &vertices[0];
 				vertexData.RowPitch = vertexBufferSize;
@@ -399,27 +399,27 @@ namespace basecross {
 				ptrMesh->m_vertexBufferView.StrideInBytes = static_cast<UINT>(sizeof(T));
 				ptrMesh->m_vertexBufferView.SizeInBytes = vertexBufferSize;
 			}
-			//’¸“_”‚Ìİ’è
+			//é ‚ç‚¹æ•°ã®è¨­å®š
 			ptrMesh->m_numVertices = static_cast<UINT>(vertices.size());
 			return ptrMesh;
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief ’¸“_‚ÆƒCƒ“ƒfƒbƒNƒX‚Å\¬‚³‚ê‚éƒƒbƒVƒ…‚Ìì¬
-		@tparam T	ì¬‚·‚é’¸“_‚ÌŒ^
-		@param[in]	pCommandList	ƒRƒ}ƒ“ƒhƒŠƒXƒg
-		@param[in]	vertices	’¸“_‚Ì”z—ñ
-		@param[in]	indices	ƒCƒ“ƒfƒbƒNƒX‚Ì”z—ñ
-		@return	BaseMesh‚Ìshared_ptr
+		@brief é ‚ç‚¹ã¨ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã§æ§‹æˆã•ã‚Œã‚‹ãƒ¡ãƒƒã‚·ãƒ¥ã®ä½œæˆ
+		@tparam T	ä½œæˆã™ã‚‹é ‚ç‚¹ã®å‹
+		@param[in]	pCommandList	ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆ
+		@param[in]	vertices	é ‚ç‚¹ã®é…åˆ—
+		@param[in]	indices	ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã®é…åˆ—
+		@return	BaseMeshã®shared_ptr
 		*/
 		//--------------------------------------------------------------------------------------
 		template<typename T>
 		static std::shared_ptr<BaseMesh> CreateBaseMesh(ID3D12GraphicsCommandList* pCommandList,const std::vector<T>& vertices, const std::vector<uint32_t>& indices) {
-			//ƒfƒoƒCƒX‚Ìæ“¾
+			//ãƒ‡ãƒã‚¤ã‚¹ã®å–å¾—
 			auto device = App::GetD3D12Device();
 			std::shared_ptr<BaseMesh> ptrMesh = std::shared_ptr<BaseMesh>(new BaseMesh());
 			UINT vertexBufferSize = (UINT)(sizeof(T) * vertices.size());
-			//’¸“_ƒoƒbƒtƒ@‚Ìì¬
+			//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã®ä½œæˆ
 			{
 				ThrowIfFailedEx(device->CreateCommittedResource(
 					&CD3DX12_HEAP_PROPERTIES(D3D12_HEAP_TYPE_DEFAULT),
@@ -428,7 +428,7 @@ namespace basecross {
 					D3D12_RESOURCE_STATE_COMMON,
 					nullptr,
 					IID_PPV_ARGS(&ptrMesh->m_vertexBuffer)),
-					L"’¸“_ƒoƒbƒtƒ@ì¬‚É¸”s‚µ‚Ü‚µ‚½B",
+					L"é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ä½œæˆã«å¤±æ•—ã—ã¾ã—ãŸã€‚",
 					L"if(FAILED(device->CreateCommittedResource())",
 					L"BaseMesh::CreateBaseMesh()"
 				);
@@ -439,12 +439,12 @@ namespace basecross {
 					D3D12_RESOURCE_STATE_COMMON,
 					nullptr,
 					IID_PPV_ARGS(&ptrMesh->m_vertexBufferUploadHeap)),
-					L"’¸“_ƒoƒbƒtƒ@ƒAƒbƒvƒ[ƒhƒq[ƒvì¬‚É¸”s‚µ‚Ü‚µ‚½B",
+					L"é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã‚¢ãƒƒãƒ—ãƒ­ãƒ¼ãƒ‰ãƒ’ãƒ¼ãƒ—ä½œæˆã«å¤±æ•—ã—ã¾ã—ãŸã€‚",
 					L"if(FAILED(device->CreateCommittedResource())",
 					L"BaseMesh::CreateBaseMesh()"
 				);
 
-				//’¸“_ƒoƒbƒtƒ@‚ÌXV
+				//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã®æ›´æ–°
 				D3D12_SUBRESOURCE_DATA vertexData = {};
 				vertexData.pData = &vertices[0];
 				vertexData.RowPitch = vertexBufferSize;
@@ -459,14 +459,14 @@ namespace basecross {
 					1,
 					&vertexData
 					);
-				//’¸“_ƒoƒbƒtƒ@ƒrƒ…[‚Ìì¬
+				//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ãƒ“ãƒ¥ãƒ¼ã®ä½œæˆ
 				ptrMesh->m_vertexBufferView.BufferLocation = ptrMesh->m_vertexBuffer->GetGPUVirtualAddress();
 				ptrMesh->m_vertexBufferView.StrideInBytes = static_cast<UINT>(sizeof(T));
 				ptrMesh->m_vertexBufferView.SizeInBytes = vertexBufferSize;
 			}
-			//’¸“_”‚Ìİ’è
+			//é ‚ç‚¹æ•°ã®è¨­å®š
 			ptrMesh->m_numVertices = static_cast<UINT>(vertices.size());
-			//ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@‚Ìì¬
+			//ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ã®ä½œæˆ
 			UINT indexBufferSize = static_cast<UINT>(sizeof(uint32_t) * indices.size());
 			{
 				ThrowIfFailedEx(device->CreateCommittedResource(
@@ -476,7 +476,7 @@ namespace basecross {
 					D3D12_RESOURCE_STATE_COMMON,
 					nullptr,
 					IID_PPV_ARGS(&ptrMesh->m_indexBuffer)),
-					L"ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@ì¬‚É¸”s‚µ‚Ü‚µ‚½B",
+					L"ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ä½œæˆã«å¤±æ•—ã—ã¾ã—ãŸã€‚",
 					L"if(FAILED(device->CreateCommittedResource())",
 					L"BaseMesh::CreateBaseMesh()"
 				);
@@ -487,11 +487,11 @@ namespace basecross {
 					D3D12_RESOURCE_STATE_COMMON,
 					nullptr,
 					IID_PPV_ARGS(&ptrMesh->m_indexBufferUploadHeap)),
-					L"ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@‚ÌƒAƒbƒvƒ[ƒhƒq[ƒvì¬‚É¸”s‚µ‚Ü‚µ‚½B",
+					L"ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ã®ã‚¢ãƒƒãƒ—ãƒ­ãƒ¼ãƒ‰ãƒ’ãƒ¼ãƒ—ä½œæˆã«å¤±æ•—ã—ã¾ã—ãŸã€‚",
 					L"if(FAILED(device->CreateCommittedResource())",
 					L"BaseMesh::CreateBaseMesh()"
 				);
-				// ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@‚ÌXV
+				// ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ã®æ›´æ–°
 				D3D12_SUBRESOURCE_DATA indexData = {};
 				indexData.pData = (void*)&indices[0];
 				indexData.RowPitch = indexBufferSize;
@@ -502,23 +502,23 @@ namespace basecross {
 					ptrMesh->m_indexBufferUploadHeap.Get(), 
 					0, 0, 1, &indexData
 				);
-				//ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@ƒrƒ…[‚Ìì¬
+				//ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ãƒ“ãƒ¥ãƒ¼ã®ä½œæˆ
 				ptrMesh->m_indexBufferView.BufferLocation = ptrMesh->m_indexBuffer->GetGPUVirtualAddress();
 				ptrMesh->m_indexBufferView.Format = DXGI_FORMAT_R32_UINT;
 				ptrMesh->m_indexBufferView.SizeInBytes = indexBufferSize;
 			}
-			//ƒCƒ“ƒfƒbƒNƒX”‚Ìİ’è
+			//ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹æ•°ã®è¨­å®š
 			ptrMesh->m_numIndices = static_cast<UINT>(indices.size());
 			return ptrMesh;
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief ’¸“_‚ÆƒCƒ“ƒfƒbƒNƒX‚Å\¬‚³‚ê‚éƒVƒ“ƒOƒ‹ƒ{[ƒ“ƒ‚ƒfƒ‹ƒƒbƒVƒ…‚Ìì¬
-		@param[in]	pCommandList	ƒRƒ}ƒ“ƒhƒŠƒXƒg
-		@param[in]	dataDir	ƒf[ƒ^ƒfƒBƒŒƒNƒgƒŠ
-		@param[in]	dataFile@ƒf[ƒ^ƒtƒ@ƒCƒ‹–¼
-		@param[in]	modelIndex@ƒƒbƒVƒ…‚ÌƒCƒ“ƒfƒbƒNƒX
-		@return	BaseMesh‚Ìshared_ptr
+		@brief é ‚ç‚¹ã¨ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã§æ§‹æˆã•ã‚Œã‚‹ã‚·ãƒ³ã‚°ãƒ«ãƒœãƒ¼ãƒ³ãƒ¢ãƒ‡ãƒ«ãƒ¡ãƒƒã‚·ãƒ¥ã®ä½œæˆ
+		@param[in]	pCommandList	ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆ
+		@param[in]	dataDir	ãƒ‡ãƒ¼ã‚¿ãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒª
+		@param[in]	dataFileã€€ãƒ‡ãƒ¼ã‚¿ãƒ•ã‚¡ã‚¤ãƒ«å
+		@param[in]	modelIndexã€€ãƒ¡ãƒƒã‚·ãƒ¥ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹
+		@return	BaseMeshã®shared_ptr
 		*/
 		//--------------------------------------------------------------------------------------
 		static std::shared_ptr<BaseMesh> CreateSingleBoneModelMesh(
@@ -527,26 +527,26 @@ namespace basecross {
 			UINT modelIndex = 0);
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	’¸“_‚Ì•ÏX.<br />
-		AccessWrite‚ªtrue‚Åì¬‚³‚ê‚½ƒŠƒ\[ƒX‚ÍA’¸“_‚Ì”z—ñ‚É‚æ‚Á‚Ä’¸“_‚ğ•ÏX‚·‚éB
-		@tparam	T	’¸“_‚ÌŒ^
-		@param[in]	pCommandList	ƒRƒ}ƒ“ƒhƒŠƒXƒg
-		@param[in]	vertices	’¸“_‚Ì”z—ñ
-		@return	‚È‚µ
+		@brief	é ‚ç‚¹ã®å¤‰æ›´.<br />
+		AccessWriteãŒtrueã§ä½œæˆã•ã‚ŒãŸãƒªã‚½ãƒ¼ã‚¹ã¯ã€é ‚ç‚¹ã®é…åˆ—ã«ã‚ˆã£ã¦é ‚ç‚¹ã‚’å¤‰æ›´ã™ã‚‹ã€‚
+		@tparam	T	é ‚ç‚¹ã®å‹
+		@param[in]	pCommandList	ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆ
+		@param[in]	vertices	é ‚ç‚¹ã®é…åˆ—
+		@return	ãªã—
 		*/
 		//--------------------------------------------------------------------------------------
 		template<typename T>
 		void UpdateVertexBuffer(ID3D12GraphicsCommandList* pCommandList, const std::vector<T>& vertices) {
 			if (m_numVertices != vertices.size()) {
 				throw BaseException(
-					L"’¸“_”‚ªˆá‚¢‚Ü‚·B",
+					L"é ‚ç‚¹æ•°ãŒé•ã„ã¾ã™ã€‚",
 					L"BaseMesh::UpdateVertexBuffer()"
 				);
 			}
-			//ƒfƒoƒCƒX‚Ìæ“¾
+			//ãƒ‡ãƒã‚¤ã‚¹ã®å–å¾—
 			auto device = App::GetD3D12Device();
 			UINT vertexBufferSize = (UINT)(sizeof(T) * vertices.size());
-			//’¸“_ƒoƒbƒtƒ@‚ÌXV
+			//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã®æ›´æ–°
 			D3D12_SUBRESOURCE_DATA vertexData = {};
 			vertexData.pData = &vertices[0];
 			vertexData.RowPitch = vertexBufferSize;
@@ -561,7 +561,7 @@ namespace basecross {
 				1,
 				&vertexData
 				);
-			//ˆÈ‰º•K—v‚©‚Ç‚¤‚©ŒŸØ•K—v
+			//ä»¥ä¸‹å¿…è¦ã‹ã©ã†ã‹æ¤œè¨¼å¿…è¦
 			//pCommandList->ResourceBarrier(
 			//	1,
 			//	&CD3DX12_RESOURCE_BARRIER::Transition(
@@ -571,22 +571,22 @@ namespace basecross {
 			//	)
 			//);
 
-			//’¸“_ƒoƒbƒtƒ@ƒrƒ…[‚Ìì¬
+			//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ãƒ“ãƒ¥ãƒ¼ã®ä½œæˆ
 			m_vertexBufferView.BufferLocation = m_vertexBuffer->GetGPUVirtualAddress();
 			m_vertexBufferView.StrideInBytes = static_cast<UINT>(sizeof(T));
 			m_vertexBufferView.SizeInBytes = vertexBufferSize;
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	–ˆƒtƒŒ[ƒ€‘‚«Š·‚¦‚ç‚ê‚éƒƒbƒVƒ…(“®“IƒƒbƒVƒ…)‚Ìì¬.<br />
-		Å‘å‚Ì’¸“_”‚ÆƒCƒ“ƒfƒbƒNƒX”‚ğŒˆ‚ß‚Äì‚éBì‚Á‚½’¼Œã‚ÌŒ`‚Í‹ó(’¸“_0ŒÂEƒCƒ“ƒfƒbƒNƒX0ŒÂ)B
-		ƒtƒŒ[ƒ€”‚Ô‚ñ‚Ì UPLOAD ƒq[ƒv‚Ìƒoƒbƒtƒ@‚ğ‚Â‚Ì‚ÅAƒRƒ}ƒ“ƒhƒŠƒXƒg‚Í—v‚ç‚È‚¢B
-		•`‰æ•”•i‚âƒVƒƒƒhƒEƒ}ƒbƒv‚ÍA‚Ó‚Â‚¤‚ÌƒƒbƒVƒ…‚Æ“¯‚¶‚É•`‚¯‚éB
-		ƒAƒbƒvƒ[ƒhƒq[ƒv‚Ìæ“¾(GetVertexBufferUploadHeap ‚È‚Ç)‚ÍA“®“IƒƒbƒVƒ…‚Å‚Í‹ó‚É‚È‚é
-		@tparam	T	’¸“_‚ÌŒ^
-		@param[in]	maxVertices	Å‘å‚Ì’¸“_”
-		@param[in]	maxIndices	Å‘å‚ÌƒCƒ“ƒfƒbƒNƒX”
-		@return	BaseMesh‚Ìshared_ptr
+		@brief	æ¯ãƒ•ãƒ¬ãƒ¼ãƒ æ›¸ãæ›ãˆã‚‰ã‚Œã‚‹ãƒ¡ãƒƒã‚·ãƒ¥(å‹•çš„ãƒ¡ãƒƒã‚·ãƒ¥)ã®ä½œæˆ.<br />
+		æœ€å¤§ã®é ‚ç‚¹æ•°ã¨ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹æ•°ã‚’æ±ºã‚ã¦ä½œã‚‹ã€‚ä½œã£ãŸç›´å¾Œã®å½¢ã¯ç©º(é ‚ç‚¹0å€‹ãƒ»ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹0å€‹)ã€‚
+		ãƒ•ãƒ¬ãƒ¼ãƒ æ•°ã¶ã‚“ã® UPLOAD ãƒ’ãƒ¼ãƒ—ã®ãƒãƒƒãƒ•ã‚¡ã‚’æŒã¤ã®ã§ã€ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆã¯è¦ã‚‰ãªã„ã€‚
+		æç”»éƒ¨å“ã‚„ã‚·ãƒ£ãƒ‰ã‚¦ãƒãƒƒãƒ—ã¯ã€ãµã¤ã†ã®ãƒ¡ãƒƒã‚·ãƒ¥ã¨åŒã˜ã«æã‘ã‚‹ã€‚
+		ã‚¢ãƒƒãƒ—ãƒ­ãƒ¼ãƒ‰ãƒ’ãƒ¼ãƒ—ã®å–å¾—(GetVertexBufferUploadHeap ãªã©)ã¯ã€å‹•çš„ãƒ¡ãƒƒã‚·ãƒ¥ã§ã¯ç©ºã«ãªã‚‹
+		@tparam	T	é ‚ç‚¹ã®å‹
+		@param[in]	maxVertices	æœ€å¤§ã®é ‚ç‚¹æ•°
+		@param[in]	maxIndices	æœ€å¤§ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹æ•°
+		@return	BaseMeshã®shared_ptr
 		*/
 		//--------------------------------------------------------------------------------------
 		template<typename T>
@@ -595,13 +595,13 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	“®“IƒƒbƒVƒ…‚Ìì¬(‰‚ß‚Ì’¸“_‚ÆƒCƒ“ƒfƒbƒNƒX‚Â‚«)
-		@tparam	T	’¸“_‚ÌŒ^
-		@param[in]	maxVertices	Å‘å‚Ì’¸“_”
-		@param[in]	maxIndices	Å‘å‚ÌƒCƒ“ƒfƒbƒNƒX”
-		@param[in]	vertices	‰‚ß‚Ì’¸“_‚Ì”z—ñ
-		@param[in]	indices	‰‚ß‚ÌƒCƒ“ƒfƒbƒNƒX‚Ì”z—ñ
-		@return	BaseMesh‚Ìshared_ptr
+		@brief	å‹•çš„ãƒ¡ãƒƒã‚·ãƒ¥ã®ä½œæˆ(åˆã‚ã®é ‚ç‚¹ã¨ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã¤ã)
+		@tparam	T	é ‚ç‚¹ã®å‹
+		@param[in]	maxVertices	æœ€å¤§ã®é ‚ç‚¹æ•°
+		@param[in]	maxIndices	æœ€å¤§ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹æ•°
+		@param[in]	vertices	åˆã‚ã®é ‚ç‚¹ã®é…åˆ—
+		@param[in]	indices	åˆã‚ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã®é…åˆ—
+		@return	BaseMeshã®shared_ptr
 		*/
 		//--------------------------------------------------------------------------------------
 		template<typename T>
@@ -613,14 +613,14 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	“®“IƒƒbƒVƒ…‚Ì’¸“_‚ÆƒCƒ“ƒfƒbƒNƒX‚Ìİ’è.<br />
-		OnUpdate ‚©‚çŒÄ‚×‚é(ƒRƒ}ƒ“ƒhƒŠƒXƒg‚Íg‚í‚È‚¢)B–ˆƒtƒŒ[ƒ€ŒÄ‚Î‚È‚­‚Ä‚à‚æ‚¢B
-		•`‚­”‚ÍA“n‚µ‚½’¸“_EƒCƒ“ƒfƒbƒNƒX‚Ì”(0ŒÂ‚Å‚à‚æ‚¢)B
-		ì‚Á‚½‚Æ‚«‚ÌÅ‘å”‚ğ’´‚¦‚éA‚Ü‚½‚Í’¸“_‚ÌŒ^‚Ì‘å‚«‚³‚ªì‚Á‚½‚Æ‚«‚Æˆá‚¤‚Æ‚«‚Í—áŠO
-		@tparam	T	’¸“_‚ÌŒ^
-		@param[in]	vertices	’¸“_‚Ì”z—ñ
-		@param[in]	indices	ƒCƒ“ƒfƒbƒNƒX‚Ì”z—ñ
-		@return	‚È‚µ
+		@brief	å‹•çš„ãƒ¡ãƒƒã‚·ãƒ¥ã®é ‚ç‚¹ã¨ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã®è¨­å®š.<br />
+		OnUpdate ã‹ã‚‰å‘¼ã¹ã‚‹(ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆã¯ä½¿ã‚ãªã„)ã€‚æ¯ãƒ•ãƒ¬ãƒ¼ãƒ å‘¼ã°ãªãã¦ã‚‚ã‚ˆã„ã€‚
+		æãæ•°ã¯ã€æ¸¡ã—ãŸé ‚ç‚¹ãƒ»ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã®æ•°(0å€‹ã§ã‚‚ã‚ˆã„)ã€‚
+		ä½œã£ãŸã¨ãã®æœ€å¤§æ•°ã‚’è¶…ãˆã‚‹ã€ã¾ãŸã¯é ‚ç‚¹ã®å‹ã®å¤§ãã•ãŒä½œã£ãŸã¨ãã¨é•ã†ã¨ãã¯ä¾‹å¤–
+		@tparam	T	é ‚ç‚¹ã®å‹
+		@param[in]	vertices	é ‚ç‚¹ã®é…åˆ—
+		@param[in]	indices	ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã®é…åˆ—
+		@return	ãªã—
 		*/
 		//--------------------------------------------------------------------------------------
 		template<typename T>
@@ -630,8 +630,8 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	“®“IƒƒbƒVƒ…‚©‚Ç‚¤‚©
-		@return	“®“IƒƒbƒVƒ…(CreateDynamicMesh‚Åì‚Á‚½)‚È‚çtrue
+		@brief	å‹•çš„ãƒ¡ãƒƒã‚·ãƒ¥ã‹ã©ã†ã‹
+		@return	å‹•çš„ãƒ¡ãƒƒã‚·ãƒ¥(CreateDynamicMeshã§ä½œã£ãŸ)ãªã‚‰true
 		*/
 		//--------------------------------------------------------------------------------------
 		bool IsDynamic() const {
@@ -639,109 +639,109 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	4ŠpŒ`•½–Ê‚Ìì¬
-		@param[in]	pCommandList	ƒRƒ}ƒ“ƒhƒŠƒXƒg
-		@param[in]	size		1•Ó‚ÌƒTƒCƒY
-		@return	ƒƒbƒVƒ…‚ÌƒXƒ}[ƒgƒ|ƒCƒ“ƒ^
+		@brief	4è§’å½¢å¹³é¢ã®ä½œæˆ
+		@param[in]	pCommandList	ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆ
+		@param[in]	size		1è¾ºã®ã‚µã‚¤ã‚º
+		@return	ãƒ¡ãƒƒã‚·ãƒ¥ã®ã‚¹ãƒãƒ¼ãƒˆãƒã‚¤ãƒ³ã‚¿
 		*/
 		//--------------------------------------------------------------------------------------
 		static std::shared_ptr<BaseMesh> CreateSquare(ID3D12GraphicsCommandList* pCommandList,float size);
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ƒLƒ…[ƒui—§•û‘Ìj‚Ìì¬
-		@param[in]	pCommandList	ƒRƒ}ƒ“ƒhƒŠƒXƒg
-		@param[in]	size	1•Ó‚ÌƒTƒCƒY
-		@return	ƒƒbƒVƒ…‚ÌƒXƒ}[ƒgƒ|ƒCƒ“ƒ^
+		@brief	ã‚­ãƒ¥ãƒ¼ãƒ–ï¼ˆç«‹æ–¹ä½“ï¼‰ã®ä½œæˆ
+		@param[in]	pCommandList	ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆ
+		@param[in]	size	1è¾ºã®ã‚µã‚¤ã‚º
+		@return	ãƒ¡ãƒƒã‚·ãƒ¥ã®ã‚¹ãƒãƒ¼ãƒˆãƒã‚¤ãƒ³ã‚¿
 		*/
 		//--------------------------------------------------------------------------------------
 		static std::shared_ptr<BaseMesh> CreateCube(ID3D12GraphicsCommandList* pCommandList, float size);
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	‹…‘Ì‚Ìì¬
-		@param[in]	pCommandList	ƒRƒ}ƒ“ƒhƒŠƒXƒg
-		@param[in]	diameter	’¼Œa
-		@param[in]	tessellation	•ªŠ„”
-		@return	ƒƒbƒVƒ…‚ÌƒXƒ}[ƒgƒ|ƒCƒ“ƒ^
+		@brief	çƒä½“ã®ä½œæˆ
+		@param[in]	pCommandList	ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆ
+		@param[in]	diameter	ç›´å¾„
+		@param[in]	tessellation	åˆ†å‰²æ•°
+		@return	ãƒ¡ãƒƒã‚·ãƒ¥ã®ã‚¹ãƒãƒ¼ãƒˆãƒã‚¤ãƒ³ã‚¿
 		*/
 		//--------------------------------------------------------------------------------------
 		static std::shared_ptr<BaseMesh> CreateSphere(ID3D12GraphicsCommandList* pCommandList, float diameter, size_t tessellation);
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ƒJƒvƒZƒ‹‚Ìì¬
-		@param[in]	pCommandList	ƒRƒ}ƒ“ƒhƒŠƒXƒg
-		@param[in]	diameter	’¼Œa
-		@param[in]	height	‚‚³
-		@param[in]	tessellation	•ªŠ„”
-		@return	ƒƒbƒVƒ…‚ÌƒXƒ}[ƒgƒ|ƒCƒ“ƒ^
+		@brief	ã‚«ãƒ—ã‚»ãƒ«ã®ä½œæˆ
+		@param[in]	pCommandList	ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆ
+		@param[in]	diameter	ç›´å¾„
+		@param[in]	height	é«˜ã•
+		@param[in]	tessellation	åˆ†å‰²æ•°
+		@return	ãƒ¡ãƒƒã‚·ãƒ¥ã®ã‚¹ãƒãƒ¼ãƒˆãƒã‚¤ãƒ³ã‚¿
 		*/
 		//--------------------------------------------------------------------------------------
 		static std::shared_ptr<BaseMesh> CreateCapsule(ID3D12GraphicsCommandList* pCommandList, float diameter, float height, size_t tessellation);
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ƒVƒŠƒ“ƒ_[‚Ìì¬
-		@param[in]	pCommandList	ƒRƒ}ƒ“ƒhƒŠƒXƒg
-		@param[in]	height	‚‚³
-		@param[in]	diameter	’¼Œa
-		@param[in]	tessellation	•ªŠ„”
-		@return	ƒƒbƒVƒ…‚ÌƒXƒ}[ƒgƒ|ƒCƒ“ƒ^
+		@brief	ã‚·ãƒªãƒ³ãƒ€ãƒ¼ã®ä½œæˆ
+		@param[in]	pCommandList	ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆ
+		@param[in]	height	é«˜ã•
+		@param[in]	diameter	ç›´å¾„
+		@param[in]	tessellation	åˆ†å‰²æ•°
+		@return	ãƒ¡ãƒƒã‚·ãƒ¥ã®ã‚¹ãƒãƒ¼ãƒˆãƒã‚¤ãƒ³ã‚¿
 		*/
 		//--------------------------------------------------------------------------------------
 		static std::shared_ptr<BaseMesh> CreateCylinder(ID3D12GraphicsCommandList* pCommandList, float height, float diameter, size_t tessellation);
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ƒR[ƒ“‚Ìì¬
-		@param[in]	pCommandList	ƒRƒ}ƒ“ƒhƒŠƒXƒg
-		@param[in]	diameter	’¼Œa
-		@param[in]	height	‚‚³
-		@param[in]	tessellation	•ªŠ„”
-		@return	ƒƒbƒVƒ…‚ÌƒXƒ}[ƒgƒ|ƒCƒ“ƒ^
+		@brief	ã‚³ãƒ¼ãƒ³ã®ä½œæˆ
+		@param[in]	pCommandList	ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆ
+		@param[in]	diameter	ç›´å¾„
+		@param[in]	height	é«˜ã•
+		@param[in]	tessellation	åˆ†å‰²æ•°
+		@return	ãƒ¡ãƒƒã‚·ãƒ¥ã®ã‚¹ãƒãƒ¼ãƒˆãƒã‚¤ãƒ³ã‚¿
 		*/
 		//--------------------------------------------------------------------------------------
 		static std::shared_ptr<BaseMesh> CreateCone(ID3D12GraphicsCommandList* pCommandList, float diameter, float height, size_t tessellation);
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ƒg[ƒ‰ƒX‚Ìì¬
-		@param[in]	pCommandList	ƒRƒ}ƒ“ƒhƒŠƒXƒg
-		@param[in]	diameter	’¼Œa
-		@param[in]	thickness	ƒh[ƒiƒbƒc‚Ì‘¾‚³
-		@param[in]	tessellation	•ªŠ„”
-		@return	ƒƒbƒVƒ…‚ÌƒXƒ}[ƒgƒ|ƒCƒ“ƒ^
+		@brief	ãƒˆãƒ¼ãƒ©ã‚¹ã®ä½œæˆ
+		@param[in]	pCommandList	ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆ
+		@param[in]	diameter	ç›´å¾„
+		@param[in]	thickness	ãƒ‰ãƒ¼ãƒŠãƒƒãƒ„ã®å¤ªã•
+		@param[in]	tessellation	åˆ†å‰²æ•°
+		@return	ãƒ¡ãƒƒã‚·ãƒ¥ã®ã‚¹ãƒãƒ¼ãƒˆãƒã‚¤ãƒ³ã‚¿
 		*/
 		//--------------------------------------------------------------------------------------
 		static std::shared_ptr<BaseMesh> CreateTorus(ID3D12GraphicsCommandList* pCommandList, float diameter, float thickness, size_t tessellation);
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	³4–Ê‘Ì‚Ìì¬
-		@param[in]	pCommandList	ƒRƒ}ƒ“ƒhƒŠƒXƒg
-		@param[in]	size	1•Ó‚ÌƒTƒCƒY
-		@return	ƒƒbƒVƒ…‚ÌƒXƒ}[ƒgƒ|ƒCƒ“ƒ^
+		@brief	æ­£4é¢ä½“ã®ä½œæˆ
+		@param[in]	pCommandList	ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆ
+		@param[in]	size	1è¾ºã®ã‚µã‚¤ã‚º
+		@return	ãƒ¡ãƒƒã‚·ãƒ¥ã®ã‚¹ãƒãƒ¼ãƒˆãƒã‚¤ãƒ³ã‚¿
 		*/
 		//--------------------------------------------------------------------------------------
 		static std::shared_ptr<BaseMesh> CreateTetrahedron(ID3D12GraphicsCommandList* pCommandList, float size);
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	³8–Ê‘Ì‚Ìì¬
-		@param[in]	pCommandList	ƒRƒ}ƒ“ƒhƒŠƒXƒg
-		@param[in]	size	1•Ó‚ÌƒTƒCƒY
-		@return	ƒƒbƒVƒ…‚ÌƒXƒ}[ƒgƒ|ƒCƒ“ƒ^
+		@brief	æ­£8é¢ä½“ã®ä½œæˆ
+		@param[in]	pCommandList	ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆ
+		@param[in]	size	1è¾ºã®ã‚µã‚¤ã‚º
+		@return	ãƒ¡ãƒƒã‚·ãƒ¥ã®ã‚¹ãƒãƒ¼ãƒˆãƒã‚¤ãƒ³ã‚¿
 		*/
 		//--------------------------------------------------------------------------------------
 		static std::shared_ptr<BaseMesh> CreateOctahedron(ID3D12GraphicsCommandList* pCommandList, float size);
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	³12–Ê‘Ì‚Ìì¬
-		@param[in]	pCommandList	ƒRƒ}ƒ“ƒhƒŠƒXƒg
-		@param[in]	size	1•Ó‚ÌƒTƒCƒY
-		@return	ƒƒbƒVƒ…‚ÌƒXƒ}[ƒgƒ|ƒCƒ“ƒ^
+		@brief	æ­£12é¢ä½“ã®ä½œæˆ
+		@param[in]	pCommandList	ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆ
+		@param[in]	size	1è¾ºã®ã‚µã‚¤ã‚º
+		@return	ãƒ¡ãƒƒã‚·ãƒ¥ã®ã‚¹ãƒãƒ¼ãƒˆãƒã‚¤ãƒ³ã‚¿
 		*/
 		//--------------------------------------------------------------------------------------
 		static std::shared_ptr<BaseMesh> CreateDodecahedron(ID3D12GraphicsCommandList* pCommandList, float size);
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	³20–Ê‘Ì‚Ìì¬
-		@param[in]	pCommandList	ƒRƒ}ƒ“ƒhƒŠƒXƒg
-		@param[in]	size	1•Ó‚ÌƒTƒCƒY
-		@return	ƒƒbƒVƒ…‚ÌƒXƒ}[ƒgƒ|ƒCƒ“ƒ^
+		@brief	æ­£20é¢ä½“ã®ä½œæˆ
+		@param[in]	pCommandList	ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆ
+		@param[in]	size	1è¾ºã®ã‚µã‚¤ã‚º
+		@return	ãƒ¡ãƒƒã‚·ãƒ¥ã®ã‚¹ãƒãƒ¼ãƒˆãƒã‚¤ãƒ³ã‚¿
 		*/
 		//--------------------------------------------------------------------------------------
 		static std::shared_ptr<BaseMesh> CreateIcosahedron(ID3D12GraphicsCommandList* pCommandList, float size);

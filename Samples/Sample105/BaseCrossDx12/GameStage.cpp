@@ -1,6 +1,6 @@
 /*!
 @file GameStage.cpp
-@brief ƒQ[ƒ€ƒXƒe[ƒWƒNƒ‰ƒX@À‘Ì
+@brief ã‚²ãƒ¼ãƒ ã‚¹ãƒ†ãƒ¼ã‚¸ã‚¯ãƒ©ã‚¹ã€€å®Ÿä½“
 */
 
 #include "stdafx.h"
@@ -10,10 +10,10 @@ namespace basecross {
 
 
 	//--------------------------------------------------------------------------------------
-	// ƒQ[ƒ€ƒXƒe[ƒW
+	// ã‚²ãƒ¼ãƒ ã‚¹ãƒ†ãƒ¼ã‚¸
 	//--------------------------------------------------------------------------------------
 
-	//ƒ{ƒbƒNƒXƒIƒuƒWƒFƒNƒg‚Ìì¬
+	//ãƒœãƒƒã‚¯ã‚¹ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ä½œæˆ
 	void GameStage::CreateFixedBox() {
 		TransParam param;
 		param.scale = Vec3(50.0f, 1.0f, 50.0f);
@@ -24,14 +24,14 @@ namespace basecross {
 	}
 
 	void GameStage::OnCreate() {
-		//ƒJƒƒ‰‚Æƒ‰ƒCƒg‚Ìİ’è
+		//ã‚«ãƒ¡ãƒ©ã¨ãƒ©ã‚¤ãƒˆã®è¨­å®š
 		m_camera = ObjectFactory::Create<MyCamera>();
 		m_camera->SetEye(Vec3(0, 3.43f, -6.37f));
 		m_camera->SetAt(Vec3(0, 0.125f, 0));
 		m_lightSet = ObjectFactory::Create<LightSet>();
-		//ƒ{ƒbƒNƒXƒIƒuƒWƒFƒNƒg‚Ìì¬
+		//ãƒœãƒƒã‚¯ã‚¹ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ä½œæˆ
 		CreateFixedBox();
-		//ƒvƒŒƒCƒ„[‚Ìì¬
+		//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ä½œæˆ
 		CreatePlayer();
 
 		auto XAPtr = Scene::Get()->GetXAudio2Manager();
@@ -40,7 +40,7 @@ namespace basecross {
 	}
 
 
-	//ƒvƒŒƒCƒ„[‚Ìì¬
+	//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ä½œæˆ
 	void GameStage::CreatePlayer() {
 		TransParam param;
 		param.scale = Vec3(0.25f, 0.25f, 0.25f);
@@ -50,7 +50,7 @@ namespace basecross {
 	}
 
 	void GameStage::OnDestroy() {
-		//BGM‚ÌƒXƒgƒbƒv
+		//BGMã®ã‚¹ãƒˆãƒƒãƒ—
 		auto XAPtr = Scene::Get()->GetXAudio2Manager();
 		XAPtr->Stop(m_BGM);
 	}

@@ -1,6 +1,6 @@
 /*!
 @file GameStage.cpp
-@brief ƒQ[ƒ€ƒXƒe[ƒWƒNƒ‰ƒX@À‘Ì
+@brief ã‚²ãƒ¼ãƒ ã‚¹ãƒ†ãƒ¼ã‚¸ã‚¯ãƒ©ã‚¹ã€€å®Ÿä½“
 */
 
 #include "stdafx.h"
@@ -10,10 +10,10 @@ namespace basecross {
 
 
 	//--------------------------------------------------------------------------------------
-	// ƒQ[ƒ€ƒXƒe[ƒW
+	// ã‚²ãƒ¼ãƒ ã‚¹ãƒ†ãƒ¼ã‚¸
 	//--------------------------------------------------------------------------------------
 
-	//ƒ{ƒbƒNƒXƒIƒuƒWƒFƒNƒg‚Ìì¬
+	//ãƒœãƒƒã‚¯ã‚¹ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ä½œæˆ
 	void GameStage::CreateFixedBox() {
 		TransParam param;
 		param.scale = Vec3(50.0f, 1.0f, 50.0f);
@@ -35,22 +35,22 @@ namespace basecross {
 	}
 
 	void GameStage::OnCreate() {
-		//ƒJƒƒ‰‚Æƒ‰ƒCƒg‚Ìİ’è
+		//ã‚«ãƒ¡ãƒ©ã¨ãƒ©ã‚¤ãƒˆã®è¨­å®š
 		m_camera = ObjectFactory::Create<MyCamera>();
 		m_camera->SetEye(Vec3(0, 3.43f, -6.37f));
 		m_camera->SetAt(Vec3(0, 0.125f, 0));
 		m_lightSet = ObjectFactory::Create<LightSet>();
-		//ƒ{ƒbƒNƒXƒIƒuƒWƒFƒNƒg‚Ìì¬
+		//ãƒœãƒƒã‚¯ã‚¹ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ä½œæˆ
 		CreateFixedBox();
-		//•Ç–Í—l‚Ìƒ{ƒbƒNƒX‚Ìì¬
+		//å£æ¨¡æ§˜ã®ãƒœãƒƒã‚¯ã‚¹ã®ä½œæˆ
 		CreateWallBox();
-		//’Ç‚¢‚©‚¯‚éƒIƒuƒWƒFƒNƒg‚Ìì¬
+		//è¿½ã„ã‹ã‘ã‚‹ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ä½œæˆ
 		CreateSeekObject();
-		//ƒvƒŒƒCƒ„[‚Ìì¬
+		//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ä½œæˆ
 		CreatePlayer();
 	}
 
-	//•Ç–Í—l‚Ìƒ{ƒbƒNƒX‚Ìì¬
+	//å£æ¨¡æ§˜ã®ãƒœãƒƒã‚¯ã‚¹ã®ä½œæˆ
 	void GameStage::CreateWallBox() {
 		TransParam param;
 		param.scale = Vec3(1.0f, 1.0f, 1.0f);
@@ -61,12 +61,12 @@ namespace basecross {
 
 	}
 
-	//’Ç‚¢‚©‚¯‚éƒIƒuƒWƒFƒNƒg‚Ìì¬
+	//è¿½ã„ã‹ã‘ã‚‹ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ä½œæˆ
 	void GameStage::CreateSeekObject() {
-		//ƒIƒuƒWƒFƒNƒg‚ÌƒOƒ‹[ƒv‚ğì¬‚·‚é
+		//ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ã‚°ãƒ«ãƒ¼ãƒ—ã‚’ä½œæˆã™ã‚‹
 		auto group = CreateSharedObjectGroup(L"SeekGroup");
-		//”z—ñ‚Ì‰Šú‰»
-		//”z—ñ‚Ì‰Šú‰»
+		//é…åˆ—ã®åˆæœŸåŒ–
+		//é…åˆ—ã®åˆæœŸåŒ–
 		std::vector<Vec3> vec = {
 			{ 0, 0.125f, 10.0f },
 			{ 10.0f, 0.125f, 0.0f },
@@ -74,13 +74,13 @@ namespace basecross {
 			{ 0, 0.125f, -10.0f },
 		};
 
-		//”z’uƒIƒuƒWƒFƒNƒg‚Ìì¬
+		//é…ç½®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ä½œæˆ
 		for (size_t count = 0; count < vec.size(); count++) {
 			AddGameObject<SeekObject>(vec[count]);
 		}
 
 	}
-	//ƒvƒŒƒCƒ„[‚Ìì¬
+	//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ä½œæˆ
 	void GameStage::CreatePlayer() {
 		TransParam param;
 		param.scale = Vec3(0.25f, 0.25f, 0.25f);

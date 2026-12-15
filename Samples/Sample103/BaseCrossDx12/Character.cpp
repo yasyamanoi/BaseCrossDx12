@@ -1,6 +1,6 @@
 /*!
 @file Character.cpp
-@brief ”z’uƒIƒuƒWƒFƒNƒg À‘Ì
+@brief é…ç½®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ å®Ÿä½“
 */
 
 #include "stdafx.h"
@@ -9,7 +9,7 @@
 namespace basecross {
 
 	//--------------------------------------------------------------------------------------
-	// ƒ{ƒbƒNƒXƒIƒuƒWƒFƒNƒg
+	// ãƒœãƒƒã‚¯ã‚¹ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
 	//--------------------------------------------------------------------------------------
 	FixedBox::FixedBox(const std::shared_ptr<Stage>& stage, const TransParam& param) :
 		GameObject(stage)
@@ -20,10 +20,10 @@ namespace basecross {
 
 	void FixedBox::OnCreate() {
 
-		//TransformƒRƒ“ƒ|[ƒlƒ“ƒg‚ğæ‚èo‚·
+		//Transformã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’å–ã‚Šå‡ºã™
 		auto ptrTrans = GetComponent<Transform>();
 		auto& param = ptrTrans->GetTransParam();
-		//PhysXŠÖ˜A
+		//PhysXé–¢é€£
 		PhysxCreateParam pxParam;
 		physx::PxBoxGeometry scale(param.scale.x * 0.5f, param.scale.y * 0.5f, param.scale.z * 0.5f);
 		pxParam.pGeometry = &scale;
@@ -38,7 +38,7 @@ namespace basecross {
 	}
 
 	//--------------------------------------------------------------------------------------
-	// lŠp‚ÌƒIƒuƒWƒFƒNƒg
+	// å››è§’ã®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
 	//--------------------------------------------------------------------------------------
 	WallBox::WallBox(const std::shared_ptr<Stage>& stage, const TransParam& param) :
 		GameObject(stage),
@@ -50,10 +50,10 @@ namespace basecross {
 
 	void WallBox::OnCreate() {
 		auto ptrGameStage = std::dynamic_pointer_cast<GameStage>(GetStage());
-		//TransformƒRƒ“ƒ|[ƒlƒ“ƒg‚ğæ‚èo‚·
+		//Transformã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’å–ã‚Šå‡ºã™
 		auto ptrTrans = GetComponent<Transform>();
 		auto& param = ptrTrans->GetTransParam();
-		//PhysXŠÖ˜A
+		//PhysXé–¢é€£
 		PhysxCreateParam pxParam;
 		physx::PxBoxGeometry scale(param.scale.x * 0.5f, param.scale.y * 0.5f, param.scale.z * 0.5f);
 		pxParam.pGeometry = &scale;
@@ -67,7 +67,7 @@ namespace basecross {
 		ptrDraw->SetBaseTexture(L"WALL_TX");
 		ptrDraw->SetOwnShadowActive(true);
 
-		//ƒWƒƒƒ“ƒv‚³‚¹‚é
+		//ã‚¸ãƒ£ãƒ³ãƒ—ã•ã›ã‚‹
 		pRigDynamic->addForce(physx::PxVec3(0, 10, 0), physx::PxForceMode::eIMPULSE);
 
 	}

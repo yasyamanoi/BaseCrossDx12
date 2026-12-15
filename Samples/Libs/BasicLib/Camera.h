@@ -1,6 +1,6 @@
 /*!
 @file Camera.h
-@brief ƒJƒƒ‰ƒNƒ‰ƒX
+@brief ã‚«ãƒ¡ãƒ©ã‚¯ãƒ©ã‚¹
 */
 
 
@@ -14,18 +14,18 @@ namespace basecross {
 	//--------------------------------------------------------------------------------------
 	class Camera : public ObjectInterface {
 	protected:
-		Vec3 m_eye;	//ƒJƒƒ‰ˆÊ’u@
-		Vec3 m_at;	//’–Ú“_
-		Vec3 m_up;   //ƒJƒƒ‰‚ÌŒX‚«iƒAƒbƒvj
+		Vec3 m_eye;	//ã‚«ãƒ¡ãƒ©ä½ç½®ã€€
+		Vec3 m_at;	//æ³¨ç›®ç‚¹
+		Vec3 m_up;   //ã‚«ãƒ¡ãƒ©ã®å‚¾ãï¼ˆã‚¢ãƒƒãƒ—ï¼‰
 
-		float m_near;	//è‘O‚ÌÅ¬‹——£
-		float m_far;	//‰œ‚ÌÅ‘å‹——£
+		float m_near;	//æ‰‹å‰ã®æœ€å°è·é›¢
+		float m_far;	//å¥¥ã®æœ€å¤§è·é›¢
 		Mat4x4 m_viewMatrix;
 		Mat4x4 m_projMatrix;
 		Camera();
 		virtual ~Camera() {}
 	public:
-		//ƒAƒNƒZƒT
+		//ã‚¢ã‚¯ã‚»ã‚µ
 		virtual const Vec3& GetEye() const;
 		virtual void SetEye(const Vec3& eye);
 		virtual void SetEye(float x, float y, float z);
@@ -51,8 +51,8 @@ namespace basecross {
 	//	class PerspecCamera;
 	//--------------------------------------------------------------------------------------
 	class PerspecCamera : public Camera {
-		float m_fovY;   //Ë‰eŠp“x
-		float m_aspect;	//ƒAƒXƒyƒNƒg”ä
+		float m_fovY;   //å°„å½±è§’åº¦
+		float m_aspect;	//ã‚¢ã‚¹ãƒšã‚¯ãƒˆæ¯”
 	public:
 		PerspecCamera();
 		virtual ~PerspecCamera() {}
@@ -67,8 +67,8 @@ namespace basecross {
 	//	class OrthoCamera;
 	//--------------------------------------------------------------------------------------
 	class OrthoCamera : public Camera {
-		float m_width;	//‰“‹ß–@‚ğg‚í‚È‚¢ê‡i³Ë‰ej‚Ì•
-		float m_height;	//‰“‹ß–@‚ğg‚í‚È‚¢ê‡i³Ë‰ej‚Ì‚‚³
+		float m_width;	//é è¿‘æ³•ã‚’ä½¿ã‚ãªã„å ´åˆï¼ˆæ­£å°„å½±ï¼‰ã®å¹…
+		float m_height;	//é è¿‘æ³•ã‚’ä½¿ã‚ãªã„å ´åˆï¼ˆæ­£å°„å½±ï¼‰ã®é«˜ã•
 	public:
 		OrthoCamera();
 		virtual ~OrthoCamera() {}

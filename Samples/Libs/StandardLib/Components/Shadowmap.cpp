@@ -1,6 +1,6 @@
 /*!
 @file ShadowmapComp.cpp
-@brief ƒVƒƒƒhƒEƒ}ƒbƒvƒRƒ“ƒ|[ƒlƒ“ƒg@À‘Ì
+@brief ã‚·ãƒ£ãƒ‰ã‚¦ãƒãƒƒãƒ—ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã€€å®Ÿä½“
 */
 
 #include "stdafx.h"
@@ -31,18 +31,18 @@ namespace basecross {
 		auto pBaseScene = BaseScene::Get();
 		auto& frameResources = pBaseScene->GetFrameResources();
 		auto pBaseDevice = BaseDevice::GetBaseDevice();
-		//ƒVƒƒƒhƒEƒ}ƒbƒv‚ÌƒRƒ“ƒXƒ^ƒ“ƒgƒoƒbƒtƒ@
+		//ã‚·ãƒ£ãƒ‰ã‚¦ãƒãƒƒãƒ—ã®ã‚³ãƒ³ã‚¹ã‚¿ãƒ³ãƒˆãƒãƒƒãƒ•ã‚¡
 		for (size_t i = 0; i < BaseDevice::FrameCount; i++) {
 			m_shadowConstantBufferIndex =
 				frameResources[i]->AddBaseConstantBufferSet<ShadowConstantBuffer>(pBaseDevice->GetD3D12Device());
 		}
-		// ƒVƒƒƒhƒEƒ}ƒbƒvƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg
+		// ã‚·ãƒ£ãƒ‰ã‚¦ãƒãƒƒãƒ—ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆ
 		{
 			ComPtr<ID3D12PipelineState> PNTShadowmapPipelineState
 				= PipelineStatePool::GetPipelineState(L"PNTShadowmap");
 			auto rootSignature = RootSignaturePool::GetRootSignature(L"BaseCrossDefault", true);
 
-			// ƒVƒƒƒhƒEƒ}ƒbƒv—p
+			// ã‚·ãƒ£ãƒ‰ã‚¦ãƒãƒƒãƒ—ç”¨
 			CD3DX12_DEPTH_STENCIL_DESC depthStencilDesc(D3D12_DEFAULT);
 			depthStencilDesc.DepthEnable = TRUE;
 			depthStencilDesc.DepthWriteMask = D3D12_DEPTH_WRITE_MASK_ALL;
@@ -96,27 +96,27 @@ namespace basecross {
 			myCamera = std::dynamic_pointer_cast<PerspecCamera>(gameObject->GetCamera());
 			myLightSet = gameObject->GetLightSet();
 
-			//TransformƒRƒ“ƒ|[ƒlƒ“ƒg‚ğæ‚èo‚·
+			//Transformã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’å–ã‚Šå‡ºã™
 			auto ptrTrans = gameObject->GetComponent<Transform>();
 			auto& param = ptrTrans->GetTransParam();
 
-			//ƒVƒƒƒhƒEƒ}ƒbƒv‚ÌƒRƒ“ƒXƒ^ƒ“ƒgƒoƒbƒtƒ@
+			//ã‚·ãƒ£ãƒ‰ã‚¦ãƒãƒƒãƒ—ã®ã‚³ãƒ³ã‚¹ã‚¿ãƒ³ãƒˆãƒãƒƒãƒ•ã‚¡
 			{
 				m_shadowConstantBuffer = {};
 				Mat4x4 world;
 				auto lights = myLightSet;
 				auto light = lights->GetMainBaseLight();
-				//ˆÊ’u‚Ìæ“¾
+				//ä½ç½®ã®å–å¾—
 				auto pos = ptrTrans->GetWorldMatrix().transInMatrix();
 				Vec3 posSpan = light.m_directional;
 				posSpan *= m_posAdjustment;
 				pos += posSpan;
-				//ƒ[ƒ‹ƒhs—ñ‚ÌŒˆ’è
+				//ãƒ¯ãƒ¼ãƒ«ãƒ‰è¡Œåˆ—ã®æ±ºå®š
 				world.affineTransformation(
-					ptrTrans->GetScale(),			//ƒXƒP[ƒŠƒ“ƒO
-					ptrTrans->GetRotOrigin(),		//‰ñ“]‚Ì’†SidSj
-					ptrTrans->GetQuaternion(),				//‰ñ“]Šp“x
-					pos				//ˆÊ’u
+					ptrTrans->GetScale(),			//ã‚¹ã‚±ãƒ¼ãƒªãƒ³ã‚°
+					ptrTrans->GetRotOrigin(),		//å›è»¢ã®ä¸­å¿ƒï¼ˆé‡å¿ƒï¼‰
+					ptrTrans->GetQuaternion(),				//å›è»¢è§’åº¦
+					pos				//ä½ç½®
 				);
 				Vec3 lightDir = -light.m_directional;
 				auto camera = myCamera;
@@ -139,7 +139,7 @@ namespace basecross {
 	void Shadowmap::OnCommitConstantBuffers() {
 		auto scene = dynamic_cast<Scene*>(BaseScene::Get());
 		auto pCurrentFrameResource = scene->GetCurrentFrameResource();
-		//ƒVƒƒƒhƒEƒ}ƒbƒv
+		//ã‚·ãƒ£ãƒ‰ã‚¦ãƒãƒƒãƒ—
 		memcpy(pCurrentFrameResource->m_baseConstantBufferSetVec[m_shadowConstantBufferIndex].m_pBaseConstantBufferWO,
 			&m_shadowConstantBuffer, sizeof(m_shadowConstantBuffer));
 	}
@@ -150,7 +150,7 @@ namespace basecross {
 		if (mesh) {
 			auto pBaseScene = BaseScene::Get();
 			auto pCurrentFrameResource = pBaseScene->GetCurrentFrameResource();
-			//Ã“IƒƒbƒVƒ…—p‚ÌƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg‚É–¾¦“I‚ÉØ‚è‘Ö‚¦‚éiƒ{[ƒ“—p‚Ì‰e‚È‚ÇA‚Ù‚©‚Ì‰e‚ÌŒã‚Å‚à³‚µ‚­•`‚­‚½‚ßj
+			//é™çš„ãƒ¡ãƒƒã‚·ãƒ¥ç”¨ã®ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆã«æ˜ç¤ºçš„ã«åˆ‡ã‚Šæ›¿ãˆã‚‹ï¼ˆãƒœãƒ¼ãƒ³ç”¨ã®å½±ãªã©ã€ã»ã‹ã®å½±ã®å¾Œã§ã‚‚æ­£ã—ãæããŸã‚ï¼‰
 			pCommandList->SetPipelineState(PipelineStatePool::GetPipelineState(L"PNTShadowmap", true).Get());
 			//Cbv
 			// Set shadow constant buffer.
@@ -174,7 +174,7 @@ namespace basecross {
 	}
 
 	void ShadowmapBone::OnCreate() {
-		//’è”ƒoƒbƒtƒ@‚ÆAÃ“IƒƒbƒVƒ…—p‚ÌƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg‚ÍeƒNƒ‰ƒX‚Åì‚é
+		//å®šæ•°ãƒãƒƒãƒ•ã‚¡ã¨ã€é™çš„ãƒ¡ãƒƒã‚·ãƒ¥ç”¨ã®ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆã¯è¦ªã‚¯ãƒ©ã‚¹ã§ä½œã‚‹
 		Shadowmap::OnCreate();
 		auto pBaseDevice = BaseDevice::GetBaseDevice();
 		ComPtr<ID3D12PipelineState> boneShadowPipelineState
@@ -214,13 +214,13 @@ namespace basecross {
 	}
 
 	void ShadowmapBone::OnUpdateConstantBuffers() {
-		//ƒ[ƒ‹ƒhEƒrƒ…[EË‰e‚ÍeƒNƒ‰ƒX‚Åì‚é
+		//ãƒ¯ãƒ¼ãƒ«ãƒ‰ãƒ»ãƒ“ãƒ¥ãƒ¼ãƒ»å°„å½±ã¯è¦ªã‚¯ãƒ©ã‚¹ã§ä½œã‚‹
 		Shadowmap::OnUpdateConstantBuffers();
 		auto gameObject = m_gameObject.lock();
 		if (!gameObject) {
 			return;
 		}
-		//ƒ{[ƒ“s—ñFAnimator‚ğ—Dæ‚µ‚ÄA–³‚¯‚ê‚Îƒ{[ƒ“•`‰æƒRƒ“ƒ|[ƒlƒ“ƒg(BcPNTBoneDrawAPNTBoneDraw)‚Ì‚à‚Ì
+		//ãƒœãƒ¼ãƒ³è¡Œåˆ—ï¼šAnimatorã‚’å„ªå…ˆã—ã¦ã€ç„¡ã‘ã‚Œã°ãƒœãƒ¼ãƒ³æç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ(BcPNTBoneDrawã€PNTBoneDraw)ã®ã‚‚ã®
 		const std::vector<Mat4x4>* bones = nullptr;
 		auto animator = gameObject->GetComponent<Animator>(false);
 		if (animator) {
@@ -232,10 +232,10 @@ namespace basecross {
 				bones = &draw->GetBoneTransforms();
 			}
 			else {
-				//PNTBoneDraw(PNTModelDraw ‚ğŠÜ‚Ş)‚Ìs—ñ
+				//PNTBoneDraw(PNTModelDraw ã‚’å«ã‚€)ã®è¡Œåˆ—
 				auto pntDraw = gameObject->GetComponent<PNTBoneDraw>(false);
 				if (pntDraw) {
-					//œ‚ª1–{‚à‚È‚¢‚Æ‚«‚Í’PˆÊs—ñ(PNTBoneDraw ‚ÌŒ©‚½–Ú‚Æ“¯‚¶)
+					//éª¨ãŒ1æœ¬ã‚‚ãªã„ã¨ãã¯å˜ä½è¡Œåˆ—(PNTBoneDraw ã®è¦‹ãŸç›®ã¨åŒã˜)
 					PNTBoneDraw::FillBoneRows(m_shadowConstantBuffer.bones, pntDraw->GetBoneTransforms());
 				}
 			}
@@ -258,14 +258,14 @@ namespace basecross {
 		}
 		auto pBaseScene = BaseScene::Get();
 		auto pCurrentFrameResource = pBaseScene->GetCurrentFrameResource();
-		//ƒ{[ƒ“—p‚ÌƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg
+		//ãƒœãƒ¼ãƒ³ç”¨ã®ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆ
 		pCommandList->SetPipelineState(PipelineStatePool::GetPipelineState(L"PNTBoneShadowmap", true).Get());
 		pCommandList->SetGraphicsRootConstantBufferView(pBaseScene->GetGpuSlotID(L"b0"),
 			pCurrentFrameResource->m_baseConstantBufferSetVec[m_shadowConstantBufferIndex].m_baseConstantBuffer->GetGPUVirtualAddress());
 		pCommandList->IASetVertexBuffers(0, 1, &mesh->GetVertexBufferView());
 		pCommandList->IASetIndexBuffer(&mesh->GetIndexBufferView());
 		pCommandList->DrawIndexedInstanced(mesh->GetNumIndices(), 1, 0, 0, 0);
-		//Ã“IƒƒbƒVƒ…—p‚É–ß‚·
+		//é™çš„ãƒ¡ãƒƒã‚·ãƒ¥ç”¨ã«æˆ»ã™
 		pCommandList->SetPipelineState(PipelineStatePool::GetPipelineState(L"PNTShadowmap", true).Get());
 	}
 

@@ -1,6 +1,6 @@
 /*!
 @file ParticleManager.h
-@brief ƒp[ƒeƒBƒNƒ‹ƒ}ƒl[ƒWƒƒƒNƒ‰ƒX
+@brief ãƒ‘ãƒ¼ãƒ†ã‚£ã‚¯ãƒ«ãƒãƒãƒ¼ã‚¸ãƒ£ã‚¯ãƒ©ã‚¹
 */
 
 
@@ -13,17 +13,17 @@ namespace basecross {
 	DECLARE_DX12SHADER(SpPSPCTParticle)
 
 	//--------------------------------------------------------------------------------------
-	//	ƒp[ƒeƒBƒNƒ‹ƒ}ƒl[ƒWƒƒ
+	//	ãƒ‘ãƒ¼ãƒ†ã‚£ã‚¯ãƒ«ãƒãƒãƒ¼ã‚¸ãƒ£
 	//--------------------------------------------------------------------------------------
 	class ParticleManager : public GameObject {
-		//Particle‚Ìmap
+		//Particleã®map
 		std::map< std::shared_ptr<Particle>, std::wstring> m_particleMap;
 	public:
 		explicit ParticleManager(const std::shared_ptr<Stage>& StagePtr);
 		virtual ~ParticleManager();
-		//Particle‚Ì’Ç‰Á
+		//Particleã®è¿½åŠ 
 		void InsertParticle(const ParticleParam& param);
-		//‘€ì
+		//æ“ä½œ
 		virtual void OnCreate() override {}
 		virtual void OnUpdate(double elapsedTime) override {}
 		virtual void OnUpdateConstantBuffers()override {}

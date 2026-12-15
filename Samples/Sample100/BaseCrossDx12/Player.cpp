@@ -1,6 +1,6 @@
 /*!
 @file Player.cpp
-@brief ƒvƒŒƒCƒ„[@À‘Ì
+@brief ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã€€å®Ÿä½“
 */
 
 #include "stdafx.h"

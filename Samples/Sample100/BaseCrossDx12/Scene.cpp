@@ -1,6 +1,6 @@
 /*!
 @file Scene.cpp
-@brief ƒV[ƒ“ƒNƒ‰ƒX@À‘Ì
+@brief ã‚·ãƒ¼ãƒ³ã‚¯ãƒ©ã‚¹ã€€å®Ÿä½“
 */
 #include "stdafx.h"
 #include "Project.h"
@@ -10,7 +10,7 @@ namespace basecross {
 	using namespace SceneEnums;
 
 	//--------------------------------------------------------------------------------------
-	// ƒV[ƒ“
+	// ã‚·ãƒ¼ãƒ³
 	//--------------------------------------------------------------------------------------
 	Scene::Scene(UINT frameCount, PrimDevice* pPrimDevice) :
 		BaseScene(frameCount, pPrimDevice)
@@ -24,7 +24,7 @@ namespace basecross {
 	void Scene::CreateAssetResources(ID3D12Device* pDevice, ID3D12GraphicsCommandList* pCommandList)
 	{
 
-		//ƒXƒe[ƒWì¬
+		//ã‚¹ãƒ†ãƒ¼ã‚¸ä½œæˆ
 		ResetActiveStage<GameStage>(pDevice);
 	}
 
@@ -43,9 +43,9 @@ namespace basecross {
 
 	void Scene::UpdateUI(std::unique_ptr<UILayer>& uiLayer) {
 		auto device = BaseDevice::GetBaseDevice();
-		//1•bŠÔ‚É‚P‰ñXV‚³‚ê‚éˆÀ’è‚µ‚½fps‚ğ“¾‚é
+		//1ç§’é–“ã«ï¼‘å›æ›´æ–°ã•ã‚Œã‚‹å®‰å®šã—ãŸfpsã‚’å¾—ã‚‹
 		auto fps = device->GetStableFps();
-		//1•bŠÔ‚É‚P‰ñXV‚³‚ê‚éˆÀ’è‚µ‚½elapsedTime‚ğ“¾‚é
+		//1ç§’é–“ã«ï¼‘å›æ›´æ–°ã•ã‚Œã‚‹å®‰å®šã—ãŸelapsedTimeã‚’å¾—ã‚‹
 		auto elapsedTime = device->GetStableElapsedTime();
 
 		std::wstring uiText = L"";
@@ -58,7 +58,7 @@ namespace basecross {
 	}
 
 	void Scene::Update(double elapsedTime) {
-		//eƒNƒ‰ƒX‚Ìstatic•Ï”‚ÉelapsedTime‚ğƒRƒs[
+		//è¦ªã‚¯ãƒ©ã‚¹ã®staticå¤‰æ•°ã«elapsedTimeã‚’ã‚³ãƒ”ãƒ¼
 		s_elapsedTime = elapsedTime;
 		if (m_activeStage) {
 			m_activeStage->UpdateStage(elapsedTime);

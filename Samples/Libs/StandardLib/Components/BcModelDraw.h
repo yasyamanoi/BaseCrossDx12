@@ -1,6 +1,6 @@
 /*!
 @file BcModelDraw.h
-@brief ƒ‚ƒfƒ‹•`‰æƒRƒ“ƒ|[ƒlƒ“ƒgiƒ}ƒeƒŠƒAƒ‹‚²‚Æ‚ÌƒeƒNƒXƒ`ƒƒAƒAƒjƒ[ƒVƒ‡ƒ“‘Î‰j
+@brief ãƒ¢ãƒ‡ãƒ«æç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆï¼ˆãƒãƒ†ãƒªã‚¢ãƒ«ã”ã¨ã®ãƒ†ã‚¯ã‚¹ãƒãƒ£ã€ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³å¯¾å¿œï¼‰
 @copyright WiZ Tamura Hiroki,Yamanoi Yasushi MIT License (MIT).
  MIT License URL: https://opensource.org/license/mit
 */
@@ -11,40 +11,40 @@
 namespace basecross {
 
 	//--------------------------------------------------------------------------------------
-	///	BcPNTModelDrawƒRƒ“ƒ|[ƒlƒ“ƒgB
-	///	BaseModel‚ğ•`‰æ‚·‚éBƒ}ƒeƒŠƒAƒ‹iƒTƒuƒZƒbƒgj‚²‚Æ‚ÉAƒeƒNƒXƒ`ƒƒEFE“§–¾‚ğØ‚è‘Ö‚¦‚Ä•`‚­B
-	///	ƒ{[ƒ“s—ñ‚ÍA“¯‚¶ƒIƒuƒWƒFƒNƒg‚ÌAnimatorƒRƒ“ƒ|[ƒlƒ“ƒg‚ª‚ ‚ê‚Î‚»‚ê‚ğg‚¤B
-	///	–³‚¯‚ê‚ÎASetBoneTransforms‚Åİ’è‚µ‚½s—ñi–³‚¯‚ê‚Î‰Šúp¨j‚ğg‚¤B
-	///	ƒeƒNƒXƒ`ƒƒ‚È‚µ‚Ìƒ}ƒeƒŠƒAƒ‹‚ÍAƒ}ƒeƒŠƒAƒ‹‚ÌFidiffuseAemissivej‚Å•`‚­B
-	///	“§–¾iBLENDj‚Ìƒ}ƒeƒŠƒAƒ‹‚ÍA•s“§–¾‚Ìƒ}ƒeƒŠƒAƒ‹‚ğ•`‚¢‚½Œã‚É•`‚­B
+	///	BcPNTModelDrawã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã€‚
+	///	BaseModelã‚’æç”»ã™ã‚‹ã€‚ãƒãƒ†ãƒªã‚¢ãƒ«ï¼ˆã‚µãƒ–ã‚»ãƒƒãƒˆï¼‰ã”ã¨ã«ã€ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒ»è‰²ãƒ»é€æ˜ã‚’åˆ‡ã‚Šæ›¿ãˆã¦æãã€‚
+	///	ãƒœãƒ¼ãƒ³è¡Œåˆ—ã¯ã€åŒã˜ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®Animatorã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆãŒã‚ã‚Œã°ãã‚Œã‚’ä½¿ã†ã€‚
+	///	ç„¡ã‘ã‚Œã°ã€SetBoneTransformsã§è¨­å®šã—ãŸè¡Œåˆ—ï¼ˆç„¡ã‘ã‚Œã°åˆæœŸå§¿å‹¢ï¼‰ã‚’ä½¿ã†ã€‚
+	///	ãƒ†ã‚¯ã‚¹ãƒãƒ£ãªã—ã®ãƒãƒ†ãƒªã‚¢ãƒ«ã¯ã€ãƒãƒ†ãƒªã‚¢ãƒ«ã®è‰²ï¼ˆdiffuseã€emissiveï¼‰ã§æãã€‚
+	///	é€æ˜ï¼ˆBLENDï¼‰ã®ãƒãƒ†ãƒªã‚¢ãƒ«ã¯ã€ä¸é€æ˜ã®ãƒãƒ†ãƒªã‚¢ãƒ«ã‚’æã„ãŸå¾Œã«æãã€‚
 	//--------------------------------------------------------------------------------------
 	class BcPNTModelDraw : public BcPNTBoneDraw {
 		std::shared_ptr<BaseModel> m_model;
-		//ƒ}ƒeƒŠƒAƒ‹‚²‚Æ‚ÌƒRƒ“ƒXƒ^ƒ“ƒgƒoƒbƒtƒ@
+		//ãƒãƒ†ãƒªã‚¢ãƒ«ã”ã¨ã®ã‚³ãƒ³ã‚¹ã‚¿ãƒ³ãƒˆãƒãƒƒãƒ•ã‚¡
 		std::vector<size_t> m_materialBufferIndex;
 		std::vector<BasicConstant> m_materialConstants;
-		//ƒ}ƒeƒŠƒAƒ‹‚²‚Æ‚Ìã‘‚«
+		//ãƒãƒ†ãƒªã‚¢ãƒ«ã”ã¨ã®ä¸Šæ›¸ã
 		std::vector<std::shared_ptr<BaseTexture>> m_textureOverride;
 		std::vector<bool> m_diffuseOverrideActive;
 		std::vector<Col4> m_diffuseOverride;
-		//ƒ}ƒeƒŠƒAƒ‹‚Ì”‚¾‚¯ƒRƒ“ƒXƒ^ƒ“ƒgƒoƒbƒtƒ@‚ğ—pˆÓ‚·‚é
+		//ãƒãƒ†ãƒªã‚¢ãƒ«ã®æ•°ã ã‘ã‚³ãƒ³ã‚¹ã‚¿ãƒ³ãƒˆãƒãƒƒãƒ•ã‚¡ã‚’ç”¨æ„ã™ã‚‹
 		void EnsureMaterialBuffers(size_t count);
 	public:
 		BcPNTModelDraw(const std::shared_ptr<GameObject>& gameObjectPtr);
 		virtual ~BcPNTModelDraw() {}
-		//ƒ‚ƒfƒ‹‚ğAScene‚É“o˜^‚µ‚½ƒL[‚Åİ’è‚·‚é
+		//ãƒ¢ãƒ‡ãƒ«ã‚’ã€Sceneã«ç™»éŒ²ã—ãŸã‚­ãƒ¼ã§è¨­å®šã™ã‚‹
 		void SetModel(const std::wstring& key);
-		//ƒ‚ƒfƒ‹‚ğİ’è‚·‚éBƒƒbƒVƒ…‚àİ’è‚³‚ê‚é
+		//ãƒ¢ãƒ‡ãƒ«ã‚’è¨­å®šã™ã‚‹ã€‚ãƒ¡ãƒƒã‚·ãƒ¥ã‚‚è¨­å®šã•ã‚Œã‚‹
 		void SetModel(const std::shared_ptr<BaseModel>& model);
-		//ƒ‚ƒfƒ‹‚ğ“¾‚é
+		//ãƒ¢ãƒ‡ãƒ«ã‚’å¾—ã‚‹
 		const std::shared_ptr<BaseModel>& GetModel() const {
 			return m_model;
 		}
-		//ƒ}ƒeƒŠƒAƒ‹‚ÌƒeƒNƒXƒ`ƒƒ‚ğã‘‚«‚·‚éinullptr‚Åã‘‚«‚ğ‰ğœj
+		//ãƒãƒ†ãƒªã‚¢ãƒ«ã®ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’ä¸Šæ›¸ãã™ã‚‹ï¼ˆnullptrã§ä¸Šæ›¸ãã‚’è§£é™¤ï¼‰
 		void SetMaterialTexture(size_t materialIndex, const std::shared_ptr<BaseTexture>& texture);
-		//ƒ}ƒeƒŠƒAƒ‹‚ÌŠgUF‚ğã‘‚«‚·‚é
+		//ãƒãƒ†ãƒªã‚¢ãƒ«ã®æ‹¡æ•£è‰²ã‚’ä¸Šæ›¸ãã™ã‚‹
 		void SetMaterialDiffuse(size_t materialIndex, const Col4& color);
-		//ã‘‚«‚ğ‚·‚×‚Ä‰ğœ‚·‚é
+		//ä¸Šæ›¸ãã‚’ã™ã¹ã¦è§£é™¤ã™ã‚‹
 		void ClearMaterialOverrides();
 		virtual void OnUpdateConstantBuffers()override;
 		virtual void OnCommitConstantBuffers()override;

@@ -1,6 +1,6 @@
 /*!
 @file Character.cpp
-@brief ”z’uƒIƒuƒWƒFƒNƒg À‘Ì
+@brief é…ç½®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ å®Ÿä½“
 */
 
 #include "stdafx.h"
@@ -9,7 +9,7 @@
 namespace basecross {
 
 	//--------------------------------------------------------------------------------------
-	// ƒ{ƒbƒNƒXƒIƒuƒWƒFƒNƒg
+	// ãƒœãƒƒã‚¯ã‚¹ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
 	//--------------------------------------------------------------------------------------
 	FixedBox::FixedBox(const std::shared_ptr<Stage>& stage, const TransParam& param) :
 		GameObject(stage)
@@ -19,21 +19,21 @@ namespace basecross {
 	FixedBox::~FixedBox() {}
 
 	void FixedBox::OnCreate() {
-		//OBBÕ“Ëj”»’è‚ğ•t‚¯‚é
+		//OBBè¡çªjåˆ¤å®šã‚’ä»˜ã‘ã‚‹
 		auto ptrColl = AddComponent<CollisionObb>();
-		//‚±‚ÌÕ“Ë”»’è‚ÍA“®‚©‚È‚¢A‚Æ‚¢‚¤“Á’¥‚ğ‚Â‚¯‚é
+		//ã“ã®è¡çªåˆ¤å®šã¯ã€å‹•ã‹ãªã„ã€ã¨ã„ã†ç‰¹å¾´ã‚’ã¤ã‘ã‚‹
 		ptrColl->SetFixed(true);
-		//‰eiƒVƒƒƒhƒEƒ}ƒbƒvj‚ğ‚Â‚¯‚é
+		//å½±ï¼ˆã‚·ãƒ£ãƒ‰ã‚¦ãƒãƒƒãƒ—ï¼‰ã‚’ã¤ã‘ã‚‹
 		auto ptrShadow = AddComponent<Shadowmap>();
-		//L"DEFAULT_CUBE"‚Æ‚¢‚¤ƒƒbƒVƒ…‚ğ‚Â‚¯‚é
+		//L"DEFAULT_CUBE"ã¨ã„ã†ãƒ¡ãƒƒã‚·ãƒ¥ã‚’ã¤ã‘ã‚‹
 		ptrShadow->SetBaseMesh(L"DEFAULT_CUBE");
-		//•`‰æƒRƒ“ƒ|[ƒlƒ“ƒg‚ÉABcPNTStaticDrawA‚ğw’è‚·‚é
+		//æç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã«ã€BcPNTStaticDrawã€ã‚’æŒ‡å®šã™ã‚‹
 		auto ptrDraw = AddComponent<BcPNTStaticDraw>();
-		//‚±‚±‚É‚àL"DEFAULT_CUBE"‚Æ‚¢‚¤ƒƒbƒVƒ…‚ğ‚Â‚¯‚é
+		//ã“ã“ã«ã‚‚L"DEFAULT_CUBE"ã¨ã„ã†ãƒ¡ãƒƒã‚·ãƒ¥ã‚’ã¤ã‘ã‚‹
 		ptrDraw->SetBaseMesh(L"DEFAULT_CUBE");
-		//L"SKY_TX"‚Æ‚¢‚¤ƒeƒNƒXƒ`ƒƒ‚ğ‚Â‚¯‚é
+		//L"SKY_TX"ã¨ã„ã†ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’ã¤ã‘ã‚‹
 		ptrDraw->SetBaseTexture(L"SKY_TX");
-		//©•ª©g‚É‰e‚ªˆÚ‚è‚±‚Ş‚æ‚¤‚É‚·‚é
+		//è‡ªåˆ†è‡ªèº«ã«å½±ãŒç§»ã‚Šã“ã‚€ã‚ˆã†ã«ã™ã‚‹
 		ptrDraw->SetOwnShadowActive(true);
 	}
 

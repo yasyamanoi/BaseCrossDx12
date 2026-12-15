@@ -1,6 +1,6 @@
 /*!
 @file Character.h
-@brief ”z’uƒIƒuƒWƒFƒNƒg
+@brief é…ç½®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
 */
 
 

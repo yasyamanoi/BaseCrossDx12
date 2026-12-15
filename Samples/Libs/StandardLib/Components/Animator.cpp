@@ -1,6 +1,6 @@
 /*!
 @file Animator.cpp
-@brief ƒAƒjƒ[ƒVƒ‡ƒ“ƒRƒ“ƒ|[ƒlƒ“ƒg@À‘Ì
+@brief ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã€€å®Ÿä½“
 @copyright WiZ Tamura Hiroki,Yamanoi Yasushi MIT License (MIT).
  MIT License URL: https://opensource.org/license/mit
 */
@@ -13,7 +13,7 @@ namespace basecross {
 		Component(gameObjectPtr),
 		m_nextListenerId(1)
 	{
-		//0”Ô‚Íƒx[ƒX‘w‚Æ‚µ‚ÄAÅ‰‚©‚ç—pˆÓ‚·‚é
+		//0ç•ªã¯ãƒ™ãƒ¼ã‚¹å±¤ã¨ã—ã¦ã€æœ€åˆã‹ã‚‰ç”¨æ„ã™ã‚‹
 		Layer base;
 		base.name = L"Base";
 		base.blend = AnimLayerBlend::Override;
@@ -23,7 +23,7 @@ namespace basecross {
 	void Animator::CheckModel() const {
 		if (!m_model) {
 			throw BaseException(
-				L"ƒ‚ƒfƒ‹‚ªİ’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñ",
+				L"ãƒ¢ãƒ‡ãƒ«ãŒè¨­å®šã•ã‚Œã¦ã„ã¾ã›ã‚“",
 				L"if (!m_model)",
 				L"Animator"
 			);
@@ -49,7 +49,7 @@ namespace basecross {
 	}
 
 	//--------------------------------------------------------------------------------------
-	// ƒ‚ƒfƒ‹
+	// ãƒ¢ãƒ‡ãƒ«
 	//--------------------------------------------------------------------------------------
 	void Animator::SetModel(const std::wstring& key) {
 		SetModel(BaseScene::Get()->GetModel(key));
@@ -73,7 +73,7 @@ namespace basecross {
 	}
 
 	//--------------------------------------------------------------------------------------
-	// ƒŒƒCƒ„[
+	// ãƒ¬ã‚¤ãƒ¤ãƒ¼
 	//--------------------------------------------------------------------------------------
 	size_t Animator::AddLayer(const std::wstring& name, AnimLayerBlend blend, const BoneMask* mask) {
 		Layer layer;
@@ -151,13 +151,13 @@ namespace basecross {
 	}
 
 	//--------------------------------------------------------------------------------------
-	// Ä¶
+	// å†ç”Ÿ
 	//--------------------------------------------------------------------------------------
 	void Animator::Play(const std::wstring& clip, float fadeSec, bool loop, size_t layer) {
 		CheckModel();
 		if (layer >= m_layers.size()) {
 			throw BaseException(
-				L"ƒŒƒCƒ„[”Ô†‚ª”ÍˆÍŠO‚Å‚·",
+				L"ãƒ¬ã‚¤ãƒ¤ãƒ¼ç•ªå·ãŒç¯„å›²å¤–ã§ã™",
 				std::to_wstring(layer),
 				L"Animator::Play()"
 			);
@@ -165,7 +165,7 @@ namespace basecross {
 		const AnimationClip* pClip = m_model->GetLoader().FindClip(clip);
 		if (!pClip) {
 			throw BaseException(
-				L"ƒNƒŠƒbƒv‚ªŒ©‚Â‚©‚è‚Ü‚¹‚ñ",
+				L"ã‚¯ãƒªãƒƒãƒ—ãŒè¦‹ã¤ã‹ã‚Šã¾ã›ã‚“",
 				clip,
 				L"Animator::Play()"
 			);
@@ -175,13 +175,13 @@ namespace basecross {
 		next.clip = pClip;
 		next.loop = loop;
 		if (L.cur.clip) {
-			//‘¬“x‚Æˆê’â~‚Ìó‘Ô‚Íˆø‚«Œp‚®
+			//é€Ÿåº¦ã¨ä¸€æ™‚åœæ­¢ã®çŠ¶æ…‹ã¯å¼•ãç¶™ã
 			next.speed = L.cur.speed;
 			next.paused = L.cur.paused;
 		}
 		if (fadeSec > 0.0f && L.cur.clip) {
 			if (L.fading) {
-				//ƒtƒF[ƒh’†‚ÌŠ„‚è‚İB¡‚Ì‡¬Œ‹‰Ê‚ğAƒtƒF[ƒhŒ³‚ÌÃ~ƒ|[ƒY‚É‚·‚é
+				//ãƒ•ã‚§ãƒ¼ãƒ‰ä¸­ã®å‰²ã‚Šè¾¼ã¿ã€‚ä»Šã®åˆæˆçµæœã‚’ã€ãƒ•ã‚§ãƒ¼ãƒ‰å…ƒã®é™æ­¢ãƒãƒ¼ã‚ºã«ã™ã‚‹
 				L.snapshot = L.lastPose;
 				L.hasSnapshot = true;
 				L.prev = Playback();
@@ -200,7 +200,7 @@ namespace basecross {
 			L.hasSnapshot = false;
 		}
 		L.cur = next;
-		//Stop‚ÅŠO‚µ‚½‘wiƒtƒF[ƒh’†‚ğŠÜ‚Şj‚ÉAÄ‚ÑPlay‚µ‚½‚çAd‚İ‚ğ1‚É–ß‚µ‚Ä—LŒø‚É‚·‚é
+		//Stopã§å¤–ã—ãŸå±¤ï¼ˆãƒ•ã‚§ãƒ¼ãƒ‰ä¸­ã‚’å«ã‚€ï¼‰ã«ã€å†ã³Playã—ãŸã‚‰ã€é‡ã¿ã‚’1ã«æˆ»ã—ã¦æœ‰åŠ¹ã«ã™ã‚‹
 		const bool wasStopped = L.stopping || L.weightTarget <= 0.0f;
 		L.stopping = false;
 		if (layer > 0 && wasStopped) {
@@ -289,7 +289,7 @@ namespace basecross {
 			t = (std::max)(0.0, (std::min)(t, pb.clip->duration));
 		}
 		pb.timeU = t;
-		//ƒ‹[ƒgƒ‚[ƒVƒ‡ƒ“‚Ío‚³‚È‚¢iƒeƒŒƒ|[ƒgj
+		//ãƒ«ãƒ¼ãƒˆãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã¯å‡ºã•ãªã„ï¼ˆãƒ†ãƒ¬ãƒãƒ¼ãƒˆï¼‰
 		pb.prevU = t;
 		if (!fireEvents) {
 			pb.evPrevU = t;
@@ -341,7 +341,7 @@ namespace basecross {
 	}
 
 	//--------------------------------------------------------------------------------------
-	// ƒCƒxƒ“ƒg
+	// ã‚¤ãƒ™ãƒ³ãƒˆ
 	//--------------------------------------------------------------------------------------
 	size_t Animator::AddEventListener(const AnimationEventCallback& callback) {
 		const size_t id = m_nextListenerId++;
@@ -363,7 +363,7 @@ namespace basecross {
 		if (fired.empty() || m_listeners.empty()) {
 			return;
 		}
-		//ƒR[ƒ‹ƒoƒbƒN‚Ì’†‚ÅƒŠƒXƒi[‚Ì’Ç‰ÁEíœ‚âÄ¶‚Ì•ÏX‚ğ‚³‚ê‚Ä‚à‘åä•v‚È‚æ‚¤‚ÉAƒRƒs[‚µ‚ÄŒÄ‚Ô
+		//ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯ã®ä¸­ã§ãƒªã‚¹ãƒŠãƒ¼ã®è¿½åŠ ãƒ»å‰Šé™¤ã‚„å†ç”Ÿã®å¤‰æ›´ã‚’ã•ã‚Œã¦ã‚‚å¤§ä¸ˆå¤«ãªã‚ˆã†ã«ã€ã‚³ãƒ”ãƒ¼ã—ã¦å‘¼ã¶
 		const auto listeners = m_listeners;
 		for (auto& args : fired) {
 			for (auto& l : listeners) {
@@ -375,7 +375,7 @@ namespace basecross {
 	}
 
 	//--------------------------------------------------------------------------------------
-	// XV
+	// æ›´æ–°
 	//--------------------------------------------------------------------------------------
 	void Animator::AdvancePlayback(Playback& pb, double dt) {
 		if (!pb.clip) {
@@ -396,7 +396,7 @@ namespace basecross {
 
 	void Animator::AdvanceLayers(double dt) {
 		for (auto& L : m_layers) {
-			//d‚İ‚ÌƒtƒF[ƒh
+			//é‡ã¿ã®ãƒ•ã‚§ãƒ¼ãƒ‰
 			if (L.weightRate > 0.0f && L.weight != L.weightTarget) {
 				const float step = L.weightRate * static_cast<float>(dt);
 				if (L.weight < L.weightTarget) {
@@ -448,9 +448,9 @@ namespace basecross {
 		const bool allowRoot = (index == 0);
 		const float wCur = L.fading ? L.fadeProgress : 1.0f;
 		LocalPose curPose;
-		//ƒ‹[ƒgƒ‚[ƒVƒ‡ƒ“‚ÍAp¨‚©‚çˆÚ“®•ª‚ğŠ®‘S‚Éæ‚èœ‚¢‚Ä‚¢‚é‚Ì‚ÅAˆÚ“®—Ê‚àŠ®‘S‚Éid‚İ1‚Åj”½‰f‚·‚éB
-		//ƒNƒƒXƒtƒF[ƒh‚Ìd‚İ‚ÅŒ¸‚ç‚·‚ÆAƒ‹[ƒv‚µ‚È‚¢Ä¶i“|‚ê‚é‚È‚Çj‚ÌÅIˆÊ’u‚ªAƒNƒŠƒbƒv‚ÌˆÚ“®—Ê‚æ‚èè‘O‚É‚È‚Á‚Ä‚µ‚Ü‚¤B
-		//ƒtƒF[ƒhƒAƒEƒg‘¤‚ÍAc‚è‚Ìd‚İi1 - ƒtƒF[ƒh‚Ìi‚İj‚Å”½‰f‚·‚é
+		//ãƒ«ãƒ¼ãƒˆãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã¯ã€å§¿å‹¢ã‹ã‚‰ç§»å‹•åˆ†ã‚’å®Œå…¨ã«å–ã‚Šé™¤ã„ã¦ã„ã‚‹ã®ã§ã€ç§»å‹•é‡ã‚‚å®Œå…¨ã«ï¼ˆé‡ã¿1ã§ï¼‰åæ˜ ã™ã‚‹ã€‚
+		//ã‚¯ãƒ­ã‚¹ãƒ•ã‚§ãƒ¼ãƒ‰ã®é‡ã¿ã§æ¸›ã‚‰ã™ã¨ã€ãƒ«ãƒ¼ãƒ—ã—ãªã„å†ç”Ÿï¼ˆå€’ã‚Œã‚‹ãªã©ï¼‰ã®æœ€çµ‚ä½ç½®ãŒã€ã‚¯ãƒªãƒƒãƒ—ã®ç§»å‹•é‡ã‚ˆã‚Šæ‰‹å‰ã«ãªã£ã¦ã—ã¾ã†ã€‚
+		//ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¢ã‚¦ãƒˆå´ã¯ã€æ®‹ã‚Šã®é‡ã¿ï¼ˆ1 - ãƒ•ã‚§ãƒ¼ãƒ‰ã®é€²ã¿ï¼‰ã§åæ˜ ã™ã‚‹
 		SamplePlayback(L.cur, curPose, allowRoot, 1.0f, rmTrans, rmYaw);
 		if (L.fading) {
 			LocalPose prevPose;
@@ -494,7 +494,7 @@ namespace basecross {
 				ModelLoader::BlendOverride(result, layerPose, L.weight, mask, result);
 			}
 			else {
-				//‰ÁZFŠî€ƒ|[ƒY‚Æ‚Ì·•ª‚ğ‘«‚·
+				//åŠ ç®—ï¼šåŸºæº–ãƒãƒ¼ã‚ºã¨ã®å·®åˆ†ã‚’è¶³ã™
 				LocalPose ref;
 				if (L.refMode == Layer::RefMode::BindPose) {
 					ref = loader.GetRestPose();
@@ -536,7 +536,7 @@ namespace basecross {
 		auto trans = GetGameObject()->GetComponent<Transform>();
 		const Vec3 scale = trans->GetScale();
 		const Quat qt = trans->GetQuaternion();
-		//ƒ‚ƒfƒ‹‹óŠÔ‚ÌˆÚ“®—Ê‚ğAƒIƒuƒWƒFƒNƒg‚ÌŒü‚«‚Æ‘å‚«‚³‚Åƒ[ƒ‹ƒh‹óŠÔ‚É‚·‚é
+		//ãƒ¢ãƒ‡ãƒ«ç©ºé–“ã®ç§»å‹•é‡ã‚’ã€ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®å‘ãã¨å¤§ãã•ã§ãƒ¯ãƒ¼ãƒ«ãƒ‰ç©ºé–“ã«ã™ã‚‹
 		XMVECTOR d = XMVectorSet(t.x * scale.x, t.y * scale.y, t.z * scale.z, 0.0f);
 		d = XMVector3Rotate(d, (XMVECTOR)qt);
 		trans->SetPosition(trans->GetPosition() + Vec3(d));
@@ -552,7 +552,7 @@ namespace basecross {
 		loader.ComputeSkinMatrices(m_nodeGlobal, m_skinMatrices);
 		m_boneTransforms.resize(m_skinMatrices.size());
 		for (size_t i = 0; i < m_skinMatrices.size(); i++) {
-			//Assimp‚Ìs—ñ‚Ì‚Ü‚Üis‚²‚ÆjƒVƒF[ƒ_[‚É“n‚·
+			//Assimpã®è¡Œåˆ—ã®ã¾ã¾ï¼ˆè¡Œã”ã¨ï¼‰ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã«æ¸¡ã™
 			m_boneTransforms[i] = Mat4x4(m_skinMatrices[i]);
 		}
 	}
@@ -560,7 +560,7 @@ namespace basecross {
 	Mat4x4 Animator::GetObjectWorldMatrix() const {
 		auto trans = GetGameObject()->GetComponent<Transform>();
 		const TransParam& p = trans->GetTransParam();
-		//•`‰æiBcPNTBoneDraw‚È‚Çj‚Æ“¯‚¶®‚Åƒ[ƒ‹ƒhs—ñ‚ğì‚é
+		//æç”»ï¼ˆBcPNTBoneDrawãªã©ï¼‰ã¨åŒã˜å¼ã§ãƒ¯ãƒ¼ãƒ«ãƒ‰è¡Œåˆ—ã‚’ä½œã‚‹
 		return Mat4x4(XMMatrixAffineTransformation(p.scale, p.rotOrigin, p.quaternion, p.position));
 	}
 
@@ -568,7 +568,7 @@ namespace basecross {
 		if (node < 0 || static_cast<size_t>(node) >= m_nodeGlobal.size()) {
 			return Mat4x4();
 		}
-		//Assimp‚Ìs—ñi—ñƒxƒNƒgƒ‹Œü‚¯j‚ğAsƒxƒNƒgƒ‹Œü‚¯‚É‚·‚éi“]’uj
+		//Assimpã®è¡Œåˆ—ï¼ˆåˆ—ãƒ™ã‚¯ãƒˆãƒ«å‘ã‘ï¼‰ã‚’ã€è¡Œãƒ™ã‚¯ãƒˆãƒ«å‘ã‘ã«ã™ã‚‹ï¼ˆè»¢ç½®ï¼‰
 		Mat4x4 m(m_nodeGlobal[node]);
 		m.transpose();
 		return m;
@@ -601,7 +601,7 @@ namespace basecross {
 		const int node = m_model->GetLoader().FindNode(bone);
 		if (node < 0) {
 			throw BaseException(
-				L"æ‚è•t‚¯æ‚Ìƒ{[ƒ“‚ªŒ©‚Â‚©‚è‚Ü‚¹‚ñ",
+				L"å–ã‚Šä»˜ã‘å…ˆã®ãƒœãƒ¼ãƒ³ãŒè¦‹ã¤ã‹ã‚Šã¾ã›ã‚“",
 				bone,
 				L"Animator::AttachObject()"
 			);
@@ -614,7 +614,7 @@ namespace basecross {
 		a.inheritScale = inheritScale;
 		m_attachments.push_back(a);
 		UpdateAttachments();
-		//æ‚è•t‚¯‚½Å‰‚ÌƒtƒŒ[ƒ€‚ÅAŒ´“_‚©‚ç‚ÌˆÚ“®‚Æ‚µ‚ÄÕ“Ë”»’è‚³‚ê‚È‚¢‚æ‚¤‚ÉA‘O‰ñ‚Ì’l‚à‡‚í‚¹‚é
+		//å–ã‚Šä»˜ã‘ãŸæœ€åˆã®ãƒ•ãƒ¬ãƒ¼ãƒ ã§ã€åŸç‚¹ã‹ã‚‰ã®ç§»å‹•ã¨ã—ã¦è¡çªåˆ¤å®šã•ã‚Œãªã„ã‚ˆã†ã«ã€å‰å›ã®å€¤ã‚‚åˆã‚ã›ã‚‹
 		auto trans = obj->GetComponent<Transform>(false);
 		if (trans) {
 			trans->SetToBefore();
@@ -678,7 +678,7 @@ namespace basecross {
 		ApplyRootMotion();
 		UpdateMatrices();
 		UpdateAttachments();
-		//ƒCƒxƒ“ƒg‚ğW‚ß‚éip¨‚ª‚·‚×‚ÄŠm’è‚µ‚½Œã‚É”z‚é‚Ì‚ÅAƒR[ƒ‹ƒoƒbƒN“à‚Åƒ{[ƒ“s—ñ‚ğg‚Á‚Ä‚à¡ƒtƒŒ[ƒ€‚Ì’l‚É‚È‚éj
+		//ã‚¤ãƒ™ãƒ³ãƒˆã‚’é›†ã‚ã‚‹ï¼ˆå§¿å‹¢ãŒã™ã¹ã¦ç¢ºå®šã—ãŸå¾Œã«é…ã‚‹ã®ã§ã€ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯å†…ã§ãƒœãƒ¼ãƒ³è¡Œåˆ—ã‚’ä½¿ã£ã¦ã‚‚ä»Šãƒ•ãƒ¬ãƒ¼ãƒ ã®å€¤ã«ãªã‚‹ï¼‰
 		std::vector<AnimationEventArgs> fired;
 		struct FinishedNote { size_t layer; std::wstring clip; };
 		std::vector<FinishedNote> finishedNotes;

@@ -1,6 +1,6 @@
 /*!
 @file GameStage.h
-@brief ƒQ[ƒ€ƒXƒe[ƒWƒNƒ‰ƒX
+@brief ã‚²ãƒ¼ãƒ ã‚¹ãƒ†ãƒ¼ã‚¸ã‚¯ãƒ©ã‚¹
 */
 
 
@@ -11,7 +11,7 @@
 namespace basecross {
 
 	//--------------------------------------------------------------------------------------
-	// ƒQ[ƒ€ƒXƒe[ƒW
+	// ã‚²ãƒ¼ãƒ ã‚¹ãƒ†ãƒ¼ã‚¸
 	//--------------------------------------------------------------------------------------
 	class GameStage : public Stage {
 		std::shared_ptr<Camera> m_camera;
@@ -23,26 +23,26 @@ namespace basecross {
 		{
 		}
 		virtual ~GameStage() {}
-		//\’zˆ—
+		//æ§‹ç¯‰æ™‚å‡¦ç†
 		virtual void OnCreate()override;
-		//íœ
+		//å‰Šé™¤æ™‚
 		virtual void OnDestroy()override;
-		//ƒJƒƒ‰‚ğ‚ğ“¾‚é
+		//ã‚«ãƒ¡ãƒ©ã‚’ã‚’å¾—ã‚‹
 		virtual std::shared_ptr<Camera> GetCamera() const override {
 			return m_camera;
 		}
-		//ƒ‰ƒCƒgƒZƒbƒg‚ğ“¾‚é
+		//ãƒ©ã‚¤ãƒˆã‚»ãƒƒãƒˆã‚’å¾—ã‚‹
 		virtual std::shared_ptr<LightSet> GetLightSet() const override {
 			return m_lightSet;
 		}
-		//ƒJƒƒ‰‚Æƒ‰ƒCƒgXV
+		//ã‚«ãƒ¡ãƒ©ã¨ãƒ©ã‚¤ãƒˆæ›´æ–°
 		virtual void UpdateCameraLight(double elapsedTime)override {
 			m_camera->OnUpdate(elapsedTime);
 			m_lightSet->OnUpdate(elapsedTime);
 		}
-		//ƒ{ƒbƒNƒXƒIƒuƒWƒFƒNƒg‚Ìì¬
+		//ãƒœãƒƒã‚¯ã‚¹ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ä½œæˆ
 		void CreateFixedBox();
-		//ƒvƒŒƒCƒ„[‚Ìì¬
+		//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ä½œæˆ
 		void CreatePlayer();
 
 	};

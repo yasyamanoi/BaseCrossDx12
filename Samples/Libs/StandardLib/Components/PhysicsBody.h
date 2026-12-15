@@ -1,6 +1,6 @@
 /*!
 @file PhysicsBody.h
-@brief PhysX‚Ì‘Ì(“®‚©‚È‚¢E•¨—‚Å“®‚­EƒR[ƒh‚Å“®‚©‚·)‚ÆA¢ŠE‚Ö‚Ì–â‚¢‡‚í‚¹
+@brief PhysXã®ä½“(å‹•ã‹ãªã„ãƒ»ç‰©ç†ã§å‹•ããƒ»ã‚³ãƒ¼ãƒ‰ã§å‹•ã‹ã™)ã¨ã€ä¸–ç•Œã¸ã®å•ã„åˆã‚ã›
 */
 
 #pragma once
@@ -14,16 +14,16 @@ namespace basecross {
 	class PhysicsCharacter;
 
 	//--------------------------------------------------------------------------------------
-	///	ÚG‚Ì’Ê’m(OnContactEnter / OnContactStay / OnContactExit ‚É“n‚·)
+	///	æ¥è§¦ã®é€šçŸ¥(OnContactEnter / OnContactStay / OnContactExit ã«æ¸¡ã™)
 	//--------------------------------------------------------------------------------------
 	struct PhysicsContact {
-		//! ‘Šè‚ÌƒQ[ƒ€ƒIƒuƒWƒFƒNƒg
+		//! ç›¸æ‰‹ã®ã‚²ãƒ¼ãƒ ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
 		std::shared_ptr<GameObject> other;
-		//! “–‚½‚Á‚½“_(ƒ[ƒ‹ƒhÀ•W)BExit‚Ì‚Æ‚«‚Í0
+		//! å½“ãŸã£ãŸç‚¹(ãƒ¯ãƒ¼ãƒ«ãƒ‰åº§æ¨™)ã€‚Exitã®ã¨ãã¯0
 		Vec3 point;
-		//! –Ê‚ÌŒü‚«(‘Šè‚©‚ç©•ª‚ÖŒü‚©‚¤’PˆÊƒxƒNƒgƒ‹)BExit‚Ì‚Æ‚«‚Í0
+		//! é¢ã®å‘ã(ç›¸æ‰‹ã‹ã‚‰è‡ªåˆ†ã¸å‘ã‹ã†å˜ä½ãƒ™ã‚¯ãƒˆãƒ«)ã€‚Exitã®ã¨ãã¯0
 		Vec3 normal;
-		//! uŠÔ‚Ì—Í(—ÍÏ‚Ì‘å‚«‚³)BƒLƒƒƒ‰ƒNƒ^[‚ª‘Šè‚Ì‚Æ‚«‚Í0
+		//! ç¬é–“ã®åŠ›(åŠ›ç©ã®å¤§ãã•)ã€‚ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ãŒç›¸æ‰‹ã®ã¨ãã¯0
 		float impulse;
 		PhysicsContact() :
 			point(0.0f),
@@ -34,26 +34,26 @@ namespace basecross {
 	};
 
 	//--------------------------------------------------------------------------------------
-	///	ƒgƒŠƒK[‚Ì’Ê’m(OnTriggerEnter / OnTriggerExit ‚É“n‚·)
+	///	ãƒˆãƒªã‚¬ãƒ¼ã®é€šçŸ¥(OnTriggerEnter / OnTriggerExit ã«æ¸¡ã™)
 	//--------------------------------------------------------------------------------------
 	struct PhysicsTrigger {
-		//! “ü‚Á‚½(o‚½)‘Šè‚ÌƒQ[ƒ€ƒIƒuƒWƒFƒNƒgBƒgƒŠƒK[‘¤‚É‚àA‘Šè‘¤‚É‚à”z‚é
+		//! å…¥ã£ãŸ(å‡ºãŸ)ç›¸æ‰‹ã®ã‚²ãƒ¼ãƒ ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã€‚ãƒˆãƒªã‚¬ãƒ¼å´ã«ã‚‚ã€ç›¸æ‰‹å´ã«ã‚‚é…ã‚‹
 		std::shared_ptr<GameObject> other;
 	};
 
 	//--------------------------------------------------------------------------------------
-	///	Physics::Raycast / Physics::SphereCast ‚ÌŒ‹‰Ê
+	///	Physics::Raycast / Physics::SphereCast ã®çµæœ
 	//--------------------------------------------------------------------------------------
 	struct PhysicsHit {
-		//! “–‚½‚Á‚½ƒQ[ƒ€ƒIƒuƒWƒFƒNƒgBV‚µ‚¢•”•i‚ğ‚½‚È‚¢•¨(Rigidbody‚È‚Ç)‚É“–‚½‚Á‚½‚Æ‚«‚Í‹ó
+		//! å½“ãŸã£ãŸã‚²ãƒ¼ãƒ ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã€‚æ–°ã—ã„éƒ¨å“ã‚’æŒãŸãªã„ç‰©(Rigidbodyãªã©)ã«å½“ãŸã£ãŸã¨ãã¯ç©º
 		std::shared_ptr<GameObject> object;
-		//! “–‚½‚Á‚½“_(ƒ[ƒ‹ƒhÀ•W)BSphereCast‚Å‚Í‹…‚ª~‚Ü‚Á‚½‚Æ‚«‚ÌÚ“_
+		//! å½“ãŸã£ãŸç‚¹(ãƒ¯ãƒ¼ãƒ«ãƒ‰åº§æ¨™)ã€‚SphereCastã§ã¯çƒãŒæ­¢ã¾ã£ãŸã¨ãã®æ¥ç‚¹
 		Vec3 point;
-		//! –Ê‚ÌŒü‚«(“–‚½‚Á‚½•¨‚©‚çŠO‚ÖŒü‚©‚¤’PˆÊƒxƒNƒgƒ‹)
+		//! é¢ã®å‘ã(å½“ãŸã£ãŸç‰©ã‹ã‚‰å¤–ã¸å‘ã‹ã†å˜ä½ãƒ™ã‚¯ãƒˆãƒ«)
 		Vec3 normal;
-		//! n“_‚©‚ç“–‚½‚é‚Ü‚Å‚Ì‹——£(SphereCast‚Å‚Í‹…‚Ì’†S‚ªi‚ñ‚¾‹——£)
+		//! å§‹ç‚¹ã‹ã‚‰å½“ãŸã‚‹ã¾ã§ã®è·é›¢(SphereCastã§ã¯çƒã®ä¸­å¿ƒãŒé€²ã‚“ã è·é›¢)
 		float distance;
-		//! n‚ß‚©‚çd‚È‚Á‚Ä‚¢‚½‚Æ‚«true(SphereCastBdistance‚Í0)
+		//! å§‹ã‚ã‹ã‚‰é‡ãªã£ã¦ã„ãŸã¨ãtrue(SphereCastã€‚distanceã¯0)
 		bool startedOverlapping;
 		PhysicsHit() :
 			point(0.0f),
@@ -65,25 +65,25 @@ namespace basecross {
 	};
 
 	//--------------------------------------------------------------------------------------
-	///	‘Ì‚Ìí—Ş
+	///	ä½“ã®ç¨®é¡
 	//--------------------------------------------------------------------------------------
 	enum class PhysicsBodyType {
-		Static,		//!< “®‚©‚È‚¢(°E•ÇE” )
-		Dynamic,	//!< •¨—‚Å“®‚­(“]‚ª‚éE“|‚ê‚é)
-		Kinematic	//!< ƒR[ƒh‚Å“®‚©‚µA‚Ù‚©‚Ì•¨‚ğ‰Ÿ‚·(‰ñ‚é” )
+		Static,		//!< å‹•ã‹ãªã„(åºŠãƒ»å£ãƒ»ç®±)
+		Dynamic,	//!< ç‰©ç†ã§å‹•ã(è»¢ãŒã‚‹ãƒ»å€’ã‚Œã‚‹)
+		Kinematic	//!< ã‚³ãƒ¼ãƒ‰ã§å‹•ã‹ã—ã€ã»ã‹ã®ç‰©ã‚’æŠ¼ã™(å›ã‚‹ç®±)
 	};
 
 	//--------------------------------------------------------------------------------------
-	///	Œ`‚Ìí—Ş
+	///	å½¢ã®ç¨®é¡
 	//--------------------------------------------------------------------------------------
 	enum class PhysicsShapeType {
-		Box,		//!< ” 
-		Sphere,		//!< ‹…
-		Capsule		//!< ƒJƒvƒZƒ‹(cŒü‚«)
+		Box,		//!< ç®±
+		Sphere,		//!< çƒ
+		Capsule		//!< ã‚«ãƒ—ã‚»ãƒ«(ç¸¦å‘ã)
 	};
 
 	//--------------------------------------------------------------------------------------
-	///	PhysX‚ÌƒAƒNƒ^[‚ªw‚·¬‚³‚È\‘¢‘Ì(userData)B•”•i‚ª‚Â
+	///	PhysXã®ã‚¢ã‚¯ã‚¿ãƒ¼ãŒæŒ‡ã™å°ã•ãªæ§‹é€ ä½“(userData)ã€‚éƒ¨å“ãŒæŒã¤
 	//--------------------------------------------------------------------------------------
 	struct PhysicsHandle {
 		std::weak_ptr<GameObject> object;
@@ -91,7 +91,7 @@ namespace basecross {
 	};
 
 	//--------------------------------------------------------------------------------------
-	///	—­‚ß‚Ä‚¨‚­’Ê’m(PhysX‚ÌƒR[ƒ‹ƒoƒbƒN‚Ì’†‚Å‚ÍŒÄ‚Î‚¸AfetchResults‚Ì‚ ‚Æ‚Å”z‚é)
+	///	æºœã‚ã¦ãŠãé€šçŸ¥(PhysXã®ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯ã®ä¸­ã§ã¯å‘¼ã°ãšã€fetchResultsã®ã‚ã¨ã§é…ã‚‹)
 	//--------------------------------------------------------------------------------------
 	struct PhysicsEvent {
 		enum Kind {
@@ -105,7 +105,7 @@ namespace basecross {
 		Stage* stage = nullptr;
 		std::weak_ptr<GameObject> self;
 		std::weak_ptr<GameObject> other;
-		//d•¡‚ğœ‚­‚½‚ß‚Ì–Úˆó(’†g‚Í“Ç‚Ü‚È‚¢)
+		//é‡è¤‡ã‚’é™¤ããŸã‚ã®ç›®å°(ä¸­èº«ã¯èª­ã¾ãªã„)
 		const void* selfKey = nullptr;
 		const void* otherKey = nullptr;
 		Vec3 point = Vec3(0.0f);
@@ -114,95 +114,95 @@ namespace basecross {
 	};
 
 	//--------------------------------------------------------------------------------------
-	///	PhysX‚Ì¢ŠE‚Ö‚Ì–â‚¢‡‚í‚¹‚ÆAƒ‰ƒCƒuƒ‰ƒŠ“à•”‚Ìæ‚è‚Ü‚Æ‚ß(static‚ÈŠÖ”‚¾‚¯)
+	///	PhysXã®ä¸–ç•Œã¸ã®å•ã„åˆã‚ã›ã¨ã€ãƒ©ã‚¤ãƒ–ãƒ©ãƒªå†…éƒ¨ã®å–ã‚Šã¾ã¨ã‚(staticãªé–¢æ•°ã ã‘)
 	//--------------------------------------------------------------------------------------
 	class Physics {
 	public:
-		//! •¨—‚ği‚ß‚éˆê’è‚ÌŠÔŠu(•b)
+		//! ç‰©ç†ã‚’é€²ã‚ã‚‹ä¸€å®šã®é–“éš”(ç§’)
 		static constexpr float FixedTimeStep = 1.0f / 60.0f;
-		//! 1ƒtƒŒ[ƒ€‚Åi‚ß‚éÅ‘å‚Ì‰ñ”
+		//! 1ãƒ•ãƒ¬ãƒ¼ãƒ ã§é€²ã‚ã‚‹æœ€å¤§ã®å›æ•°
 		static constexpr int MaxSubSteps = 3;
-		//! V‚µ‚¢•”•i‚ªŒ`‚É•t‚¯‚éˆó(filterData‚Ìword0)
+		//! æ–°ã—ã„éƒ¨å“ãŒå½¢ã«ä»˜ã‘ã‚‹å°(filterDataã®word0)
 		static constexpr physx::PxU32 FilterMark = 0x50485953;
-		//! ˆó‚Ì’†‚ÌuƒLƒƒƒ‰ƒNƒ^[‚ÌŒ`v‚ğ•\‚·ƒrƒbƒg(filterData‚Ìword1)
+		//! å°ã®ä¸­ã®ã€Œã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã®å½¢ã€ã‚’è¡¨ã™ãƒ“ãƒƒãƒˆ(filterDataã®word1)
 		static constexpr physx::PxU32 FilterCharacter = 1;
 
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ü‚Å’²‚×‚éB‚¢‚¿‚Î‚ñ‹ß‚¢“–‚½‚è‚ğ•Ô‚·BƒgƒŠƒK[‚Í’²‚×‚È‚¢
-		@param[in]	origin	n“_
-		@param[in]	direction	Œü‚«(’·‚³‚Í‰½‚Å‚à‚æ‚¢B0‚È‚çfalse)
-		@param[in]	maxDistance	’²‚×‚é‹——£
-		@param[out]	hit	Œ‹‰Ê(“–‚½‚Á‚½‚Æ‚«‚¾‚¯‘‚«Š·‚¦‚é)
-		@param[in]	ignore	–³‹‚·‚éƒQ[ƒ€ƒIƒuƒWƒFƒNƒg(–³‚¯‚ê‚Înullptr)
-		@return	“–‚½‚Á‚½‚çtrue
+		@brief	ç·šã§èª¿ã¹ã‚‹ã€‚ã„ã¡ã°ã‚“è¿‘ã„å½“ãŸã‚Šã‚’è¿”ã™ã€‚ãƒˆãƒªã‚¬ãƒ¼ã¯èª¿ã¹ãªã„
+		@param[in]	origin	å§‹ç‚¹
+		@param[in]	direction	å‘ã(é•·ã•ã¯ä½•ã§ã‚‚ã‚ˆã„ã€‚0ãªã‚‰false)
+		@param[in]	maxDistance	èª¿ã¹ã‚‹è·é›¢
+		@param[out]	hit	çµæœ(å½“ãŸã£ãŸã¨ãã ã‘æ›¸ãæ›ãˆã‚‹)
+		@param[in]	ignore	ç„¡è¦–ã™ã‚‹ã‚²ãƒ¼ãƒ ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ(ç„¡ã‘ã‚Œã°nullptr)
+		@return	å½“ãŸã£ãŸã‚‰true
 		*/
 		//--------------------------------------------------------------------------------------
 		static bool Raycast(const Vec3& origin, const Vec3& direction, float maxDistance,
 			PhysicsHit& hit, const std::shared_ptr<GameObject>& ignore = nullptr);
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	‹…‚ğ“®‚©‚µ‚Ä’²‚×‚éB‚¢‚¿‚Î‚ñ‹ß‚¢“–‚½‚è‚ğ•Ô‚·BƒgƒŠƒK[‚Í’²‚×‚È‚¢
-		@param[in]	origin	‹…‚Ì’†S‚Ìn“_
-		@param[in]	radius	‹…‚Ì”¼Œa
-		@param[in]	direction	Œü‚«(’·‚³‚Í‰½‚Å‚à‚æ‚¢B0‚È‚çfalse)
-		@param[in]	maxDistance	“®‚©‚·‹——£
-		@param[out]	hit	Œ‹‰Ê(“–‚½‚Á‚½‚Æ‚«‚¾‚¯‘‚«Š·‚¦‚é)
-		@param[in]	ignore	–³‹‚·‚éƒQ[ƒ€ƒIƒuƒWƒFƒNƒg(–³‚¯‚ê‚Înullptr)
-		@return	“–‚½‚Á‚½‚çtrueBn‚ß‚©‚çd‚È‚Á‚Ä‚¢‚é‚Æ‚«‚àAtrue(distance‚Í0AstartedOverlapping‚Ítrue)
+		@brief	çƒã‚’å‹•ã‹ã—ã¦èª¿ã¹ã‚‹ã€‚ã„ã¡ã°ã‚“è¿‘ã„å½“ãŸã‚Šã‚’è¿”ã™ã€‚ãƒˆãƒªã‚¬ãƒ¼ã¯èª¿ã¹ãªã„
+		@param[in]	origin	çƒã®ä¸­å¿ƒã®å§‹ç‚¹
+		@param[in]	radius	çƒã®åŠå¾„
+		@param[in]	direction	å‘ã(é•·ã•ã¯ä½•ã§ã‚‚ã‚ˆã„ã€‚0ãªã‚‰false)
+		@param[in]	maxDistance	å‹•ã‹ã™è·é›¢
+		@param[out]	hit	çµæœ(å½“ãŸã£ãŸã¨ãã ã‘æ›¸ãæ›ãˆã‚‹)
+		@param[in]	ignore	ç„¡è¦–ã™ã‚‹ã‚²ãƒ¼ãƒ ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ(ç„¡ã‘ã‚Œã°nullptr)
+		@return	å½“ãŸã£ãŸã‚‰trueã€‚å§‹ã‚ã‹ã‚‰é‡ãªã£ã¦ã„ã‚‹ã¨ãã‚‚ã€true(distanceã¯0ã€startedOverlappingã¯true)
 		*/
 		//--------------------------------------------------------------------------------------
 		static bool SphereCast(const Vec3& origin, float radius, const Vec3& direction, float maxDistance,
 			PhysicsHit& hit, const std::shared_ptr<GameObject>& ignore = nullptr);
 
-		//ˆÈ‰º‚ÍAƒ‰ƒCƒuƒ‰ƒŠ‚Ì“à•”‚Åg‚¤(BaseScene‚ÆStage‚©‚çŒÄ‚Î‚ê‚é)
+		//ä»¥ä¸‹ã¯ã€ãƒ©ã‚¤ãƒ–ãƒ©ãƒªã®å†…éƒ¨ã§ä½¿ã†(BaseSceneã¨Stageã‹ã‚‰å‘¼ã°ã‚Œã‚‹)
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	¢ŠE‚ÌƒtƒBƒ‹ƒ^Bˆó‚Ì–³‚¢Œ`‚Ç‚¤‚µ‚ÍAPxDefaultSimulationFilterShader‚Æ“¯‚¶Œ‹‰Ê‚ğ•Ô‚·
+		@brief	ä¸–ç•Œã®ãƒ•ã‚£ãƒ«ã‚¿ã€‚å°ã®ç„¡ã„å½¢ã©ã†ã—ã¯ã€PxDefaultSimulationFilterShaderã¨åŒã˜çµæœã‚’è¿”ã™
 		*/
 		//--------------------------------------------------------------------------------------
 		static physx::PxFilterFlags FilterShader(
 			physx::PxFilterObjectAttributes attributes0, physx::PxFilterData filterData0,
 			physx::PxFilterObjectAttributes attributes1, physx::PxFilterData filterData1,
 			physx::PxPairFlags& pairFlags, const void* constantBlock, physx::PxU32 constantBlockSize);
-		//! ¢ŠE‚É“o˜^‚·‚éA’Ê’m‚ğó‚¯æ‚é–ğ
+		//! ä¸–ç•Œã«ç™»éŒ²ã™ã‚‹ã€é€šçŸ¥ã‚’å—ã‘å–ã‚‹å½¹
 		static physx::PxSimulationEventCallback* GetEventCallback();
-		//! ƒXƒe[ƒW‚Ì‘Ì‚ğAˆê’è‚ÌŠÔŠu‚Åi‚ß‚é(Stage::UpdatePhysics‚©‚ç)
+		//! ã‚¹ãƒ†ãƒ¼ã‚¸ã®ä½“ã‚’ã€ä¸€å®šã®é–“éš”ã§é€²ã‚ã‚‹(Stage::UpdatePhysicsã‹ã‚‰)
 		static void StepStage(Stage* stage, double elapsedTime, double& accumulator, const Vec3& gravity);
-		//! ƒXƒe[ƒW‚Ì‘Ì‚ğA‚·‚×‚Ä¢ŠE‚©‚çŠO‚·(Stage::OnDestroy‚©‚ç)
+		//! ã‚¹ãƒ†ãƒ¼ã‚¸ã®ä½“ã‚’ã€ã™ã¹ã¦ä¸–ç•Œã‹ã‚‰å¤–ã™(Stage::OnDestroyã‹ã‚‰)
 		static void ReleaseStage(Stage* stage);
-		//! ‚·‚×‚Ä‚Ì‘Ì‚ğA¢ŠE‚©‚çŠO‚·(BaseScene‚ÌŒãn––‚©‚ç)
+		//! ã™ã¹ã¦ã®ä½“ã‚’ã€ä¸–ç•Œã‹ã‚‰å¤–ã™(BaseSceneã®å¾Œå§‹æœ«ã‹ã‚‰)
 		static void ReleaseAll();
-		//! ’Ê’m‚ğ—­‚ß‚é
+		//! é€šçŸ¥ã‚’æºœã‚ã‚‹
 		static void PushEvent(const PhysicsEvent& ev);
-		//! ŠO‚·ƒAƒNƒ^[‚Ì‚¿å‚ğAŸ‚ÌfetchResults‚Ü‚ÅŠo‚¦‚Ä‚¨‚­
+		//! å¤–ã™ã‚¢ã‚¯ã‚¿ãƒ¼ã®æŒã¡ä¸»ã‚’ã€æ¬¡ã®fetchResultsã¾ã§è¦šãˆã¦ãŠã
 		static void RememberReleasedActor(const physx::PxActor* actor, const PhysicsHandle& handle);
-		//! ‘Ì‚ğ“o˜^‚·‚éEŠO‚·
+		//! ä½“ã‚’ç™»éŒ²ã™ã‚‹ãƒ»å¤–ã™
 		static void Register(PhysicsBody* body);
 		static void Unregister(PhysicsBody* body);
 		static void Register(PhysicsCharacter* chara);
 		static void Unregister(PhysicsCharacter* chara);
-		//! ƒAƒNƒ^[‚Ì–¼‘O(©•ª‚Ì•”•i‚ÌƒAƒNƒ^[‚©‚Ç‚¤‚©‚ğ’²‚×‚é–Úˆó)
+		//! ã‚¢ã‚¯ã‚¿ãƒ¼ã®åå‰(è‡ªåˆ†ã®éƒ¨å“ã®ã‚¢ã‚¯ã‚¿ãƒ¼ã‹ã©ã†ã‹ã‚’èª¿ã¹ã‚‹ç›®å°)
 		static const char* ActorName();
-		//! ƒAƒNƒ^[‚©‚ç‚¿å‚ğ“¾‚éBŠO‚µ‚½‚ ‚Æ(removed)‚ÍAŠo‚¦‚Ä‚¨‚¢‚½•¨‚©‚ç’T‚·
+		//! ã‚¢ã‚¯ã‚¿ãƒ¼ã‹ã‚‰æŒã¡ä¸»ã‚’å¾—ã‚‹ã€‚å¤–ã—ãŸã‚ã¨(removed)ã¯ã€è¦šãˆã¦ãŠã„ãŸç‰©ã‹ã‚‰æ¢ã™
 		static bool ResolveHandle(const physx::PxActor* actor, bool removed, PhysicsHandle& out);
-		//! ‚¿å2‚Â‚Ì‘g‚ÉA©•ª‘¤E‘Šè‘¤‚Ì’Ê’m‚ğ—­‚ß‚é(ƒXƒe[ƒW‚ªˆá‚¤‘g‚Í—­‚ß‚È‚¢)
+		//! æŒã¡ä¸»2ã¤ã®çµ„ã«ã€è‡ªåˆ†å´ãƒ»ç›¸æ‰‹å´ã®é€šçŸ¥ã‚’æºœã‚ã‚‹(ã‚¹ãƒ†ãƒ¼ã‚¸ãŒé•ã†çµ„ã¯æºœã‚ãªã„)
 		static void PushPair(PhysicsEvent::Kind kind, const PhysicsHandle& h0, const PhysicsHandle& h1,
 			const void* key0, const void* key1, const Vec3& point, const Vec3& normal, float impulse);
 	};
 
 	//--------------------------------------------------------------------------------------
 	/*!
-	@brief	PhysX‚Ì‘Ì‚Ì•”•iBí—Ş(Static/Dynamic/Kinematic)‚ÆŒ`(” E‹…EƒJƒvƒZƒ‹)‚ğ1‚Â‚É‚Ü‚Æ‚ß‚Ä‚¢‚éB
+	@brief	PhysXã®ä½“ã®éƒ¨å“ã€‚ç¨®é¡(Static/Dynamic/Kinematic)ã¨å½¢(ç®±ãƒ»çƒãƒ»ã‚«ãƒ—ã‚»ãƒ«)ã‚’1ã¤ã«ã¾ã¨ã‚ã¦ã„ã‚‹ã€‚
 	@details
-	g‚¢•û:
+	ä½¿ã„æ–¹:
 	  auto body = obj->AddComponent<PhysicsBody>(PhysicsBodyType::Dynamic);
 	  body->SetShapeSphere(0.5f);
 	  stage->SetPhysicsActive(true);
-	Œ`‚Ìİ’è‚ÍAƒAƒNƒ^[‚ª‚Å‚«‚é‘O(Å‰‚É•¨—‚ği‚ß‚é‘O)‚É‚·‚éBŒã‚©‚ç•Ï‚¦‚é‚ÆAì‚è’¼‚·(‘¬‚³‚Í0‚É–ß‚é)B
-	Dynamic‚ÍA•¨—‚ği‚ß‚½‚ ‚Æ‚ÉTransform‚Ö•Ô‚·BKinematic‚ÍATransform‚É‘‚¢‚½ˆÊ’u‚ÖŒü‚¯‚Ä“®‚­B
-	Static‚ğ“®‚©‚µ‚½‚¢‚Æ‚«‚ÍAKinematic‚É‚·‚é(Static‚ÍAì‚Á‚½‚Æ‚«‚ÌTransform‚Ì‚Ü‚Ü)B
-	–€C‚Æ’µ‚Ë•Ô‚è‚ÍAPhysX‚Ì•W€‚Ç‚¨‚èA2‚Â‚Ì•¨‚Ì’l‚ğ•½‹Ï‚µ‚Äg‚¤B
+	å½¢ã®è¨­å®šã¯ã€ã‚¢ã‚¯ã‚¿ãƒ¼ãŒã§ãã‚‹å‰(æœ€åˆã«ç‰©ç†ã‚’é€²ã‚ã‚‹å‰)ã«ã™ã‚‹ã€‚å¾Œã‹ã‚‰å¤‰ãˆã‚‹ã¨ã€ä½œã‚Šç›´ã™(é€Ÿã•ã¯0ã«æˆ»ã‚‹)ã€‚
+	Dynamicã¯ã€ç‰©ç†ã‚’é€²ã‚ãŸã‚ã¨ã«Transformã¸è¿”ã™ã€‚Kinematicã¯ã€Transformã«æ›¸ã„ãŸä½ç½®ã¸å‘ã‘ã¦å‹•ãã€‚
+	Staticã‚’å‹•ã‹ã—ãŸã„ã¨ãã¯ã€Kinematicã«ã™ã‚‹(Staticã¯ã€ä½œã£ãŸã¨ãã®Transformã®ã¾ã¾)ã€‚
+	æ‘©æ“¦ã¨è·³ã­è¿”ã‚Šã¯ã€PhysXã®æ¨™æº–ã©ãŠã‚Šã€2ã¤ã®ç‰©ã®å€¤ã‚’å¹³å‡ã—ã¦ä½¿ã†ã€‚
 	*/
 	//--------------------------------------------------------------------------------------
 	class PhysicsBody : public Component {
@@ -220,7 +220,7 @@ namespace basecross {
 		bool m_isTrigger;
 		float m_mass;
 		bool m_freezeRot[3];
-		//ì‚Á‚½ƒAƒNƒ^[
+		//ä½œã£ãŸã‚¢ã‚¯ã‚¿ãƒ¼
 		physx::PxRigidActor* m_actor;
 		physx::PxRigidDynamic* m_dynamic;
 		physx::PxShape* m_shape;
@@ -228,14 +228,14 @@ namespace basecross {
 		bool m_built;
 		bool m_destroyed;
 		PhysicsHandle m_handle;
-		//ÅŒã‚ÉTransform‚Æ‡‚í‚¹‚½ˆÊ’u‚ÆŒü‚«
+		//æœ€å¾Œã«Transformã¨åˆã‚ã›ãŸä½ç½®ã¨å‘ã
 		Vec3 m_syncPos;
 		Quat m_syncRot;
-		//ì‚éEŠO‚·Eì‚è’¼‚·
+		//ä½œã‚‹ãƒ»å¤–ã™ãƒ»ä½œã‚Šç›´ã™
 		void Build();
 		void ReleaseActor();
 		void Invalidate();
-		//Physics::StepStage‚©‚ç
+		//Physics::StepStageã‹ã‚‰
 		void PrepareStep();
 		void SetKinematicStep(float t);
 		void AfterStep();
@@ -244,103 +244,103 @@ namespace basecross {
 	public:
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-		@param[in]	GameObjectPtr	ƒQ[ƒ€ƒIƒuƒWƒFƒNƒg
-		@param[in]	type	‘Ì‚Ìí—Ş
+		@brief	ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+		@param[in]	GameObjectPtr	ã‚²ãƒ¼ãƒ ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
+		@param[in]	type	ä½“ã®ç¨®é¡
 		*/
 		//--------------------------------------------------------------------------------------
 		explicit PhysicsBody(const std::shared_ptr<GameObject>& GameObjectPtr,
 			PhysicsBodyType type = PhysicsBodyType::Static);
 		virtual ~PhysicsBody();
-		//! ‘Ì‚Ìí—Ş‚ğ“¾‚é
+		//! ä½“ã®ç¨®é¡ã‚’å¾—ã‚‹
 		PhysicsBodyType GetBodyType() const {
 			return m_type;
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	” ‚ÌŒ`‚É‚·‚éBw’è‚µ‚È‚¯‚ê‚ÎATransform‚ÌƒXƒP[ƒ‹‚ª” ‚Ì‘å‚«‚³‚É‚È‚é
-		@param[in]	size	” ‚Ì‘å‚«‚³(c‰¡‚‚³‚Ì‘S‘Ì)
-		@return	‚È‚µ
+		@brief	ç®±ã®å½¢ã«ã™ã‚‹ã€‚æŒ‡å®šã—ãªã‘ã‚Œã°ã€Transformã®ã‚¹ã‚±ãƒ¼ãƒ«ãŒç®±ã®å¤§ãã•ã«ãªã‚‹
+		@param[in]	size	ç®±ã®å¤§ãã•(ç¸¦æ¨ªé«˜ã•ã®å…¨ä½“)
+		@return	ãªã—
 		*/
 		//--------------------------------------------------------------------------------------
 		void SetShapeBox(const Vec3& size);
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	‹…‚ÌŒ`‚É‚·‚éBw’è‚µ‚È‚¯‚ê‚ÎATransform‚ÌƒXƒP[ƒ‹ X‚Ì”¼•ª‚ª”¼Œa‚É‚È‚é
-		@param[in]	radius	”¼Œa
-		@return	‚È‚µ
+		@brief	çƒã®å½¢ã«ã™ã‚‹ã€‚æŒ‡å®šã—ãªã‘ã‚Œã°ã€Transformã®ã‚¹ã‚±ãƒ¼ãƒ« Xã®åŠåˆ†ãŒåŠå¾„ã«ãªã‚‹
+		@param[in]	radius	åŠå¾„
+		@return	ãªã—
 		*/
 		//--------------------------------------------------------------------------------------
 		void SetShapeSphere(float radius);
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ƒJƒvƒZƒ‹‚ÌŒ`‚É‚·‚é(cŒü‚«)Bw’è‚µ‚È‚¯‚ê‚ÎAƒXƒP[ƒ‹ X‚Ì”¼•ª‚ª”¼ŒaAƒXƒP[ƒ‹ Y‚ª‘S‘Ì‚Ì‚‚³‚É‚È‚é
-		@param[in]	radius	”¼Œa
-		@param[in]	cylinderHeight	‰~’Œ•”‚Ì‚‚³(—¼’[‚Ì”¼‹…‚ÍŠÜ‚Ü‚È‚¢)
-		@return	‚È‚µ
+		@brief	ã‚«ãƒ—ã‚»ãƒ«ã®å½¢ã«ã™ã‚‹(ç¸¦å‘ã)ã€‚æŒ‡å®šã—ãªã‘ã‚Œã°ã€ã‚¹ã‚±ãƒ¼ãƒ« Xã®åŠåˆ†ãŒåŠå¾„ã€ã‚¹ã‚±ãƒ¼ãƒ« YãŒå…¨ä½“ã®é«˜ã•ã«ãªã‚‹
+		@param[in]	radius	åŠå¾„
+		@param[in]	cylinderHeight	å††æŸ±éƒ¨ã®é«˜ã•(ä¸¡ç«¯ã®åŠçƒã¯å«ã¾ãªã„)
+		@return	ãªã—
 		*/
 		//--------------------------------------------------------------------------------------
 		void SetShapeCapsule(float radius, float cylinderHeight);
-		//! Œ`‚Ìí—Ş‚¾‚¯Œˆ‚ß‚éB‘å‚«‚³‚ÍTransform‚ÌƒXƒP[ƒ‹‚©‚çŒˆ‚Ü‚é
+		//! å½¢ã®ç¨®é¡ã ã‘æ±ºã‚ã‚‹ã€‚å¤§ãã•ã¯Transformã®ã‚¹ã‚±ãƒ¼ãƒ«ã‹ã‚‰æ±ºã¾ã‚‹
 		void SetShapeType(PhysicsShapeType shapeType);
-		//! Œ`‚Ìí—Ş‚ğ“¾‚é
+		//! å½¢ã®ç¨®é¡ã‚’å¾—ã‚‹
 		PhysicsShapeType GetShapeType() const {
 			return m_shapeType;
 		}
-		//! Œ`‚Ì’†S‚ğATransform‚ÌˆÊ’u‚©‚ç‚¸‚ç‚·(SetCenterOffset‚Æ“¯‚¶l‚¦)
+		//! å½¢ã®ä¸­å¿ƒã‚’ã€Transformã®ä½ç½®ã‹ã‚‰ãšã‚‰ã™(SetCenterOffsetã¨åŒã˜è€ƒãˆ)
 		void SetCenterOffset(const Vec3& offset);
-		//! Œ`‚Ì’†S‚Ì‚¸‚ç‚µ‚ğ“¾‚é
+		//! å½¢ã®ä¸­å¿ƒã®ãšã‚‰ã—ã‚’å¾—ã‚‹
 		const Vec3& GetCenterOffset() const {
 			return m_centerOffset;
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	–€C‚ğŒˆ‚ß‚é
-		@param[in]	staticFriction	Ã~–€C
-		@param[in]	dynamicFriction	“®–€C
-		@return	‚È‚µ
+		@brief	æ‘©æ“¦ã‚’æ±ºã‚ã‚‹
+		@param[in]	staticFriction	é™æ­¢æ‘©æ“¦
+		@param[in]	dynamicFriction	å‹•æ‘©æ“¦
+		@return	ãªã—
 		*/
 		//--------------------------------------------------------------------------------------
 		void SetFriction(float staticFriction, float dynamicFriction);
-		//! ’µ‚Ë•Ô‚è‚ğŒˆ‚ß‚é(0‚©‚ç1BŠù’è‚Í0)
+		//! è·³ã­è¿”ã‚Šã‚’æ±ºã‚ã‚‹(0ã‹ã‚‰1ã€‚æ—¢å®šã¯0)
 		void SetRestitution(float restitution);
-		//! ’µ‚Ë•Ô‚è‚ğ“¾‚é
+		//! è·³ã­è¿”ã‚Šã‚’å¾—ã‚‹
 		float GetRestitution() const {
 			return m_restitution;
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ƒgƒŠƒK[‚É‚·‚éB“–‚½‚Á‚Ä‚à‰Ÿ‚µ–ß‚³‚¸A“ü‚éEo‚é‚Ì’Ê’m(OnTriggerEnter / OnTriggerExit)‚¾‚¯‚ğo‚·
-		@param[in]	b	true‚ÅƒgƒŠƒK[
-		@return	‚È‚µ
+		@brief	ãƒˆãƒªã‚¬ãƒ¼ã«ã™ã‚‹ã€‚å½“ãŸã£ã¦ã‚‚æŠ¼ã—æˆ»ã•ãšã€å…¥ã‚‹ãƒ»å‡ºã‚‹ã®é€šçŸ¥(OnTriggerEnter / OnTriggerExit)ã ã‘ã‚’å‡ºã™
+		@param[in]	b	trueã§ãƒˆãƒªã‚¬ãƒ¼
+		@return	ãªã—
 		*/
 		//--------------------------------------------------------------------------------------
 		void SetTrigger(bool b);
-		//! ƒgƒŠƒK[‚©‚Ç‚¤‚©
+		//! ãƒˆãƒªã‚¬ãƒ¼ã‹ã©ã†ã‹
 		bool IsTrigger() const {
 			return m_isTrigger;
 		}
-		//! d‚³‚ğŒˆ‚ß‚é(Dynamic‚¾‚¯B0‚È‚ç‘å‚«‚³‚©‚çŒˆ‚Ü‚é)
+		//! é‡ã•ã‚’æ±ºã‚ã‚‹(Dynamicã ã‘ã€‚0ãªã‚‰å¤§ãã•ã‹ã‚‰æ±ºã¾ã‚‹)
 		void SetMass(float mass);
-		//! d‚³‚ğ“¾‚é(DynamicˆÈŠO‚Í0)
+		//! é‡ã•ã‚’å¾—ã‚‹(Dynamicä»¥å¤–ã¯0)
 		float GetMass();
-		//! ‰ñ‚ç‚È‚¢‚æ‚¤‚É‚·‚é²(Dynamic‚¾‚¯)
+		//! å›ã‚‰ãªã„ã‚ˆã†ã«ã™ã‚‹è»¸(Dynamicã ã‘)
 		void SetFreezeRotation(bool x, bool y, bool z);
-		//! ‘¬‚³‚ğ“¾‚é(DynamicˆÈŠO‚Í0)
+		//! é€Ÿã•ã‚’å¾—ã‚‹(Dynamicä»¥å¤–ã¯0)
 		Vec3 GetVelocity();
-		//! ‘¬‚³‚ğŒˆ‚ß‚é(Dynamic‚¾‚¯)
+		//! é€Ÿã•ã‚’æ±ºã‚ã‚‹(Dynamicã ã‘)
 		void SetVelocity(const Vec3& velocity);
-		//! ‰ñ‚é‘¬‚³(ƒ‰ƒWƒAƒ“–ˆ•b)‚ğ“¾‚é(DynamicˆÈŠO‚Í0)
+		//! å›ã‚‹é€Ÿã•(ãƒ©ã‚¸ã‚¢ãƒ³æ¯ç§’)ã‚’å¾—ã‚‹(Dynamicä»¥å¤–ã¯0)
 		Vec3 GetAngularVelocity();
-		//! ‰ñ‚é‘¬‚³(ƒ‰ƒWƒAƒ“–ˆ•b)‚ğŒˆ‚ß‚é(Dynamic‚¾‚¯)
+		//! å›ã‚‹é€Ÿã•(ãƒ©ã‚¸ã‚¢ãƒ³æ¯ç§’)ã‚’æ±ºã‚ã‚‹(Dynamicã ã‘)
 		void SetAngularVelocity(const Vec3& velocity);
-		//! —Í‚ğ‰Á‚¦‚é(Ÿ‚Éi‚ß‚é1‰ñ•ª‚¾‚¯Œø‚­B’PˆÊ‚ÍN)
+		//! åŠ›ã‚’åŠ ãˆã‚‹(æ¬¡ã«é€²ã‚ã‚‹1å›åˆ†ã ã‘åŠ¹ãã€‚å˜ä½ã¯N)
 		void AddForce(const Vec3& force);
-		//! uŠÔ‚Ì—Í‚ğ‰Á‚¦‚é(—ÍÏB’PˆÊ‚ÍNEs)
+		//! ç¬é–“ã®åŠ›ã‚’åŠ ãˆã‚‹(åŠ›ç©ã€‚å˜ä½ã¯Nãƒ»s)
 		void AddImpulse(const Vec3& impulse);
-		//! ì‚Á‚½ƒAƒNƒ^[‚ğ“¾‚é(‚Ü‚¾ì‚Á‚Ä‚¢‚È‚¯‚ê‚ÎA‚±‚±‚Åì‚é)
+		//! ä½œã£ãŸã‚¢ã‚¯ã‚¿ãƒ¼ã‚’å¾—ã‚‹(ã¾ã ä½œã£ã¦ã„ãªã‘ã‚Œã°ã€ã“ã“ã§ä½œã‚‹)
 		physx::PxRigidActor* GetActor();
-		//! ¢ŠE‚©‚çŠO‚µ‚½‚ ‚Æ‚©(ƒXƒe[ƒW‚ª‘Ö‚í‚Á‚½EDestroy‚³‚ê‚½)
+		//! ä¸–ç•Œã‹ã‚‰å¤–ã—ãŸã‚ã¨ã‹(ã‚¹ãƒ†ãƒ¼ã‚¸ãŒæ›¿ã‚ã£ãŸãƒ»Destroyã•ã‚ŒãŸ)
 		bool IsDestroyed() const {
 			return m_destroyed;
 		}

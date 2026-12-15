@@ -1,6 +1,6 @@
 /*!
 @file BaseTexture.cpp
-@brief ƒeƒNƒXƒ`ƒƒƒNƒ‰ƒX
+@brief ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚¯ãƒ©ã‚¹
 @copyright Copyright (c) 2021 WiZ Tamura Hiroki,Yamanoi Yasushi.
  MIT License URL: https://opensource.org/license/mit
 */
@@ -13,7 +13,7 @@ namespace basecross {
 		const std::wstring& fileName, const CD3DX12_CPU_DESCRIPTOR_HANDLE& mapHandle) {
 		if (fileName == L"") {
 			throw BaseException(
-				L"ƒtƒ@ƒCƒ‹‚ªw’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñ\n",
+				L"ãƒ•ã‚¡ã‚¤ãƒ«ãŒæŒ‡å®šã•ã‚Œã¦ã„ã¾ã›ã‚“\n",
 				L"BaseTexture::CreateBaseTexture()"
 			);
 		}
@@ -21,13 +21,13 @@ namespace basecross {
 		retCode = GetFileAttributes(fileName.c_str());
 		if (retCode == -1) {
 			throw BaseException(
-				L"ƒtƒ@ƒCƒ‹‚ª‘¶İ‚µ‚Ü‚¹‚ñ\n",
+				L"ãƒ•ã‚¡ã‚¤ãƒ«ãŒå­˜åœ¨ã—ã¾ã›ã‚“\n",
 				fileName,
 				L"\nBaseTexture::CreateBaseTexture()"
 			);
 		}
-		//ƒeƒNƒXƒ`ƒƒì¬
-		//ƒtƒ@ƒCƒ‹Šg’£q‚Ì’²¸
+		//ãƒ†ã‚¯ã‚¹ãƒãƒ£ä½œæˆ
+		//ãƒ•ã‚¡ã‚¤ãƒ«æ‹¡å¼µå­ã®èª¿æŸ»
 		wchar_t Drivebuff[_MAX_DRIVE];
 		wchar_t Dirbuff[_MAX_DIR];
 		wchar_t FileNamebuff[_MAX_FNAME];
@@ -52,7 +52,7 @@ namespace basecross {
 		if (extStr == L".dds" || extStr == L".DDS") {
 			ThrowIfFailedEx(
 				DirectX::LoadFromDDSFile(fileName.c_str(), DDS_FLAGS_NONE, &metadata, ptrTexture->m_image),
-				L"ƒeƒNƒXƒ`ƒƒ‚Ì“Ç‚İ‚İ‚É¸”s‚µ‚Ü‚µ‚½\n",
+				L"ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®èª­ã¿è¾¼ã¿ã«å¤±æ•—ã—ã¾ã—ãŸ\n",
 				fileName,
 				L"\nBaseTexture::CreateBaseTexture()"
 			);
@@ -60,7 +60,7 @@ namespace basecross {
 		else if (extStr == L".tga" || extStr == L".TGA") {
 			ThrowIfFailedEx(
 				DirectX::LoadFromTGAFile(fileName.c_str(), &metadata, ptrTexture->m_image),
-				L"ƒeƒNƒXƒ`ƒƒ‚Ì“Ç‚İ‚İ‚É¸”s‚µ‚Ü‚µ‚½\n",
+				L"ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®èª­ã¿è¾¼ã¿ã«å¤±æ•—ã—ã¾ã—ãŸ\n",
 				fileName,
 				L"\nBaseTexture::CreateBaseTexture()"
 			);
@@ -69,7 +69,7 @@ namespace basecross {
 		{
 			ThrowIfFailedEx(
 				DirectX::LoadFromHDRFile(fileName.c_str(), &metadata, ptrTexture->m_image),
-				L"ƒeƒNƒXƒ`ƒƒ‚Ì“Ç‚İ‚İ‚É¸”s‚µ‚Ü‚µ‚½\n",
+				L"ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®èª­ã¿è¾¼ã¿ã«å¤±æ•—ã—ã¾ã—ãŸ\n",
 				fileName,
 				L"\nBaseTexture::CreateBaseTexture()"
 			);
@@ -77,7 +77,7 @@ namespace basecross {
 		else {
 			ThrowIfFailedEx(
 				DirectX::LoadFromWICFile(fileName.c_str(), WIC_FLAGS_NONE, &metadata, ptrTexture->m_image),
-				L"ƒeƒNƒXƒ`ƒƒ‚Ì“Ç‚İ‚İ‚É¸”s‚µ‚Ü‚µ‚½\n",
+				L"ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®èª­ã¿è¾¼ã¿ã«å¤±æ•—ã—ã¾ã—ãŸ\n",
 				fileName,
 				L"\nBaseTexture::CreateBaseTexture()"
 			);
@@ -88,11 +88,11 @@ namespace basecross {
 	std::shared_ptr<BaseTexture> BaseTexture::CreateFromLoadedImagePrim(ID3D12GraphicsCommandList* pCommandList,
 		const std::shared_ptr<BaseTexture>& ptrTexture, const DirectX::TexMetadata& metadata,
 		const std::wstring& fileName, const CD3DX12_CPU_DESCRIPTOR_HANDLE& mapHandle) {
-		//ƒfƒoƒCƒX‚Ìæ“¾
+		//ãƒ‡ãƒã‚¤ã‚¹ã®å–å¾—
 		auto device = App::GetID3D12Device();
 		ThrowIfFailedEx(
 			DirectX::CreateTexture(device.Get(), metadata, &ptrTexture->m_texture),
-			L"ƒeƒNƒXƒ`ƒƒƒŠƒ\[ƒX‚Ìì¬‚É¸”s‚µ‚Ü‚µ‚½\n",
+			L"ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒªã‚½ãƒ¼ã‚¹ã®ä½œæˆã«å¤±æ•—ã—ã¾ã—ãŸ\n",
 			fileName,
 			L"\nBaseTexture::CreateBaseTexture()"
 		);
@@ -101,7 +101,7 @@ namespace basecross {
 		ThrowIfFailedEx(
 			DirectX::PrepareUpload(device.Get(), ptrTexture->m_image.GetImages(),
 				ptrTexture->m_image.GetImageCount(), metadata, ptrTexture->m_subresources),
-			L"DirectX::PrepareUpload()‚É¸”s‚µ‚Ü‚µ‚½\n",
+			L"DirectX::PrepareUpload()ã«å¤±æ•—ã—ã¾ã—ãŸ\n",
 			fileName,
 			L"\nBaseTexture::CreateBaseTexture()"
 		);
@@ -119,7 +119,7 @@ namespace basecross {
 				D3D12_RESOURCE_STATE_COMMON,
 				nullptr,
 				IID_PPV_ARGS(ptrTexture->m_textureUploadHeap.GetAddressOf())),
-			L"ƒeƒNƒXƒ`ƒƒ‚ÌƒAƒbƒvƒ[ƒhƒq[ƒvì¬‚É¸”s‚µ‚Ü‚µ‚½\n",
+			L"ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®ã‚¢ãƒƒãƒ—ãƒ­ãƒ¼ãƒ‰ãƒ’ãƒ¼ãƒ—ä½œæˆã«å¤±æ•—ã—ã¾ã—ãŸ\n",
 			fileName,
 			L"\nBaseTexture::CreateBaseTexture()"
 		);
@@ -128,16 +128,16 @@ namespace basecross {
 		NAME_D3D12_OBJECT(ptrTexture->m_textureUploadHeap);
 
 		ptrTexture->m_maphandle = mapHandle;
-		//SRV‚Ìì¬
+		//SRVã®ä½œæˆ
 		ptrTexture->UpdateSRAndCreateSRV(pCommandList);
 
 		return ptrTexture;
 	}
 
 	CD3DX12_CPU_DESCRIPTOR_HANDLE BaseTexture::NewSrvHandle(UINT& srvIndex) {
-		//ƒV[ƒ“‚Ìæ“¾
+		//ã‚·ãƒ¼ãƒ³ã®å–å¾—
 		auto& sceneBase = BaseDevice::GetScene();
-		//ƒVƒF[ƒ_ƒŠƒ\[ƒXƒnƒ“ƒhƒ‹‚ğì¬
+		//ã‚·ã‚§ãƒ¼ãƒ€ãƒªã‚½ãƒ¼ã‚¹ãƒãƒ³ãƒ‰ãƒ«ã‚’ä½œæˆ
 		srvIndex = sceneBase->GetSrvNextIndex();
 		return CD3DX12_CPU_DESCRIPTOR_HANDLE(
 			sceneBase->GetCbvSrvUavDescriptorHeap()->GetCPUDescriptorHandleForHeapStart(),
@@ -150,7 +150,7 @@ namespace basecross {
 		const void* pData, size_t dataSize, const std::wstring& formatHint, const std::wstring& name) {
 		if (!pData || dataSize == 0) {
 			throw BaseException(
-				L"‰æ‘œƒf[ƒ^‚ª‚ ‚è‚Ü‚¹‚ñ\n",
+				L"ç”»åƒãƒ‡ãƒ¼ã‚¿ãŒã‚ã‚Šã¾ã›ã‚“\n",
 				name,
 				L"\nBaseTexture::CreateTextureFromMemory()"
 			);
@@ -165,7 +165,7 @@ namespace basecross {
 		if (hint == L"dds") {
 			ThrowIfFailedEx(
 				DirectX::LoadFromDDSMemory(pBytes, dataSize, DDS_FLAGS_NONE, &metadata, ptrTexture->m_image),
-				L"ƒeƒNƒXƒ`ƒƒ‚Ì“Ç‚İ‚İ‚É¸”s‚µ‚Ü‚µ‚½\n",
+				L"ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®èª­ã¿è¾¼ã¿ã«å¤±æ•—ã—ã¾ã—ãŸ\n",
 				name,
 				L"\nBaseTexture::CreateTextureFromMemory()"
 			);
@@ -173,7 +173,7 @@ namespace basecross {
 		else if (hint == L"tga") {
 			ThrowIfFailedEx(
 				DirectX::LoadFromTGAMemory(pBytes, dataSize, &metadata, ptrTexture->m_image),
-				L"ƒeƒNƒXƒ`ƒƒ‚Ì“Ç‚İ‚İ‚É¸”s‚µ‚Ü‚µ‚½\n",
+				L"ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®èª­ã¿è¾¼ã¿ã«å¤±æ•—ã—ã¾ã—ãŸ\n",
 				name,
 				L"\nBaseTexture::CreateTextureFromMemory()"
 			);
@@ -181,7 +181,7 @@ namespace basecross {
 		else if (hint == L"hdr") {
 			ThrowIfFailedEx(
 				DirectX::LoadFromHDRMemory(pBytes, dataSize, &metadata, ptrTexture->m_image),
-				L"ƒeƒNƒXƒ`ƒƒ‚Ì“Ç‚İ‚İ‚É¸”s‚µ‚Ü‚µ‚½\n",
+				L"ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®èª­ã¿è¾¼ã¿ã«å¤±æ•—ã—ã¾ã—ãŸ\n",
 				name,
 				L"\nBaseTexture::CreateTextureFromMemory()"
 			);
@@ -189,7 +189,7 @@ namespace basecross {
 		else {
 			ThrowIfFailedEx(
 				DirectX::LoadFromWICMemory(pBytes, dataSize, WIC_FLAGS_NONE, &metadata, ptrTexture->m_image),
-				L"ƒeƒNƒXƒ`ƒƒ‚Ì“Ç‚İ‚İ‚É¸”s‚µ‚Ü‚µ‚½\n",
+				L"ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®èª­ã¿è¾¼ã¿ã«å¤±æ•—ã—ã¾ã—ãŸ\n",
 				name,
 				L"\nBaseTexture::CreateTextureFromMemory()"
 			);
@@ -206,7 +206,7 @@ namespace basecross {
 		const std::wstring name = L"(pixels)";
 		if (!pPixels || width == 0 || height == 0) {
 			throw BaseException(
-				L"ƒsƒNƒZƒ‹ƒf[ƒ^‚ª‚ ‚è‚Ü‚¹‚ñ\n",
+				L"ãƒ”ã‚¯ã‚»ãƒ«ãƒ‡ãƒ¼ã‚¿ãŒã‚ã‚Šã¾ã›ã‚“\n",
 				name,
 				L"\nBaseTexture::CreateTextureFromPixels()"
 			);
@@ -214,7 +214,7 @@ namespace basecross {
 		std::shared_ptr<BaseTexture> ptrTexture = std::shared_ptr<BaseTexture>(new BaseTexture());
 		ThrowIfFailedEx(
 			ptrTexture->m_image.Initialize2D(format, width, height, 1, 1),
-			L"ƒCƒ[ƒW‚Ìì¬‚É¸”s‚µ‚Ü‚µ‚½\n",
+			L"ã‚¤ãƒ¡ãƒ¼ã‚¸ã®ä½œæˆã«å¤±æ•—ã—ã¾ã—ãŸ\n",
 			name,
 			L"\nBaseTexture::CreateTextureFromPixels()"
 		);
@@ -231,19 +231,19 @@ namespace basecross {
 	}
 
 	std::shared_ptr<BaseTexture> BaseTexture::CreateTextureFromFile(ID3D12GraphicsCommandList* pCommandList, const std::wstring& filename) {
-		//ƒfƒoƒCƒX‚Ìæ“¾
+		//ãƒ‡ãƒã‚¤ã‚¹ã®å–å¾—
 		auto device = App::GetID3D12Device();
-		//ƒV[ƒ“‚Ìæ“¾
+		//ã‚·ãƒ¼ãƒ³ã®å–å¾—
 		auto& sceneBase = BaseDevice::GetScene();
-		//ƒeƒNƒXƒ`ƒƒ‚Ìì¬
-		//ƒVƒF[ƒ_ƒŠƒ\[ƒXƒnƒ“ƒhƒ‹‚ğì¬
+		//ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®ä½œæˆ
+		//ã‚·ã‚§ãƒ¼ãƒ€ãƒªã‚½ãƒ¼ã‚¹ãƒãƒ³ãƒ‰ãƒ«ã‚’ä½œæˆ
 		UINT srvIndex = sceneBase->GetSrvNextIndex();
 		CD3DX12_CPU_DESCRIPTOR_HANDLE srvHandle(
 			sceneBase->GetCbvSrvUavDescriptorHeap()->GetCPUDescriptorHandleForHeapStart(),
 			srvIndex,
 			sceneBase->GetCbvSrvUavDescriptorHandleIncrementSize()
 		);
-		//‰æ‘œƒtƒ@ƒCƒ‹‚ğ‚à‚Æ‚ÉƒeƒNƒXƒ`ƒƒ‚ğì¬(SRV‚İ)
+		//ç”»åƒãƒ•ã‚¡ã‚¤ãƒ«ã‚’ã‚‚ã¨ã«ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’ä½œæˆ(SRVè¾¼ã¿)
 		auto texture = BaseTexture::CreateBaseTextureFromFilePrim(pCommandList, filename, srvHandle);
 		texture->SetSrvIndex(srvIndex);
 		return texture;
@@ -254,14 +254,14 @@ namespace basecross {
 			m_texture.Get(), m_textureUploadHeap.Get(),
 			0, 0, static_cast<unsigned int>(m_subresources.size()),
 			m_subresources.data());
-		//ƒeƒNƒXƒ`ƒƒ‚ÌƒVƒF[ƒ_ƒŠƒ\[ƒXƒrƒ…[‚ğì¬
+		//ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®ã‚·ã‚§ãƒ¼ãƒ€ãƒªã‚½ãƒ¼ã‚¹ãƒ“ãƒ¥ãƒ¼ã‚’ä½œæˆ
 		D3D12_SHADER_RESOURCE_VIEW_DESC srvDesc = {};
 		srvDesc.Shader4ComponentMapping = D3D12_DEFAULT_SHADER_4_COMPONENT_MAPPING;
-		//ƒtƒH[ƒ}ƒbƒg
+		//ãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆ
 		srvDesc.Format = m_texture->GetDesc().Format;
 		srvDesc.ViewDimension = D3D12_SRV_DIMENSION_TEXTURE2D;
 		srvDesc.Texture2D.MipLevels = m_texture->GetDesc().MipLevels;
-		//ƒVƒF[ƒ_ƒŠƒ\[ƒXƒrƒ…[
+		//ã‚·ã‚§ãƒ¼ãƒ€ãƒªã‚½ãƒ¼ã‚¹ãƒ“ãƒ¥ãƒ¼
 		auto device = App::GetID3D12Device();
 
 		device->CreateShaderResourceView(

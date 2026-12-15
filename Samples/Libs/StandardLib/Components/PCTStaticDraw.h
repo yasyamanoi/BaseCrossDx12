@@ -1,6 +1,6 @@
 /*!
 @file PCTStaticDraw.h
-@brief ’¸“_‚ÌF‚ğ‚ÂƒXƒ^ƒeƒBƒbƒN•`‰æƒRƒ“ƒ|[ƒlƒ“ƒg(ŒõE–¶E‰e‚È‚µ)
+@brief é ‚ç‚¹ã®è‰²ã‚’æŒã¤ã‚¹ã‚¿ãƒ†ã‚£ãƒƒã‚¯æç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ(å…‰ãƒ»éœ§ãƒ»å½±ãªã—)
 */
 
 #pragma once
@@ -10,21 +10,21 @@
 namespace basecross {
 
 	//--------------------------------------------------------------------------------------
-	///	Œõ‚ğg‚í‚È‚¢•`‰æ—p‚ÌƒRƒ“ƒXƒ^ƒ“ƒgƒoƒbƒtƒ@\‘¢‘Ì(PCTStaticDraw—p)
+	///	å…‰ã‚’ä½¿ã‚ãªã„æç”»ç”¨ã®ã‚³ãƒ³ã‚¹ã‚¿ãƒ³ãƒˆãƒãƒƒãƒ•ã‚¡æ§‹é€ ä½“(PCTStaticDrawç”¨)
 	//--------------------------------------------------------------------------------------
 	struct UnlitConstant
 	{
-		/// ƒ[ƒ‹ƒhs—ñ
+		/// ãƒ¯ãƒ¼ãƒ«ãƒ‰è¡Œåˆ—
 		Mat4x4 world;
-		/// ƒrƒ…[s—ñ
+		/// ãƒ“ãƒ¥ãƒ¼è¡Œåˆ—
 		Mat4x4 view;
-		/// Ë‰es—ñ
+		/// å°„å½±è¡Œåˆ—
 		Mat4x4 projection;
-		/// ƒfƒBƒtƒ…[ƒYF(‘S‘Ì‚ÌF)
+		/// ãƒ‡ã‚£ãƒ•ãƒ¥ãƒ¼ã‚ºè‰²(å…¨ä½“ã®è‰²)
 		Col4 diffuse;
-		/// UV‚Ì•ÏŠ·(xy=‚¸‚ç‚µAzw=Šg‘å)BƒVƒF[ƒ_[‚Å uv * zw + xy
+		/// UVã®å¤‰æ›(xy=ãšã‚‰ã—ã€zw=æ‹¡å¤§)ã€‚ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã§ uv * zw + xy
 		Vec4 uvTransform;
-		/// ƒtƒ‰ƒO(x=‰æ‘œ‚ğ“Ç‚Ş‚©Ay=æZ‚Å•`‚­‚©)
+		/// ãƒ•ãƒ©ã‚°(x=ç”»åƒã‚’èª­ã‚€ã‹ã€y=ä¹—ç®—ã§æãã‹)
 		XMUINT4 activeFlg;
 		UnlitConstant() {
 			memset(this, 0, sizeof(UnlitConstant));
@@ -34,7 +34,7 @@ namespace basecross {
 	};
 
 	//--------------------------------------------------------------------------------------
-	///	PCTStatic•`‰æƒRƒ“ƒ|[ƒlƒ“ƒg
+	///	PCTStaticæç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
 	//--------------------------------------------------------------------------------------
 
 	DECLARE_DX12SHADER(VSPCTStatic)
@@ -42,25 +42,25 @@ namespace basecross {
 
 	//--------------------------------------------------------------------------------------
 	/*!
-	@brief	’¸“_‚ÌF(VertexPositionColorTexture)‚ğ‚ÂƒƒbƒVƒ…‚ğAŒõE–¶E‰e‚È‚µ‚Å•`‚­ƒRƒ“ƒ|[ƒlƒ“ƒgB<br />
-	F = ’¸“_‚ÌF ~ ‘S‘Ì‚ÌF(SetDiffuse) ~ ‰æ‘œ‚ÌF(“§–¾“x‚àŠ|‚¯‡‚í‚¹‚é)B‰æ‘œ‚ª–³‚­‚Ä‚à•`‚¯‚éB<br />
-	•`‚«•û: ‰½‚à‘‚©‚È‚¢‚Æ•s“§–¾B•¨(GameObject)‚Ì SetAlphaActive(true) ‚Å”¼“§–¾A
-	SetBlendAdditive(true) ‚Å‰ÁZASetBlendMultiply(true) ‚ÅæZ(‚±‚Ì2‚Â‚Í SetAlphaActive ‚ª false ‚Å‚à‚»‚Ì•`‚«•û‚Å•`‚­)B
-	æZ‚Ì‚Æ‚«‚ÍA“§–¾“x a ‚ª 1 ‚Å ‚Ó‚Â‚¤‚ÌæZA0 ‚Å‰½‚à•Ï‚¦‚È‚¢(”’‚ğŠ|‚¯‚é)B
-	‰e‚Íó‚¯‚È‚¢E—‚Æ‚³‚È‚¢(Shadowmap ‚Í•t‚¯‚È‚¢)
+	@brief	é ‚ç‚¹ã®è‰²(VertexPositionColorTexture)ã‚’æŒã¤ãƒ¡ãƒƒã‚·ãƒ¥ã‚’ã€å…‰ãƒ»éœ§ãƒ»å½±ãªã—ã§æãã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã€‚<br />
+	è‰² = é ‚ç‚¹ã®è‰² Ã— å…¨ä½“ã®è‰²(SetDiffuse) Ã— ç”»åƒã®è‰²(é€æ˜åº¦ã‚‚æ›ã‘åˆã‚ã›ã‚‹)ã€‚ç”»åƒãŒç„¡ãã¦ã‚‚æã‘ã‚‹ã€‚<br />
+	æãæ–¹: ä½•ã‚‚æ›¸ã‹ãªã„ã¨ä¸é€æ˜ã€‚ç‰©(GameObject)ã® SetAlphaActive(true) ã§åŠé€æ˜ã€
+	SetBlendAdditive(true) ã§åŠ ç®—ã€SetBlendMultiply(true) ã§ä¹—ç®—(ã“ã®2ã¤ã¯ SetAlphaActive ãŒ false ã§ã‚‚ãã®æãæ–¹ã§æã)ã€‚
+	ä¹—ç®—ã®ã¨ãã¯ã€é€æ˜åº¦ a ãŒ 1 ã§ ãµã¤ã†ã®ä¹—ç®—ã€0 ã§ä½•ã‚‚å¤‰ãˆãªã„(ç™½ã‚’æ›ã‘ã‚‹)ã€‚
+	å½±ã¯å—ã‘ãªã„ãƒ»è½ã¨ã•ãªã„(Shadowmap ã¯ä»˜ã‘ãªã„)
 	*/
 	//--------------------------------------------------------------------------------------
 	class PCTStaticDraw : public Component {
 		StaticDrawState m_state;
 		UnlitConstant m_constant;
 		size_t m_constantIndex;
-		//ƒRƒ“ƒXƒgƒ‰ƒNƒ^‚Åì‚Á‚½ƒƒbƒVƒ…(Component::m_mesh ‚Í weak_ptr ‚È‚Ì‚ÅA‚±‚±‚Å‚¿‘±‚¯‚é)
+		//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã§ä½œã£ãŸãƒ¡ãƒƒã‚·ãƒ¥(Component::m_mesh ã¯ weak_ptr ãªã®ã§ã€ã“ã“ã§æŒã¡ç¶šã‘ã‚‹)
 		std::shared_ptr<BaseMesh> m_ownMesh;
-		//¡‚Ìİ’è‚É‡‚¤ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg‚ğ“¾‚é(ƒv[ƒ‹‚É–³‚¯‚ê‚Îì‚é)
+		//ä»Šã®è¨­å®šã«åˆã†ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆã‚’å¾—ã‚‹(ãƒ—ãƒ¼ãƒ«ã«ç„¡ã‘ã‚Œã°ä½œã‚‹)
 		ComPtr<ID3D12PipelineState> GetCurrentPipelineState();
 	public:
 		explicit PCTStaticDraw(const std::shared_ptr<GameObject>& gameObjectPtr);
-		//’¸“_‚ÆƒCƒ“ƒfƒbƒNƒX‚©‚çA©•ª—p‚ÌƒƒbƒVƒ…‚ğì‚é(ƒRƒ}ƒ“ƒhƒŠƒXƒg‚ª—v‚é)
+		//é ‚ç‚¹ã¨ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã‹ã‚‰ã€è‡ªåˆ†ç”¨ã®ãƒ¡ãƒƒã‚·ãƒ¥ã‚’ä½œã‚‹(ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆãŒè¦ã‚‹)
 		PCTStaticDraw(const std::shared_ptr<GameObject>& gameObjectPtr,
 			const std::vector<VertexPositionColorTexture>& vertices, const std::vector<uint32_t>& indices);
 		virtual ~PCTStaticDraw() {}
@@ -71,42 +71,42 @@ namespace basecross {
 		void SetDiffuse(const Col4& col) {
 			m_state.m_diffuse = col;
 		}
-		//‰ÁZ‚Å•`‚­‚©(true ‚É‚·‚é‚ÆæZ‚Í false ‚É‚È‚é)
+		//åŠ ç®—ã§æãã‹(true ã«ã™ã‚‹ã¨ä¹—ç®—ã¯ false ã«ãªã‚‹)
 		bool IsBlendAdditive()const {
 			return m_state.m_blendAdditive;
 		}
 		void SetBlendAdditive(bool b) {
 			m_state.SetBlendAdditive(b);
 		}
-		//æZ‚Å•`‚­‚©(true ‚É‚·‚é‚Æ‰ÁZ‚Í false ‚É‚È‚é)
+		//ä¹—ç®—ã§æãã‹(true ã«ã™ã‚‹ã¨åŠ ç®—ã¯ false ã«ãªã‚‹)
 		bool IsBlendMultiply()const {
 			return m_state.m_blendMultiply;
 		}
 		void SetBlendMultiply(bool b) {
 			m_state.SetBlendMultiply(b);
 		}
-		//[“xƒeƒXƒg‚ğ‚·‚é‚©(Šù’è true)Bfalse ‚Ì‚Æ‚«‚Í[“x‚ğŒ©‚È‚¢E‘‚«‚Ü‚È‚¢
+		//æ·±åº¦ãƒ†ã‚¹ãƒˆã‚’ã™ã‚‹ã‹(æ—¢å®š true)ã€‚false ã®ã¨ãã¯æ·±åº¦ã‚’è¦‹ãªã„ãƒ»æ›¸ãè¾¼ã¾ãªã„
 		bool IsDepthTestEnabled()const {
 			return m_state.m_depthTestEnabled;
 		}
 		void SetDepthTestEnabled(bool b) {
 			m_state.m_depthTestEnabled = b;
 		}
-		//UV‚ğŒJ‚è•Ô‚·‚©(Šù’è false=LinearClampAtrue=LinearWrap)
+		//UVã‚’ç¹°ã‚Šè¿”ã™ã‹(æ—¢å®š false=LinearClampã€true=LinearWrap)
 		bool IsTextureWrapEnabled()const {
 			return m_state.m_textureWrapEnabled;
 		}
 		void SetTextureWrapEnabled(bool b) {
 			m_state.m_textureWrapEnabled = b;
 		}
-		//UV‚Ì‚¸‚ç‚µ(Šù’è (0,0))BƒVƒF[ƒ_[‚Å uv * scale + offset
+		//UVã®ãšã‚‰ã—(æ—¢å®š (0,0))ã€‚ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã§ uv * scale + offset
 		Vec2 GetUVOffset()const {
 			return m_state.m_uvOffset;
 		}
 		void SetUVOffset(const Vec2& offset) {
 			m_state.m_uvOffset = offset;
 		}
-		//UV‚ÌŠg‘å(Šù’è (1,1))
+		//UVã®æ‹¡å¤§(æ—¢å®š (1,1))
 		Vec2 GetUVScale()const {
 			return m_state.m_uvScale;
 		}
@@ -118,7 +118,7 @@ namespace basecross {
 		virtual void OnUpdate(double elapsedTime)override {}
 		virtual void OnUpdateConstantBuffers()override;
 		virtual void OnCommitConstantBuffers()override;
-		//‰e‚Í—‚Æ‚³‚È‚¢
+		//å½±ã¯è½ã¨ã•ãªã„
 		virtual void OnShadowDraw(ID3D12GraphicsCommandList* pCommandList)override {}
 		virtual void OnSceneDraw(ID3D12GraphicsCommandList* pCommandList)override;
 		virtual void OnDestroy()override {}

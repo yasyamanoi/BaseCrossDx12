@@ -1,11 +1,11 @@
 /*!
 @file Project.h
-@brief ƒRƒ“ƒeƒ“ƒc‘¤ƒCƒ“ƒNƒ‹[ƒh
+@brief ã‚³ãƒ³ãƒ†ãƒ³ãƒ„å´ã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 */
 
 #pragma once
 
-//ŒÂ•ÊƒIƒuƒWƒFƒNƒg“™
+//å€‹åˆ¥ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆç­‰
 #include "Character.h"
 #include "Player.h"
 #include "GameStage.h"

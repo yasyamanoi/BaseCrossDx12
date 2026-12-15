@@ -1,13 +1,13 @@
 /*!
 @file Gravity.cpp
-@brief d—ÍƒRƒ“ƒ|[ƒlƒ“ƒg@À‘Ì
+@brief é‡åŠ›ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã€€å®Ÿä½“
 */
 #include "stdafx.h"
 
 namespace basecross {
 
 	//--------------------------------------------------------------------------------------
-	///	 d—ÍƒRƒ“ƒ|[ƒlƒ“ƒg
+	///	 é‡åŠ›ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
 	//--------------------------------------------------------------------------------------
 	Gravity::Gravity(const std::shared_ptr<GameObject>& GameObjectPtr, const Vec3& gravity) :
 		Component(GameObjectPtr),
@@ -44,13 +44,13 @@ namespace basecross {
 
 
 	void Gravity::OnUpdate(double elapsedTime) {
-		//ƒRƒŠƒWƒ‡ƒ“‚ª‚ ‚Á‚ÄAƒXƒŠ[ƒvó‘Ô‚È‚çXV‚µ‚È‚¢
+		//ã‚³ãƒªã‚¸ãƒ§ãƒ³ãŒã‚ã£ã¦ã€ã‚¹ãƒªãƒ¼ãƒ—çŠ¶æ…‹ãªã‚‰æ›´æ–°ã—ãªã„
 		auto PtrCollision = GetGameObject()->GetComponent<Collision>(false);
 		if (PtrCollision && PtrCollision->IsSleep()) {
 			return;
 		}
 		auto ptrTransform = GetGameObject()->GetComponent<Transform>();
-		//‘O‰ñ‚Ìƒ^[ƒ“‚©‚ç‚ÌŠÔ
+		//å‰å›ã®ã‚¿ãƒ¼ãƒ³ã‹ã‚‰ã®æ™‚é–“
 		float f_elapsedTime = (float)elapsedTime;
 		m_GravityVelocity += m_Gravity * f_elapsedTime;
 		auto pos = ptrTransform->GetPosition();

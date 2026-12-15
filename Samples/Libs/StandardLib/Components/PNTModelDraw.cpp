@@ -1,6 +1,6 @@
 /*!
 @file PNTModelDraw.cpp
-@brief ŒõE‰eE–¶‚ğŒvZ‚·‚éƒ‚ƒfƒ‹•`‰æƒRƒ“ƒ|[ƒlƒ“ƒg@À‘Ì
+@brief å…‰ãƒ»å½±ãƒ»éœ§ã‚’è¨ˆç®—ã™ã‚‹ãƒ¢ãƒ‡ãƒ«æç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã€€å®Ÿä½“
 */
 
 #include "stdafx.h"
@@ -64,7 +64,7 @@ namespace basecross {
 		if (!m_model) {
 			return;
 		}
-		//ŒõE‰eE–¶Es—ñEœ‚ÍAŞ¿‚ÉŠÖŒW‚È‚­‹¤’ÊB‰æ‘œ‚ÆŞ¿‚ÌF‚ÍA‚ ‚Æ‚ÅŞ¿‚²‚Æ‚É“ü‚ê‚é
+		//å…‰ãƒ»å½±ãƒ»éœ§ãƒ»è¡Œåˆ—ãƒ»éª¨ã¯ã€æè³ªã«é–¢ä¿‚ãªãå…±é€šã€‚ç”»åƒã¨æè³ªã®è‰²ã¯ã€ã‚ã¨ã§æè³ªã”ã¨ã«å…¥ã‚Œã‚‹
 		if (!FillBoneConstant(m_constant, false)) {
 			return;
 		}
@@ -81,16 +81,16 @@ namespace basecross {
 			if (i < m_textureOverride.size() && m_textureOverride[i]) {
 				texture = m_textureOverride[i];
 			}
-			//ŠgU = Ş¿‚ÌF ~ •”•i‚Ì SetDiffuseA”­Œõ = Ş¿‚Ì”­Œõ + •”•i‚Ì SetEmissive
+			//æ‹¡æ•£ = æè³ªã®è‰² Ã— éƒ¨å“ã® SetDiffuseã€ç™ºå…‰ = æè³ªã®ç™ºå…‰ + éƒ¨å“ã® SetEmissive
 			lit.diffuse = Col4(diffuse.x * m_state.m_diffuse.x, diffuse.y * m_state.m_diffuse.y,
 				diffuse.z * m_state.m_diffuse.z, diffuse.w * m_state.m_diffuse.w);
 			lit.emissive = Col4(data.emissive[0] + m_lit.m_emissive.x, data.emissive[1] + m_lit.m_emissive.y,
 				data.emissive[2] + m_lit.m_emissive.z, m_lit.m_emissive.w);
 			lit.flags.x = texture ? 1 : 0;
-			//Ø‚è”²‚«‚ÌŞ¿(ƒVƒF[ƒ_[‚ÅA“§–¾“x‚ª‹«–Ú‚æ‚è¬‚³‚¢Š‚ğÌ‚Ä‚é)
+			//åˆ‡ã‚ŠæŠœãã®æè³ª(ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã§ã€é€æ˜åº¦ãŒå¢ƒç›®ã‚ˆã‚Šå°ã•ã„æ‰€ã‚’æ¨ã¦ã‚‹)
 			lit.flags.w = data.alphaMask ? 1 : 0;
 		}
-		//g‚¤•`‚«•û‚ÌƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg‚ÍA•`‚­‘O(’è”‚ÌXV)‚É—pˆÓ‚µ‚Ä‚¨‚­
+		//ä½¿ã†æãæ–¹ã®ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆã¯ã€æãå‰(å®šæ•°ã®æ›´æ–°)ã«ç”¨æ„ã—ã¦ãŠã
 		GetCurrentPipelineState(false);
 		GetCurrentPipelineState(true);
 	}
@@ -120,7 +120,7 @@ namespace basecross {
 		pCommandList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 		pCommandList->IASetVertexBuffers(0, 1, &mesh->GetVertexBufferView());
 		pCommandList->IASetIndexBuffer(&mesh->GetIndexBufferView());
-		//•s“§–¾‚ÌƒTƒuƒZƒbƒg(pass 0)‚ğæ‚ÉA”¼“§–¾‚ÌƒTƒuƒZƒbƒg(pass 1)‚ğ‚ ‚Æ‚É•`‚­
+		//ä¸é€æ˜ã®ã‚µãƒ–ã‚»ãƒƒãƒˆ(pass 0)ã‚’å…ˆã«ã€åŠé€æ˜ã®ã‚µãƒ–ã‚»ãƒƒãƒˆ(pass 1)ã‚’ã‚ã¨ã«æã
 		for (int pass = 0; pass < 2; pass++) {
 			for (auto& subset : subsets) {
 				if (subset.materialIndex >= materials.size()) {
@@ -132,7 +132,7 @@ namespace basecross {
 					continue;
 				}
 				pCommandList->SetPipelineState(GetCurrentPipelineState(alpha).Get());
-				//‚±‚ÌŞ¿‚Ì‰æ‘œ(ã‘‚«‚ª‚ ‚ê‚Î‚»‚¿‚ç)
+				//ã“ã®æè³ªã®ç”»åƒ(ä¸Šæ›¸ããŒã‚ã‚Œã°ãã¡ã‚‰)
 				std::shared_ptr<BaseTexture> texture = material.texture;
 				if (subset.materialIndex < m_textureOverride.size() && m_textureOverride[subset.materialIndex]) {
 					texture = m_textureOverride[subset.materialIndex];

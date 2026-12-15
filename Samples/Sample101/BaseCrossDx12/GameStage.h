@@ -1,6 +1,6 @@
 /*!
 @file GameStage.h
-@brief �Q�[���X�e�[�W�N���X
+@brief ゲームステージクラス
 */
 
 
@@ -11,7 +11,7 @@
 namespace basecross {
 
 	//--------------------------------------------------------------------------------------
-	// �Q�[���X�e�[�W
+	// ゲームステージ
 	//--------------------------------------------------------------------------------------
 	class GameStage : public Stage {
 		std::shared_ptr<Camera> m_camera;
@@ -22,28 +22,28 @@ namespace basecross {
 		{
 		}
 		virtual ~GameStage() {}
-		//�\�z������
+		//構築時処理
 		virtual void OnCreate()override;
-		//�J�������𓾂�
+		//カメラをを得る
 		virtual std::shared_ptr<Camera> GetCamera() const override {
 			return m_camera;
 		}
-		//���C�g�Z�b�g�𓾂�
+		//ライトセットを得る
 		virtual std::shared_ptr<LightSet> GetLightSet() const override {
 			return m_lightSet;
 		}
-		//�J�����ƃ��C�g�X�V
+		//カメラとライト更新
 		virtual void UpdateCameraLight(double elapsedTime)override {
 			m_camera->OnUpdate(elapsedTime);
 			m_lightSet->OnUpdate(elapsedTime);
 		}
-		//�{�b�N�X�I�u�W�F�N�g�̍쐬
+		//ボックスオブジェクトの作成
 		void CreateFixedBox();
-		//�ǖ͗l�̃{�b�N�X�̍쐬
+		//壁模様のボックスの作成
 		void CreateWallBox();
-		//�ǂ�������I�u�W�F�N�g�̍쐬
+		//追いかけるオブジェクトの作成
 		void CreateSeekObject();
-		//�v���C���[�̍쐬
+		//プレイヤーの作成
 		void CreatePlayer();
 
 	};

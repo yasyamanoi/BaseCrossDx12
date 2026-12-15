@@ -1,6 +1,6 @@
 /*!
 @file WinMain.cpp
-@brief ƒGƒ“ƒgƒŠƒ|ƒCƒ“ƒg
+@brief ã‚¨ãƒ³ãƒˆãƒªãƒã‚¤ãƒ³ãƒˆ
 */
 
 
@@ -9,7 +9,7 @@
 _Use_decl_annotations_
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE, LPSTR, int nCmdShow)
 {
-	// ‚±‚ÌƒvƒƒZƒX‚ð‚DPI‘Î‰ž‚Æ‚µ‚ÄéŒ¾‚µAŽ©“®ƒXƒP[ƒŠƒ“ƒO‚ð–hŽ~‚µ‚Ü‚·B
+	// ã“ã®ãƒ—ãƒ­ã‚»ã‚¹ã‚’é«˜DPIå¯¾å¿œã¨ã—ã¦å®£è¨€ã—ã€è‡ªå‹•ã‚¹ã‚±ãƒ¼ãƒªãƒ³ã‚°ã‚’é˜²æ­¢ã—ã¾ã™ã€‚
 	HINSTANCE hUser32 = LoadLibrary(L"user32.dll");
 	if (hUser32)
 	{

@@ -11,7 +11,7 @@
 
 /*!
 @file BaseScene.h
-@brief ƒV[ƒ“eƒNƒ‰ƒX
+@brief ã‚·ãƒ¼ãƒ³è¦ªã‚¯ãƒ©ã‚¹
 @copyright WiZ Tamura Hiroki,Yamanoi Yasushi MIT License (MIT).
  MIT License URL: https://opensource.org/license/mit
 */
@@ -29,17 +29,17 @@ namespace basecross {
 	class Stage;
 
 	//--------------------------------------------------------------------------------------
-	///	ƒV[ƒ“ƒNƒ‰ƒXiej
+	///	ã‚·ãƒ¼ãƒ³ã‚¯ãƒ©ã‚¹ï¼ˆè¦ªï¼‰
 	//--------------------------------------------------------------------------------------
 	class BaseScene
 	{
 	public:
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-		@param[in]	frameCount	ƒtƒŒ[ƒ€”
-		@param[in]	pPrimDevice	Šî–{ƒfƒoƒCƒX
-		@return	‚È‚µ
+		@brief	ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+		@param[in]	frameCount	ãƒ•ãƒ¬ãƒ¼ãƒ æ•°
+		@param[in]	pPrimDevice	åŸºæœ¬ãƒ‡ãƒã‚¤ã‚¹
+		@return	ãªã—
 		*/
 		//--------------------------------------------------------------------------------------
 		BaseScene(UINT frameCount, PrimDevice* pPrimDevice);
@@ -47,12 +47,12 @@ namespace basecross {
 		ID3D12GraphicsCommandList* m_pTgtCommandList;
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	‰Šú‰»
-		@param[in]	pDevice	ID3D12Device‚Ìƒ|ƒCƒ“ƒ^
-		@param[in]	pDirectCommandQueue	ƒRƒ}ƒ“ƒhƒLƒ…[
-		@param[in]	pCommandList	ƒRƒ}ƒ“ƒhƒŠƒXƒg
-		@param[in]	frameIndex	ƒtƒŒ[ƒ€”Ô†
-		@return	‚È‚µ
+		@brief	åˆæœŸåŒ–
+		@param[in]	pDevice	ID3D12Deviceã®ãƒã‚¤ãƒ³ã‚¿
+		@param[in]	pDirectCommandQueue	ã‚³ãƒãƒ³ãƒ‰ã‚­ãƒ¥ãƒ¼
+		@param[in]	pCommandList	ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆ
+		@param[in]	frameIndex	ãƒ•ãƒ¬ãƒ¼ãƒ ç•ªå·
+		@return	ãªã—
 		*/
 		//--------------------------------------------------------------------------------------
 		virtual void Initialize(ID3D12Device* pDevice, ID3D12CommandQueue* pDirectCommandQueue, ID3D12GraphicsCommandList* pCommandList, UINT frameIndex);
@@ -65,10 +65,10 @@ namespace basecross {
 
 		std::shared_ptr<Stage> GetActiveStage(bool ExceptionActive) const {
 			if (!m_activeStage) {
-				//ƒAƒNƒeƒBƒu‚ÈƒXƒe[ƒW‚ª–³Œø‚È‚ç
+				//ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ãªã‚¹ãƒ†ãƒ¼ã‚¸ãŒç„¡åŠ¹ãªã‚‰
 				if (ExceptionActive) {
 					throw BaseException(
-						L"ƒAƒNƒeƒBƒu‚ÈƒXƒe[ƒW‚ª‚ ‚è‚Ü‚¹‚ñ",
+						L"ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ãªã‚¹ãƒ†ãƒ¼ã‚¸ãŒã‚ã‚Šã¾ã›ã‚“",
 						L"if(!m_activeStage)",
 						L"BaseScene::GetActiveStage()"
 					);
@@ -92,35 +92,35 @@ namespace basecross {
 		FrameResource* GetCurrentFrameResource()const {
 			return m_pCurrentFrameResource;
 		}
-		//RtvƒfƒBƒXƒNƒŠƒvƒ^ƒq[ƒv‚Ìæ“¾
+		//Rtvãƒ‡ã‚£ã‚¹ã‚¯ãƒªãƒ—ã‚¿ãƒ’ãƒ¼ãƒ—ã®å–å¾—
 		ComPtr<ID3D12DescriptorHeap> GetRtvDescriptorHeap() const {
 			return m_rtvHeap;
 		}
-		//DsvƒfƒBƒXƒNƒŠƒvƒ^ƒq[ƒv‚Ìæ“¾
+		//Dsvãƒ‡ã‚£ã‚¹ã‚¯ãƒªãƒ—ã‚¿ãƒ’ãƒ¼ãƒ—ã®å–å¾—
 		ComPtr<ID3D12DescriptorHeap> GetDsvDescriptorHeap() const {
 			return m_dsvHeap;
 		}
-		//CbvSrvUavƒfƒBƒXƒNƒŠƒvƒ^ƒq[ƒv‚Ìæ“¾
+		//CbvSrvUavãƒ‡ã‚£ã‚¹ã‚¯ãƒªãƒ—ã‚¿ãƒ’ãƒ¼ãƒ—ã®å–å¾—
 		ComPtr<ID3D12DescriptorHeap> GetCbvSrvUavDescriptorHeap() const {
 			return m_cbvSrvHeap;
 		}
-		//ƒTƒ“ƒvƒ‰[ƒfƒBƒXƒNƒŠƒvƒ^ƒq[ƒv‚Ìæ“¾
+		//ã‚µãƒ³ãƒ—ãƒ©ãƒ¼ãƒ‡ã‚£ã‚¹ã‚¯ãƒªãƒ—ã‚¿ãƒ’ãƒ¼ãƒ—ã®å–å¾—
 		ComPtr<ID3D12DescriptorHeap> GetSamplerDescriptorHeap() const {
 			return m_samplerHeap;
 		}
-		//RtvƒfƒBƒXƒNƒŠƒvƒ^ƒq[ƒv‚ÌƒCƒ“ƒNƒŠƒƒ“ƒgƒTƒCƒY‚Ìæ“¾
+		//Rtvãƒ‡ã‚£ã‚¹ã‚¯ãƒªãƒ—ã‚¿ãƒ’ãƒ¼ãƒ—ã®ã‚¤ãƒ³ã‚¯ãƒªãƒ¡ãƒ³ãƒˆã‚µã‚¤ã‚ºã®å–å¾—
 		UINT GetRtvDescriptorHandleIncrementSize() const {
 			return m_rtvDescriptorSize;
 		}
-		//DsvƒfƒBƒXƒNƒŠƒvƒ^ƒq[ƒv‚ÌƒCƒ“ƒNƒŠƒƒ“ƒgƒTƒCƒY‚Ìæ“¾
+		//Dsvãƒ‡ã‚£ã‚¹ã‚¯ãƒªãƒ—ã‚¿ãƒ’ãƒ¼ãƒ—ã®ã‚¤ãƒ³ã‚¯ãƒªãƒ¡ãƒ³ãƒˆã‚µã‚¤ã‚ºã®å–å¾—
 		UINT GetDsvDescriptorHandleIncrementSize() const {
 			return m_dsvDescriptorSize;
 		}
-		//CbvSrvUavƒfƒBƒXƒNƒŠƒvƒ^ƒq[ƒv‚ÌƒCƒ“ƒNƒŠƒƒ“ƒgƒTƒCƒY‚Ìæ“¾
+		//CbvSrvUavãƒ‡ã‚£ã‚¹ã‚¯ãƒªãƒ—ã‚¿ãƒ’ãƒ¼ãƒ—ã®ã‚¤ãƒ³ã‚¯ãƒªãƒ¡ãƒ³ãƒˆã‚µã‚¤ã‚ºã®å–å¾—
 		UINT GetCbvSrvUavDescriptorHandleIncrementSize() const {
 			return m_cbvSrvDescriptorSize;
 		}
-		//ƒTƒ“ƒvƒ‰[ƒfƒBƒXƒNƒŠƒvƒ^ƒq[ƒv‚ÌƒCƒ“ƒNƒŠƒƒ“ƒgƒTƒCƒY‚Ìæ“¾
+		//ã‚µãƒ³ãƒ—ãƒ©ãƒ¼ãƒ‡ã‚£ã‚¹ã‚¯ãƒªãƒ—ã‚¿ãƒ’ãƒ¼ãƒ—ã®ã‚¤ãƒ³ã‚¯ãƒªãƒ¡ãƒ³ãƒˆã‚µã‚¤ã‚ºã®å–å¾—
 		UINT GetSamplerDescriptorHandleIncrementSize() const {
 			return m_samplerDescriptorSize;
 		}
@@ -129,37 +129,37 @@ namespace basecross {
 			return CD3DX12_CPU_DESCRIPTOR_HANDLE(m_rtvHeap->GetCPUDescriptorHandleForHeapStart(), m_frameIndex, m_rtvDescriptorSize);
 		}
 
-		//Srv(ƒVƒF[ƒ_[ƒŠƒ\[ƒXƒrƒ…[)‚ÌŸ‚ÌƒCƒ“ƒfƒbƒNƒX‚Ìæ“¾
+		//Srv(ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ãƒªã‚½ãƒ¼ã‚¹ãƒ“ãƒ¥ãƒ¼)ã®æ¬¡ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã®å–å¾—
 		UINT GetSrvNextIndex();
-		//ƒTƒ“ƒvƒ‰[‚ÌŸ‚ÌƒCƒ“ƒfƒbƒNƒX‚Ìæ“¾
+		//ã‚µãƒ³ãƒ—ãƒ©ãƒ¼ã®æ¬¡ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã®å–å¾—
 		UINT GetSamplerNextIndex();
-		//w’è‚µ‚½ƒTƒ“ƒvƒ‰[‚ÌƒCƒ“ƒfƒbƒNƒX‚Ìæ“¾
+		//æŒ‡å®šã—ãŸã‚µãƒ³ãƒ—ãƒ©ãƒ¼ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã®å–å¾—
 		UINT GetSamplerIndex(const std::wstring& key);
-		//ƒrƒ…[ƒ|[ƒg‚Ìæ“¾
+		//ãƒ“ãƒ¥ãƒ¼ãƒãƒ¼ãƒˆã®å–å¾—
 		const CD3DX12_VIEWPORT& GetViewport()const  {
 			return m_viewport;
 		}
-		//ƒVƒU[ƒŒƒNƒg‚Ìæ“¾
+		//ã‚·ã‚¶ãƒ¼ãƒ¬ã‚¯ãƒˆã®å–å¾—
 		const CD3DX12_RECT& GetScissorRect() {
 			return m_scissorRect;
 		}
-		//CPU‘¤ƒfƒvƒXƒnƒ“ƒhƒ‹‚Ìæ“¾
+		//CPUå´ãƒ‡ãƒ—ã‚¹ãƒãƒ³ãƒ‰ãƒ«ã®å–å¾—
 		D3D12_CPU_DESCRIPTOR_HANDLE* GetDepthDsvs() {
 			return m_depthDsvs;
 		}
-		//CPU‘¤ƒVƒF[ƒ_[ƒŠƒ\[ƒXƒfƒvƒXƒnƒ“ƒhƒ‹‚Ìæ“¾
+		//CPUå´ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ãƒªã‚½ãƒ¼ã‚¹ãƒ‡ãƒ—ã‚¹ãƒãƒ³ãƒ‰ãƒ«ã®å–å¾—
 		D3D12_CPU_DESCRIPTOR_HANDLE* GetDepthSrvCpuHandles() {
 			return m_depthSrvCpuHandles;
 		}
-		//GPU‘¤ƒVƒF[ƒ_[ƒŠƒ\[ƒXƒfƒvƒXƒnƒ“ƒhƒ‹‚Ìæ“¾
+		//GPUå´ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ãƒªã‚½ãƒ¼ã‚¹ãƒ‡ãƒ—ã‚¹ãƒãƒ³ãƒ‰ãƒ«ã®å–å¾—
 		D3D12_GPU_DESCRIPTOR_HANDLE* GetDepthSrvGpuHandles() {
 			return m_depthSrvGpuHandles;
 		}
-		//GPU‚ÌƒXƒƒbƒgID‚Ìİ’è
+		//GPUã®ã‚¹ãƒ­ãƒƒãƒˆIDã®è¨­å®š
 		void SetGpuSlot(const std::wstring& key, UINT val) {
 			m_gpuSlotMap[key] = val;
 		}
-		//GPU‚ÌƒXƒƒbƒgID‚Ìæ“¾
+		//GPUã®ã‚¹ãƒ­ãƒƒãƒˆIDã®å–å¾—
 		UINT GetGpuSlotID(const std::wstring& key) {
 			auto it = m_gpuSlotMap.begin();
 			while (it != m_gpuSlotMap.end()) {
@@ -169,7 +169,7 @@ namespace basecross {
 				it++;
 			}
 			throw BaseException(
-				L"‚»‚ÌƒL[‚ÍGPUƒXƒƒbƒg‚É‚ ‚è‚Ü‚¹‚ñ",
+				L"ãã®ã‚­ãƒ¼ã¯GPUã‚¹ãƒ­ãƒƒãƒˆã«ã‚ã‚Šã¾ã›ã‚“",
 				key,
 				L"BaseDevice::GetGpuSlotID()"
 			);
@@ -179,18 +179,18 @@ namespace basecross {
 		std::shared_ptr<T> ResetActiveStage(Ts&&... params) {
 			auto actStagePtr = GetActiveStage(false);
 			if (actStagePtr) {
-				//ƒtƒŒ[ƒ€ƒŠƒ\[ƒX‚ÌƒRƒ“ƒXƒ^ƒ“ƒgƒoƒbƒtƒ@”z—ñ‚ÌƒNƒŠƒA
+				//ãƒ•ãƒ¬ãƒ¼ãƒ ãƒªã‚½ãƒ¼ã‚¹ã®ã‚³ãƒ³ã‚¹ã‚¿ãƒ³ãƒˆãƒãƒƒãƒ•ã‚¡é…åˆ—ã®ã‚¯ãƒªã‚¢
 				auto pBaseScene = BaseScene::Get();
 				auto& frameResources = pBaseScene->GetFrameResources();
 				auto pBaseDevice = BaseDevice::GetBaseDevice();
-				//GPU‚ª‚Ü‚¾g‚Á‚Ä‚¢‚é‚©‚à‚µ‚ê‚È‚¢ƒRƒ“ƒXƒ^ƒ“ƒgƒoƒbƒtƒ@‚ğÁ‚³‚È‚¢‚æ‚¤AGPU‚ÌŠ®—¹‚ğ‘Ò‚Â
+				//GPUãŒã¾ã ä½¿ã£ã¦ã„ã‚‹ã‹ã‚‚ã—ã‚Œãªã„ã‚³ãƒ³ã‚¹ã‚¿ãƒ³ãƒˆãƒãƒƒãƒ•ã‚¡ã‚’æ¶ˆã•ãªã„ã‚ˆã†ã€GPUã®å®Œäº†ã‚’å¾…ã¤
 				pBaseDevice->WaitForGpuIdle();
 				for (size_t i = 0; i < BaseDevice::FrameCount; i++) {
 					frameResources[i]->ClearBaseConstantBufferSet();
 				}
-				//”jŠü‚ğ“`‚¦‚é
+				//ç ´æ£„ã‚’ä¼ãˆã‚‹
 				actStagePtr->OnDestroy();
-				//XV‚Ì“r’†‚ÅŒÄ‚Î‚ê‚Ä‚àŒÃ‚¢ƒXƒe[ƒW‚ª‰ğ•ú‚³‚ê‚È‚¢‚æ‚¤A‚»‚ÌƒtƒŒ[ƒ€‚ÌXV‚ªI‚í‚é‚Ü‚Å‚Á‚Ä‚¨‚­
+				//æ›´æ–°ã®é€”ä¸­ã§å‘¼ã°ã‚Œã¦ã‚‚å¤ã„ã‚¹ãƒ†ãƒ¼ã‚¸ãŒè§£æ”¾ã•ã‚Œãªã„ã‚ˆã†ã€ãã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®æ›´æ–°ãŒçµ‚ã‚ã‚‹ã¾ã§æŒã£ã¦ãŠã
 				m_retiredStageVec.push_back(actStagePtr);
 				actStagePtr = nullptr;
 			}
@@ -198,7 +198,7 @@ namespace basecross {
 			auto stagePtr = std::dynamic_pointer_cast<Stage>(ptr);
 			if (!stagePtr) {
 				throw BaseException(
-					L"ˆÈ‰º‚ÍStage‚ÉŒ^ƒLƒƒƒXƒg‚Å‚«‚Ü‚¹‚ñB",
+					L"ä»¥ä¸‹ã¯Stageã«å‹ã‚­ãƒ£ã‚¹ãƒˆã§ãã¾ã›ã‚“ã€‚",
 					Util::GetWSTypeName<T>(),
 					L"Scene::ResetActiveStage<T>()"
 				);
@@ -208,64 +208,64 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ƒƒbƒVƒ…‚ğƒŠƒ\[ƒX“o˜^‚·‚é
-		@param[in]	key	ƒŠƒ\[ƒX‚ÌƒL[
-		@param[in]	mesh	ƒƒbƒVƒ…
-		@param[in]	keyCheck	ƒL[‚Ìd•¡ƒ`ƒFƒbƒN‚·‚é‚©‚Ç‚¤‚©
-		@return	‚È‚µ
+		@brief	ãƒ¡ãƒƒã‚·ãƒ¥ã‚’ãƒªã‚½ãƒ¼ã‚¹ç™»éŒ²ã™ã‚‹
+		@param[in]	key	ãƒªã‚½ãƒ¼ã‚¹ã®ã‚­ãƒ¼
+		@param[in]	mesh	ãƒ¡ãƒƒã‚·ãƒ¥
+		@param[in]	keyCheck	ã‚­ãƒ¼ã®é‡è¤‡ãƒã‚§ãƒƒã‚¯ã™ã‚‹ã‹ã©ã†ã‹
+		@return	ãªã—
 		*/
 		//--------------------------------------------------------------------------------------
 		void RegisterMesh(const std::wstring& key, const std::shared_ptr<BaseMesh>& mesh, bool keyCheck = false);
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	“o˜^‚³‚ê‚Ä‚¢‚éƒƒbƒVƒ…‚ğæ“¾‚·‚é
-		@param[in]	key	ƒŠƒ\[ƒX‚ÌƒL[
-		@return	ƒƒbƒVƒ…
+		@brief	ç™»éŒ²ã•ã‚Œã¦ã„ã‚‹ãƒ¡ãƒƒã‚·ãƒ¥ã‚’å–å¾—ã™ã‚‹
+		@param[in]	key	ãƒªã‚½ãƒ¼ã‚¹ã®ã‚­ãƒ¼
+		@return	ãƒ¡ãƒƒã‚·ãƒ¥
 		*/
 		//--------------------------------------------------------------------------------------
 		const std::shared_ptr<BaseMesh> GetMesh(const std::wstring& key);
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ƒeƒNƒXƒ`ƒƒ‚ğƒŠƒ\[ƒX“o˜^‚·‚é
-		@param[in]	key	ƒŠƒ\[ƒX‚ÌƒL[
-		@param[in]	texture	ƒeƒNƒXƒ`ƒƒ
-		@param[in]	keyCheck	ƒL[‚Ìd•¡ƒ`ƒFƒbƒN‚·‚é‚©‚Ç‚¤‚©
-		@return	‚È‚µ
+		@brief	ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’ãƒªã‚½ãƒ¼ã‚¹ç™»éŒ²ã™ã‚‹
+		@param[in]	key	ãƒªã‚½ãƒ¼ã‚¹ã®ã‚­ãƒ¼
+		@param[in]	texture	ãƒ†ã‚¯ã‚¹ãƒãƒ£
+		@param[in]	keyCheck	ã‚­ãƒ¼ã®é‡è¤‡ãƒã‚§ãƒƒã‚¯ã™ã‚‹ã‹ã©ã†ã‹
+		@return	ãªã—
 		*/
 		//--------------------------------------------------------------------------------------
 		void RegisterTexture(const std::wstring& key, const std::shared_ptr<BaseTexture>& texture, bool keyCheck = false);
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	“o˜^‚³‚ê‚Ä‚¢‚éƒeƒNƒXƒ`ƒƒ‚ğæ“¾‚·‚é
-		@param[in]	key	ƒŠƒ\[ƒX‚ÌƒL[
-		@return	ƒeƒNƒXƒ`ƒƒ
+		@brief	ç™»éŒ²ã•ã‚Œã¦ã„ã‚‹ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’å–å¾—ã™ã‚‹
+		@param[in]	key	ãƒªã‚½ãƒ¼ã‚¹ã®ã‚­ãƒ¼
+		@return	ãƒ†ã‚¯ã‚¹ãƒãƒ£
 		*/
 		//--------------------------------------------------------------------------------------
 		std::shared_ptr<BaseTexture> GetTexture(const std::wstring& key);
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ƒ‚ƒfƒ‹‚ğƒŠƒ\[ƒX“o˜^‚·‚éB
-		ƒ‚ƒfƒ‹‚ÌƒƒbƒVƒ…‚Íukey#MESHvAƒeƒNƒXƒ`ƒƒ‚Íukey#TX0vukey#TX1vc‚ÌƒL[‚ÅAƒƒbƒVƒ…‚ÆƒeƒNƒXƒ`ƒƒ‚Ì•\‚É‚à“o˜^‚·‚é
-		@param[in]	key	ƒŠƒ\[ƒX‚ÌƒL[
-		@param[in]	model	ƒ‚ƒfƒ‹
-		@param[in]	keyCheck	ƒL[‚Ìd•¡ƒ`ƒFƒbƒN‚·‚é‚©‚Ç‚¤‚©
-		@return	‚È‚µ
+		@brief	ãƒ¢ãƒ‡ãƒ«ã‚’ãƒªã‚½ãƒ¼ã‚¹ç™»éŒ²ã™ã‚‹ã€‚
+		ãƒ¢ãƒ‡ãƒ«ã®ãƒ¡ãƒƒã‚·ãƒ¥ã¯ã€Œkey#MESHã€ã€ãƒ†ã‚¯ã‚¹ãƒãƒ£ã¯ã€Œkey#TX0ã€ã€Œkey#TX1ã€â€¦ã®ã‚­ãƒ¼ã§ã€ãƒ¡ãƒƒã‚·ãƒ¥ã¨ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®è¡¨ã«ã‚‚ç™»éŒ²ã™ã‚‹
+		@param[in]	key	ãƒªã‚½ãƒ¼ã‚¹ã®ã‚­ãƒ¼
+		@param[in]	model	ãƒ¢ãƒ‡ãƒ«
+		@param[in]	keyCheck	ã‚­ãƒ¼ã®é‡è¤‡ãƒã‚§ãƒƒã‚¯ã™ã‚‹ã‹ã©ã†ã‹
+		@return	ãªã—
 		*/
 		//--------------------------------------------------------------------------------------
 		void RegisterModel(const std::wstring& key, const std::shared_ptr<BaseModel>& model, bool keyCheck = false);
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	“o˜^‚³‚ê‚Ä‚¢‚éƒ‚ƒfƒ‹‚ğæ“¾‚·‚é
-		@param[in]	key	ƒŠƒ\[ƒX‚ÌƒL[
-		@return	ƒ‚ƒfƒ‹B–³‚¯‚ê‚Î—áŠO
+		@brief	ç™»éŒ²ã•ã‚Œã¦ã„ã‚‹ãƒ¢ãƒ‡ãƒ«ã‚’å–å¾—ã™ã‚‹
+		@param[in]	key	ãƒªã‚½ãƒ¼ã‚¹ã®ã‚­ãƒ¼
+		@return	ãƒ¢ãƒ‡ãƒ«ã€‚ç„¡ã‘ã‚Œã°ä¾‹å¤–
 		*/
 		//--------------------------------------------------------------------------------------
 		std::shared_ptr<BaseModel> GetModel(const std::wstring& key);
 
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	PhysXƒIƒuƒWƒFƒNƒg‚ğ“¾‚é
-		@return	PhysXƒIƒuƒWƒFƒNƒg‚Ìƒ|ƒCƒ“ƒ^
+		@brief	PhysXã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’å¾—ã‚‹
+		@return	PhysXã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ãƒã‚¤ãƒ³ã‚¿
 		*/
 		//--------------------------------------------------------------------------------------
 		physx::PxPhysics* GetPxPhysics() {
@@ -273,8 +273,8 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	PhysXƒV[ƒ“‚ğ“¾‚é
-		@return	PhysXƒV[ƒ“‚Ìƒ|ƒCƒ“ƒ^
+		@brief	PhysXã‚·ãƒ¼ãƒ³ã‚’å¾—ã‚‹
+		@return	PhysXã‚·ãƒ¼ãƒ³ã®ãƒã‚¤ãƒ³ã‚¿
 		*/
 		//--------------------------------------------------------------------------------------
 		physx::PxScene* GetPxScene() {
@@ -282,18 +282,18 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	PhysX‚ÌƒRƒ“ƒgƒ[ƒ‰[‚ÌŠÇ—–ğ‚ğ“¾‚é(Å‰‚Ég‚¤‚Æ‚«‚Éì‚éB‰ğ•ú‚Í¢ŠE‚æ‚èæ)
-		@return	ŠÇ—–ğ‚Ìƒ|ƒCƒ“ƒ^B¢ŠE‚ª–³‚¯‚ê‚Înullptr
+		@brief	PhysXã®ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ãƒ¼ã®ç®¡ç†å½¹ã‚’å¾—ã‚‹(æœ€åˆã«ä½¿ã†ã¨ãã«ä½œã‚‹ã€‚è§£æ”¾ã¯ä¸–ç•Œã‚ˆã‚Šå…ˆ)
+		@return	ç®¡ç†å½¹ã®ãƒã‚¤ãƒ³ã‚¿ã€‚ä¸–ç•ŒãŒç„¡ã‘ã‚Œã°nullptr
 		*/
 		//--------------------------------------------------------------------------------------
 		physx::PxControllerManager* GetPxControllerManager();
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	PhysX‚Ì¢ŠE‚ÉAƒtƒBƒ‹ƒ^‚Æ’Ê’m‚ğó‚¯æ‚é–ğ‚ğ“o˜^‚·‚é(StandardLib‚Ì•¨—‚Ì•”•i‚ªA‹N“®‘O‚ÉŒÄ‚ÔB¢ŠE‚ğì‚é‚Æ‚«‚Ég‚í‚ê‚é)
-		@param[in]	filterShader	ƒtƒBƒ‹ƒ^
-		@param[in]	eventCallback	’Ê’m‚ğó‚¯æ‚é–ğ
-		@param[in]	releaseHook	¢ŠE‚ğ‰ğ•ú‚·‚é‘O‚ÉŒÄ‚ÔŠÖ”(•”•i‚ğè•ú‚·)
-		@return	‚È‚µ
+		@brief	PhysXã®ä¸–ç•Œã«ã€ãƒ•ã‚£ãƒ«ã‚¿ã¨é€šçŸ¥ã‚’å—ã‘å–ã‚‹å½¹ã‚’ç™»éŒ²ã™ã‚‹(StandardLibã®ç‰©ç†ã®éƒ¨å“ãŒã€èµ·å‹•å‰ã«å‘¼ã¶ã€‚ä¸–ç•Œã‚’ä½œã‚‹ã¨ãã«ä½¿ã‚ã‚Œã‚‹)
+		@param[in]	filterShader	ãƒ•ã‚£ãƒ«ã‚¿
+		@param[in]	eventCallback	é€šçŸ¥ã‚’å—ã‘å–ã‚‹å½¹
+		@param[in]	releaseHook	ä¸–ç•Œã‚’è§£æ”¾ã™ã‚‹å‰ã«å‘¼ã¶é–¢æ•°(éƒ¨å“ã‚’æ‰‹æ”¾ã™)
+		@return	ãªã—
 		*/
 		//--------------------------------------------------------------------------------------
 		static void SetPxHooks(physx::PxSimulationFilterShader filterShader,
@@ -304,12 +304,12 @@ namespace basecross {
 		}
 		float m_fogDensity;
 
-		//ƒtƒŒ[ƒ€‚²‚Æ‚ÉAƒV[ƒ“‚ÌXV‚Ì‚ ‚Æ‚ÉŒÄ‚ÔBResetActiveStage‚Å“ü‚ê‘Ö‚¦‚½ŒÃ‚¢ƒXƒe[ƒW‚ğè•ú‚·
+		//ãƒ•ãƒ¬ãƒ¼ãƒ ã”ã¨ã«ã€ã‚·ãƒ¼ãƒ³ã®æ›´æ–°ã®ã‚ã¨ã«å‘¼ã¶ã€‚ResetActiveStageã§å…¥ã‚Œæ›¿ãˆãŸå¤ã„ã‚¹ãƒ†ãƒ¼ã‚¸ã‚’æ‰‹æ”¾ã™
 		void ReleaseRetiredStages() {
 			m_retiredStageVec.clear();
 		}
 
-		//ƒtƒŒ[ƒ€‚²‚Æ‚ÉŒÄ‚ÔB–Â‚èI‚í‚Á‚½‰¹‚ğ•Ğ•t‚¯‚éiXAudio2Manager‚ğg‚Á‚Ä‚¢‚È‚¢‚Æ‚«‚Í‰½‚à‚µ‚È‚¢j
+		//ãƒ•ãƒ¬ãƒ¼ãƒ ã”ã¨ã«å‘¼ã¶ã€‚é³´ã‚Šçµ‚ã‚ã£ãŸéŸ³ã‚’ç‰‡ä»˜ã‘ã‚‹ï¼ˆXAudio2Managerã‚’ä½¿ã£ã¦ã„ãªã„ã¨ãã¯ä½•ã‚‚ã—ãªã„ï¼‰
 		void UpdateAudio(double elapsedTime) {
 			if (m_xaudio2Manager) {
 				m_xaudio2Manager->OnUpdate(elapsedTime);
@@ -330,20 +330,20 @@ namespace basecross {
 
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief ƒI[ƒfƒBƒIƒŠƒ\[ƒX‚ÌŠm”F
-		@tparam	T Šm”F‚·‚éƒŠƒ\[ƒXŒ^
-		@param[in]	Key ƒŠƒ\[ƒXƒL[
-		@return	‚»‚ÌƒL[‚ÌƒŠƒ\[ƒX‚ª‚ ‚ê‚ÎtrueA–³‚¯‚ê‚ÎfalseiŒ©‚Â‚©‚Á‚Ä‚àw’è‚ÌŒ^‚Å‚È‚¯‚ê‚Î—áŠOj
+		@brief ã‚ªãƒ¼ãƒ‡ã‚£ã‚ªãƒªã‚½ãƒ¼ã‚¹ã®ç¢ºèª
+		@tparam	T ç¢ºèªã™ã‚‹ãƒªã‚½ãƒ¼ã‚¹å‹
+		@param[in]	Key ãƒªã‚½ãƒ¼ã‚¹ã‚­ãƒ¼
+		@return	ãã®ã‚­ãƒ¼ã®ãƒªã‚½ãƒ¼ã‚¹ãŒã‚ã‚Œã°trueã€ç„¡ã‘ã‚Œã°falseï¼ˆè¦‹ã¤ã‹ã£ã¦ã‚‚æŒ‡å®šã®å‹ã§ãªã‘ã‚Œã°ä¾‹å¤–ï¼‰
 		*/
 		//--------------------------------------------------------------------------------------
 		bool CheckAudioResource(const std::wstring& Key) const;
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief WavƒŠƒ\[ƒX‚Ì“o˜^(“¯‚¶ƒL[‚ÌWavƒŠƒ\[ƒX‚ª‚È‚¯‚ê‚Îƒtƒ@ƒCƒ‹–¼‚Åì¬‚µA“o˜^)B<br />
-		“¯‚¶–¼‘O‚ÌWavƒŠƒ\[ƒX‚ª‚ ‚ê‚Î‚»‚Ìƒ|ƒCƒ“ƒ^‚ğ•Ô‚·
-		@param[in]	Key ƒŠƒ\[ƒXƒL[
-		@param[in]	WavFileName Wavƒtƒ@ƒCƒ‹–¼
-		@return	ƒŠƒ\[ƒX‚ÌƒXƒ}[ƒgƒ|ƒCƒ“ƒ^
+		@brief Wavãƒªã‚½ãƒ¼ã‚¹ã®ç™»éŒ²(åŒã˜ã‚­ãƒ¼ã®Wavãƒªã‚½ãƒ¼ã‚¹ãŒãªã‘ã‚Œã°ãƒ•ã‚¡ã‚¤ãƒ«åã§ä½œæˆã—ã€ç™»éŒ²)ã€‚<br />
+		åŒã˜åå‰ã®Wavãƒªã‚½ãƒ¼ã‚¹ãŒã‚ã‚Œã°ãã®ãƒã‚¤ãƒ³ã‚¿ã‚’è¿”ã™
+		@param[in]	Key ãƒªã‚½ãƒ¼ã‚¹ã‚­ãƒ¼
+		@param[in]	WavFileName Wavãƒ•ã‚¡ã‚¤ãƒ«å
+		@return	ãƒªã‚½ãƒ¼ã‚¹ã®ã‚¹ãƒãƒ¼ãƒˆãƒã‚¤ãƒ³ã‚¿
 		*/
 		//--------------------------------------------------------------------------------------
 		std::shared_ptr<AudioResource> RegisterWav(const std::wstring& Key, const std::wstring& WavFileName);
@@ -351,19 +351,19 @@ namespace basecross {
 
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief@ƒI[ƒfƒBƒI‚ğƒŠƒ\[ƒX“o˜^‚·‚é
-		@param[in]	key	ƒŠƒ\[ƒX‚ÌƒL[
-		@param[in]	audio	ƒI[ƒfƒBƒI
-		@param[in]	keyCheck	ƒL[‚Ìd•¡ƒ`ƒFƒbƒN‚·‚é‚©‚Ç‚¤‚©
-		@return	‚È‚µ
+		@briefã€€ã‚ªãƒ¼ãƒ‡ã‚£ã‚ªã‚’ãƒªã‚½ãƒ¼ã‚¹ç™»éŒ²ã™ã‚‹
+		@param[in]	key	ãƒªã‚½ãƒ¼ã‚¹ã®ã‚­ãƒ¼
+		@param[in]	audio	ã‚ªãƒ¼ãƒ‡ã‚£ã‚ª
+		@param[in]	keyCheck	ã‚­ãƒ¼ã®é‡è¤‡ãƒã‚§ãƒƒã‚¯ã™ã‚‹ã‹ã©ã†ã‹
+		@return	ãªã—
 		*/
 		//--------------------------------------------------------------------------------------
 		void RegisterAudio(const std::wstring& key, const std::shared_ptr<AudioResource>& audio, bool keyCheck = false);
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	“o˜^‚³‚ê‚Ä‚¢‚éƒeƒNƒXƒ`ƒƒ‚ğæ“¾‚·‚é
-		@param[in]	key	ƒŠƒ\[ƒX‚ÌƒL[
-		@return	ƒeƒNƒXƒ`ƒƒ
+		@brief	ç™»éŒ²ã•ã‚Œã¦ã„ã‚‹ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’å–å¾—ã™ã‚‹
+		@param[in]	key	ãƒªã‚½ãƒ¼ã‚¹ã®ã‚­ãƒ¼
+		@return	ãƒ†ã‚¯ã‚¹ãƒãƒ£
 		*/
 		//--------------------------------------------------------------------------------------
 		std::shared_ptr<AudioResource> GetAudio(const std::wstring& key);
@@ -410,7 +410,7 @@ namespace basecross {
 		PrimDevice* m_pPrimDevice;
 		//Stage
 		std::shared_ptr<Stage> m_activeStage;
-		//ResetActiveStage‚Å“ü‚ê‘Ö‚¦‚½ŒÃ‚¢ƒXƒe[ƒWi‚»‚ÌƒtƒŒ[ƒ€‚ÌXV‚ªI‚í‚é‚Ü‚Å‚Âj
+		//ResetActiveStageã§å…¥ã‚Œæ›¿ãˆãŸå¤ã„ã‚¹ãƒ†ãƒ¼ã‚¸ï¼ˆãã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®æ›´æ–°ãŒçµ‚ã‚ã‚‹ã¾ã§æŒã¤ï¼‰
 		std::vector<std::shared_ptr<Stage>> m_retiredStageVec;
 		//mesh map
 		std::map<const std::wstring, std::shared_ptr<BaseMesh> > m_meshMap;
@@ -430,24 +430,24 @@ namespace basecross {
 		bool m_windowVisible;
 		bool m_windowedMode;
 
-		//cbvSrvUavŠÇ——p
-		//CbvSrvUav‚ÌÅ‘å’l
+		//cbvSrvUavç®¡ç†ç”¨
+		//CbvSrvUavã®æœ€å¤§å€¤
 		const UINT m_cbvSrvUavMax = 4096;
-		//Srv‚ÌŠJnƒCƒ“ƒfƒbƒNƒX(NullSrv—p‚ÆdepthSrv—p‚ğ‘O‚É’u‚­)
+		//Srvã®é–‹å§‹ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹(NullSrvç”¨ã¨depthSrvç”¨ã‚’å‰ã«ç½®ã)
 		//NullSrv==2
 		//_countof(m_depthSrvCpuHandles)==2
 		// NumNullSrvs + _countof(m_depthSrvCpuHandles)
 		const UINT m_srvStartIndex = NumNullSrvs + _countof(m_depthSrvCpuHandles);
-		//Srv‚ÌÅ‘å’l
+		//Srvã®æœ€å¤§å€¤
 		const UINT m_srvMax = 1024;
-		//Srv‚Ì”­sƒCƒ“ƒfƒbƒNƒX
+		//Srvã®ç™ºè¡Œã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹
 		UINT m_srvSendIndex;
-		//samplerŠÇ——p
+		//samplerç®¡ç†ç”¨
 		std::map<std::wstring, UINT> m_samplerMap;
 		const UINT m_samplerMax = 128;
 		UINT m_samplerSendIndex;
 
-		//ƒ‹[ƒgƒVƒOƒlƒ`ƒƒ‚Åİ’è‚³‚ê‚éGPUƒXƒƒbƒg‚Ìƒ}ƒbƒv
+		//ãƒ«ãƒ¼ãƒˆã‚·ã‚°ãƒãƒãƒ£ã§è¨­å®šã•ã‚Œã‚‹GPUã‚¹ãƒ­ãƒƒãƒˆã®ãƒãƒƒãƒ—
 		std::map<std::wstring, UINT> m_gpuSlotMap;
 
 		HANDLE m_workerBeginRenderFrame;
@@ -459,20 +459,20 @@ namespace basecross {
 		//elapsedTime
 		static double s_elapsedTime;
 
-		//ˆÈ‰ºAPhysXŠÖ˜A
-		// PhysX“à‚Å—˜—p‚·‚éƒAƒƒP[ƒ^[
+		//ä»¥ä¸‹ã€PhysXé–¢é€£
+		// PhysXå†…ã§åˆ©ç”¨ã™ã‚‹ã‚¢ãƒ­ã‚±ãƒ¼ã‚¿ãƒ¼
 		physx::PxDefaultAllocator m_defaultAllocator;
-		// ƒGƒ‰[—p‚ÌƒR[ƒ‹ƒoƒbƒN‚ÅƒGƒ‰[“à—e‚ª“ü‚Á‚Ä‚é
+		// ã‚¨ãƒ©ãƒ¼æ™‚ç”¨ã®ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯ã§ã‚¨ãƒ©ãƒ¼å†…å®¹ãŒå…¥ã£ã¦ã‚‹
 		physx::PxDefaultErrorCallback m_defaultErrorCallback;
-		// ãˆÊƒŒƒxƒ‹‚ÌSDK(PxPhysics‚È‚Ç)‚ğƒCƒ“ƒXƒ^ƒ“ƒX‰»‚·‚éÛ‚É•K—v
+		// ä¸Šä½ãƒ¬ãƒ™ãƒ«ã®SDK(PxPhysicsãªã©)ã‚’ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹åŒ–ã™ã‚‹éš›ã«å¿…è¦
 		physx::PxFoundation* m_pFoundation = nullptr;
-		// ÀÛ‚É•¨—‰‰Z‚ğs‚¤
+		// å®Ÿéš›ã«ç‰©ç†æ¼”ç®—ã‚’è¡Œã†
 		physx::PxPhysics* m_pPhysics = nullptr;
-		// ƒVƒ~ƒ…ƒŒ[ƒVƒ‡ƒ“‚ğ‚Ç‚¤ˆ—‚·‚é‚©‚Ìİ’è‚Åƒ}ƒ‹ƒ`ƒXƒŒƒbƒh‚Ìİ’è‚à‚Å‚«‚é
+		// ã‚·ãƒŸãƒ¥ãƒ¬ãƒ¼ã‚·ãƒ§ãƒ³ã‚’ã©ã†å‡¦ç†ã™ã‚‹ã‹ã®è¨­å®šã§ãƒãƒ«ãƒã‚¹ãƒ¬ãƒƒãƒ‰ã®è¨­å®šã‚‚ã§ãã‚‹
 		physx::PxDefaultCpuDispatcher* m_pDispatcher = nullptr;
-		// ƒVƒ~ƒ…ƒŒ[ƒVƒ‡ƒ“‚·‚é‹óŠÔ‚Ì’PˆÊ‚ÅActor‚Ì’Ç‰Á‚È‚Ç‚à‚±‚±‚Ås‚¤
+		// ã‚·ãƒŸãƒ¥ãƒ¬ãƒ¼ã‚·ãƒ§ãƒ³ã™ã‚‹ç©ºé–“ã®å˜ä½ã§Actorã®è¿½åŠ ãªã©ã‚‚ã“ã“ã§è¡Œã†
 		physx::PxScene* m_pScene = nullptr;
-		// ƒLƒƒƒ‰ƒNƒ^[‚ÌƒRƒ“ƒgƒ[ƒ‰[‚ÌŠÇ—–ğiÅ‰‚Ég‚¤‚Æ‚«‚Éì‚éj
+		// ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã®ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ãƒ¼ã®ç®¡ç†å½¹ï¼ˆæœ€åˆã«ä½¿ã†ã¨ãã«ä½œã‚‹ï¼‰
 		physx::PxControllerManager* m_pControllerManager = nullptr;
 		static physx::PxSimulationFilterShader s_pxFilterShader;
 		static physx::PxSimulationEventCallback* s_pxEventCallback;

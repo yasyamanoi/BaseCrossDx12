@@ -1,6 +1,6 @@
 /*!
 @file GameStage.cpp
-@brief ƒQ[ƒ€ƒXƒe[ƒWƒNƒ‰ƒX@À‘Ì
+@brief ã‚²ãƒ¼ãƒ ã‚¹ãƒ†ãƒ¼ã‚¸ã‚¯ãƒ©ã‚¹ã€€å®Ÿä½“
 */
 
 #include "stdafx.h"
@@ -9,10 +9,10 @@
 namespace basecross {
 
 	//--------------------------------------------------------------------------------------
-	// ƒQ[ƒ€ƒXƒe[ƒW
+	// ã‚²ãƒ¼ãƒ ã‚¹ãƒ†ãƒ¼ã‚¸
 	//--------------------------------------------------------------------------------------
 	void GameStage::OnCreate() {
-		//ƒJƒƒ‰‚Æƒ‰ƒCƒg‚Ìİ’è
+		//ã‚«ãƒ¡ãƒ©ã¨ãƒ©ã‚¤ãƒˆã®è¨­å®š
 		m_camera = ObjectFactory::Create<MyCamera>();
 		m_camera->SetEye(Vec3(0, 3.43f, -6.37f));
 		m_camera->SetAt(Vec3(0, 0.125f, 0));
@@ -62,9 +62,9 @@ namespace basecross {
 
 	void GameStage::OnUpdate2(double elapsedTime) {
 		auto pBaseScene = BaseScene::Get();
-		// ƒVƒ~ƒ…ƒŒ[ƒVƒ‡ƒ“‘¬“x‚ğw’è‚·‚é
+		// ã‚·ãƒŸãƒ¥ãƒ¬ãƒ¼ã‚·ãƒ§ãƒ³é€Ÿåº¦ã‚’æŒ‡å®šã™ã‚‹
 		pBaseScene->GetPxScene()->simulate((float)elapsedTime);
-		// PhysX‚Ìˆ—‚ªI‚í‚é‚Ü‚Å‘Ò‚Â
+		// PhysXã®å‡¦ç†ãŒçµ‚ã‚ã‚‹ã¾ã§å¾…ã¤
 		pBaseScene->GetPxScene()->fetchResults(true);
 
 	}

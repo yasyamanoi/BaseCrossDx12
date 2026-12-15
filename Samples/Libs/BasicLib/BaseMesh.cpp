@@ -1,6 +1,6 @@
 /*!
 @file BaseMesh.cpp
-@brief ƒƒbƒVƒ…ƒNƒ‰ƒX
+@brief ãƒ¡ãƒƒã‚·ãƒ¥ã‚¯ãƒ©ã‚¹
 @copyright Copyright (c) 2022 WiZ Tamura Hiroki,Yamanoi Yasushi.
  MIT License URL: https://opensource.org/license/mit
 */
@@ -10,7 +10,7 @@
 namespace basecross {
 
 	//--------------------------------------------------------------------------------------
-	///	Assimpƒ[ƒ_[
+	///	Assimpãƒ­ãƒ¼ãƒ€ãƒ¼
 	//--------------------------------------------------------------------------------------
 
 
@@ -21,11 +21,11 @@ Assimp::Importer importer;
  uint32_t flag = 0;
  flag |= aiProcess_ConvertToLeftHanded;
  flag |= aiProcess_Triangulate;
- importer.SetPropertyBool(AI_CONFIG_IMPORT_FBX_PRESERVE_PIVOTS, false); // ©ƒsƒ{ƒbƒg‚ğ“Ç‚İ‚Ü‚È‚¢İ’è
+ importer.SetPropertyBool(AI_CONFIG_IMPORT_FBX_PRESERVE_PIVOTS, false); // â†ãƒ”ãƒœãƒƒãƒˆã‚’èª­ã¿è¾¼ã¾ãªã„è¨­å®š
  auto constScene = importer.ReadFile(modelFileName, flag);
  if (!constScene)
  {
-  MessageBox(0, L"aiScene‚Ì“Ç‚İ‚İ‚É¸”s‚µ‚Ü‚µ‚½", 0, 0);
+  MessageBox(0, L"aiSceneã®èª­ã¿è¾¼ã¿ã«å¤±æ•—ã—ã¾ã—ãŸ", 0, 0);
  }
 
 */
@@ -38,17 +38,17 @@ Assimp::Importer importer;
 			uint32_t flag = 0;
 			flag |= aiProcess_ConvertToLeftHanded;
 			flag |= aiProcess_Triangulate;
-			m_importer.SetPropertyBool(AI_CONFIG_IMPORT_FBX_PRESERVE_PIVOTS, false); // ©ƒsƒ{ƒbƒg‚ğ“Ç‚İ‚Ü‚È‚¢İ’è
+			m_importer.SetPropertyBool(AI_CONFIG_IMPORT_FBX_PRESERVE_PIVOTS, false); // â†ãƒ”ãƒœãƒƒãƒˆã‚’èª­ã¿è¾¼ã¾ãªã„è¨­å®š
 
 			m_pScene = m_importer.ReadFile(m_ModelFile,
 				ASSIMP_LOAD_FLAGS);
 			if (nullptr == m_pScene) {
 				throw BaseException(
-					L"ƒf[ƒ^‚Ì“Ç‚İ‚İ‚É¸”s‚µ‚Ü‚µ‚½B",
+					L"ãƒ‡ãƒ¼ã‚¿ã®èª­ã¿è¾¼ã¿ã«å¤±æ•—ã—ã¾ã—ãŸã€‚",
 					L"BaseAssimp::BaseAssimp()"
 				);
 			}
-			//À•W•ÏŠ·‚Ì‹ts—ñ‚ğ‰Šú‰»
+			//åº§æ¨™å¤‰æ›ã®é€†è¡Œåˆ—ã‚’åˆæœŸåŒ–
 			Mat4x4 tmpMat(m_pScene->mRootNode->mTransformation);
 			m_GlobalInverseTransform = tmpMat;
 			m_GlobalInverseTransform.inverse();
@@ -71,7 +71,7 @@ Assimp::Importer importer;
 		CountVerticesAndIndices(NumVertices, NumIndices);
 
 		ReserveSpace(NumVertices, NumIndices);
-		//ƒƒbƒVƒ…‚ğ“Ç‚İ‚Ş
+		//ãƒ¡ãƒƒã‚·ãƒ¥ã‚’èª­ã¿è¾¼ã‚€
 		InitSingleMeshBase(meshIndex);
 
 		//if (!InitMaterials(pScene, Filename)) {
@@ -177,7 +177,7 @@ Assimp::Importer importer;
 	void BaseAssimp::InitSingleMeshBase(UINT meshIndex) {
 		if (m_Meshes.size() == 0) {
 			throw BaseException(
-				L"ƒƒbƒVƒ…‚ªŒ©‚Â‚©‚è‚Ü‚¹‚ñ",
+				L"ãƒ¡ãƒƒã‚·ãƒ¥ãŒè¦‹ã¤ã‹ã‚Šã¾ã›ã‚“",
 				L"BaseAssimp::InitSingleMeshBase()"
 			);
 		}
@@ -350,7 +350,7 @@ Assimp::Importer importer;
 	void BaseAssimp::GetBoneTransforms(float TimeInSeconds, std::vector<Mat4x4>& Transforms, unsigned int AnimationIndex)
 	{
 		if (AnimationIndex >= m_pScene->mNumAnimations) {
-			//ƒAƒjƒ[ƒVƒ‡ƒ“‚ª–³‚¢i‚Ü‚½‚ÍƒCƒ“ƒfƒbƒNƒX‚ª”ÍˆÍŠOj‚Æ‚«‚ÍA‰Šúp¨i’PˆÊs—ñj‚ğ•Ô‚·
+			//ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ãŒç„¡ã„ï¼ˆã¾ãŸã¯ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãŒç¯„å›²å¤–ï¼‰ã¨ãã¯ã€åˆæœŸå§¿å‹¢ï¼ˆå˜ä½è¡Œåˆ—ï¼‰ã‚’è¿”ã™
 			Mat4x4 identityMat;
 			identityMat.identity();
 			Transforms.assign(m_BoneInfo.size(), identityMat);
@@ -603,14 +603,14 @@ Assimp::Importer importer;
 	}
 
 	//--------------------------------------------------------------------------------------
-	///	ƒƒbƒVƒ…
+	///	ãƒ¡ãƒƒã‚·ãƒ¥
 	//--------------------------------------------------------------------------------------
 	//--------------------------------------------------------------------------------------
-	///	“®“IƒƒbƒVƒ…(–ˆƒtƒŒ[ƒ€‘‚«Š·‚¦‚ç‚ê‚éƒƒbƒVƒ…)
+	///	å‹•çš„ãƒ¡ãƒƒã‚·ãƒ¥(æ¯ãƒ•ãƒ¬ãƒ¼ãƒ æ›¸ãæ›ãˆã‚‰ã‚Œã‚‹ãƒ¡ãƒƒã‚·ãƒ¥)
 	//--------------------------------------------------------------------------------------
 
-	//Œ»İ‚ÌƒtƒŒ[ƒ€‚Ì”Ô†(ƒtƒŒ[ƒ€ƒŠƒ\[ƒX‚Ì•À‚Ñ‚Ì’†‚Å‚ÌˆÊ’u).
-	//Update ‚Ì’†‚Å‚à•`‰æ‚Ì’†‚Å‚àA“¯‚¶ƒtƒŒ[ƒ€‚ÌŠÔ‚Í“¯‚¶’l‚É‚È‚é
+	//ç¾åœ¨ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®ç•ªå·(ãƒ•ãƒ¬ãƒ¼ãƒ ãƒªã‚½ãƒ¼ã‚¹ã®ä¸¦ã³ã®ä¸­ã§ã®ä½ç½®).
+	//Update ã®ä¸­ã§ã‚‚æç”»ã®ä¸­ã§ã‚‚ã€åŒã˜ãƒ•ãƒ¬ãƒ¼ãƒ ã®é–“ã¯åŒã˜å€¤ã«ãªã‚‹
 	size_t BaseMesh::GetDynamicFrameIndex() {
 		auto pBaseScene = BaseScene::Get();
 		auto pCurrentFrameResource = pBaseScene->GetCurrentFrameResource();
@@ -621,7 +621,7 @@ Assimp::Importer importer;
 			}
 		}
 		throw BaseException(
-			L"Œ»İ‚ÌƒtƒŒ[ƒ€ƒŠƒ\[ƒX‚ªŒ©‚Â‚©‚è‚Ü‚¹‚ñB",
+			L"ç¾åœ¨ã®ãƒ•ãƒ¬ãƒ¼ãƒ ãƒªã‚½ãƒ¼ã‚¹ãŒè¦‹ã¤ã‹ã‚Šã¾ã›ã‚“ã€‚",
 			L"if (frameResources[i].get() == pCurrentFrameResource)",
 			L"BaseMesh::GetDynamicFrameIndex()"
 		);
@@ -631,7 +631,7 @@ Assimp::Importer importer;
 	std::shared_ptr<BaseMesh> BaseMesh::CreateDynamicMeshBuffers(UINT vertexStride, size_t maxVertices, size_t maxIndices) {
 		if (vertexStride == 0 || maxVertices == 0 || maxIndices == 0) {
 			throw BaseException(
-				L"Å‘å‚Ì’¸“_”EƒCƒ“ƒfƒbƒNƒX”‚Í1ˆÈã‚É‚µ‚Ä‚­‚¾‚³‚¢B",
+				L"æœ€å¤§ã®é ‚ç‚¹æ•°ãƒ»ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹æ•°ã¯1ä»¥ä¸Šã«ã—ã¦ãã ã•ã„ã€‚",
 				L"if (vertexStride == 0 || maxVertices == 0 || maxIndices == 0)",
 				L"BaseMesh::CreateDynamicMesh()"
 			);
@@ -640,7 +640,7 @@ Assimp::Importer importer;
 		const size_t indexBufferSize = sizeof(uint32_t) * maxIndices;
 		if (vertexBufferSize > UINT_MAX || indexBufferSize > UINT_MAX) {
 			throw BaseException(
-				L"ƒoƒbƒtƒ@‚Ì‘å‚«‚³‚ª‘å‚«‚·‚¬‚Ü‚·B",
+				L"ãƒãƒƒãƒ•ã‚¡ã®å¤§ãã•ãŒå¤§ãã™ãã¾ã™ã€‚",
 				L"if (vertexBufferSize > UINT_MAX || indexBufferSize > UINT_MAX)",
 				L"BaseMesh::CreateDynamicMesh()"
 			);
@@ -659,7 +659,7 @@ Assimp::Importer importer;
 		data.m_pIndexBufferWOs.assign(frameCount, nullptr);
 		data.m_vertexBufferViews.resize(frameCount);
 		data.m_indexBufferViews.resize(frameCount);
-		//ì‚Á‚½’¼Œã‚Í‘SƒtƒŒ[ƒ€‚ª‹ó‚ÌŒ`(”Å 1)‚É‚»‚ë‚Á‚Ä‚¢‚é
+		//ä½œã£ãŸç›´å¾Œã¯å…¨ãƒ•ãƒ¬ãƒ¼ãƒ ãŒç©ºã®å½¢(ç‰ˆ 1)ã«ãã‚ã£ã¦ã„ã‚‹
 		data.m_frameVersions.assign(frameCount, data.m_latestVersion);
 
 		CD3DX12_HEAP_PROPERTIES heapProp(D3D12_HEAP_TYPE_UPLOAD);
@@ -674,7 +674,7 @@ Assimp::Importer importer;
 				D3D12_RESOURCE_STATE_GENERIC_READ,
 				nullptr,
 				IID_PPV_ARGS(&data.m_vertexBuffers[i])),
-				L"’¸“_ƒoƒbƒtƒ@ì¬‚É¸”s‚µ‚Ü‚µ‚½B",
+				L"é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ä½œæˆã«å¤±æ•—ã—ã¾ã—ãŸã€‚",
 				L"if(FAILED(device->CreateCommittedResource())",
 				L"BaseMesh::CreateDynamicMesh()"
 			);
@@ -685,27 +685,27 @@ Assimp::Importer importer;
 				D3D12_RESOURCE_STATE_GENERIC_READ,
 				nullptr,
 				IID_PPV_ARGS(&data.m_indexBuffers[i])),
-				L"ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@ì¬‚É¸”s‚µ‚Ü‚µ‚½B",
+				L"ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ä½œæˆã«å¤±æ•—ã—ã¾ã—ãŸã€‚",
 				L"if(FAILED(device->CreateCommittedResource())",
 				L"BaseMesh::CreateDynamicMesh()"
 			);
-			//Map ‚µ‚½‚Ü‚Ü‚É‚·‚é(‘‚«‚İê—p‚Æ‚µ‚Äg‚¤)
+			//Map ã—ãŸã¾ã¾ã«ã™ã‚‹(æ›¸ãè¾¼ã¿å°‚ç”¨ã¨ã—ã¦ä½¿ã†)
 			ThrowIfFailedEx(data.m_vertexBuffers[i]->Map(0, &readRange,
 				reinterpret_cast<void**>(&data.m_pVertexBufferWOs[i])),
-				L"’¸“_ƒoƒbƒtƒ@‚ÌMap‚É¸”s‚µ‚Ü‚µ‚½B",
+				L"é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã®Mapã«å¤±æ•—ã—ã¾ã—ãŸã€‚",
 				L"if(FAILED(m_vertexBuffers[i]->Map())",
 				L"BaseMesh::CreateDynamicMesh()"
 			);
 			ThrowIfFailedEx(data.m_indexBuffers[i]->Map(0, &readRange,
 				reinterpret_cast<void**>(&data.m_pIndexBufferWOs[i])),
-				L"ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@‚ÌMap‚É¸”s‚µ‚Ü‚µ‚½B",
+				L"ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ã®Mapã«å¤±æ•—ã—ã¾ã—ãŸã€‚",
 				L"if(FAILED(m_indexBuffers[i]->Map())",
 				L"BaseMesh::CreateDynamicMesh()"
 			);
-			//’†g‚Íƒ[ƒ‚É‚µ‚Ä‚¨‚­(‹ó‚ÌŒ`B•`‚­”‚ª 0 ‚ÌŠÔ‚àA“Ç‚Ü‚ê‚Ä¢‚ç‚È‚¢‚æ‚¤‚É)
+			//ä¸­èº«ã¯ã‚¼ãƒ­ã«ã—ã¦ãŠã(ç©ºã®å½¢ã€‚æãæ•°ãŒ 0 ã®é–“ã‚‚ã€èª­ã¾ã‚Œã¦å›°ã‚‰ãªã„ã‚ˆã†ã«)
 			memset(data.m_pVertexBufferWOs[i], 0, vertexBufferSize);
 			memset(data.m_pIndexBufferWOs[i], 0, indexBufferSize);
-			//ƒrƒ…[‚Íƒoƒbƒtƒ@‘S‘Ì‚ğw‚·B•`‚­”‚Í GetNumIndices ‚ÅŒˆ‚Ü‚é
+			//ãƒ“ãƒ¥ãƒ¼ã¯ãƒãƒƒãƒ•ã‚¡å…¨ä½“ã‚’æŒ‡ã™ã€‚æãæ•°ã¯ GetNumIndices ã§æ±ºã¾ã‚‹
 			data.m_vertexBufferViews[i].BufferLocation = data.m_vertexBuffers[i]->GetGPUVirtualAddress();
 			data.m_vertexBufferViews[i].StrideInBytes = vertexStride;
 			data.m_vertexBufferViews[i].SizeInBytes = static_cast<UINT>(vertexBufferSize);
@@ -718,13 +718,13 @@ Assimp::Importer importer;
 		return ptrMesh;
 	}
 
-	//’†g‚Í CPU ‘¤‚É‚Â‚¾‚¯‚ÅAGPU ‚ª“Ç‚Şƒoƒbƒtƒ@‚É‚Í‚±‚±‚Å‚Í‘‚©‚È‚¢.
-	//(¡‚ÌƒtƒŒ[ƒ€‚Ìƒoƒbƒtƒ@‚ÖÊ‚·‚Ì‚ÍA•`‚­‚½‚ß‚Éƒrƒ…[‚ğæ‚é‚Æ‚«BSyncDynamicBuffers ‚ğŒ©‚æ)
+	//ä¸­èº«ã¯ CPU å´ã«æŒã¤ã ã‘ã§ã€GPU ãŒèª­ã‚€ãƒãƒƒãƒ•ã‚¡ã«ã¯ã“ã“ã§ã¯æ›¸ã‹ãªã„.
+	//(ä»Šã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®ãƒãƒƒãƒ•ã‚¡ã¸å†™ã™ã®ã¯ã€æããŸã‚ã«ãƒ“ãƒ¥ãƒ¼ã‚’å–ã‚‹ã¨ãã€‚SyncDynamicBuffers ã‚’è¦‹ã‚ˆ)
 	void BaseMesh::SetDynamicData(UINT vertexStride, const void* pVertices, size_t numVertices,
 		const uint32_t* pIndices, size_t numIndices) {
 		if (!m_dynamic) {
 			throw BaseException(
-				L"“®“IƒƒbƒVƒ…‚Å‚Í‚ ‚è‚Ü‚¹‚ñBCreateDynamicMesh ‚Åì‚Á‚Ä‚­‚¾‚³‚¢B",
+				L"å‹•çš„ãƒ¡ãƒƒã‚·ãƒ¥ã§ã¯ã‚ã‚Šã¾ã›ã‚“ã€‚CreateDynamicMesh ã§ä½œã£ã¦ãã ã•ã„ã€‚",
 				L"if (!m_dynamic)",
 				L"BaseMesh::SetVertices()"
 			);
@@ -732,14 +732,14 @@ Assimp::Importer importer;
 		DynamicMeshData& data = *m_dynamic;
 		if (vertexStride != data.m_vertexStride) {
 			throw BaseException(
-				L"’¸“_‚ÌŒ^‚Ì‘å‚«‚³‚ªAì‚Á‚½‚Æ‚«‚Æˆá‚¢‚Ü‚·B",
+				L"é ‚ç‚¹ã®å‹ã®å¤§ãã•ãŒã€ä½œã£ãŸã¨ãã¨é•ã„ã¾ã™ã€‚",
 				L"if (vertexStride != data.m_vertexStride)",
 				L"BaseMesh::SetVertices()"
 			);
 		}
 		if (numVertices > data.m_maxVertices || numIndices > data.m_maxIndices) {
 			throw BaseException(
-				L"’¸“_‚Ü‚½‚ÍƒCƒ“ƒfƒbƒNƒX‚Ì”‚ªAì‚Á‚½‚Æ‚«‚ÌÅ‘å”‚ğ’´‚¦‚Ä‚¢‚Ü‚·B",
+				L"é ‚ç‚¹ã¾ãŸã¯ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã®æ•°ãŒã€ä½œã£ãŸã¨ãã®æœ€å¤§æ•°ã‚’è¶…ãˆã¦ã„ã¾ã™ã€‚",
 				L"if (numVertices > data.m_maxVertices || numIndices > data.m_maxIndices)",
 				L"BaseMesh::SetVertices()"
 			);
@@ -755,14 +755,14 @@ Assimp::Importer importer;
 		}
 		m_numVertices = static_cast<UINT>(numVertices);
 		m_numIndices = static_cast<UINT>(numIndices);
-		//’†g‚ª•Ï‚í‚Á‚½‚Ì‚Å”Å‚ği‚ß‚éB‚Ç‚ÌƒtƒŒ[ƒ€‚Ìƒoƒbƒtƒ@‚àAŸ‚Ég‚¤‚Æ‚«‚ÉÅV‚Ö‚»‚ë‚¦‚é
+		//ä¸­èº«ãŒå¤‰ã‚ã£ãŸã®ã§ç‰ˆã‚’é€²ã‚ã‚‹ã€‚ã©ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®ãƒãƒƒãƒ•ã‚¡ã‚‚ã€æ¬¡ã«ä½¿ã†ã¨ãã«æœ€æ–°ã¸ãã‚ãˆã‚‹
 		data.m_latestVersion++;
 	}
 
-	//¡‚ÌƒtƒŒ[ƒ€‚Ìƒoƒbƒtƒ@‚ªŒÃ‚¯‚ê‚ÎAÅV‚Ì’†g‚ğÊ‚·.
-	//¡‚ÌƒtƒŒ[ƒ€‚Ìƒoƒbƒtƒ@‚ÍA‚±‚ÌƒtƒŒ[ƒ€‚Ì‘O‚ÌƒtƒŒ[ƒ€‚Ì•`‰æ‚ğ GPU ‚ªI‚¦‚é‚Ü‚Å‘Ò‚Á‚½‚ ‚Æ‚Ì‚à‚Ì‚È‚Ì‚ÅA
-	//GPU ‚ª“Ç‚ñ‚Å‚¢‚éÅ’†‚Ìƒoƒbƒtƒ@‚É‚Í‘‚©‚È‚¢(BaseDevice::MoveToNextFrame ‚ğQÆ)B
-	//‚Ù‚©‚ÌƒtƒŒ[ƒ€‚Ìƒoƒbƒtƒ@‚É‚ÍG‚ç‚È‚¢
+	//ä»Šã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®ãƒãƒƒãƒ•ã‚¡ãŒå¤ã‘ã‚Œã°ã€æœ€æ–°ã®ä¸­èº«ã‚’å†™ã™.
+	//ä»Šã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®ãƒãƒƒãƒ•ã‚¡ã¯ã€ã“ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®å‰ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®æç”»ã‚’ GPU ãŒçµ‚ãˆã‚‹ã¾ã§å¾…ã£ãŸã‚ã¨ã®ã‚‚ã®ãªã®ã§ã€
+	//GPU ãŒèª­ã‚“ã§ã„ã‚‹æœ€ä¸­ã®ãƒãƒƒãƒ•ã‚¡ã«ã¯æ›¸ã‹ãªã„(BaseDevice::MoveToNextFrame ã‚’å‚ç…§)ã€‚
+	//ã»ã‹ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®ãƒãƒƒãƒ•ã‚¡ã«ã¯è§¦ã‚‰ãªã„
 	void BaseMesh::SyncDynamicBuffers(size_t frameIndex) const {
 		DynamicMeshData& data = *m_dynamic;
 		if (data.m_frameVersions[frameIndex] == data.m_latestVersion) {
@@ -828,7 +828,7 @@ Assimp::Importer importer;
 		std::vector<uint32_t> indices;
 		XMFLOAT3 pointA(0, -height / 2.0f, 0);
 		XMFLOAT3 pointB(0, height / 2.0f, 0);
-		//Capsule‚Ìì¬(ƒwƒ‹ƒp[ŠÖ”‚ğ—˜—p)
+		//Capsuleã®ä½œæˆ(ãƒ˜ãƒ«ãƒ‘ãƒ¼é–¢æ•°ã‚’åˆ©ç”¨)
 		MeshUtil::CreateCapsule(diameter, pointA, pointB, tessellation, vertices, indices);
 		return BaseMesh::CreateBaseMesh<VertexPositionNormalTexture>(pCommandList, vertices, indices);
 	}
@@ -908,7 +908,7 @@ Assimp::Importer importer;
 					std::shared_ptr<BaseMesh> mesh = BaseMesh::CreateBaseMesh<VertexPositionNormalTextureSkinning>(pCommandList, vertices, indices);
 					mesh->m_BaseAssimp = ptrBaseAssimp;
 
-					////ƒAƒjƒ[ƒVƒ‡ƒ“ƒeƒXƒg
+					////ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ãƒ†ã‚¹ãƒˆ
 					//std::vector<Mat4x4> Transforms;
 					//ptrBaseAssimp->GetBoneTransforms(0.0f, Transforms);
 

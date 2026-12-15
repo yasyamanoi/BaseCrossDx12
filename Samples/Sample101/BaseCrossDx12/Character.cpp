@@ -1,6 +1,6 @@
 /*!
 @file Character.cpp
-@brief ”z’uƒIƒuƒWƒFƒNƒg À‘Ì
+@brief é…ç½®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ å®Ÿä½“
 */
 
 #include "stdafx.h"
@@ -9,7 +9,7 @@
 namespace basecross {
 
 	//--------------------------------------------------------------------------------------
-	// ƒ{ƒbƒNƒXƒIƒuƒWƒFƒNƒg
+	// ãƒœãƒƒã‚¯ã‚¹ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
 	//--------------------------------------------------------------------------------------
 	FixedBox::FixedBox(const std::shared_ptr<Stage>& stage, const TransParam& param) :
 		GameObject(stage)
@@ -19,26 +19,26 @@ namespace basecross {
 	FixedBox::~FixedBox() {}
 
 	void FixedBox::OnCreate() {
-		//OBBÕ“Ëj”»’è‚ğ•t‚¯‚é
+		//OBBè¡çªjåˆ¤å®šã‚’ä»˜ã‘ã‚‹
 		auto ptrColl = AddComponent<CollisionObb>();
-		//‚±‚ÌÕ“Ë”»’è‚ÍA“®‚©‚È‚¢A‚Æ‚¢‚¤“Á’¥‚ğ‚Â‚¯‚é
+		//ã“ã®è¡çªåˆ¤å®šã¯ã€å‹•ã‹ãªã„ã€ã¨ã„ã†ç‰¹å¾´ã‚’ã¤ã‘ã‚‹
 		ptrColl->SetFixed(true);
-		//‰eiƒVƒƒƒhƒEƒ}ƒbƒvj‚ğ‚Â‚¯‚é
+		//å½±ï¼ˆã‚·ãƒ£ãƒ‰ã‚¦ãƒãƒƒãƒ—ï¼‰ã‚’ã¤ã‘ã‚‹
 		auto ptrShadow = AddComponent<Shadowmap>();
-		//L"DEFAULT_CUBE"‚Æ‚¢‚¤ƒƒbƒVƒ…‚ğ‚Â‚¯‚é
+		//L"DEFAULT_CUBE"ã¨ã„ã†ãƒ¡ãƒƒã‚·ãƒ¥ã‚’ã¤ã‘ã‚‹
 		ptrShadow->SetBaseMesh(L"DEFAULT_CUBE");
-		//•`‰æƒRƒ“ƒ|[ƒlƒ“ƒg‚ÉABcPNTStaticDrawA‚ğw’è‚·‚é
+		//æç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã«ã€BcPNTStaticDrawã€ã‚’æŒ‡å®šã™ã‚‹
 		auto ptrDraw = AddComponent<BcPNTStaticDraw>();
-		//‚±‚±‚É‚àL"DEFAULT_CUBE"‚Æ‚¢‚¤ƒƒbƒVƒ…‚ğ‚Â‚¯‚é
+		//ã“ã“ã«ã‚‚L"DEFAULT_CUBE"ã¨ã„ã†ãƒ¡ãƒƒã‚·ãƒ¥ã‚’ã¤ã‘ã‚‹
 		ptrDraw->SetBaseMesh(L"DEFAULT_CUBE");
-		//L"SKY_TX"‚Æ‚¢‚¤ƒeƒNƒXƒ`ƒƒ‚ğ‚Â‚¯‚é
+		//L"SKY_TX"ã¨ã„ã†ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’ã¤ã‘ã‚‹
 		ptrDraw->SetBaseTexture(L"SKY_TX");
-		//©•ª©g‚É‰e‚ªˆÚ‚è‚±‚Ş‚æ‚¤‚É‚·‚é
+		//è‡ªåˆ†è‡ªèº«ã«å½±ãŒç§»ã‚Šã“ã‚€ã‚ˆã†ã«ã™ã‚‹
 		ptrDraw->SetOwnShadowActive(true);
 	}
 
 	//--------------------------------------------------------------------------------------
-	// lŠp‚ÌƒIƒuƒWƒFƒNƒg
+	// å››è§’ã®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
 	//--------------------------------------------------------------------------------------
 	WallBox::WallBox(const std::shared_ptr<Stage>& stage, const TransParam& param) :
 		GameObject(stage),
@@ -49,9 +49,9 @@ namespace basecross {
 	WallBox::~WallBox() {}
 
 	void WallBox::OnCreate() {
-		//OBBÕ“Ëj”»’è‚ğ•t‚¯‚é
+		//OBBè¡çªjåˆ¤å®šã‚’ä»˜ã‘ã‚‹
 		auto ptrColl = AddComponent<CollisionObb>();
-		//d—Í‚ğ‚Â‚¯‚é
+		//é‡åŠ›ã‚’ã¤ã‘ã‚‹
 		auto ptrGra = AddComponent<Gravity>();
 
 		auto ptrShadow = AddComponent<Shadowmap>();
@@ -63,7 +63,7 @@ namespace basecross {
 	}
 
 	void WallBox::OnUpdate(double elapsedTime) {
-		//TransformƒRƒ“ƒ|[ƒlƒ“ƒg‚ğæ‚èo‚·
+		//Transformã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’å–ã‚Šå‡ºã™
 		auto ptrTrans = GetComponent<Transform>();
 		auto& param = ptrTrans->GetTransParam();
 
@@ -75,9 +75,9 @@ namespace basecross {
 	}
 
 	//--------------------------------------------------------------------------------------
-	//	’Ç‚¢‚©‚¯‚é”z’uƒIƒuƒWƒFƒNƒg
+	//	è¿½ã„ã‹ã‘ã‚‹é…ç½®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
 	//--------------------------------------------------------------------------------------
-	//\’z‚Æ”jŠü
+	//æ§‹ç¯‰ã¨ç ´æ£„
 	SeekObject::SeekObject(const std::shared_ptr<Stage>& StagePtr, const Vec3& startPos) :
 		GameObject(StagePtr),
 		m_StartPos(startPos),
@@ -93,7 +93,7 @@ namespace basecross {
 	}
 	SeekObject::~SeekObject() {}
 
-	//‰Šú‰»
+	//åˆæœŸåŒ–
 	void SeekObject::OnCreate() {
 		auto ptrTransform = GetComponent<Transform>();
 		ptrTransform->SetPosition(m_StartPos);
@@ -101,28 +101,28 @@ namespace basecross {
 		ptrTransform->SetRotation(0.0f, 0.0f, 0.0f);
 
 
-		//Obb‚ÌÕ“Ë”»’è‚ğ‚Â‚¯‚é
+		//Obbã®è¡çªåˆ¤å®šã‚’ã¤ã‘ã‚‹
 		auto ptrColl = AddComponent<CollisionObb>();
-		//d—Í‚ğ‚Â‚¯‚é
+		//é‡åŠ›ã‚’ã¤ã‘ã‚‹
 		auto ptrGra = AddComponent<Gravity>();
 
 
-		//•ª—£s“®‚ğ‚Â‚¯‚é
-		//ƒIƒuƒWƒFƒNƒg‚ÌƒOƒ‹[ƒv‚ğ“¾‚é
+		//åˆ†é›¢è¡Œå‹•ã‚’ã¤ã‘ã‚‹
+		//ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ã‚°ãƒ«ãƒ¼ãƒ—ã‚’å¾—ã‚‹
 		auto group = GetStage()->GetSharedObjectGroup(L"SeekGroup");
-		//ƒOƒ‹[ƒv‚É©•ª©g‚ğ’Ç‰Á
+		//ã‚°ãƒ«ãƒ¼ãƒ—ã«è‡ªåˆ†è‡ªèº«ã‚’è¿½åŠ 
 		group->IntoGroup(GetThis<SeekObject>());
-		//•ª—£s“®‚ğ‚Â‚¯‚é
+		//åˆ†é›¢è¡Œå‹•ã‚’ã¤ã‘ã‚‹
 		auto ptrSep = AddComponent<Separation>();
-		//•ª—£s“®‚ÉƒOƒ‹[ƒv‚ğ’Ç‰Á‚·‚é
+		//åˆ†é›¢è¡Œå‹•ã«ã‚°ãƒ«ãƒ¼ãƒ—ã‚’è¿½åŠ ã™ã‚‹
 		ptrSep->SetGameObjectGroup(group);
 
-		//’ÇÕs“®‚ğ‚Â‚¯‚é
+		//è¿½è·¡è¡Œå‹•ã‚’ã¤ã‘ã‚‹
 		auto ptrSeek = AddComponent<Seek>();
-		//“’…s“®‚ğ‚Â‚¯‚é
+		//åˆ°ç€è¡Œå‹•ã‚’ã¤ã‘ã‚‹
 		auto ptrArr = AddComponent<Arrive>();
 
-		//‰e‚ğ‚Â‚¯‚é
+		//å½±ã‚’ã¤ã‘ã‚‹
 		auto ptrShadow = AddComponent<Shadowmap>();
 		ptrShadow->SetBaseMesh(L"DEFAULT_CUBE");
 
@@ -130,21 +130,21 @@ namespace basecross {
 		ptrDraw->SetFogEnabled(true);
 		ptrDraw->SetBaseMesh(L"DEFAULT_CUBE");
 		ptrDraw->SetBaseTexture(L"TRACE_TX");
-		//“§–¾ˆ—‚ğ‚·‚é
+		//é€æ˜å‡¦ç†ã‚’ã™ã‚‹
 		SetAlphaActive(true);
 
-		//ƒXƒe[ƒgƒ}ƒVƒ“‚Ì\’z
+		//ã‚¹ãƒ†ãƒ¼ãƒˆãƒã‚·ãƒ³ã®æ§‹ç¯‰
 		m_StateMachine.reset(new StateMachine<SeekObject>(GetThis<SeekObject>()));
-		//Å‰‚ÌƒXƒe[ƒg‚ğSeekFarState‚Éİ’è
+		//æœ€åˆã®ã‚¹ãƒ†ãƒ¼ãƒˆã‚’SeekFarStateã«è¨­å®š
 		m_StateMachine->ChangeState(SeekFarState::Instance());
 	}
 
 
-	//‘€ì
+	//æ“ä½œ
 	void SeekObject::OnUpdate(double elapsedTime) {
 		m_Force = Vec3(0);
-		//ƒXƒe[ƒgƒ}ƒVƒ“‚ÌUpdate‚ğs‚¤
-		//‚±‚Ì’†‚ÅƒXƒe[ƒg‚ÌØ‚è‘Ö‚¦‚ªs‚í‚ê‚é
+		//ã‚¹ãƒ†ãƒ¼ãƒˆãƒã‚·ãƒ³ã®Updateã‚’è¡Œã†
+		//ã“ã®ä¸­ã§ã‚¹ãƒ†ãƒ¼ãƒˆã®åˆ‡ã‚Šæ›¿ãˆãŒè¡Œã‚ã‚Œã‚‹
 		m_StateMachine->Update();
 		RotToHead(1.0f);
 	}
@@ -167,12 +167,12 @@ namespace basecross {
 
 	void SeekObject::RotToHead(float LerpFact) {
 		if (LerpFact <= 0.0f) {
-			//•âŠÔŒW”‚ª0ˆÈ‰º‚È‚ç‰½‚à‚µ‚È‚¢
+			//è£œé–“ä¿‚æ•°ãŒ0ä»¥ä¸‹ãªã‚‰ä½•ã‚‚ã—ãªã„
 			return;
 		}
-		//‰ñ“]‚ÌXV
-		//Velocity‚Ì’l‚ÅA‰ñ“]‚ğ•ÏX‚·‚é
-		//‚±‚ê‚Åis•ûŒü‚ğŒü‚­‚æ‚¤‚É‚È‚é
+		//å›è»¢ã®æ›´æ–°
+		//Velocityã®å€¤ã§ã€å›è»¢ã‚’å¤‰æ›´ã™ã‚‹
+		//ã“ã‚Œã§é€²è¡Œæ–¹å‘ã‚’å‘ãã‚ˆã†ã«ãªã‚‹
 		auto PtrTransform = GetComponent<Transform>();
 		Vec3 Velocity = PtrTransform->GetVelocity();
 		if (Velocity.length() > 0.0f) {
@@ -182,10 +182,10 @@ namespace basecross {
 			Quat Qt;
 			Qt.rotationRollPitchYawFromVector(Vec3(0, ToAngle, 0));
 			Qt.normalize();
-			//Œ»İ‚Ì‰ñ“]‚ğæ“¾
+			//ç¾åœ¨ã®å›è»¢ã‚’å–å¾—
 			Quat NowQt = PtrTransform->GetQuaternion();
-			//Œ»İ‚Æ–Ú•W‚ğ•âŠÔ
-			//Œ»İ‚Æ–Ú•W‚ğ•âŠÔ
+			//ç¾åœ¨ã¨ç›®æ¨™ã‚’è£œé–“
+			//ç¾åœ¨ã¨ç›®æ¨™ã‚’è£œé–“
 			if (LerpFact >= 1.0f) {
 				NowQt = Qt;
 			}
@@ -201,7 +201,7 @@ namespace basecross {
 
 
 	//--------------------------------------------------------------------------------------
-	//	ƒvƒŒƒCƒ„[‚©‚ç‰“‚¢‚Æ‚«‚ÌˆÚ“®
+	//	ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‹ã‚‰é ã„ã¨ãã®ç§»å‹•
 	//--------------------------------------------------------------------------------------
 	std::shared_ptr<SeekFarState> SeekFarState::Instance() {
 		static std::shared_ptr<SeekFarState> instance(new SeekFarState);
@@ -216,18 +216,18 @@ namespace basecross {
 		auto seekComp = Obj->GetComponent<Seek>();
 		auto separationComp = Obj->GetComponent<Separation>();
 
-		//ƒtƒH[ƒX‚Ì‰Šú‰»
+		//ãƒ•ã‚©ãƒ¼ã‚¹ã®åˆæœŸåŒ–
 		Vec3 force(0.0f);
-		//ƒtƒH[ƒX‚ÌŒvZ
+		//ãƒ•ã‚©ãƒ¼ã‚¹ã®è¨ˆç®—
 		force = seekComp->Execute(Obj->GetVelocity(), Obj->GetTargetPos(), trans->GetWorldPosition())
 			* Obj->GetWeight();
 		force += separationComp->Execute(force);
-		//‚»‚Ìforce‚ğİ’è‚·‚é
+		//ãã®forceã‚’è¨­å®šã™ã‚‹
 		Obj->SetForce(force);
-		//‚»‚ÌŒ‹‰Ê‚ğ‚à‚Æ‚ÉƒIƒuƒWƒFƒNƒg‚ÌˆÊ’u‚É”½‰f‚·‚é
+		//ãã®çµæœã‚’ã‚‚ã¨ã«ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ä½ç½®ã«åæ˜ ã™ã‚‹
 		Obj->ApplyForce();
-		//Œ‹‰Ê‚Æ‚µ‚ÄAƒ^[ƒQƒbƒg‚Æ‚ÌŠÔ‚Ì‹——£‚ªObj->GetStateChangeSize()
-		//‚æ‚è‹ß‚¯‚ê‚ÎAƒXƒe[ƒgSeekNearState‚É•ÏŠ·
+		//çµæœã¨ã—ã¦ã€ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã¨ã®é–“ã®è·é›¢ãŒObj->GetStateChangeSize()
+		//ã‚ˆã‚Šè¿‘ã‘ã‚Œã°ã€ã‚¹ãƒ†ãƒ¼ãƒˆSeekNearStateã«å¤‰æ›
 		float f = bsm::bsmUtil::length(Obj->GetComponent<Transform>()->GetPosition() - Obj->GetTargetPos());
 		if (f < Obj->GetStateChangeSize()) {
 			Obj->GetStateMachine()->ChangeState(SeekNearState::Instance());
@@ -238,7 +238,7 @@ namespace basecross {
 	}
 
 	//--------------------------------------------------------------------------------------
-	//	ƒvƒŒƒCƒ„[‚©‚ç‹ß‚¢‚Æ‚«‚ÌˆÚ“®
+	//	ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‹ã‚‰è¿‘ã„ã¨ãã®ç§»å‹•
 	//--------------------------------------------------------------------------------------
 	std::shared_ptr<SeekNearState> SeekNearState::Instance() {
 		static std::shared_ptr<SeekNearState> instance(new SeekNearState);
@@ -251,17 +251,17 @@ namespace basecross {
 		auto arriveComp = Obj->GetComponent<Arrive>();
 		auto separationComp = Obj->GetComponent<Separation>();
 
-		//ƒtƒH[ƒX‚Ì‰Šú‰»
+		//ãƒ•ã‚©ãƒ¼ã‚¹ã®åˆæœŸåŒ–
 		Vec3 force(0.0f);
-		//ƒtƒH[ƒX‚ÌŒvZ
+		//ãƒ•ã‚©ãƒ¼ã‚¹ã®è¨ˆç®—
 		force = arriveComp->Execute(force,Obj->GetVelocity(), Obj->GetTargetPos(), trans->GetPosition());
 		force += separationComp->Execute(force);
-		//‚»‚Ìforce‚ğİ’è‚·‚é
+		//ãã®forceã‚’è¨­å®šã™ã‚‹
 		Obj->SetForce(force);
-		//‚»‚ÌŒ‹‰Ê‚ğ‚à‚Æ‚ÉƒIƒuƒWƒFƒNƒg‚ÌˆÊ’u‚É”½‰f‚·‚é
+		//ãã®çµæœã‚’ã‚‚ã¨ã«ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ä½ç½®ã«åæ˜ ã™ã‚‹
 		Obj->ApplyForce();
-		//Œ‹‰Ê‚Æ‚µ‚ÄAƒ^[ƒQƒbƒg‚Æ‚ÌŠÔ‚Ì‹——£‚ªObj->GetStateChangeSize()
-		//‚æ‚è‰“‚¯‚ê‚ÎAƒXƒe[ƒgSeekFarState‚É•ÏŠ·
+		//çµæœã¨ã—ã¦ã€ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã¨ã®é–“ã®è·é›¢ãŒObj->GetStateChangeSize()
+		//ã‚ˆã‚Šé ã‘ã‚Œã°ã€ã‚¹ãƒ†ãƒ¼ãƒˆSeekFarStateã«å¤‰æ›
 		float f = bsm::bsmUtil::length(Obj->GetComponent<Transform>()->GetPosition() - Obj->GetTargetPos());
 		if (f >= Obj->GetStateChangeSize()) {
 			Obj->GetStateMachine()->ChangeState(SeekFarState::Instance());
