@@ -182,6 +182,53 @@ namespace basecross {
 	//ミューテックス
 	static std::mutex g_mtx;
 
+	//--------------------------------------------------------------------------------------
+	///	デバッグレイヤーにたまっている文のうち、最後のERROR・CORRUPTIONを3件まで文にして返す。
+	///	Debugビルドだけ。デバイスがnullptrのとき、InfoQueueが取れないとき(Graphics Toolsが無いとき)は空の文を返す。
+	///	デバイスを壊す前(OnDestroyの前)に呼ぶこと。
+	//--------------------------------------------------------------------------------------
+	std::string GetD3D12ErrorText(ID3D12Device* pDevice)
+	{
+		std::string result;
+#if defined(_DEBUG)
+		if (!pDevice) {
+			return result;
+		}
+		ComPtr<ID3D12InfoQueue> infoQueue;
+		if (FAILED(pDevice->QueryInterface(IID_PPV_ARGS(&infoQueue))) || !infoQueue) {
+			return result;
+		}
+		const int maxCount = 3;
+		std::vector<std::string> found;
+		UINT64 num = infoQueue->GetNumStoredMessages();
+		//新しい方から探して、ERROR・CORRUPTIONを3件まで集める
+		for (UINT64 i = num; i > 0 && static_cast<int>(found.size()) < maxCount; --i) {
+			SIZE_T msgLen = 0;
+			if (FAILED(infoQueue->GetMessage(i - 1, nullptr, &msgLen)) || msgLen == 0) {
+				continue;
+			}
+			std::vector<char> buf(msgLen);
+			auto pMsg = reinterpret_cast<D3D12_MESSAGE*>(buf.data());
+			if (FAILED(infoQueue->GetMessage(i - 1, pMsg, &msgLen))) {
+				continue;
+			}
+			if (pMsg->Severity == D3D12_MESSAGE_SEVERITY_ERROR || pMsg->Severity == D3D12_MESSAGE_SEVERITY_CORRUPTION) {
+				std::string str = "D3D12 ERROR: ";
+				str += pMsg->pDescription ? pMsg->pDescription : "";
+				found.push_back(str);
+			}
+		}
+		//古い順に並べて返す
+		for (auto it = found.rbegin(); it != found.rend(); ++it) {
+			result += "\n";
+			result += *it;
+		}
+#else
+		(void)pDevice;
+#endif
+		return result;
+	}
+
 	//メッセージボックス用のスレッド
 	static void MsgBoxFunc() {
 		g_mtx.lock();
@@ -216,24 +263,26 @@ namespace basecross {
 			SetToBefore();
 		}
 		catch (BaseException& e) {
-			//デバッグ出力をする。
-			std::string str = e.what_m() + "\n";
-			OutputDebugStringA(str.c_str());
 			//メッセージボックス
-			g_msg = e.what_m() + "\n";
+			g_msg = e.what_m();
+			//デバッグレイヤーの文は、デバイスを壊したり、ダイアログを出したりする前に足す
+			g_msg += GetD3D12ErrorText(GetD3D12Device());
+			g_msg += "\n";
+			//デバッグ出力をする。
+			OutputDebugStringA(g_msg.c_str());
 			//メッセージボックススレッドのスタート
 			std::thread MsgThread(MsgBoxFunc);
 			MsgThread.join();
 			retCode = 1;
 		}
 		catch (std::runtime_error& e) {
-			//デバッグ出力をする。
-			std::string str(e.what());
-			str += "\n";
-			OutputDebugStringA(str.c_str());
 			//メッセージボックス
 			g_msg = e.what();
+			//デバッグレイヤーの文は、デバイスを壊したり、ダイアログを出したりする前に足す
+			g_msg += GetD3D12ErrorText(GetD3D12Device());
 			g_msg += "\n";
+			//デバッグ出力をする。
+			OutputDebugStringA(g_msg.c_str());
 			//メッセージボックススレッドのスタート
 			std::thread MsgThread(MsgBoxFunc);
 			MsgThread.join();
@@ -241,12 +290,13 @@ namespace basecross {
 		}
 		catch (std::exception& e) {
 			//STLエラー
-			std::string str(e.what());
-			str += "\n";
-			OutputDebugStringA(str.c_str());
 			//メッセージボックス
 			g_msg = e.what();
+			//デバッグレイヤーの文は、デバイスを壊したり、ダイアログを出したりする前に足す
+			g_msg += GetD3D12ErrorText(GetD3D12Device());
 			g_msg += "\n";
+			//デバッグ出力をする。
+			OutputDebugStringA(g_msg.c_str());
 			//メッセージボックススレッドのスタート
 			std::thread MsgThread(MsgBoxFunc);
 			MsgThread.join();
@@ -254,10 +304,13 @@ namespace basecross {
 			retCode = 1;
 		}
 		catch (...) {
-			OutputDebugStringA("原因不明のエラー\n");
-
 			//メッセージボックス
-			g_msg = "原因不明のエラー\n";
+			g_msg = "原因不明のエラー";
+			//デバッグレイヤーの文は、デバイスを壊したり、ダイアログを出したりする前に足す
+			g_msg += GetD3D12ErrorText(GetD3D12Device());
+			g_msg += "\n";
+			//デバッグ出力をする。
+			OutputDebugStringA(g_msg.c_str());
 			//メッセージボックススレッドのスタート
 			std::thread MsgThread(MsgBoxFunc);
 			MsgThread.join();
