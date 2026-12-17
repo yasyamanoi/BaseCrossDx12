@@ -1,6 +1,6 @@
 /*!
 @file SteeringBehavior.h
-@brief ƒXƒeƒAƒŠƒ“ƒOs“®ƒRƒ“ƒ|[ƒlƒ“ƒg
+@brief ã‚¹ãƒ†ã‚¢ãƒªãƒ³ã‚°è¡Œå‹•ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
 */
 #pragma once
 #include "stdafx.h"
@@ -8,66 +8,66 @@
 namespace basecross {
 
 	//--------------------------------------------------------------------------------------
-	///	 ƒXƒeƒAƒŠƒ“ƒOs“®ƒRƒ“ƒ|[ƒlƒ“ƒgiej
+	///	 ã‚¹ãƒ†ã‚¢ãƒªãƒ³ã‚°è¡Œå‹•ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆï¼ˆè¦ªï¼‰
 	//--------------------------------------------------------------------------------------
 	class SteeringBehavior : public Component {
 	public:
-		//ŒvZŒ‹‰Ê‚ª“ü‚éforce
+		//è¨ˆç®—çµæœãŒå…¥ã‚‹force
 		Vec3 m_force;
-		//¿—Ê
+		//è³ªé‡
 		double m_mass;
-		//Å‘åƒtƒH[ƒX
+		//æœ€å¤§ãƒ•ã‚©ãƒ¼ã‚¹
 		double m_max_force;
-		//Å‘åƒXƒs[ƒh
+		//æœ€å¤§ã‚¹ãƒ”ãƒ¼ãƒ‰
 		double m_max_speed;
 		//
 		double m_turn_rate;
-		//‰e‹¿“x
+		//å½±éŸ¿åº¦
 		float m_weight;
-		//Steeringˆ—‚É‚æ‚é‘¬“x
+		//Steeringå‡¦ç†ã«ã‚ˆã‚‹é€Ÿåº¦
 		Vec3 m_velocity;
 	protected:
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ƒvƒƒeƒNƒgƒRƒ“ƒXƒgƒ‰ƒNƒ^
-		@param[in]	GameObjectPtr	ƒQ[ƒ€ƒIƒuƒWƒFƒNƒg
+		@brief	ãƒ—ãƒ­ãƒ†ã‚¯ãƒˆã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+		@param[in]	GameObjectPtr	ã‚²ãƒ¼ãƒ ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
 		*/
 		//--------------------------------------------------------------------------------------
 		explicit SteeringBehavior(const std::shared_ptr<GameObject>& GameObjectPtr);
 	public:
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ƒfƒXƒgƒ‰ƒNƒ^
+		@brief	ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 		*/
 		//--------------------------------------------------------------------------------------
 		virtual ~SteeringBehavior();
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief XVˆ—
-		@return	‚È‚µ
+		@brief æ›´æ–°å‡¦ç†
+		@return	ãªã—
 		*/
 		//--------------------------------------------------------------------------------------
 		virtual void OnUpdate(double elapsedTime);
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ƒtƒH[ƒX‚ğ‰Á‚¦‚é
-		@param[in,out]	RunningTot	‰Á‚¦‚ç‚ê‚½ƒtƒH[ƒX
-		@param[in]	ForceToAdd	‰Á‚¦‚éƒtƒH[ƒX
-		@return	‚È‚µ
+		@brief	ãƒ•ã‚©ãƒ¼ã‚¹ã‚’åŠ ãˆã‚‹
+		@param[in,out]	RunningTot	åŠ ãˆã‚‰ã‚ŒãŸãƒ•ã‚©ãƒ¼ã‚¹
+		@param[in]	ForceToAdd	åŠ ãˆã‚‹ãƒ•ã‚©ãƒ¼ã‚¹
+		@return	ãªã—
 		*/
 		//--------------------------------------------------------------------------------------
 		bool AccumulateForce(Vec3& RunningTot,Vec3& ForceToAdd);
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ƒtƒH[ƒX‚ğŒvZ‚µ‚ÄGameObject‚ÌˆÊ’u‚ğ•ÏX‚·‚é
-		@return	‚È‚µ
+		@brief	ãƒ•ã‚©ãƒ¼ã‚¹ã‚’è¨ˆç®—ã—ã¦GameObjectã®ä½ç½®ã‚’å¤‰æ›´ã™ã‚‹
+		@return	ãªã—
 		*/
 		//--------------------------------------------------------------------------------------
 		void ApplyForce();
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief ‰¼‘zŠÖ”ƒfƒtƒHƒ‹ƒg‚Í‰½‚às‚í‚È‚¢
-		@return	‚È‚µ
+		@brief ä»®æƒ³é–¢æ•°ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã¯ä½•ã‚‚è¡Œã‚ãªã„
+		@return	ãªã—
 		*/
 		//--------------------------------------------------------------------------------------
 		virtual void OnCreate()override {}
@@ -84,11 +84,11 @@ namespace basecross {
 		Seek(const std::shared_ptr<GameObject>& GameObjectPtr);
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	s“®‚ğÀs‚·‚é
-		@param[in]	velocity	‘¬“x
-		@param[in]	target	–Ú“I‚ÌêŠ
-		@param[in]	pos	Œ»İ‚Ì©•ª‚ÌêŠ
-		@return	Š|‚¯‚é‚×‚«ƒtƒH[ƒX
+		@brief	è¡Œå‹•ã‚’å®Ÿè¡Œã™ã‚‹
+		@param[in]	velocity	é€Ÿåº¦
+		@param[in]	target	ç›®çš„ã®å ´æ‰€
+		@param[in]	pos	ç¾åœ¨ã®è‡ªåˆ†ã®å ´æ‰€
+		@return	æ›ã‘ã‚‹ã¹ããƒ•ã‚©ãƒ¼ã‚¹
 		*/
 		//--------------------------------------------------------------------------------------
 		Vec3 Execute(const Vec3& velocity, const Vec3& target, const Vec3& pos);
@@ -103,12 +103,12 @@ namespace basecross {
 		Arrive(const std::shared_ptr<GameObject>& GameObjectPtr);
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	s“®‚ğÀs‚·‚é
-		@param[in]	Force	Œ»İ‚ÌƒtƒH[ƒX
-		@param[in]	Velocity	Œ»İ‚Ì‘¬“x
-		@param[in]	Target	–Ú•W‚Æ‚È‚éƒIƒuƒWƒFƒNƒg‚ÌˆÊ’u
-		@param[in]	Pos	Œ»İ‚ÌˆÊ’u
-		@return	Š|‚¯‚é‚×‚«ƒtƒH[ƒX
+		@brief	è¡Œå‹•ã‚’å®Ÿè¡Œã™ã‚‹
+		@param[in]	Force	ç¾åœ¨ã®ãƒ•ã‚©ãƒ¼ã‚¹
+		@param[in]	Velocity	ç¾åœ¨ã®é€Ÿåº¦
+		@param[in]	Target	ç›®æ¨™ã¨ãªã‚‹ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ä½ç½®
+		@param[in]	Pos	ç¾åœ¨ã®ä½ç½®
+		@return	æ›ã‘ã‚‹ã¹ããƒ•ã‚©ãƒ¼ã‚¹
 		*/
 		//--------------------------------------------------------------------------------------
 		Vec3 Execute(const Vec3& Force, const Vec3& Velocity, const Vec3& Target,const Vec3& Pos);
@@ -124,13 +124,13 @@ namespace basecross {
 
 	public:
 		Separation(const std::shared_ptr<GameObject>& GameObjectPtr);
-		//ƒAƒNƒZƒT
+		//ã‚¢ã‚¯ã‚»ã‚µ
 		std::shared_ptr<GameObjectGroup> Separation::GetGameObjectGroup() const {
 			auto shptr = m_group.lock();
 			if (!shptr) {
 				throw BaseException(
-					L"ƒOƒ‹[ƒv‚Í–³Œø‚Å‚·",
-					L"ƒOƒ‹[ƒv‚Ì‘¶İ‚ğŠm”F‚µ‚Ä‰º‚³‚¢",
+					L"ã‚°ãƒ«ãƒ¼ãƒ—ã¯ç„¡åŠ¹ã§ã™",
+					L"ã‚°ãƒ«ãƒ¼ãƒ—ã®å­˜åœ¨ã‚’ç¢ºèªã—ã¦ä¸‹ã•ã„",
 					L"Separation::GetGameObjectGroup()"
 				);
 			}
@@ -142,9 +142,9 @@ namespace basecross {
 
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	s“®‚ğÀs‚·‚é
-		@param[in]	Force	Œ»İ‚ÌƒtƒH[ƒX
-		@return	Š|‚¯‚é‚×‚«ƒtƒH[ƒX
+		@brief	è¡Œå‹•ã‚’å®Ÿè¡Œã™ã‚‹
+		@param[in]	Force	ç¾åœ¨ã®ãƒ•ã‚©ãƒ¼ã‚¹
+		@return	æ›ã‘ã‚‹ã¹ããƒ•ã‚©ãƒ¼ã‚¹
 		*/
 		//--------------------------------------------------------------------------------------
 		Vec3 Execute(const Vec3& Force);

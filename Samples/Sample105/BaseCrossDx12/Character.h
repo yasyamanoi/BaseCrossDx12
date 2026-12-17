@@ -1,6 +1,6 @@
 /*!
 @file Character.h
-@brief ”z’uƒIƒuƒWƒFƒNƒg
+@brief é…ç½®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
 */
 
 
@@ -10,15 +10,15 @@
 namespace basecross {
 
 	//--------------------------------------------------------------------------------------
-	// ƒ{ƒbƒNƒXƒIƒuƒWƒFƒNƒg
+	// ãƒœãƒƒã‚¯ã‚¹ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
 	//--------------------------------------------------------------------------------------
 	class FixedBox : public GameObject {
 	public:
 		FixedBox(const std::shared_ptr<Stage>& stage, const TransParam& param);
 		virtual ~FixedBox();
-		//\’z
+		//æ§‹ç¯‰æ™‚
 		virtual void OnCreate()override;
-		//XV
+		//æ›´æ–°æ™‚
 		virtual void OnUpdate(double elapsedTime)override {}
 	};
 

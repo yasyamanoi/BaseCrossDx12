@@ -1,6 +1,6 @@
 /*!
 @file RigidComp.cpp
-@brief •¨—‰‰ZƒRƒ“ƒ|[ƒlƒ“ƒg@À‘Ì
+@brief ç‰©ç†æ¼”ç®—ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã€€å®Ÿä½“
 */
 
 
@@ -10,7 +10,7 @@
 namespace basecross {
 
 	//--------------------------------------------------------------------------------------
-	///	 •¨—‰‰ZƒRƒ“ƒ|[ƒlƒ“ƒg
+	///	 ç‰©ç†æ¼”ç®—ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
 	//--------------------------------------------------------------------------------------
 	Rigidbody::Rigidbody(const std::shared_ptr<GameObject>& GameObjectPtr) :
 		Component(GameObjectPtr)
@@ -29,7 +29,7 @@ namespace basecross {
 	}
 
 	//--------------------------------------------------------------------------------------
-	///	 ƒXƒ^ƒeƒBƒbƒN•¨—‰‰ZƒRƒ“ƒ|[ƒlƒ“ƒg
+	///	 ã‚¹ã‚¿ãƒ†ã‚£ãƒƒã‚¯ç‰©ç†æ¼”ç®—ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
 	//--------------------------------------------------------------------------------------
 	RigidbodyStatic::RigidbodyStatic(const std::shared_ptr<GameObject>& GameObjectPtr,
 		const PhysxCreateParam& pxParam) :
@@ -46,16 +46,16 @@ namespace basecross {
 		auto ptrGameObject = GetGameObject();
 		auto ptrGameStage = std::dynamic_pointer_cast<Stage>(ptrGameObject->GetStage());
 		auto ptrPxPhysics = pBaseScene->GetPxPhysics();
-		//TransformƒRƒ“ƒ|[ƒlƒ“ƒg‚ğæ‚èo‚·
+		//Transformã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’å–ã‚Šå‡ºã™
 		auto ptrTrans = ptrGameObject->GetComponent<Transform>();
 		auto& param = ptrTrans->GetTransParam();
 		auto pose = bsmUtil::ToPxTransform(param.position, param.quaternion);
-		//physx::PxRigidStatic‚Ìì¬
+		//physx::PxRigidStaticã®ä½œæˆ
 		m_pRigidStatic
 			= ptrPxPhysics->createRigidStatic(
 				pose
 			);
-		//shape‚Ìì¬
+		//shapeã®ä½œæˆ
 		physx::PxMaterial* material
 			= ptrPxPhysics->createMaterial(
 				m_pxParam.staticFriction,
@@ -67,7 +67,7 @@ namespace basecross {
 				*m_pxParam.pGeometry,
 				*material
 			);
-		//shape‚ªŞ¿‚ğQÆ‚µ‚Ä‚¢‚é‚Ì‚ÅA‚±‚±‚Åè•ú‚µ‚Ä‚æ‚¢(è•ú‚³‚È‚¢‚ÆAƒ{ƒfƒB‚ğÁ‚µ‚Ä‚àŞ¿‚ªc‚é)
+		//shapeãŒæè³ªã‚’å‚ç…§ã—ã¦ã„ã‚‹ã®ã§ã€ã“ã“ã§æ‰‹æ”¾ã—ã¦ã‚ˆã„(æ‰‹æ”¾ã•ãªã„ã¨ã€ãƒœãƒ‡ã‚£ã‚’æ¶ˆã—ã¦ã‚‚æè³ªãŒæ®‹ã‚‹)
 		material->release();
 		shape->setLocalPose(m_pxParam.localPose);
 		m_pRigidStatic->attachShape(*shape);
@@ -86,7 +86,7 @@ namespace basecross {
 	}
 
 	//--------------------------------------------------------------------------------------
-	///	 ƒ_ƒCƒiƒ~ƒbƒN•¨—‰‰ZƒRƒ“ƒ|[ƒlƒ“ƒg
+	///	 ãƒ€ã‚¤ãƒŠãƒŸãƒƒã‚¯ç‰©ç†æ¼”ç®—ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
 	//--------------------------------------------------------------------------------------
 	RigidbodyDynamic::RigidbodyDynamic(const std::shared_ptr<GameObject>& GameObjectPtr,
 		const PhysxCreateParam& pxParam) :
@@ -103,16 +103,16 @@ namespace basecross {
 		auto ptrGameObject = GetGameObject();
 		auto ptrGameStage = std::dynamic_pointer_cast<Stage>(ptrGameObject->GetStage());
 		auto ptrPxPhysics = pBaseScene->GetPxPhysics();
-		//TransformƒRƒ“ƒ|[ƒlƒ“ƒg‚ğæ‚èo‚·
+		//Transformã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’å–ã‚Šå‡ºã™
 		auto ptrTrans = ptrGameObject->GetComponent<Transform>();
 		auto& param = ptrTrans->GetTransParam();
 		auto pose = bsmUtil::ToPxTransform(param.position, param.quaternion);
-		//physx::PxRigidDynamic‚Ìì¬
+		//physx::PxRigidDynamicã®ä½œæˆ
 		m_pRigidDynamic
 			= ptrPxPhysics->createRigidDynamic(
 				pose
 			);
-		//shape‚Ìì¬
+		//shapeã®ä½œæˆ
 		physx::PxMaterial* material
 			= ptrPxPhysics->createMaterial(
 				m_pxParam.staticFriction,
@@ -124,7 +124,7 @@ namespace basecross {
 				*m_pxParam.pGeometry,
 				*material
 			);
-		//shape‚ªŞ¿‚ğQÆ‚µ‚Ä‚¢‚é‚Ì‚ÅA‚±‚±‚Åè•ú‚µ‚Ä‚æ‚¢(è•ú‚³‚È‚¢‚ÆAƒ{ƒfƒB‚ğÁ‚µ‚Ä‚àŞ¿‚ªc‚é)
+		//shapeãŒæè³ªã‚’å‚ç…§ã—ã¦ã„ã‚‹ã®ã§ã€ã“ã“ã§æ‰‹æ”¾ã—ã¦ã‚ˆã„(æ‰‹æ”¾ã•ãªã„ã¨ã€ãƒœãƒ‡ã‚£ã‚’æ¶ˆã—ã¦ã‚‚æè³ªãŒæ®‹ã‚‹)
 		material->release();
 		shape->setLocalPose(m_pxParam.localPose);
 		m_pRigidDynamic->attachShape(*shape);
@@ -138,7 +138,7 @@ namespace basecross {
 		auto ptrGameObject = GetGameObject();
 		auto ptrGameStage = std::dynamic_pointer_cast<Stage>(ptrGameObject->GetStage());
 		auto ptrPxPhysics = pBaseScene->GetPxPhysics();
-		//TransformƒRƒ“ƒ|[ƒlƒ“ƒg‚ğæ‚èo‚·
+		//Transformã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’å–ã‚Šå‡ºã™
 		auto ptrTrans = ptrGameObject->GetComponent<Transform>();
 		auto& param = ptrTrans->GetTransParam();
 		physx::PxTransform pose = m_pRigidDynamic->getGlobalPose();

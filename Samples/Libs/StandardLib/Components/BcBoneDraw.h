@@ -1,6 +1,6 @@
 /*!
 @file BcBoneDraw.h
-@brief ƒxƒCƒVƒbƒN•`‰æƒRƒ“ƒ|[ƒlƒ“ƒg
+@brief ãƒ™ã‚¤ã‚·ãƒƒã‚¯æç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
 */
 
 
@@ -15,33 +15,33 @@ namespace basecross {
 
 
 	//--------------------------------------------------------------------------------------
-	///	BcPNTBoneDrawƒRƒ“ƒ|[ƒlƒ“ƒg
+	///	BcPNTBoneDrawã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
 	//--------------------------------------------------------------------------------------
 	class BcPNTBoneDraw : public Component {
 	protected:
 		BasicConstant m_constantBuffer;
 		size_t m_constantBufferIndex;
-		//©•ª©g‚É‰e‚ğ•`‰æ‚·‚é‚©‚Ç‚¤‚©
+		//è‡ªåˆ†è‡ªèº«ã«å½±ã‚’æç”»ã™ã‚‹ã‹ã©ã†ã‹
 		bool m_ownShadowActive;
-		//ƒtƒHƒO‚ª—LŒø‚©‚Ç‚¤‚©
+		//ãƒ•ã‚©ã‚°ãŒæœ‰åŠ¹ã‹ã©ã†ã‹
 		bool m_fogEnabled = true;
-		//ƒtƒHƒO‚ÌŠJnˆÊ’u
+		//ãƒ•ã‚©ã‚°ã®é–‹å§‹ä½ç½®
 		float m_fogStart = -10.0f;
-		//ƒtƒHƒO‚ÌI—¹ˆÊ’u
+		//ãƒ•ã‚©ã‚°ã®çµ‚äº†ä½ç½®
 		float m_fogEnd = -40.0f;
-		//ƒtƒHƒOF
+		//ãƒ•ã‚©ã‚°è‰²
 		XMFLOAT4 m_fogColor;
-		//ƒtƒHƒOƒxƒNƒgƒ‹
+		//ãƒ•ã‚©ã‚°ãƒ™ã‚¯ãƒˆãƒ«
 		XMFLOAT3 m_fogVector;
 
 		std::vector<Mat4x4>  m_BoneTransforms;
 
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ƒV[ƒ“•`‰æ‚Ì‹¤’Ê‚Ìó‘ÔiƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒgAƒVƒƒƒhƒEƒ}ƒbƒvAƒTƒ“ƒvƒ‰[j‚ğİ’è‚·‚é
-		@param[in]	pCommandList	ƒRƒ}ƒ“ƒhƒŠƒXƒg
-		@param[in]	alpha	“§–¾‚Å•`‚­‚©
-		@return	‚È‚µ
+		@brief	ã‚·ãƒ¼ãƒ³æç”»ã®å…±é€šã®çŠ¶æ…‹ï¼ˆãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆã€ã‚·ãƒ£ãƒ‰ã‚¦ãƒãƒƒãƒ—ã€ã‚µãƒ³ãƒ—ãƒ©ãƒ¼ï¼‰ã‚’è¨­å®šã™ã‚‹
+		@param[in]	pCommandList	ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆ
+		@param[in]	alpha	é€æ˜ã§æãã‹
+		@return	ãªã—
 		*/
 		//--------------------------------------------------------------------------------------
 		void SetCommonDrawState(ID3D12GraphicsCommandList* pCommandList, bool alpha);
@@ -59,12 +59,12 @@ namespace basecross {
 		void SetFogEnabled(bool b) {
 			m_fogEnabled = b;
 		}
-		//ƒ{[ƒ“s—ñ‚ğİ’è‚·‚éiŠO•”‚ÅŒvZ‚µ‚½s—ñA‚½‚Æ‚¦‚ÎAnimator‚Ìs—ñ‚ğg‚¤‚Æ‚«j
-		//Assimp‚Ìs—ñ‚Ì‚Ü‚Üis‚²‚Æ‚ÉƒVƒF[ƒ_[‚ÌBones‚É“n‚·Œ`j
+		//ãƒœãƒ¼ãƒ³è¡Œåˆ—ã‚’è¨­å®šã™ã‚‹ï¼ˆå¤–éƒ¨ã§è¨ˆç®—ã—ãŸè¡Œåˆ—ã€ãŸã¨ãˆã°Animatorã®è¡Œåˆ—ã‚’ä½¿ã†ã¨ãï¼‰
+		//Assimpã®è¡Œåˆ—ã®ã¾ã¾ï¼ˆè¡Œã”ã¨ã«ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®Bonesã«æ¸¡ã™å½¢ï¼‰
 		void SetBoneTransforms(const std::vector<Mat4x4>& transforms) {
 			m_BoneTransforms = transforms;
 		}
-		//ƒ{[ƒ“s—ñ‚ğ“¾‚é
+		//ãƒœãƒ¼ãƒ³è¡Œåˆ—ã‚’å¾—ã‚‹
 		const std::vector<Mat4x4>& GetBoneTransforms() const {
 			return m_BoneTransforms;
 		}

@@ -1,6 +1,6 @@
 /*!
 @file Player.h
-@brief ƒvƒŒƒCƒ„[
+@brief ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
 */
 
 #pragma once
@@ -9,18 +9,18 @@
 namespace basecross {
 
 	//--------------------------------------------------------------------------------------
-	///	ƒvƒŒƒCƒ„[
+	///	ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
 	//--------------------------------------------------------------------------------------
 	class Player : public GameObject {
-		//ƒvƒŒƒCƒ„[‚ªg—p‚·‚éƒRƒ“ƒgƒ[ƒ‰‚ÆƒL[ƒ{[ƒh‚Ì“ü—Í
+		//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒä½¿ç”¨ã™ã‚‹ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ã¨ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ã®å…¥åŠ›
 		Vec2 GetInputState() const;
-		// ƒRƒ“ƒgƒ[ƒ‰‚©‚ç•ûŒüƒxƒNƒgƒ‹‚ğ“¾‚é
+		// ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ã‹ã‚‰æ–¹å‘ãƒ™ã‚¯ãƒˆãƒ«ã‚’å¾—ã‚‹
 		Vec3 GetMoveVector();
-		//ƒvƒŒƒCƒ„[‚ÌˆÚ“®
+		//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ç§»å‹•
 		void MovePlayer();
-		//“ü—Íƒnƒ“ƒhƒ‰[
+		//å…¥åŠ›ãƒãƒ³ãƒ‰ãƒ©ãƒ¼
 		InputHandler<Player> m_InputHandler;
-		//ƒXƒs[ƒh
+		//ã‚¹ãƒ”ãƒ¼ãƒ‰
 		float m_Speed;
 		Vec3 m_angle;
 	public:
@@ -28,9 +28,9 @@ namespace basecross {
 		virtual ~Player() {}
 		virtual void OnCreate()override;
 		virtual void OnUpdate(double elapsedTime);
-		//Aƒ{ƒ^ƒ“
+		//Aãƒœã‚¿ãƒ³
 		void OnPushA();
-		//Bƒ{ƒ^ƒ“
+		//Bãƒœã‚¿ãƒ³
 		void OnPushB() {}
 	};
 

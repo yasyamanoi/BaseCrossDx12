@@ -11,7 +11,7 @@
 
 /*!
 @file PrimDevice.h
-@brief ƒfƒoƒCƒXeƒNƒ‰ƒX
+@brief ãƒ‡ãƒã‚¤ã‚¹è¦ªã‚¯ãƒ©ã‚¹
 @copyright WiZ Tamura Hiroki,Yamanoi Yasushi MIT License (MIT).
  MIT License URL: https://opensource.org/license/mit
 */
@@ -77,7 +77,7 @@ namespace basecross {
 		UINT m_height;
 		float m_aspectRatio;
 
-		//ESCƒL[‚ÅI—¹‚³‚¹‚é‚©‚Ç‚¤‚©
+		//ESCã‚­ãƒ¼ã§çµ‚äº†ã•ã›ã‚‹ã‹ã©ã†ã‹
 		bool m_quiteEscapeKey;
 
 
@@ -102,8 +102,8 @@ namespace basecross {
 	};
 
 	//--------------------------------------------------------------------------------------
-	///	ƒfƒoƒbƒOƒŒƒCƒ„[‚É‚½‚Ü‚Á‚Ä‚¢‚é•¶‚Ì‚¤‚¿AÅŒã‚ÌERRORECORRUPTION‚ğ3Œ‚Ü‚Å•¶‚É‚µ‚Ä•Ô‚·(À‘Ì‚ÍPrimDevice.cpp)B
-	///	App::Run‚Ìcatch‚ÆPrimDevice::OnUpdateDraw‚Ìcatch‚Ì—¼•û‚©‚çŒÄ‚ÔBRelease‚Å‚Í‹ó‚Ì•¶‚ğ•Ô‚·B
+	///	ãƒ‡ãƒãƒƒã‚°ãƒ¬ã‚¤ãƒ¤ãƒ¼ã«ãŸã¾ã£ã¦ã„ã‚‹æ–‡ã®ã†ã¡ã€æœ€å¾Œã®ERRORãƒ»CORRUPTIONã‚’3ä»¶ã¾ã§æ–‡ã«ã—ã¦è¿”ã™(å®Ÿä½“ã¯PrimDevice.cpp)ã€‚
+	///	App::Runã®catchã¨PrimDevice::OnUpdateDrawã®catchã®ä¸¡æ–¹ã‹ã‚‰å‘¼ã¶ã€‚Releaseã§ã¯ç©ºã®æ–‡ã‚’è¿”ã™ã€‚
 	//--------------------------------------------------------------------------------------
 	std::string GetD3D12ErrorText(ID3D12Device* pDevice);
 }

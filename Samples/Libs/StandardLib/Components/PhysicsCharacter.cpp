@@ -1,6 +1,6 @@
 /*!
 @file PhysicsCharacter.cpp
-@brief PhysX‚ÌƒLƒƒƒ‰ƒNƒ^[(•à‚­l)‚Ì•”•i@À‘Ì
+@brief PhysXã®ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼(æ­©ãäºº)ã®éƒ¨å“ã€€å®Ÿä½“
 */
 
 #include "stdafx.h"
@@ -59,7 +59,7 @@ namespace basecross {
 
 	void PhysicsCharacter::SetCenterOffset(const Vec3& offset) {
 		m_centerOffset = offset;
-		//Ÿ‚ÌMove‚ÅATransform‚ÌˆÊ’u‚©‚ç’†S‚ğ’u‚«’¼‚·
+		//æ¬¡ã®Moveã§ã€Transformã®ä½ç½®ã‹ã‚‰ä¸­å¿ƒã‚’ç½®ãç›´ã™
 		m_forceSync = true;
 	}
 
@@ -126,7 +126,7 @@ namespace basecross {
 			m_material = nullptr;
 			return;
 		}
-		//ƒRƒ“ƒgƒ[ƒ‰[‚Ì’†‚ÌƒAƒNƒ^[‚ÉA‚¿å‚Æˆó‚ğ•t‚¯‚é(ƒgƒŠƒK[‚Ì’Ê’m‚Éo‚é‚½‚ß)
+		//ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ãƒ¼ã®ä¸­ã®ã‚¢ã‚¯ã‚¿ãƒ¼ã«ã€æŒã¡ä¸»ã¨å°ã‚’ä»˜ã‘ã‚‹(ãƒˆãƒªã‚¬ãƒ¼ã®é€šçŸ¥ã«å‡ºã‚‹ãŸã‚)
 		physx::PxRigidDynamic* actor = m_controller->getActor();
 		if (actor) {
 			actor->setName(Physics::ActorName());
@@ -170,7 +170,7 @@ namespace basecross {
 		}
 		auto ptrTrans = GetGameObject()->GetComponent<Transform>();
 		auto& param = ptrTrans->GetTransParam();
-		//Transform‚ğ‘‚«Š·‚¦‚½(uŠÔˆÚ“®‚³‚¹‚½)‚Æ‚«‚ÍA’†S‚ğ’u‚«’¼‚·
+		//Transformã‚’æ›¸ãæ›ãˆãŸ(ç¬é–“ç§»å‹•ã•ã›ãŸ)ã¨ãã¯ã€ä¸­å¿ƒã‚’ç½®ãç›´ã™
 		if (m_forceSync || param.position != m_syncPos) {
 			Vec3 center = param.position + m_centerOffset;
 			m_controller->setPosition(physx::PxExtendedVec3(center.x, center.y, center.z));
@@ -191,7 +191,7 @@ namespace basecross {
 	}
 
 	void PhysicsCharacter::QueueEvents() {
-		//‘O‰ñ‚ÌMove‚Æ”ä‚×‚ÄA“ü‚éE‘±‚­Eo‚é‚ğ—­‚ß‚é(”z‚é‚Ì‚ÍA•¨—‚ği‚ß‚é‚Æ‚«)
+		//å‰å›ã®Moveã¨æ¯”ã¹ã¦ã€å…¥ã‚‹ãƒ»ç¶šããƒ»å‡ºã‚‹ã‚’æºœã‚ã‚‹(é…ã‚‹ã®ã¯ã€ç‰©ç†ã‚’é€²ã‚ã‚‹ã¨ã)
 		for (auto& cur : m_curHits) {
 			PhysicsHandle other;
 			if (!Physics::ResolveHandle(cur.actor, false, other)) {
@@ -233,7 +233,7 @@ namespace basecross {
 		}
 		for (auto& rec : m_curHits) {
 			if (rec.actor == hit.actor) {
-				//“¯‚¶‘Šè‚É‚ÍA1‰ñ‚ÌMove‚Å1‰ñ‚¾‚¯
+				//åŒã˜ç›¸æ‰‹ã«ã¯ã€1å›ã®Moveã§1å›ã ã‘
 				return;
 			}
 		}
@@ -246,7 +246,7 @@ namespace basecross {
 		rec.point = Vec3((float)hit.worldPos.x, (float)hit.worldPos.y, (float)hit.worldPos.z);
 		rec.normal = bsmUtil::ToVec3(hit.worldNormal);
 		m_curHits.push_back(rec);
-		//Dynamic‚Ì‘Ì‚ÍA“®‚©‚µ‚½Œü‚«(‰¡•ûŒü)‚É‰Ÿ‚·
+		//Dynamicã®ä½“ã¯ã€å‹•ã‹ã—ãŸå‘ã(æ¨ªæ–¹å‘)ã«æŠ¼ã™
 		if (m_pushPower > 0.0f) {
 			physx::PxRigidDynamic* dyn = hit.actor->is<physx::PxRigidDynamic>();
 			if (dyn && !(dyn->getRigidBodyFlags() & physx::PxRigidBodyFlag::eKINEMATIC)) {
@@ -265,7 +265,7 @@ namespace basecross {
 		const physx::PxRigidActor* actor, physx::PxHitFlags&) {
 		PhysicsHandle h;
 		if (Physics::ResolveHandle(actor, false, h) && h.stage != m_handle.stage) {
-			//‚Ù‚©‚ÌƒXƒe[ƒW‚Ì‘Ì‚ÍA“–‚½‚ç‚È‚¢
+			//ã»ã‹ã®ã‚¹ãƒ†ãƒ¼ã‚¸ã®ä½“ã¯ã€å½“ãŸã‚‰ãªã„
 			return physx::PxQueryHitType::eNONE;
 		}
 		return physx::PxQueryHitType::eBLOCK;

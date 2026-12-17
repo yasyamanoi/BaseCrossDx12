@@ -1,6 +1,6 @@
 /*!
 @file Player.h
-@brief ƒvƒŒƒCƒ„[
+@brief ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
 */
 
 #pragma once

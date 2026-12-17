@@ -1,6 +1,6 @@
 /*!
 @file Triangle.cpp
-@brief OŠpŒ`ƒNƒ‰ƒXÀ‘Ì
+@brief ä¸‰è§’å½¢ã‚¯ãƒ©ã‚¹å®Ÿä½“
 @copyright WiZ Tamura Hiroki,Yamanoi Yasushi MIT License (MIT).
  MIT License URL: https://opensource.org/license/mit
 */
@@ -15,22 +15,22 @@ namespace basecross {
 
 	void Triangle::OnCreate() {
 		ID3D12GraphicsCommandList* pCommandList = BaseScene::Get()->m_pTgtCommandList;
-		//ƒpƒ‰ƒ[ƒ^‚Ì‰Šú‰»
+		//ãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿ã®åˆæœŸåŒ–
 		m_param.scale = Vec3(5.0f, 5.0f, 1.0f);
 		auto quat = XMQuaternionIdentity();
 		m_param.quaternion = Quat(quat);
 		m_param.position = Vec3(0.0f, 0.0f, 0.0f);
-		//’¸“_‚Ìì¬
+		//é ‚ç‚¹ã®ä½œæˆ
 		std::vector<VertexPositionColor> vertices = {
 			{ VertexPositionColor(Vec3(-0.5f, -0.5f, 0.0f),Col4(1.0f, 0.0f, 0.0f,1.0f)) },
 			{ VertexPositionColor(Vec3(0.0f, 0.5f, 0.0f), Col4(0.0f, 1.0f, 0.0f,1.0f)) },
 			{ VertexPositionColor(Vec3(0.5f, -0.5f, 0.0f), Col4(0.0f, 0.0f, 1.0f,1.0f)) }
 		};
-		//ƒCƒ“ƒfƒbƒNƒX”z—ñ
+		//ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹é…åˆ—
 		std::vector<uint32_t> indices = { 0, 1, 2 };
-		//ƒƒbƒVƒ…‚Ìì¬
+		//ãƒ¡ãƒƒã‚·ãƒ¥ã®ä½œæˆ
 		m_mesh = BaseMesh::CreateBaseMesh<VertexPositionColor>(pCommandList, vertices, indices);
-		//ƒRƒ“ƒXƒ^ƒ“ƒgƒoƒbƒtƒ@‚Ìì¬
+		//ã‚³ãƒ³ã‚¹ã‚¿ãƒ³ãƒˆãƒãƒƒãƒ•ã‚¡ã®ä½œæˆ
 		auto pBaseScene = BaseScene::Get();
 		auto& frameResources = pBaseScene->GetFrameResources();
 		auto pBaseDevice = BaseDevice::GetBaseDevice();
@@ -38,16 +38,16 @@ namespace basecross {
 			m_constantBufferIndex =
 				frameResources[i]->AddBaseConstantBufferSet<SimpleConstant>(pBaseDevice->GetD3D12Device());
 		}
-		//CPU‘¤ƒRƒ“ƒXƒ^ƒ“ƒgƒoƒbƒtƒ@‚Ìì¬
+		//CPUå´ã‚³ãƒ³ã‚¹ã‚¿ãƒ³ãƒˆãƒãƒƒãƒ•ã‚¡ã®ä½œæˆ
 		CreateConstantBuffer();
-		// ƒV[ƒ“•`‰æ‚ÌƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg‚Ìì¬
+		// ã‚·ãƒ¼ãƒ³æç”»ã®ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆã®ä½œæˆ
 		ComPtr<ID3D12PipelineState> spPCPipelineState
 			= PipelineStatePool::GetPipelineState(L"SpPCStatic");
 		if(!spPCPipelineState)
 		{
 
 			CD3DX12_RASTERIZER_DESC rasterizerStateDesc(D3D12_DEFAULT);
-			//ƒJƒŠƒ“ƒO‚µ‚È‚¢
+			//ã‚«ãƒªãƒ³ã‚°ã—ãªã„
 			rasterizerStateDesc.CullMode = D3D12_CULL_MODE_NONE;
 
 			D3D12_GRAPHICS_PIPELINE_STATE_DESC psoDesc = {};
@@ -73,7 +73,7 @@ namespace basecross {
 			psoDesc.NumRenderTargets = 1;
 			psoDesc.RTVFormats[0] = DXGI_FORMAT_R8G8B8A8_UNORM;
 			psoDesc.SampleDesc.Count = 1;
-			//spPCPipelineStateƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒgì¬
+			//spPCPipelineStateãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆä½œæˆ
 			ThrowIfFailed(App::GetID3D12Device()->CreateGraphicsPipelineState(&psoDesc, IID_PPV_ARGS(&spPCPipelineState)));
 			NAME_D3D12_OBJECT(spPCPipelineState);
 			PipelineStatePool::AddPipelineState(L"SpPCStatic", spPCPipelineState);
@@ -88,7 +88,7 @@ namespace basecross {
 		auto camera = std::dynamic_pointer_cast<PerspecCamera>(scene->GetCamera());
 		auto lightSet = scene->GetLightSet();
 
-		//‰Šú‰»
+		//åˆæœŸåŒ–
 		m_constantBuffer = {};
 		Mat4x4 world;
 		world.affineTransformation(
@@ -97,25 +97,25 @@ namespace basecross {
 			m_param.quaternion,
 			m_param.position
 		);
-		//“]’u‚·‚é
+		//è»¢ç½®ã™ã‚‹
 		world.transpose();
-		//ƒrƒ…[‚ÆË‰es—ñ‚ğ“¾‚é
+		//ãƒ“ãƒ¥ãƒ¼ã¨å°„å½±è¡Œåˆ—ã‚’å¾—ã‚‹
 		Mat4x4 viewMat = camera->GetViewMatrix();
-		//“]’u‚·‚é
+		//è»¢ç½®ã™ã‚‹
 		viewMat.transpose();
 		Mat4x4 projMat = camera->GetProjMatrix();
-		//“]’u‚·‚é
+		//è»¢ç½®ã™ã‚‹
 		projMat.transpose();
 		m_constantBuffer.world = world;
 		m_constantBuffer.view = viewMat;
 		m_constantBuffer.projection = projMat;
-		//ƒGƒ~ƒbƒVƒu
+		//ã‚¨ãƒŸãƒƒã‚·ãƒ–
 		m_constantBuffer.emissive = Col4(0.5f, 0.5f, 0.5f, 1.0f);
-		//ƒfƒtƒB[ƒY
+		//ãƒ‡ãƒ•ã‚£ãƒ¼ã‚º
 		m_constantBuffer.diffuse = Col4(0.5f, 0.5f, 0.5f, 1.0f);
-		//ƒXƒyƒLƒ…ƒ‰[
+		//ã‚¹ãƒšã‚­ãƒ¥ãƒ©ãƒ¼
 		m_constantBuffer.specular = Col4(0.5f, 0.5f, 0.5f, 1.0f);
-		//ƒ‰ƒCƒeƒBƒ“ƒO
+		//ãƒ©ã‚¤ãƒ†ã‚£ãƒ³ã‚°
 		auto index = lightSet->GetMainIndex();
 		auto light = lightSet->GetLight(index);
 		m_constantBuffer.lightDir = light.m_directional;
@@ -146,7 +146,7 @@ namespace basecross {
 			m_param.quaternion,
 			m_param.position
 		);
-		//“]’u‚·‚é
+		//è»¢ç½®ã™ã‚‹
 		world.transpose();
 		m_constantBuffer.world = world;
 	}
@@ -162,26 +162,26 @@ namespace basecross {
 
 	void Triangle::OnSceneDraw(ID3D12GraphicsCommandList* pCommandList)
 	{
-		//ƒƒbƒVƒ…‚ª—LŒø‚È‚Ì‚İÀs
+		//ãƒ¡ãƒƒã‚·ãƒ¥ãŒæœ‰åŠ¹ãªæ™‚ã®ã¿å®Ÿè¡Œ
 		if (m_mesh) {
-			//ƒV[ƒ“‚Ìæ‚èo‚µ
+			//ã‚·ãƒ¼ãƒ³ã®å–ã‚Šå‡ºã—
 			auto pBaseScene = BaseScene::Get();
-			//Œ»İ‚ÌƒtƒŒ[ƒ€‚Ìæ‚èo‚µ
+			//ç¾åœ¨ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®å–ã‚Šå‡ºã—
 			auto pCurrentFrameResource = pBaseScene->GetCurrentFrameResource();
-			//ƒfƒBƒXƒNƒvƒŠƒ^ƒq[ƒviCbvSrvUav—pj‚Ìæ‚èo‚µ
+			//ãƒ‡ã‚£ã‚¹ã‚¯ãƒ—ãƒªã‚¿ãƒ’ãƒ¼ãƒ—ï¼ˆCbvSrvUavç”¨ï¼‰ã®å–ã‚Šå‡ºã—
 			auto CbvSrvUavDescriptorHeap = pBaseScene->GetCbvSrvUavDescriptorHeap();
-			//ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg‚Ìæ“¾
+			//ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆã®å–å¾—
 			ComPtr<ID3D12PipelineState> defaultPipelineState
 				= PipelineStatePool::GetPipelineState(L"SpPCStatic", true);
-			//ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg‚Ìİ’è
+			//ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆã®è¨­å®š
 			pCommandList->SetPipelineState(defaultPipelineState.Get());
-			//ƒeƒNƒXƒ`ƒƒƒXƒƒbƒg‚Énull‚Ìİ’è
+			//ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚¹ãƒ­ãƒƒãƒˆã«nullã®è¨­å®š
 			CD3DX12_GPU_DESCRIPTOR_HANDLE cbvSrvGpuNullHandle(CbvSrvUavDescriptorHeap->GetGPUDescriptorHandleForHeapStart());
 			pCommandList->SetGraphicsRootDescriptorTable(pBaseScene->GetGpuSlotID(L"t0"), cbvSrvGpuNullHandle);
-			//ƒRƒ“ƒXƒ^ƒ“ƒgƒoƒbƒtƒ@‚ğGPUƒXƒƒbƒgib0j‚Éİ’è
+			//ã‚³ãƒ³ã‚¹ã‚¿ãƒ³ãƒˆãƒãƒƒãƒ•ã‚¡ã‚’GPUã‚¹ãƒ­ãƒƒãƒˆï¼ˆb0ï¼‰ã«è¨­å®š
 			pCommandList->SetGraphicsRootConstantBufferView(pBaseScene->GetGpuSlotID(L"b0"),
 				pCurrentFrameResource->m_baseConstantBufferSetVec[m_constantBufferIndex].m_baseConstantBuffer->GetGPUVirtualAddress());
-			//•`‰æ
+			//æç”»
 			pCommandList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 			pCommandList->IASetVertexBuffers(0, 1, &m_mesh->GetVertexBufferView());
 			pCommandList->IASetIndexBuffer(&m_mesh->GetIndexBufferView());

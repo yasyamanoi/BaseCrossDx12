@@ -1,6 +1,6 @@
 /*!
 @file SpSpriteDraw.h
-@brief ƒXƒvƒ‰ƒCƒgƒRƒ“ƒ|[ƒlƒ“ƒgŒQ
+@brief ã‚¹ãƒ—ãƒ©ã‚¤ãƒˆã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆç¾¤
 */
 
 
@@ -15,32 +15,32 @@ namespace basecross {
 
 
 	//--------------------------------------------------------------------------------------
-	///	•W€“I‚ÈƒXƒvƒ‰ƒCƒgƒRƒ“ƒ|[ƒlƒ“ƒgiPCTj
+	///	æ¨™æº–çš„ãªã‚¹ãƒ—ãƒ©ã‚¤ãƒˆã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆï¼ˆPCTï¼‰
 	//--------------------------------------------------------------------------------------
 	class SpPCTSpriteDraw : public Component {
 	protected:
-		/// ƒGƒ~ƒbƒVƒuF
+		/// ã‚¨ãƒŸãƒƒã‚·ãƒ–è‰²
 		Col4 m_emissive;
-		/// ƒfƒBƒtƒ…[ƒYFi’¸“_F‚Æ‚Í•Ê‚ÉAƒXƒvƒ‰ƒCƒg‘S‘Ì‚É‚©‚©‚éF‚Æ“§–¾“xj
+		/// ãƒ‡ã‚£ãƒ•ãƒ¥ãƒ¼ã‚ºè‰²ï¼ˆé ‚ç‚¹è‰²ã¨ã¯åˆ¥ã«ã€ã‚¹ãƒ—ãƒ©ã‚¤ãƒˆå…¨ä½“ã«ã‹ã‹ã‚‹è‰²ã¨é€æ˜åº¦ï¼‰
 		Col4 m_diffuse;
-		//“§–¾‚©‚Ç‚¤‚©
+		//é€æ˜ã‹ã©ã†ã‹
 		bool m_alphaActive;
 		SpriteConstant m_spriteConstant;
 		size_t m_constantIndex;
-		//’¸“_‚Ì”z—ñi–ˆƒtƒŒ[ƒ€AŒ»İ‚ÌƒtƒŒ[ƒ€‚Ìƒoƒbƒtƒ@‚Ö‘‚«Ê‚·j
+		//é ‚ç‚¹ã®é…åˆ—ï¼ˆæ¯ãƒ•ãƒ¬ãƒ¼ãƒ ã€ç¾åœ¨ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®ãƒãƒƒãƒ•ã‚¡ã¸æ›¸ãå†™ã™ï¼‰
 		std::vector<VertexPositionColorTexture> m_vertices;
-		//ƒtƒŒ[ƒ€‚²‚Æ‚Ì’¸“_ƒoƒbƒtƒ@iUPLOADƒq[ƒvAMap‚µ‚½‚Ü‚Üj
+		//ãƒ•ãƒ¬ãƒ¼ãƒ ã”ã¨ã®é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ï¼ˆUPLOADãƒ’ãƒ¼ãƒ—ã€Mapã—ãŸã¾ã¾ï¼‰
 		ComPtr<ID3D12Resource> m_vertexBuffers[BaseDevice::FrameCount];
-		//Map‚µ‚½‘‚«‚İê—pƒ|ƒCƒ“ƒ^
+		//Mapã—ãŸæ›¸ãè¾¼ã¿å°‚ç”¨ãƒã‚¤ãƒ³ã‚¿
 		UINT8* m_pVertexBufferWOs[BaseDevice::FrameCount];
-		//ƒtƒŒ[ƒ€‚²‚Æ‚Ì’¸“_ƒoƒbƒtƒ@ƒrƒ…[
+		//ãƒ•ãƒ¬ãƒ¼ãƒ ã”ã¨ã®é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ãƒ“ãƒ¥ãƒ¼
 		D3D12_VERTEX_BUFFER_VIEW m_vertexBufferViews[BaseDevice::FrameCount];
-		//ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@iUPLOADƒq[ƒvAì¬‚É1‰ñ‘‚­‚¾‚¯j
+		//ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ï¼ˆUPLOADãƒ’ãƒ¼ãƒ—ã€ä½œæˆæ™‚ã«1å›æ›¸ãã ã‘ï¼‰
 		ComPtr<ID3D12Resource> m_indexBuffer;
 		D3D12_INDEX_BUFFER_VIEW m_indexBufferView;
-		//ƒCƒ“ƒfƒbƒNƒX‚Ì”
+		//ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã®æ•°
 		UINT m_numIndices;
-		//Œ»İ‚ÌƒtƒŒ[ƒ€”Ô†‚ğ“¾‚é
+		//ç¾åœ¨ã®ãƒ•ãƒ¬ãƒ¼ãƒ ç•ªå·ã‚’å¾—ã‚‹
 		size_t GetCurrentFrameIndex()const;
 	public:
 		Col4 GetEmissive()const {
@@ -49,26 +49,26 @@ namespace basecross {
 		void SetEmissive(const Col4& col) {
 			m_emissive = col;
 		}
-		//ƒfƒBƒtƒ…[ƒYF‚Ìæ“¾
+		//ãƒ‡ã‚£ãƒ•ãƒ¥ãƒ¼ã‚ºè‰²ã®å–å¾—
 		Col4 GetDiffuse()const {
 			return m_diffuse;
 		}
-		//ƒfƒBƒtƒ…[ƒYF‚Ìİ’è
+		//ãƒ‡ã‚£ãƒ•ãƒ¥ãƒ¼ã‚ºè‰²ã®è¨­å®š
 		void SetDiffuse(const Col4& col) {
 			m_diffuse = col;
 		}
-		//’¸“_‚Ìæ“¾
+		//é ‚ç‚¹ã®å–å¾—
 		const std::vector<VertexPositionColorTexture>& GetVertices()const {
 			return m_vertices;
 		}
-		//’¸“_‚Ìİ’èi’¸“_‚Ì”‚Íì¬‚Æ“¯‚¶‚Å‚È‚¯‚ê‚Î‚È‚ç‚È‚¢j
+		//é ‚ç‚¹ã®è¨­å®šï¼ˆé ‚ç‚¹ã®æ•°ã¯ä½œæˆæ™‚ã¨åŒã˜ã§ãªã‘ã‚Œã°ãªã‚‰ãªã„ï¼‰
 		void SetVertices(const std::vector<VertexPositionColorTexture>& vertices);
 		SpPCTSpriteDraw(const std::shared_ptr<GameObject>& gameObjectPtr,
 			std::vector<VertexPositionColorTexture>& Vertices, std::vector<uint32_t>& indices);
 		virtual ~SpPCTSpriteDraw() {}
-		//‰Šú‰»
+		//åˆæœŸåŒ–
 		virtual void OnCreate() override;
-		//‘€ì
+		//æ“ä½œ
 		virtual void OnUpdate(double elapsedTime)override {}
 		virtual void OnUpdateConstantBuffers()override;
 		virtual void OnCommitConstantBuffers()override;

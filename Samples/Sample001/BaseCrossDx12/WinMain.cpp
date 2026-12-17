@@ -1,6 +1,6 @@
 /*!
 @file WinMain.cpp
-@brief ƒGƒ“ƒgƒŠƒ|ƒCƒ“ƒg
+@brief ã‚¨ãƒ³ãƒˆãƒªãƒã‚¤ãƒ³ãƒˆ
 */
 
 

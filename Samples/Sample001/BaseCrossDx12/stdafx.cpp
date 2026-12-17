@@ -1,6 +1,6 @@
 /*!
 @file stdafx.cpp
-@brief プリコンパイル済みヘッダ作成用
+@brief 繝励Μ繧ｳ繝ｳ繝代う繝ｫ貂医∩繝倥ャ繝菴懈�千畑
 */
 
 #include "stdafx.h"

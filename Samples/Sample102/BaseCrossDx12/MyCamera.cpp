@@ -1,6 +1,6 @@
 /*!
 @file MyCamera.cpp
-@brief ƒ}ƒCƒJƒƒ‰ƒNƒ‰ƒX@À‘Ì
+@brief ãƒã‚¤ã‚«ãƒ¡ãƒ©ã‚¯ãƒ©ã‚¹ã€€å®Ÿä½“
 */
 
 
@@ -10,7 +10,7 @@
 namespace basecross {
 
 	//--------------------------------------------------------------------------------------
-	//	MyCameraƒJƒƒ‰
+	//	MyCameraã‚«ãƒ¡ãƒ©
 	//--------------------------------------------------------------------------------------
 	MyCamera::MyCamera() :
 		PerspecCamera(),
@@ -53,7 +53,7 @@ namespace basecross {
 	}
 
 	MyCamera::~MyCamera() {}
-	//ƒAƒNƒZƒT
+	//ã‚¢ã‚¯ã‚»ã‚µ
 
 	void MyCamera::SetEye(const Vec3& Eye) {
 		PerspecCamera::SetEye(Eye);
@@ -91,11 +91,11 @@ namespace basecross {
 		auto vec = GetEye() - GetAt();
 		m_ArmLen = bsmUtil::length(vec);
 		if (m_ArmLen >= m_MaxArm) {
-			//m_MaxArmˆÈã—£‚ê‚È‚¢‚æ‚¤‚É‚·‚é
+			//m_MaxArmä»¥ä¸Šé›¢ã‚Œãªã„ã‚ˆã†ã«ã™ã‚‹
 			m_ArmLen = m_MaxArm;
 		}
 		if (m_ArmLen <= m_MinArm) {
-			//m_MinArmˆÈ‰º‹ß‚Ã‚©‚È‚¢‚æ‚¤‚É‚·‚é
+			//m_MinArmä»¥ä¸‹è¿‘ã¥ã‹ãªã„ã‚ˆã†ã«ã™ã‚‹
 			m_ArmLen = m_MinArm;
 		}
 	}
@@ -176,12 +176,12 @@ namespace basecross {
 	void MyCamera::OnUpdate(double elapsedTime) {
 		auto cntlVec = App::GetInputDevice().GetControllerVec();
 		//		auto keyData = App::GetInputDevice().GetKeyState();
-		//‘O‰ñ‚Ìƒ^[ƒ“‚©‚ç‚ÌŠÔ
+		//å‰å›ã®ã‚¿ãƒ¼ãƒ³ã‹ã‚‰ã®æ™‚é–“
 		Vec3 newEye = GetEye();
 		Vec3 newAt = GetAt();
-		//ŒvZ‚Ég‚¤‚½‚ß‚Ì˜rŠp“xiƒxƒNƒgƒ‹j
+		//è¨ˆç®—ã«ä½¿ã†ãŸã‚ã®è…•è§’åº¦ï¼ˆãƒ™ã‚¯ãƒˆãƒ«ï¼‰
 		Vec3 armVec = newEye - newAt;
-		//³‹K‰»‚µ‚Ä‚¨‚­
+		//æ­£è¦åŒ–ã—ã¦ãŠã
 		armVec.normalize();
 		float fThumbRY = 0.0f;
 		float fThumbRX = 0.0f;
@@ -192,7 +192,7 @@ namespace basecross {
 			wButtons = cntlVec[0].wButtons;
 		}
 
-		//ã‰ºŠp“x‚Ì•ÏX
+		//ä¸Šä¸‹è§’åº¦ã®å¤‰æ›´
 		if (fThumbRY >= 0.1f) {
 			if (IsUDBaseMode()) {
 				m_RadY += m_CameraUpDownSpeed * (float)elapsedTime;
@@ -213,13 +213,13 @@ namespace basecross {
 			m_RadY = XM_PI * 4 / 9.0f;
 		}
 		else if (m_RadY <= m_CameraUnderRot) {
-			//ƒJƒƒ‰‚ªŒÀŠE‰º‚É‰º‚ª‚Á‚½‚ç‚»‚êˆÈã‰º‚ª‚ç‚È‚¢
+			//ã‚«ãƒ¡ãƒ©ãŒé™ç•Œä¸‹ã«ä¸‹ãŒã£ãŸã‚‰ãã‚Œä»¥ä¸Šä¸‹ãŒã‚‰ãªã„
 			m_RadY = m_CameraUnderRot;
 		}
 		armVec.y = sin(m_RadY);
-		//‚±‚±‚ÅY²‰ñ“]‚ğì¬
+		//ã“ã“ã§Yè»¸å›è»¢ã‚’ä½œæˆ
 		if (fThumbRX != 0) {
-			//‰ñ“]ƒXƒs[ƒh‚ğ”½‰f
+			//å›è»¢ã‚¹ãƒ”ãƒ¼ãƒ‰ã‚’åæ˜ 
 			if (fThumbRX != 0) {
 				if (IsLRBaseMode()) {
 					m_RadXZ += -fThumbRX * (float)elapsedTime * m_RotSpeed;
@@ -229,15 +229,15 @@ namespace basecross {
 				}
 			}
 			if (abs(m_RadXZ) >= XM_2PI) {
-				//1T‰ñ‚Á‚½‚ç0‰ñ“]‚É‚·‚é
+				//1é€±å›ã£ãŸã‚‰0å›è»¢ã«ã™ã‚‹
 				m_RadXZ = 0;
 			}
 		}
-		//ƒNƒI[ƒ^ƒjƒIƒ“‚ÅY‰ñ“]i‚Â‚Ü‚èXZƒxƒNƒgƒ‹‚Ì’lj‚ğŒvZ
+		//ã‚¯ã‚ªãƒ¼ã‚¿ãƒ‹ã‚ªãƒ³ã§Yå›è»¢ï¼ˆã¤ã¾ã‚ŠXZãƒ™ã‚¯ãƒˆãƒ«ã®å€¤ï¼‰ã‚’è¨ˆç®—
 		Quat qtXZ;
 		qtXZ.rotationAxis(Vec3(0, 1.0f, 0),m_RadXZ);
 		qtXZ.normalize();
-		//ˆÚ“®æs‚Ìs—ñŒvZ‚·‚é‚±‚Æ‚ÅAXZ‚Ì’l‚ğZo
+		//ç§»å‹•å…ˆè¡Œã®è¡Œåˆ—è¨ˆç®—ã™ã‚‹ã“ã¨ã§ã€XZã®å€¤ã‚’ç®—å‡º
 		Mat4x4 Mat;
 		Mat.strTransformation(
 			Vec3(1.0f, 1.0f, 1.0f),
@@ -246,39 +246,39 @@ namespace basecross {
 		);
 
 		Vec3 posXZ = Mat.transInMatrix();
-		//XZ‚Ì’l‚ª‚í‚©‚Á‚½‚Ì‚Å˜rŠp“x‚É‘ã“ü
+		//XZã®å€¤ãŒã‚ã‹ã£ãŸã®ã§è…•è§’åº¦ã«ä»£å…¥
 		armVec.x = posXZ.x;
 		armVec.z = posXZ.z;
-		//˜rŠp“x‚ğ³‹K‰»
+		//è…•è§’åº¦ã‚’æ­£è¦åŒ–
 		armVec.normalize();
 
 		auto ptrTarget = GetTargetObject();
 		if (ptrTarget) {
-			//–Úw‚µ‚½‚¢êŠ
+			//ç›®æŒ‡ã—ãŸã„å ´æ‰€
 			Vec3 toAt = ptrTarget->GetComponent<Transform>()->GetWorldMatrix().transInMatrix();
 			toAt += m_TargetToAt;
 			newAt = Lerp::CalculateLerp(GetAt(), toAt, 0, 1.0f, 1.0, Lerp::Linear);
 		}
-		//ƒA[ƒ€‚Ì•ÏX
-		//Dƒpƒbƒh‰º
+		//ã‚¢ãƒ¼ãƒ ã®å¤‰æ›´
+		//Dãƒ‘ãƒƒãƒ‰ä¸‹
 		if (wButtons & XINPUT_GAMEPAD_DPAD_DOWN) {
-			//ƒJƒƒ‰ˆÊ’u‚ğˆø‚­
+			//ã‚«ãƒ¡ãƒ©ä½ç½®ã‚’å¼•ã
 			m_ArmLen += m_ZoomSpeed;
 			if (m_ArmLen >= m_MaxArm) {
-				//m_MaxArmˆÈã—£‚ê‚È‚¢‚æ‚¤‚É‚·‚é
+				//m_MaxArmä»¥ä¸Šé›¢ã‚Œãªã„ã‚ˆã†ã«ã™ã‚‹
 				m_ArmLen = m_MaxArm;
 			}
 		}
-		//Dƒpƒbƒhã
+		//Dãƒ‘ãƒƒãƒ‰ä¸Š
 		else if (wButtons & XINPUT_GAMEPAD_DPAD_UP) {
-			//ƒJƒƒ‰ˆÊ’u‚ğŠñ‚é
+			//ã‚«ãƒ¡ãƒ©ä½ç½®ã‚’å¯„ã‚‹
 			m_ArmLen -= m_ZoomSpeed;
 			if (m_ArmLen <= m_MinArm) {
-				//m_MinArmˆÈ‰º‹ß‚Ã‚©‚È‚¢‚æ‚¤‚É‚·‚é
+				//m_MinArmä»¥ä¸‹è¿‘ã¥ã‹ãªã„ã‚ˆã†ã«ã™ã‚‹
 				m_ArmLen = m_MinArm;
 			}
 		}
-		////–Úw‚µ‚½‚¢êŠ‚ÉƒA[ƒ€‚Ì’l‚Æ˜rƒxƒNƒgƒ‹‚ÅEye‚ğ’²®
+		////ç›®æŒ‡ã—ãŸã„å ´æ‰€ã«ã‚¢ãƒ¼ãƒ ã®å€¤ã¨è…•ãƒ™ã‚¯ãƒˆãƒ«ã§Eyeã‚’èª¿æ•´
 		Vec3 toEye = newAt + armVec * m_ArmLen;
 		newEye = Lerp::CalculateLerp(GetEye(), toEye, 0, 1.0f, m_ToTargetLerp, Lerp::Linear);
 

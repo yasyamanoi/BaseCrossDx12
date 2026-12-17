@@ -1,6 +1,6 @@
 /*!
 @file GameStage.h
-@brief ÉQÅ[ÉÄÉXÉeÅ[ÉWÉNÉâÉX
+@brief „Ç≤„Éº„É†„Çπ„ÉÜ„Éº„Ç∏„ÇØ„É©„Çπ
 */
 
 
@@ -13,7 +13,7 @@
 
 namespace basecross {
 	//--------------------------------------------------------------------------------------
-	// ÉQÅ[ÉÄÉXÉeÅ[ÉW
+	// „Ç≤„Éº„É†„Çπ„ÉÜ„Éº„Ç∏
 	//--------------------------------------------------------------------------------------
 	class GameStage : public Stage {
 		std::shared_ptr<Camera> m_camera;
@@ -32,7 +32,7 @@ namespace basecross {
 			return m_lightSet;
 		}
 		virtual void UpdateCameraLight(double elapsedTime)override {
-			//ÉJÉÅÉâÇ∆ÉâÉCÉg
+			//„Ç´„É°„É©„Å®„É©„Ç§„Éà
 			m_camera->OnUpdate(elapsedTime);
 			m_lightSet->OnUpdate(elapsedTime);
 		}

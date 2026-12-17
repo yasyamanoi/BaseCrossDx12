@@ -1,6 +1,6 @@
 /*!
 @file VSShadowmapBone.hlsl
-@brief ƒ{[ƒ“iƒXƒLƒjƒ“ƒOj‘Î‰‚ÌƒVƒƒƒhƒEƒ}ƒbƒv’¸“_ƒVƒF[ƒ_[
+@brief ãƒœãƒ¼ãƒ³ï¼ˆã‚¹ã‚­ãƒ‹ãƒ³ã‚°ï¼‰å¯¾å¿œã®ã‚·ãƒ£ãƒ‰ã‚¦ãƒãƒƒãƒ—é ‚ç‚¹ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼
 @copyright WiZ Tamura Hiroki,Yamanoi Yasushi MIT License (MIT).
  MIT License URL: https://opensource.org/license/mit
 */
@@ -8,7 +8,7 @@
 #include "INCShadowmap.hlsli"
 
 //--------------------------------------------------------------------------------------
-// Vertex Shaderi4ƒ{[ƒ“‚ÌƒXƒLƒjƒ“ƒOj
+// Vertex Shaderï¼ˆ4ãƒœãƒ¼ãƒ³ã®ã‚¹ã‚­ãƒ‹ãƒ³ã‚°ï¼‰
 //--------------------------------------------------------------------------------------
 VS_OUTPUT main(VS_INPUT_WEIGHTS input)
 {

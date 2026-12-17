@@ -1,6 +1,6 @@
 /*!
 @file PCTStaticDraw.cpp
-@brief ’¸“_‚ÌF‚ğ‚ÂƒXƒ^ƒeƒBƒbƒN•`‰æƒRƒ“ƒ|[ƒlƒ“ƒg@À‘Ì
+@brief é ‚ç‚¹ã®è‰²ã‚’æŒã¤ã‚¹ã‚¿ãƒ†ã‚£ãƒƒã‚¯æç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã€€å®Ÿä½“
 */
 
 #include "stdafx.h"
@@ -8,7 +8,7 @@
 namespace basecross {
 
 	//--------------------------------------------------------------------------------------
-	///	PCTStatic•`‰æƒRƒ“ƒ|[ƒlƒ“ƒg
+	///	PCTStaticæç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
 	//--------------------------------------------------------------------------------------
 	IMPLEMENT_DX12SHADER(VSPCTStatic, App::GetShadersDir() + L"VSPCTStatic.cso")
 	IMPLEMENT_DX12SHADER(PSPCTStatic, App::GetShadersDir() + L"PSPCTStatic.cso")
@@ -25,7 +25,7 @@ namespace basecross {
 		m_constantIndex(0)
 	{
 		ID3D12GraphicsCommandList* pCommandList = BaseScene::Get()->m_pTgtCommandList;
-		//©•ª—p‚ÌƒƒbƒVƒ…‚ğì‚Á‚Ä‚¿‘±‚¯‚éB•`‚­‚Æ‚«‚à‚±‚ê‚ğg‚¤(SetBaseMesh ‚Å‚Ù‚©‚ÌƒƒbƒVƒ…‚ğw’è‚·‚ê‚Î‚»‚¿‚ç‚ª—Dæ)
+		//è‡ªåˆ†ç”¨ã®ãƒ¡ãƒƒã‚·ãƒ¥ã‚’ä½œã£ã¦æŒã¡ç¶šã‘ã‚‹ã€‚æãã¨ãã‚‚ã“ã‚Œã‚’ä½¿ã†(SetBaseMesh ã§ã»ã‹ã®ãƒ¡ãƒƒã‚·ãƒ¥ã‚’æŒ‡å®šã™ã‚Œã°ãã¡ã‚‰ãŒå„ªå…ˆ)
 		m_ownMesh = BaseMesh::CreateBaseMesh<VertexPositionColorTexture>(pCommandList, vertices, indices);
 		SetBaseMesh(m_ownMesh);
 	}
@@ -34,7 +34,7 @@ namespace basecross {
 		auto pBaseScene = BaseScene::Get();
 		auto& frameResources = pBaseScene->GetFrameResources();
 		auto pBaseDevice = BaseDevice::GetBaseDevice();
-		//ƒRƒ“ƒXƒ^ƒ“ƒgƒoƒbƒtƒ@(ƒtƒŒ[ƒ€‚²‚Æ)
+		//ã‚³ãƒ³ã‚¹ã‚¿ãƒ³ãƒˆãƒãƒƒãƒ•ã‚¡(ãƒ•ãƒ¬ãƒ¼ãƒ ã”ã¨)
 		for (size_t i = 0; i < BaseDevice::FrameCount; i++) {
 			m_constantIndex =
 				frameResources[i]->AddBaseConstantBufferSet<UnlitConstant>(pBaseDevice->GetD3D12Device());
@@ -60,7 +60,7 @@ namespace basecross {
 		if (!gameObject) {
 			return;
 		}
-		//‰Šú‰»
+		//åˆæœŸåŒ–
 		m_constant = {};
 		if (!StaticDrawUtil::FillMatrices(m_constant.world, m_constant.view, m_constant.projection, gameObject)) {
 			return;
@@ -69,7 +69,7 @@ namespace basecross {
 		m_constant.uvTransform = m_state.GetUVTransform();
 		m_constant.activeFlg.x = GetBaseTexture() ? 1 : 0;
 		m_constant.activeFlg.y = m_state.m_blendMultiply ? 1 : 0;
-		//g‚¤•`‚«•û‚ÌƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg‚ÍA‚±‚±(•`‚­‘O)‚Å—pˆÓ‚µ‚Ä‚¨‚­
+		//ä½¿ã†æãæ–¹ã®ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆã¯ã€ã“ã“(æãå‰)ã§ç”¨æ„ã—ã¦ãŠã
 		GetCurrentPipelineState();
 	}
 
@@ -82,7 +82,7 @@ namespace basecross {
 	void PCTStaticDraw::OnSceneDraw(ID3D12GraphicsCommandList* pCommandList) {
 		auto pBaseScene = BaseScene::Get();
 		auto pCurrentFrameResource = pBaseScene->GetCurrentFrameResource();
-		//Component::m_mesh ‚Í weak_ptrBŠO‚ê‚Ä‚¢‚½‚çAƒRƒ“ƒXƒgƒ‰ƒNƒ^‚Åì‚Á‚½ƒƒbƒVƒ…‚ğg‚¤
+		//Component::m_mesh ã¯ weak_ptrã€‚å¤–ã‚Œã¦ã„ãŸã‚‰ã€ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã§ä½œã£ãŸãƒ¡ãƒƒã‚·ãƒ¥ã‚’ä½¿ã†
 		auto mesh = GetBaseMesh();
 		if (!mesh) {
 			mesh = m_ownMesh;

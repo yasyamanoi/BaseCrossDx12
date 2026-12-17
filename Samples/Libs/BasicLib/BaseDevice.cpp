@@ -11,7 +11,7 @@
 
 /*!
 @file BaseDevice.cpp
-@brief ƒfƒoƒCƒXƒNƒ‰ƒX@À‘Ì
+@brief ãƒ‡ãƒã‚¤ã‚¹ã‚¯ãƒ©ã‚¹ã€€å®Ÿä½“
 @copyright WiZ Tamura Hiroki,Yamanoi Yasushi MIT License (MIT).
  MIT License URL: https://opensource.org/license/mit
 */
@@ -75,20 +75,20 @@ namespace basecross {
 		LoadSizeDependentResources();
 	}
 
-	// ƒŒƒ“ƒ_ƒŠƒ“ƒO ƒpƒCƒvƒ‰ƒCƒ“‚ÌˆË‘¶ŠÖŒW‚ğ“Ç‚İ‚İ‚Ü‚·B
+	// ãƒ¬ãƒ³ãƒ€ãƒªãƒ³ã‚° ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã®ä¾å­˜é–¢ä¿‚ã‚’èª­ã¿è¾¼ã¿ã¾ã™ã€‚
 	void BaseDevice::LoadPipeline()
 	{
 		m_dxgiFactoryFlags = 0;
 
 #if defined(_DEBUG)
-		// ƒfƒoƒbƒO ƒŒƒCƒ„[‚ğ—LŒø‚É‚µ‚Ü‚· (ƒOƒ‰ƒtƒBƒbƒNƒX ƒc[ƒ‹‚ÌuƒIƒvƒVƒ‡ƒ“‹@”\v‚ª•K—v‚Å‚·)B.
+		// ãƒ‡ãƒãƒƒã‚° ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’æœ‰åŠ¹ã«ã—ã¾ã™ (ã‚°ãƒ©ãƒ•ã‚£ãƒƒã‚¯ã‚¹ ãƒ„ãƒ¼ãƒ«ã®ã€Œã‚ªãƒ—ã‚·ãƒ§ãƒ³æ©Ÿèƒ½ã€ãŒå¿…è¦ã§ã™)ã€‚.
 		{
 			ComPtr<ID3D12Debug> debugController;
 			if (SUCCEEDED(D3D12GetDebugInterface(IID_PPV_ARGS(&debugController))))
 			{
 				debugController->EnableDebugLayer();
 
-				// ’Ç‰Á‚ÌƒfƒoƒbƒO ƒŒƒCƒ„[‚ğ—LŒø‚É‚µ‚Ü‚·B
+				// è¿½åŠ ã®ãƒ‡ãƒãƒƒã‚° ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’æœ‰åŠ¹ã«ã—ã¾ã™ã€‚
 				m_dxgiFactoryFlags |= DXGI_CREATE_FACTORY_DEBUG;
 			}
 		}
@@ -114,12 +114,12 @@ namespace basecross {
 		GetGPUAdapter(m_activeAdapter, &hardwareAdapter);
 		ThrowIfFailed(D3D12CreateDevice(
 			hardwareAdapter.Get(),
-			D3D_FEATURE_LEVEL_12_1,//D3D_FEATURE_LEVEL_11_0‚ğ‘‚«Š·‚¦
+			D3D_FEATURE_LEVEL_12_1,//D3D_FEATURE_LEVEL_11_0ã‚’æ›¸ãæ›ãˆ
 			IID_PPV_ARGS(&m_device)
 		));
 		m_activeAdapterLuid = m_gpuAdapterDescs[m_activeAdapter].desc.AdapterLuid;
 
-		// ƒRƒ}ƒ“ƒh ƒLƒ…[‚ğ‹Lq‚µ‚Äì¬‚µ‚Ü‚·B
+		// ã‚³ãƒãƒ³ãƒ‰ ã‚­ãƒ¥ãƒ¼ã‚’è¨˜è¿°ã—ã¦ä½œæˆã—ã¾ã™ã€‚
 		D3D12_COMMAND_QUEUE_DESC queueDesc = {};
 		queueDesc.Flags = D3D12_COMMAND_QUEUE_FLAG_NONE;
 		queueDesc.Type = D3D12_COMMAND_LIST_TYPE_DIRECT;
@@ -127,7 +127,7 @@ namespace basecross {
 		ThrowIfFailed(m_device->CreateCommandQueue(&queueDesc, IID_PPV_ARGS(&m_commandQueue)));
 		NAME_D3D12_OBJECT(m_commandQueue);
 
-		// ƒXƒƒbƒv ƒ`ƒF[ƒ“‚ğ‹Lq‚µ‚Äì¬‚µ‚Ü‚·B
+		// ã‚¹ãƒ¯ãƒƒãƒ— ãƒã‚§ãƒ¼ãƒ³ã‚’è¨˜è¿°ã—ã¦ä½œæˆã—ã¾ã™ã€‚
 		DXGI_SWAP_CHAIN_DESC1 swapChainDesc = {};
 		swapChainDesc.BufferCount = FrameCount;
 		swapChainDesc.Width = m_width;
@@ -137,18 +137,18 @@ namespace basecross {
 		swapChainDesc.SwapEffect = DXGI_SWAP_EFFECT_FLIP_DISCARD;
 		swapChainDesc.SampleDesc.Count = 1;
 
-		// ƒeƒBƒAƒŠƒ“ƒO ƒtƒ‰ƒO‚ªg—p‰Â”\‚Èê‡‚Íí‚É‚»‚ê‚ğg—p‚·‚é‚±‚Æ‚ğ‚¨Š©‚ß‚µ‚Ü‚·B
+		// ãƒ†ã‚£ã‚¢ãƒªãƒ³ã‚° ãƒ•ãƒ©ã‚°ãŒä½¿ç”¨å¯èƒ½ãªå ´åˆã¯å¸¸ã«ãã‚Œã‚’ä½¿ç”¨ã™ã‚‹ã“ã¨ã‚’ãŠå‹§ã‚ã—ã¾ã™ã€‚
 		swapChainDesc.Flags = DXGI_SWAP_CHAIN_FLAG_ALLOW_TEARING;
 
 		ComPtr<IDXGISwapChain1> swapChain;
-		// DXGI ‚Å‚ÍAƒtƒ‹ƒXƒNƒŠ[ƒ“ ƒXƒ^ƒCƒ‹ (‹«ŠEü‚È‚µ + ÅãˆÊ) ‚ğ‚ÂƒEƒBƒ“ƒhƒE‚ğƒ^[ƒQƒbƒg‚Æ‚·‚éƒXƒƒbƒvƒ`ƒF[ƒ“‚Ìì¬‚Í‹–‰Â‚³‚ê‚Ü‚¹‚ñB
-		// ƒXƒƒbƒvƒ`ƒF[ƒ“‚ğì¬‚·‚é‚½‚ß‚ÉAˆê“I‚ÉÅãˆÊƒvƒƒpƒeƒB‚ğíœ‚µ‚Ü‚·B
+		// DXGI ã§ã¯ã€ãƒ•ãƒ«ã‚¹ã‚¯ãƒªãƒ¼ãƒ³ ã‚¹ã‚¿ã‚¤ãƒ« (å¢ƒç•Œç·šãªã— + æœ€ä¸Šä½) ã‚’æŒã¤ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚’ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã¨ã™ã‚‹ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ãƒ¼ãƒ³ã®ä½œæˆã¯è¨±å¯ã•ã‚Œã¾ã›ã‚“ã€‚
+		// ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ãƒ¼ãƒ³ã‚’ä½œæˆã™ã‚‹ãŸã‚ã«ã€ä¸€æ™‚çš„ã«æœ€ä¸Šä½ãƒ—ãƒ­ãƒ‘ãƒ†ã‚£ã‚’å‰Šé™¤ã—ã¾ã™ã€‚
 		bool prevIsFullscreen = App::IsFullscreen();
 		if (prevIsFullscreen)
 		{
 			App::SetWindowZorderToTopMost(false);
 		}
-		//ƒXƒƒbƒvƒ`ƒF[ƒ“‚Ìì¬
+		//ã‚¹ãƒ¯ãƒƒãƒ—ãƒã‚§ãƒ¼ãƒ³ã®ä½œæˆ
 		ThrowIfFailed(m_dxgiFactory->CreateSwapChainForHwnd(
 			m_commandQueue.Get(),		// Swap chain needs the queue so that it can force a flush on it.
 			App::GetHwnd(),
@@ -157,25 +157,25 @@ namespace basecross {
 			nullptr,
 			&swapChain
 		));
-		//ˆê“I‚ÉÅãˆÊƒvƒƒpƒeƒB‚Ì•œ‹A
+		//ä¸€æ™‚çš„ã«æœ€ä¸Šä½ãƒ—ãƒ­ãƒ‘ãƒ†ã‚£ã®å¾©å¸°
 		if (prevIsFullscreen)
 		{
 			App::SetWindowZorderToTopMost(true);
 		}
-		//ƒeƒBƒAƒŠƒ“ƒOƒTƒ|[ƒg‚ğ—LŒø‚É‚·‚é‚ÆA
-		// DXGI ‚ª SetFullscreenState ‚ğŒÄ‚Ño‚µ‚Äˆ—‚·‚é‚Ì‚Å‚Í‚È‚­A
-		// ƒEƒBƒ“ƒhƒE ƒƒbƒZ[ƒW ƒ‹[ƒv“à‚Å ALT+Enter ƒL[‚Ì‰Ÿ‰º‚ğˆ—‚µ‚Ü‚·B
+		//ãƒ†ã‚£ã‚¢ãƒªãƒ³ã‚°ã‚µãƒãƒ¼ãƒˆã‚’æœ‰åŠ¹ã«ã™ã‚‹ã¨ã€
+		// DXGI ãŒ SetFullscreenState ã‚’å‘¼ã³å‡ºã—ã¦å‡¦ç†ã™ã‚‹ã®ã§ã¯ãªãã€
+		// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ ãƒ«ãƒ¼ãƒ—å†…ã§ ALT+Enter ã‚­ãƒ¼ã®æŠ¼ä¸‹ã‚’å‡¦ç†ã—ã¾ã™ã€‚
 		m_dxgiFactory->MakeWindowAssociation(App::GetHwnd(), DXGI_MWA_NO_ALT_ENTER);
 
 		ThrowIfFailed(swapChain.As(&m_swapChain));
 		m_frameIndex = m_swapChain->GetCurrentBackBufferIndex();
 
-		// “¯ŠúƒIƒuƒWƒFƒNƒg‚ğì¬‚µ‚Ü‚·B
+		// åŒæœŸã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’ä½œæˆã—ã¾ã™ã€‚
 		{
 			ThrowIfFailed(m_device->CreateFence(m_fenceValues[m_frameIndex], D3D12_FENCE_FLAG_NONE, IID_PPV_ARGS(&m_fence)));
 			m_fenceValues[m_frameIndex]++;
 
-			// ƒtƒŒ[ƒ€“¯Šú‚Ég—p‚·‚éƒCƒxƒ“ƒg ƒnƒ“ƒhƒ‹‚ğì¬‚µ‚Ü‚·B
+			// ãƒ•ãƒ¬ãƒ¼ãƒ åŒæœŸã«ä½¿ç”¨ã™ã‚‹ã‚¤ãƒ™ãƒ³ãƒˆ ãƒãƒ³ãƒ‰ãƒ«ã‚’ä½œæˆã—ã¾ã™ã€‚
 			m_fenceEvent = CreateEvent(nullptr, FALSE, FALSE, nullptr);
 			if (m_fenceEvent == nullptr)
 			{
@@ -184,7 +184,7 @@ namespace basecross {
 		}
 	}
 
-	// ƒŒƒ“ƒ_ƒŠƒ“ƒO‚É•K—v‚ÈƒAƒZƒbƒg‚ğ“Ç‚İ‚İ‚Ü‚·B
+	// ãƒ¬ãƒ³ãƒ€ãƒªãƒ³ã‚°ã«å¿…è¦ãªã‚¢ã‚»ãƒƒãƒˆã‚’èª­ã¿è¾¼ã¿ã¾ã™ã€‚
 	void BaseDevice::LoadAssets()
 	{
 		if (!m_scene)
@@ -256,7 +256,7 @@ namespace basecross {
 
 	void BaseDevice::UpdateUI()
 	{
-		//UI•¶š—ñ‚ÍƒV[ƒ“‚É”C‚¹‚é
+		//UIæ–‡å­—åˆ—ã¯ã‚·ãƒ¼ãƒ³ã«ä»»ã›ã‚‹
 		m_scene->UpdateUI(m_uiLayer);
 	}
 
@@ -388,9 +388,9 @@ namespace basecross {
 		m_timer.Tick();
 		CalculateFrameStats();
 		m_scene->Update(m_timer.GetElapsedSeconds());
-		//XV‚Ì“r’†‚Å“ü‚ê‘Ö‚¦‚½ŒÃ‚¢ƒXƒe[ƒW‚ğè•ú‚·
+		//æ›´æ–°ã®é€”ä¸­ã§å…¥ã‚Œæ›¿ãˆãŸå¤ã„ã‚¹ãƒ†ãƒ¼ã‚¸ã‚’æ‰‹æ”¾ã™
 		m_scene->ReleaseRetiredStages();
-		//–Â‚èI‚í‚Á‚½‰¹‚Ì•Ğ•t‚¯
+		//é³´ã‚Šçµ‚ã‚ã£ãŸéŸ³ã®ç‰‡ä»˜ã‘
 		m_scene->UpdateAudio(m_timer.GetElapsedSeconds());
 		if (m_enableUI)
 		{
@@ -634,7 +634,7 @@ namespace basecross {
 			// Check to see if the adapter supports Direct3D 12.
 			ThrowIfFailed(
 				D3D12CreateDevice(adapter.Get(), 
-				D3D_FEATURE_LEVEL_12_1,//D3D_FEATURE_LEVEL_11_0‚ğ‘‚«Š·‚¦
+				D3D_FEATURE_LEVEL_12_1,//D3D_FEATURE_LEVEL_11_0ã‚’æ›¸ãæ›ãˆ
 				_uuidof(ID3D12Device), 
 				nullptr));
 

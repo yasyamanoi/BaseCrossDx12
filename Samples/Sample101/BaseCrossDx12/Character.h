@@ -1,6 +1,6 @@
 /*!
 @file Character.h
-@brief ”z’uƒIƒuƒWƒFƒNƒg
+@brief é…ç½®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
 */
 
 
@@ -10,20 +10,20 @@
 namespace basecross {
 
 	//--------------------------------------------------------------------------------------
-	// ƒ{ƒbƒNƒXƒIƒuƒWƒFƒNƒg
+	// ãƒœãƒƒã‚¯ã‚¹ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
 	//--------------------------------------------------------------------------------------
 	class FixedBox : public GameObject {
 	public:
 		FixedBox(const std::shared_ptr<Stage>& stage, const TransParam& param);
 		virtual ~FixedBox();
-		//\’z
+		//æ§‹ç¯‰æ™‚
 		virtual void OnCreate()override;
-		//XV
+		//æ›´æ–°æ™‚
 		virtual void OnUpdate(double elapsedTime)override {}
 	};
 
 	//--------------------------------------------------------------------------------------
-	// lŠp‚ÌƒIƒuƒWƒFƒNƒg
+	// å››è§’ã®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
 	//--------------------------------------------------------------------------------------
 	class WallBox : public  GameObject {
 		double m_totalTime;
@@ -36,16 +36,16 @@ namespace basecross {
 	};
 
 	//--------------------------------------------------------------------------------------
-	//	’Ç‚¢‚©‚¯‚é”z’uƒIƒuƒWƒFƒNƒg
+	//	è¿½ã„ã‹ã‘ã‚‹é…ç½®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
 	//--------------------------------------------------------------------------------------
 	class SeekObject : public GameObject {
-		//ƒXƒe[ƒgƒ}ƒV[ƒ“
+		//ã‚¹ãƒ†ãƒ¼ãƒˆãƒã‚·ãƒ¼ãƒ³
 		std::unique_ptr< StateMachine<SeekObject> >  m_StateMachine;
 		Vec3 m_StartPos;
 		float m_StateChangeSize;
-		//ƒtƒH[ƒX
+		//ãƒ•ã‚©ãƒ¼ã‚¹
 		Vec3 m_Force;
-		//‘¬“x
+		//é€Ÿåº¦
 		Vec3 m_Velocity;
 		float m_Weight;
 		float m_MaxSpeed;
@@ -55,12 +55,12 @@ namespace basecross {
 
 
 	public:
-		//\’z‚Æ”jŠü
+		//æ§‹ç¯‰ã¨ç ´æ£„
 		SeekObject(const std::shared_ptr<Stage>& StagePtr, const Vec3& startPos);
 		virtual ~SeekObject();
-		//‰Šú‰»
+		//åˆæœŸåŒ–
 		virtual void OnCreate() override;
-		//ƒAƒNƒZƒT
+		//ã‚¢ã‚¯ã‚»ã‚µ
 		const std::unique_ptr<StateMachine<SeekObject>>& GetStateMachine() {
 			return m_StateMachine;
 		}
@@ -98,13 +98,13 @@ namespace basecross {
 
 		void ApplyForce();
 		Vec3 GetTargetPos()const;
-		//‘€ì
+		//æ“ä½œ
 		virtual void OnUpdate(double elapsedTime) override;
 	};
 
 	//--------------------------------------------------------------------------------------
 	//	class SeekFarState : public ObjState<SeekObject>;
-	//	—p“r: ƒvƒŒƒCƒ„[‚©‚ç‰“‚¢‚Æ‚«‚ÌˆÚ“®
+	//	ç”¨é€”: ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‹ã‚‰é ã„ã¨ãã®ç§»å‹•
 	//--------------------------------------------------------------------------------------
 	class SeekFarState : public ObjState<SeekObject>
 	{
@@ -118,7 +118,7 @@ namespace basecross {
 
 	//--------------------------------------------------------------------------------------
 	//	class SeekNearState : public ObjState<SeekObject>;
-	//	—p“r: ƒvƒŒƒCƒ„[‚©‚ç‹ß‚¢‚Æ‚«‚ÌˆÚ“®
+	//	ç”¨é€”: ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‹ã‚‰è¿‘ã„ã¨ãã®ç§»å‹•
 	//--------------------------------------------------------------------------------------
 	class SeekNearState : public ObjState<SeekObject>
 	{

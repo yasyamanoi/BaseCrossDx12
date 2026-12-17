@@ -1,6 +1,6 @@
 /*!
 @file Character.cpp
-@brief ”z’uƒIƒuƒWƒFƒNƒg À‘Ì
+@brief é…ç½®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ å®Ÿä½“
 */
 
 #include "stdafx.h"
@@ -9,7 +9,7 @@
 namespace basecross {
 
 	//--------------------------------------------------------------------------------------
-	// ƒ{ƒbƒNƒXƒIƒuƒWƒFƒNƒg
+	// ãƒœãƒƒã‚¯ã‚¹ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
 	//--------------------------------------------------------------------------------------
 	FixedBox::FixedBox(const std::shared_ptr<Stage>& stage, const TransParam& param) :
 		GameObject(stage)
@@ -19,21 +19,21 @@ namespace basecross {
 	FixedBox::~FixedBox() {}
 
 	void FixedBox::OnCreate() {
-		//OBBÕ“Ëj”»’è‚ğ•t‚¯‚é
+		//OBBè¡çªjåˆ¤å®šã‚’ä»˜ã‘ã‚‹
 		auto ptrColl = AddComponent<CollisionObb>();
-		//‚±‚ÌÕ“Ë”»’è‚ÍA“®‚©‚È‚¢A‚Æ‚¢‚¤“Á’¥‚ğ‚Â‚¯‚é
+		//ã“ã®è¡çªåˆ¤å®šã¯ã€å‹•ã‹ãªã„ã€ã¨ã„ã†ç‰¹å¾´ã‚’ã¤ã‘ã‚‹
 		ptrColl->SetFixed(true);
-		//‰eiƒVƒƒƒhƒEƒ}ƒbƒvj‚ğ‚Â‚¯‚é
+		//å½±ï¼ˆã‚·ãƒ£ãƒ‰ã‚¦ãƒãƒƒãƒ—ï¼‰ã‚’ã¤ã‘ã‚‹
 		auto ptrShadow = AddComponent<Shadowmap>();
-		//L"DEFAULT_CUBE"‚Æ‚¢‚¤ƒƒbƒVƒ…‚ğ‚Â‚¯‚é
+		//L"DEFAULT_CUBE"ã¨ã„ã†ãƒ¡ãƒƒã‚·ãƒ¥ã‚’ã¤ã‘ã‚‹
 		ptrShadow->SetBaseMesh(L"DEFAULT_CUBE");
-		//•`‰æƒRƒ“ƒ|[ƒlƒ“ƒg‚ÉABcPNTStaticDrawA‚ğw’è‚·‚é
+		//æç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã«ã€BcPNTStaticDrawã€ã‚’æŒ‡å®šã™ã‚‹
 		auto ptrDraw = AddComponent<BcPNTStaticDraw>();
-		//‚±‚±‚É‚àL"DEFAULT_CUBE"‚Æ‚¢‚¤ƒƒbƒVƒ…‚ğ‚Â‚¯‚é
+		//ã“ã“ã«ã‚‚L"DEFAULT_CUBE"ã¨ã„ã†ãƒ¡ãƒƒã‚·ãƒ¥ã‚’ã¤ã‘ã‚‹
 		ptrDraw->SetBaseMesh(L"DEFAULT_CUBE");
-		//L"SKY_TX"‚Æ‚¢‚¤ƒeƒNƒXƒ`ƒƒ‚ğ‚Â‚¯‚é
+		//L"SKY_TX"ã¨ã„ã†ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’ã¤ã‘ã‚‹
 		ptrDraw->SetBaseTexture(L"SKY_TX");
-		//©•ª©g‚É‰e‚ªˆÚ‚è‚±‚Ş‚æ‚¤‚É‚·‚é
+		//è‡ªåˆ†è‡ªèº«ã«å½±ãŒç§»ã‚Šã“ã‚€ã‚ˆã†ã«ã™ã‚‹
 		ptrDraw->SetOwnShadowActive(true);
 	}
 
@@ -41,25 +41,25 @@ namespace basecross {
 
 
 	//--------------------------------------------------------------------------------------
-	///	ƒ^ƒCƒgƒ‹ƒXƒvƒ‰ƒCƒg
+	///	ã‚¿ã‚¤ãƒˆãƒ«ã‚¹ãƒ—ãƒ©ã‚¤ãƒˆ
 	//--------------------------------------------------------------------------------------
 	void TitleSprite::OnCreate() {
 		float HelfSize = 0.5f;
-		//’¸“_”z—ñ
+		//é ‚ç‚¹é…åˆ—
 		std::vector<VertexPositionColorTexture> vertices = {
 			{ VertexPositionColorTexture(Vec3(-HelfSize, HelfSize, 0),Col4(1.0f,1.0f,1.0f,1.0f), Vec2(0.0f, 0.0f)) },
 			{ VertexPositionColorTexture(Vec3(HelfSize, HelfSize, 0), Col4(1.0f, 1.0f, 1.0f, 1.0f), Vec2(1.0f, 0.0f)) },
 			{ VertexPositionColorTexture(Vec3(-HelfSize, -HelfSize, 0), Col4(1.0f, 1.0f, 1.0f, 1.0f), Vec2(0.0f, 1.0f)) },
 			{ VertexPositionColorTexture(Vec3(HelfSize, -HelfSize, 0), Col4(1.0f, 1.0f, 1.0f, 1.0f), Vec2(1.0f, 1.0f)) },
 		};
-		//ƒCƒ“ƒfƒbƒNƒX”z—ñ
+		//ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹é…åˆ—
 		std::vector<uint32_t> indices = { 0, 1, 2, 1, 3, 2 };
 		auto ptrTransform = GetComponent<Transform>();
 		ptrTransform->SetScale(256.0f,64.0f, 1.0f);
 		ptrTransform->SetRotation(0.0f, 0.0f, 0.0f);
 		ptrTransform->SetPosition(0.0f, 0.0f, 0.0f);
 		SetAlphaActive(true);
-		//’¸“_‚ÆƒCƒ“ƒfƒbƒNƒX‚ğw’è‚µ‚ÄƒXƒvƒ‰ƒCƒgì¬
+		//é ‚ç‚¹ã¨ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã‚’æŒ‡å®šã—ã¦ã‚¹ãƒ—ãƒ©ã‚¤ãƒˆä½œæˆ
 		auto PtrDraw = AddComponent<SpPCTSpriteDraw>(vertices, indices);
 	}
 

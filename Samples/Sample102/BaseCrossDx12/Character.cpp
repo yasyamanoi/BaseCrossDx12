@@ -1,6 +1,6 @@
 /*!
 @file Character.cpp
-@brief ”z’uƒIƒuƒWƒFƒNƒg À‘Ì
+@brief é…ç½®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ å®Ÿä½“
 */
 
 #include "stdafx.h"
@@ -9,7 +9,7 @@
 namespace basecross {
 
 	//--------------------------------------------------------------------------------------
-	// ƒ{ƒbƒNƒXƒIƒuƒWƒFƒNƒg
+	// ãƒœãƒƒã‚¯ã‚¹ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
 	//--------------------------------------------------------------------------------------
 	FixedBox::FixedBox(const std::shared_ptr<Stage>& stage, const TransParam& param) :
 		GameObject(stage)
@@ -20,10 +20,10 @@ namespace basecross {
 
 	void FixedBox::OnCreate() {
 		ID3D12GraphicsCommandList* pCommandList = BaseScene::Get()->m_pTgtCommandList;
-		//OBBÕ“Ëj”»’è‚ğ•t‚¯‚é
+		//OBBè¡çªjåˆ¤å®šã‚’ä»˜ã‘ã‚‹
 		auto ptrColl = AddComponent<CollisionObb>();
 		ptrColl->SetFixed(true);
-		//ƒ^ƒO‚ğ‚Â‚¯‚é
+		//ã‚¿ã‚°ã‚’ã¤ã‘ã‚‹
 		AddTag(L"FixedBox");
 		auto ptrShadow = AddComponent<Shadowmap>();
 		ptrShadow->SetBaseMesh(L"DEFAULT_CUBE");
@@ -36,7 +36,7 @@ namespace basecross {
 
 
 	//--------------------------------------------------------------------------------------
-	// ƒ‚ƒfƒ‹ƒIƒuƒWƒFƒNƒg
+	// ãƒ¢ãƒ‡ãƒ«ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
 	//--------------------------------------------------------------------------------------
 	BoneModel::BoneModel(const std::shared_ptr<Stage>& stage, const TransParam& param) :
 		GameObject(stage),
@@ -47,29 +47,29 @@ namespace basecross {
 	BoneModel::~BoneModel() {}
 
 	void BoneModel::OnCreate() {
-		//ƒRƒ}ƒ“ƒhƒŠƒXƒg‚Ìæ“¾
+		//ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆã®å–å¾—
 		ID3D12GraphicsCommandList* pCommandList = BaseScene::Get()->m_pTgtCommandList;
-		//ƒ‚ƒfƒ‹ƒƒbƒVƒ…‚Ìì¬
+		//ãƒ¢ãƒ‡ãƒ«ãƒ¡ãƒƒã‚·ãƒ¥ã®ä½œæˆ
 		m_baseMesh = BaseMesh::CreateSingleBoneModelMesh(
 			pCommandList,
 			App::GetRelativeAssetsDir(), L"SeaLife_Rigged\\Green_Sea_Turtle_Maya_2018.fbx"
 		);
-		//ƒVƒƒƒhƒEƒ}ƒbƒv‚ğ‚Â‚¯‚é
+		//ã‚·ãƒ£ãƒ‰ã‚¦ãƒãƒƒãƒ—ã‚’ã¤ã‘ã‚‹
 		auto ptrShadow = AddComponent<Shadowmap>();
 		ptrShadow->SetBaseMesh(m_baseMesh);
-		//BcPNTBoneDraw•`‰æƒRƒ“ƒ|[ƒlƒ“ƒg‚ğ‚Â‚¯‚é
+		//BcPNTBoneDrawæç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’ã¤ã‘ã‚‹
 		auto ptrDraw = AddComponent<BcPNTBoneDraw>();
 		ptrDraw->SetBaseMesh(m_baseMesh);
 	}
 
 	void BoneModel::OnUpdate(double elapsedTime) {
-		//2•b‚Åˆê‰ñ‚è‚·‚éƒAƒjƒ[ƒVƒ‡ƒ“
+		//2ç§’ã§ä¸€å›ã‚Šã™ã‚‹ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³
 		m_totalTime += elapsedTime;
 		if (m_totalTime >= 2.0) {
 			m_totalTime = 0.0;
 		}
-		//•`‰æƒRƒ“ƒ|[ƒlƒ“ƒg‚ğæ‚èo‚µ‚Ä
-		//ƒAƒjƒ[ƒVƒ‡ƒ“‚ğXV‚·‚é
+		//æç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’å–ã‚Šå‡ºã—ã¦
+		//ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚’æ›´æ–°ã™ã‚‹
 		auto ptrDraw = GetComponent<BcPNTBoneDraw>();
 		ptrDraw->UpdateAnimation(m_totalTime);
 	}

@@ -1,6 +1,6 @@
 /*!
 @file GameStage.cpp
-@brief ƒQ[ƒ€ƒXƒe[ƒWƒNƒ‰ƒX@À‘Ì
+@brief ã‚²ãƒ¼ãƒ ã‚¹ãƒ†ãƒ¼ã‚¸ã‚¯ãƒ©ã‚¹ã€€å®Ÿä½“
 */
 
 #include "stdafx.h"
@@ -9,26 +9,26 @@
 namespace basecross {
 
 	//--------------------------------------------------------------------------------------
-	// ƒ^ƒCƒgƒ‹ƒXƒe[ƒW
+	// ã‚¿ã‚¤ãƒˆãƒ«ã‚¹ãƒ†ãƒ¼ã‚¸
 	//--------------------------------------------------------------------------------------
 	void TitleStage::OnCreate() {
-		//ƒJƒƒ‰‚Æƒ‰ƒCƒg‚Ìİ’èi2ŸŒ³‚µ‚©g‚í‚È‚­‚Ä‚à•K—vj
+		//ã‚«ãƒ¡ãƒ©ã¨ãƒ©ã‚¤ãƒˆã®è¨­å®šï¼ˆ2æ¬¡å…ƒã—ã‹ä½¿ã‚ãªãã¦ã‚‚å¿…è¦ï¼‰
 		m_camera = ObjectFactory::Create<PerspecCamera>();
 		m_camera->SetEye(Vec3(0, -10, 0));
 		m_camera->SetAt(Vec3(0, 0, 0.0f));
 		m_camera->SetUp(Vec3(0, 1, 0));
 		m_lightSet = ObjectFactory::Create<LightSet>();
-		//ƒXƒvƒ‰ƒCƒgƒIƒuƒWƒFƒNƒg‚Ìì¬
+		//ã‚¹ãƒ—ãƒ©ã‚¤ãƒˆã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ä½œæˆ
 		CreateSprite();
 	}
 
-	//ƒXƒvƒ‰ƒCƒg‚Ìì¬
+	//ã‚¹ãƒ—ãƒ©ã‚¤ãƒˆã®ä½œæˆ
 	void TitleStage::CreateSprite() {
 		AddGameObject<TitleSprite>();
 	}
 
 	void TitleStage::OnUpdate(double elapsedTime) {
-		//ƒRƒ“ƒgƒ[ƒ‰ƒ`ƒFƒbƒN‚µ‚Ä“ü—Í‚ª‚ ‚ê‚ÎƒRƒ}ƒ“ƒhŒÄ‚Ño‚µ
+		//ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ãƒã‚§ãƒƒã‚¯ã—ã¦å…¥åŠ›ãŒã‚ã‚Œã°ã‚³ãƒãƒ³ãƒ‰å‘¼ã³å‡ºã—
 		m_InputHandler.PushHandle(GetThis<TitleStage>());
 	}
 
@@ -37,16 +37,16 @@ namespace basecross {
 	}
 
 	void TitleStage::OnPushB() {
-		//ƒXƒe[ƒW„ˆÚ
+		//ã‚¹ãƒ†ãƒ¼ã‚¸æ¨ç§»
 		Scene::Get()->ResetActiveStage<GameStage>(m_pDevice);
 	}
 
 
 	//--------------------------------------------------------------------------------------
-	// ƒQ[ƒ€ƒXƒe[ƒW
+	// ã‚²ãƒ¼ãƒ ã‚¹ãƒ†ãƒ¼ã‚¸
 	//--------------------------------------------------------------------------------------
 
-	//ƒ{ƒbƒNƒXƒIƒuƒWƒFƒNƒg‚Ìì¬
+	//ãƒœãƒƒã‚¯ã‚¹ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ä½œæˆ
 	void GameStage::CreateFixedBox() {
 		TransParam param;
 		param.scale = Vec3(50.0f, 1.0f, 50.0f);
@@ -57,19 +57,19 @@ namespace basecross {
 	}
 
 	void GameStage::OnCreate() {
-		//ƒJƒƒ‰‚Æƒ‰ƒCƒg‚Ìİ’è
+		//ã‚«ãƒ¡ãƒ©ã¨ãƒ©ã‚¤ãƒˆã®è¨­å®š
 		m_camera = ObjectFactory::Create<MyCamera>();
 		m_camera->SetEye(Vec3(0, 3.43f, -6.37f));
 		m_camera->SetAt(Vec3(0, 0.125f, 0));
 		m_lightSet = ObjectFactory::Create<LightSet>();
-		//ƒ{ƒbƒNƒXƒIƒuƒWƒFƒNƒg‚Ìì¬
+		//ãƒœãƒƒã‚¯ã‚¹ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ä½œæˆ
 		CreateFixedBox();
-		//ƒvƒŒƒCƒ„[‚Ìì¬
+		//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ä½œæˆ
 		CreatePlayer();
 	}
 
 
-	//ƒvƒŒƒCƒ„[‚Ìì¬
+	//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ä½œæˆ
 	void GameStage::CreatePlayer() {
 		TransParam param;
 		param.scale = Vec3(0.25f, 0.25f, 0.25f);

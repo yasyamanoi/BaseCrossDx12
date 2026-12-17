@@ -1,6 +1,6 @@
 /*!
 @file Component.h
-@brief ƒRƒ“ƒ|[ƒlƒ“ƒge
+@brief ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆè¦ª
 */
 
 #pragma once
@@ -12,7 +12,7 @@ namespace basecross {
 	class GameObject;
 
 	//--------------------------------------------------------------------------------------
-	// ƒRƒ“ƒ|[ƒlƒ“ƒg‚Ìe
+	// ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®è¦ª
 	//--------------------------------------------------------------------------------------
 	class Component : public ObjectInterface {
 		bool m_updateActive;
@@ -33,7 +33,7 @@ namespace basecross {
 			auto ptr = m_gameObject.lock();
 			if (!ptr) {
 				throw BaseException(
-					L"GameObject‚Í—LŒø‚Å‚Í‚ ‚è‚Ü‚¹‚ñ",
+					L"GameObjectã¯æœ‰åŠ¹ã§ã¯ã‚ã‚Šã¾ã›ã‚“",
 					L"if (!shptr)",
 					L"Component::GetGameObject()const"
 				);
@@ -74,7 +74,7 @@ namespace basecross {
 		//	auto it = m_meshMap.find(key);
 		//	if (it != m_meshMap.end()) {
 		//		throw BaseException(
-		//			L"w’è‚ÌƒL[‚ÌƒƒbƒVƒ…‚Í‚·‚Å‚É“o˜^‚³‚ê‚Ä‚¢‚Ü‚·",
+		//			L"æŒ‡å®šã®ã‚­ãƒ¼ã®ãƒ¡ãƒƒã‚·ãƒ¥ã¯ã™ã§ã«ç™»éŒ²ã•ã‚Œã¦ã„ã¾ã™",
 		//			key,
 		//			L"BaseScene::SetOriginalBaseMesh()"
 		//		);
@@ -84,14 +84,14 @@ namespace basecross {
 		//	}
 		//}
 		///*
-		//* BaseScene‚©‚çæ‚èo‚·
+		//* BaseSceneã‹ã‚‰å–ã‚Šå‡ºã™
 		//*/
 		//void SetBaseMesh(const std::wstring& key) {
 		//	auto mesh = BaseScene::Get()->GetMesh(key);
 		//	auto it = m_meshMap.find(key);
 		//	if (it != m_meshMap.end()) {
 		//		throw BaseException(
-		//			L"w’è‚ÌƒL[‚ÌƒƒbƒVƒ…‚Í‚·‚Å‚É“o˜^‚³‚ê‚Ä‚¢‚Ü‚·",
+		//			L"æŒ‡å®šã®ã‚­ãƒ¼ã®ãƒ¡ãƒƒã‚·ãƒ¥ã¯ã™ã§ã«ç™»éŒ²ã•ã‚Œã¦ã„ã¾ã™",
 		//			key,
 		//			L"BaseScene::SetOriginalBaseMesh()"
 		//		);
@@ -103,8 +103,8 @@ namespace basecross {
 
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	update‚ª—LŒø‚©‚Ç‚¤‚©
-		@return	—LŒø‚È‚çtrue
+		@brief	updateãŒæœ‰åŠ¹ã‹ã©ã†ã‹
+		@return	æœ‰åŠ¹ãªã‚‰true
 		*/
 		//--------------------------------------------------------------------------------------
 		bool IsUpdateActive() const {
@@ -112,9 +112,9 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	update‚ª—LŒø‚©‚Ç‚¤‚©‚Ìİ’è
-		@param[in]	b	true‚©false
-		@return	‚È‚µ
+		@brief	updateãŒæœ‰åŠ¹ã‹ã©ã†ã‹ã®è¨­å®š
+		@param[in]	b	trueã‹false
+		@return	ãªã—
 		*/
 		//--------------------------------------------------------------------------------------
 		void SetUpdateActive(bool b) {
@@ -122,8 +122,8 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	draw‚ª—LŒø‚©‚Ç‚¤‚©
-		@return	—LŒø‚È‚çtrue
+		@brief	drawãŒæœ‰åŠ¹ã‹ã©ã†ã‹
+		@return	æœ‰åŠ¹ãªã‚‰true
 		*/
 		//--------------------------------------------------------------------------------------
 		bool IsDrawActive() const {
@@ -131,9 +131,9 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	draw‚ª—LŒø‚©‚Ç‚¤‚©‚Ìİ’è
-		@param[in]	b	true‚©false
-		@return	‚È‚µ
+		@brief	drawãŒæœ‰åŠ¹ã‹ã©ã†ã‹ã®è¨­å®š
+		@param[in]	b	trueã‹false
+		@return	ãªã—
 		*/
 		//--------------------------------------------------------------------------------------
 		void SetDrawActive(bool b) {

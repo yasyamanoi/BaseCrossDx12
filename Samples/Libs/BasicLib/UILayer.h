@@ -11,7 +11,7 @@
 
 /*!
 @file UILayer.h
-@brief UI•¶Žš—ñƒNƒ‰ƒX
+@brief UIæ–‡å­—åˆ—ã‚¯ãƒ©ã‚¹
 @copyright WiZ Tamura Hiroki,Yamanoi Yasushi MIT License (MIT).
  MIT License URL: https://opensource.org/license/mit
 */

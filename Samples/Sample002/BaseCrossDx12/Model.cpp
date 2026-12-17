@@ -1,6 +1,6 @@
 /*!
 @file Model.cpp
-@brief ƒ‚ƒfƒ‹ƒNƒ‰ƒXÀ‘Ì
+@brief ãƒ¢ãƒ‡ãƒ«ã‚¯ãƒ©ã‚¹å®Ÿä½“
 @copyright WiZ Tamura Hiroki,Yamanoi Yasushi MIT License (MIT).
  MIT License URL: https://opensource.org/license/mit
 */
@@ -23,44 +23,44 @@ namespace basecross {
 		auto pBaseScene = BaseScene::Get();
 		auto& frameResources = pBaseScene->GetFrameResources();
 		auto pBaseDevice = BaseDevice::GetBaseDevice();
-		//ƒxƒCƒVƒbƒNƒRƒ“ƒXƒ^ƒ“ƒgƒoƒbƒtƒ@ì¬
+		//ãƒ™ã‚¤ã‚·ãƒƒã‚¯ã‚³ãƒ³ã‚¹ã‚¿ãƒ³ãƒˆãƒãƒƒãƒ•ã‚¡ä½œæˆ
 		for (size_t i = 0; i < BaseDevice::FrameCount; i++) {
 			m_constantBufferIndex = frameResources[i]->AddBaseConstantBufferSet<BasicConstant>(pBaseDevice->GetD3D12Device());
 		}
-		//CPU‘¤ƒRƒ“ƒXƒ^ƒ“ƒgƒoƒbƒtƒ@‚Ìì¬
+		//CPUå´ã‚³ãƒ³ã‚¹ã‚¿ãƒ³ãƒˆãƒãƒƒãƒ•ã‚¡ã®ä½œæˆ
 		CreateConstantBuffer();
 		ComPtr<ID3D12PipelineState> defaultPipelineState
 			= PipelineStatePool::GetPipelineState(L"BcPNTBone");
 		if (!defaultPipelineState) {
-			//defaultPipelineState‚ªŒ©‚Â‚©‚ç‚È‚¯‚ê‚Îì¬
-			//ƒ‰ƒXƒ^ƒ‰ƒCƒUƒXƒe[ƒg
+			//defaultPipelineStateãŒè¦‹ã¤ã‹ã‚‰ãªã‘ã‚Œã°ä½œæˆ
+			//ãƒ©ã‚¹ã‚¿ãƒ©ã‚¤ã‚¶ã‚¹ãƒ†ãƒ¼ãƒˆ
 			CD3DX12_RASTERIZER_DESC rasterizerStateDesc(D3D12_DEFAULT);
-			//ƒJƒŠƒ“ƒOi— ‘¤‚Í•`‰æ‚µ‚È‚¢j
+			//ã‚«ãƒªãƒ³ã‚°ï¼ˆè£å´ã¯æç”»ã—ãªã„ï¼‰
 			rasterizerStateDesc.CullMode = D3D12_CULL_MODE_BACK;
-			//ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg‚Ì’è‹`
+			//ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆã®å®šç¾©
 			D3D12_GRAPHICS_PIPELINE_STATE_DESC psoDesc = {};
 			ZeroMemory(&psoDesc, sizeof(psoDesc));
-			//VertexPositionNormalTextureSkinning‚Åì¬
+			//VertexPositionNormalTextureSkinningã§ä½œæˆ
 			psoDesc.InputLayout = { VertexPositionNormalTextureSkinning::GetVertexElement(), VertexPositionNormalTextureSkinning::GetNumElements() };
-			//ƒ‹[ƒg”FØ‚ÍƒfƒtƒHƒ‹ƒg
+			//ãƒ«ãƒ¼ãƒˆèªè¨¼ã¯ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆ
 			psoDesc.pRootSignature = RootSignaturePool::GetRootSignature(L"BaseCrossDefault").Get();
-			//’¸“_ƒVƒF[ƒ_
+			//é ‚ç‚¹ã‚·ã‚§ãƒ¼ãƒ€
 			psoDesc.VS =
 			{
 				reinterpret_cast<UINT8*>(BcVSPNTBonePL::GetPtr()->GetShaderComPtr()->GetBufferPointer()),
 				BcVSPNTBonePL::GetPtr()->GetShaderComPtr()->GetBufferSize()
 			};
-			//ƒsƒNƒZƒ‹ƒVƒF[ƒ_
+			//ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€
 			psoDesc.PS =
 			{
 				reinterpret_cast<UINT8*>(BcPSPNTPL::GetPtr()->GetShaderComPtr()->GetBufferPointer()),
 				BcPSPNTPL::GetPtr()->GetShaderComPtr()->GetBufferSize()
 			};
-			//ƒ‰ƒXƒ^ƒ‰ƒCƒYƒXƒe[ƒg
+			//ãƒ©ã‚¹ã‚¿ãƒ©ã‚¤ã‚ºã‚¹ãƒ†ãƒ¼ãƒˆ
 			psoDesc.RasterizerState = rasterizerStateDesc;
-			//ƒuƒŒƒ“ƒhƒXƒe[ƒg‚Í“h‚è‚Â‚Ô‚µ
+			//ãƒ–ãƒ¬ãƒ³ãƒ‰ã‚¹ãƒ†ãƒ¼ãƒˆã¯å¡—ã‚Šã¤ã¶ã—
 			psoDesc.BlendState = BlendState::GetOpaqueBlend();
-			//ƒfƒvƒXƒXƒeƒ“ƒVƒ‹‚ÍƒfƒtƒHƒ‹ƒg
+			//ãƒ‡ãƒ—ã‚¹ã‚¹ãƒ†ãƒ³ã‚·ãƒ«ã¯ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆ
 			psoDesc.DepthStencilState = CD3DX12_DEPTH_STENCIL_DESC(D3D12_DEFAULT);
 			psoDesc.DSVFormat = DXGI_FORMAT_D32_FLOAT;
 			psoDesc.SampleMask = UINT_MAX;
@@ -68,7 +68,7 @@ namespace basecross {
 			psoDesc.NumRenderTargets = 1;
 			psoDesc.RTVFormats[0] = DXGI_FORMAT_R8G8B8A8_UNORM;
 			psoDesc.SampleDesc.Count = 1;
-			//ƒfƒtƒHƒ‹ƒg‰e–³‚µ‚Ìƒ{[ƒ“•`‰æ
+			//ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆå½±ç„¡ã—ã®ãƒœãƒ¼ãƒ³æç”»
 			if (!defaultPipelineState) {
 				ThrowIfFailed(App::GetID3D12Device()->CreateGraphicsPipelineState(&psoDesc, IID_PPV_ARGS(&defaultPipelineState)));
 				NAME_D3D12_OBJECT(defaultPipelineState);
@@ -85,21 +85,21 @@ namespace basecross {
 		auto& viewport = scene->GetViewport();
 		std::shared_ptr<PerspecCamera> myCamera;
 		std::shared_ptr<LightSet> myLightSet;
-		//ƒJƒƒ‰‚Æƒ‰ƒCƒg
+		//ã‚«ãƒ¡ãƒ©ã¨ãƒ©ã‚¤ãƒˆ
 		myCamera = std::dynamic_pointer_cast<PerspecCamera>(scene->GetCamera());
 		myLightSet = scene->GetLightSet();
-		//ƒpƒ‰ƒ[ƒ^‚Ì‰Šú‰»
+		//ãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿ã®åˆæœŸåŒ–
 		m_param.scale = Vec3(0.1f);
 		m_param.quaternion = Quat(Vec3(0, 1, 0), -XM_PI);
 		m_param.position = Vec3(0.0f, 0.0f, 0.0f);
 
-		//‰Šú‰»
+		//åˆæœŸåŒ–
 		m_constantBuffer = {};
 		m_constantBuffer.activeFlg.y = 0;
-		//ƒ‰ƒCƒg‚Í‚R‚Â
+		//ãƒ©ã‚¤ãƒˆã¯ï¼“ã¤
 		m_constantBuffer.activeFlg.x = 3;
 
-		//ƒ[ƒ‹ƒhs—ñ‚Ìİ’è
+		//ãƒ¯ãƒ¼ãƒ«ãƒ‰è¡Œåˆ—ã®è¨­å®š
 		auto world = XMMatrixAffineTransformation(
 			m_param.scale,
 			Vec3(0),
@@ -114,13 +114,13 @@ namespace basecross {
 
 		m_constantBuffer.fogVector = Vec4(g_XMZero);
 		m_constantBuffer.fogColor = Vec4(g_XMZero);
-		//ƒ‰ƒCƒg‚ÌŒˆ’è
+		//ãƒ©ã‚¤ãƒˆã®æ±ºå®š
 		for (int i = 0; i < myLightSet->GetNumLights(); i++) {
 			m_constantBuffer.lightDirection[i] = (Vec4)myLightSet->GetLight(i).m_directional;
 			m_constantBuffer.lightDiffuseColor[i] = (Vec4)myLightSet->GetLight(i).m_diffuseColor;
 			m_constantBuffer.lightSpecularColor[i] = (Vec4)myLightSet->GetLight(i).m_specularColor;
 		}
-		//ƒ[ƒ‹ƒhs—ñ
+		//ãƒ¯ãƒ¼ãƒ«ãƒ‰è¡Œåˆ—
 		m_constantBuffer.world = Mat4x4(world);
 		m_constantBuffer.world.transpose();
 
@@ -137,7 +137,7 @@ namespace basecross {
 		Col4 emissiveColor = Col4(0.0f);
 		Col4 ambientLightColor = (Col4)myLightSet->GetAmbient();
 
-		// emissive ‚Æ ambient‚Æƒ‰ƒCƒg‚ğƒ}[ƒW‚·‚é
+		// emissive ã¨ ambientã¨ãƒ©ã‚¤ãƒˆã‚’ãƒãƒ¼ã‚¸ã™ã‚‹
 		m_constantBuffer.emissiveColor = (emissiveColor + (ambientLightColor * diffuse)) * alphaVector;
 		m_constantBuffer.specularColorAndPower = Col4(0, 0, 0, 1);
 
@@ -158,7 +158,7 @@ namespace basecross {
 		Vec4 eyePos4 = Vec4((Vec3)myCamera->GetEye(), 1.0f);
 		m_constantBuffer.eyePos = eyePos4;
 		XMMATRIX LightView, LightProj;
-		//ƒ‰ƒCƒg‚Ìƒrƒ…[‚ÆË‰e‚ğŒvZ
+		//ãƒ©ã‚¤ãƒˆã®ãƒ“ãƒ¥ãƒ¼ã¨å°„å½±ã‚’è¨ˆç®—
 		LightView = XMMatrixLookAtLH(
 			Vec3(lightEye),
 			Vec3(lightAt),
@@ -169,7 +169,7 @@ namespace basecross {
 		m_constantBuffer.lightView = Mat4x4(XMMatrixTranspose(LightView));
 		m_constantBuffer.lightProjection = Mat4x4(XMMatrixTranspose(LightProj));
 
-		//ƒ{[ƒ“
+		//ãƒœãƒ¼ãƒ³
 		size_t BoneSz = m_BoneTransforms.size();
 		if (BoneSz > 0) {
 			UINT cb_count = 0;
@@ -187,23 +187,23 @@ namespace basecross {
 	void Model::OnUpdate(double elapsedTime) {
 		m_totalTime += elapsedTime;
 		if (m_totalTime >= 2.0) {
-			//2•bŠÔ‚ÌƒAƒjƒ[ƒVƒ‡ƒ“‚È‚Ì‚Å2•b‚ğ’´‚¦‚½‚ç0‚É‚·‚é
+			//2ç§’é–“ã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ãªã®ã§2ç§’ã‚’è¶…ãˆãŸã‚‰0ã«ã™ã‚‹
 			m_totalTime = 0.0;
 		}
 		UpdateAnimation(m_totalTime);
 	}
 
 	void Model::UpdateAnimation(double animeTime) {
-		//BaseAssimp‚Ìæ‚èo‚µ
+		//BaseAssimpã®å–ã‚Šå‡ºã—
 		auto ptrBaseAssimp = m_mesh->GetBaseAssimp();
 		m_BoneTransforms.clear();
-		//m_BoneTransforms‚ÉƒAƒjƒ[ƒVƒ‡ƒ“î•ñ‚Ìs—ñ‚ğ‘ã“ü
+		//m_BoneTransformsã«ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³æƒ…å ±ã®è¡Œåˆ—ã‚’ä»£å…¥
 		ptrBaseAssimp->GetBoneTransforms((float)animeTime, m_BoneTransforms);
 	}
 
 
 	void Model::OnUpdateConstantBuffers() {
-		//ƒ{[ƒ“‚ÌXV
+		//ãƒœãƒ¼ãƒ³ã®æ›´æ–°
 		size_t BoneSz = m_BoneTransforms.size();
 		if (BoneSz > 0) {
 			UINT cb_count = 0;
@@ -220,7 +220,7 @@ namespace basecross {
 	void Model::OnCommitConstantBuffers() {
 		auto scene = dynamic_cast<Scene*>(BaseScene::Get());
 		auto pCurrentFrameResource = scene->GetCurrentFrameResource();
-		//ƒRƒ“ƒXƒ^ƒ“ƒgƒoƒbƒtƒ@‚ÌƒRƒs[
+		//ã‚³ãƒ³ã‚¹ã‚¿ãƒ³ãƒˆãƒãƒƒãƒ•ã‚¡ã®ã‚³ãƒ”ãƒ¼
 		memcpy(pCurrentFrameResource->m_baseConstantBufferSetVec[m_constantBufferIndex].m_pBaseConstantBufferWO,
 			&m_constantBuffer, sizeof(m_constantBuffer));
 	}
@@ -233,55 +233,55 @@ namespace basecross {
 		if (m_mesh) {
 			ComPtr<ID3D12PipelineState> defaultPipelineState
 				= PipelineStatePool::GetPipelineState(L"BcPNTBone", true);
-			//null‚Ìƒnƒ“ƒhƒ‹‚ğæ“¾
+			//nullã®ãƒãƒ³ãƒ‰ãƒ«ã‚’å–å¾—
 			CD3DX12_GPU_DESCRIPTOR_HANDLE cbvSrvGpuNullHandle(CbvSrvUavDescriptorHeap->GetGPUDescriptorHandleForHeapStart());
-			//L"t0"iƒVƒƒƒhƒEƒeƒNƒXƒ`ƒƒj‚Énull‚ğİ’è
+			//L"t0"ï¼ˆã‚·ãƒ£ãƒ‰ã‚¦ãƒ†ã‚¯ã‚¹ãƒãƒ£ï¼‰ã«nullã‚’è¨­å®š
 			pCommandList->SetGraphicsRootDescriptorTable(pBaseScene->GetGpuSlotID(L"t0"), cbvSrvGpuNullHandle);
-			//ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg‚Ìİ’è
+			//ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆã®è¨­å®š
 			pCommandList->SetPipelineState(defaultPipelineState.Get());
-			//ƒTƒ“ƒvƒ‰[1
+			//ã‚µãƒ³ãƒ—ãƒ©ãƒ¼1
 			UINT index = pBaseScene->GetSamplerIndex(L"LinearClamp");
 			if (index == UINT_MAX) {
 				throw BaseException(
-					L"LinearClampƒTƒ“ƒvƒ‰[‚ª“Á’è‚Å‚«‚Ü‚¹‚ñB",
+					L"LinearClampã‚µãƒ³ãƒ—ãƒ©ãƒ¼ãŒç‰¹å®šã§ãã¾ã›ã‚“ã€‚",
 					L"Model::ScenePass()"
 				);
 			}
-			//ƒTƒ“ƒvƒ‰[1‚Ìƒnƒ“ƒhƒ‹‚ğì¬
+			//ã‚µãƒ³ãƒ—ãƒ©ãƒ¼1ã®ãƒãƒ³ãƒ‰ãƒ«ã‚’ä½œæˆ
 			CD3DX12_GPU_DESCRIPTOR_HANDLE samplerHandle1(
 				pBaseScene->GetSamplerDescriptorHeap()->GetGPUDescriptorHandleForHeapStart(),
 				index,
 				pBaseScene->GetSamplerDescriptorHandleIncrementSize()
 			);
-			//L"s0"‚ÉƒTƒ“ƒvƒ‰[1‚Ìƒnƒ“ƒhƒ‹‚ğİ’è
+			//L"s0"ã«ã‚µãƒ³ãƒ—ãƒ©ãƒ¼1ã®ãƒãƒ³ãƒ‰ãƒ«ã‚’è¨­å®š
 			pCommandList->SetGraphicsRootDescriptorTable(pBaseScene->GetGpuSlotID(L"s0"), samplerHandle1);
-			//ƒTƒ“ƒvƒ‰[2
+			//ã‚µãƒ³ãƒ—ãƒ©ãƒ¼2
 			index = pBaseScene->GetSamplerIndex(L"ComparisonLinear");
 			if (index == UINT_MAX) {
 				throw BaseException(
-					L"ComparisonLinearƒTƒ“ƒvƒ‰[‚ª“Á’è‚Å‚«‚Ü‚¹‚ñB",
+					L"ComparisonLinearã‚µãƒ³ãƒ—ãƒ©ãƒ¼ãŒç‰¹å®šã§ãã¾ã›ã‚“ã€‚",
 					L"SModel::ScenePass()"
 				);
 			}
-			//ƒTƒ“ƒvƒ‰[2‚Ìƒnƒ“ƒhƒ‹‚ğì¬
+			//ã‚µãƒ³ãƒ—ãƒ©ãƒ¼2ã®ãƒãƒ³ãƒ‰ãƒ«ã‚’ä½œæˆ
 			CD3DX12_GPU_DESCRIPTOR_HANDLE samplerHandle2(
 				pBaseScene->GetSamplerDescriptorHeap()->GetGPUDescriptorHandleForHeapStart(),
 				index,
 				pBaseScene->GetSamplerDescriptorHandleIncrementSize()
 			);
-			//L"s1"‚ÉƒTƒ“ƒvƒ‰[2‚Ìƒnƒ“ƒhƒ‹‚ğİ’è
+			//L"s1"ã«ã‚µãƒ³ãƒ—ãƒ©ãƒ¼2ã®ãƒãƒ³ãƒ‰ãƒ«ã‚’è¨­å®š
 			pCommandList->SetGraphicsRootDescriptorTable(pBaseScene->GetGpuSlotID(L"s1"), samplerHandle2);
-			//ƒVƒF[ƒ_ƒŠƒ\[ƒXiƒeƒNƒXƒ`ƒƒj‚Ìƒnƒ“ƒhƒ‹‚Ìİ’è(null)
+			//ã‚·ã‚§ãƒ¼ãƒ€ãƒªã‚½ãƒ¼ã‚¹ï¼ˆãƒ†ã‚¯ã‚¹ãƒãƒ£ï¼‰ã®ãƒãƒ³ãƒ‰ãƒ«ã®è¨­å®š(null)
 			CD3DX12_GPU_DESCRIPTOR_HANDLE srvNullHandle(
 				pBaseScene->GetCbvSrvUavDescriptorHeap()->GetGPUDescriptorHandleForHeapStart()
 			);
-			//ƒeƒNƒXƒ`ƒƒ‚Íg‚í‚È‚¢‚Ì‚ÅL"t1"‚Énull‚ğİ’è
+			//ãƒ†ã‚¯ã‚¹ãƒãƒ£ã¯ä½¿ã‚ãªã„ã®ã§L"t1"ã«nullã‚’è¨­å®š
 			pCommandList->SetGraphicsRootDescriptorTable(pBaseScene->GetGpuSlotID(L"t1"), srvNullHandle);
-			//ƒRƒ“ƒXƒ^ƒ“ƒgƒoƒbƒtƒ@ƒrƒ…[
-			//L"b0"‚ÉŒ»İ‚ÌƒtƒŒ[ƒ€‚ÌƒRƒ“ƒXƒ^ƒ“ƒgƒoƒbƒtƒ@‚ğİ’è
+			//ã‚³ãƒ³ã‚¹ã‚¿ãƒ³ãƒˆãƒãƒƒãƒ•ã‚¡ãƒ“ãƒ¥ãƒ¼
+			//L"b0"ã«ç¾åœ¨ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®ã‚³ãƒ³ã‚¹ã‚¿ãƒ³ãƒˆãƒãƒƒãƒ•ã‚¡ã‚’è¨­å®š
 			pCommandList->SetGraphicsRootConstantBufferView(pBaseScene->GetGpuSlotID(L"b0"),
 				pCurrentFrameResource->m_baseConstantBufferSetVec[m_constantBufferIndex].m_baseConstantBuffer->GetGPUVirtualAddress());
-			//•`‰æ
+			//æç”»
 			pCommandList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 			pCommandList->IASetVertexBuffers(0, 1, &m_mesh->GetVertexBufferView());
 			pCommandList->IASetIndexBuffer(&m_mesh->GetIndexBufferView());

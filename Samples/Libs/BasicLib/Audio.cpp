@@ -1,6 +1,6 @@
 /*!
 @file Audio.h
-@brief XAudio2‚ğg‚Á‚½ƒI[ƒfƒBƒIƒNƒ‰ƒX@À‘Ì
+@brief XAudio2ã‚’ä½¿ã£ãŸã‚ªãƒ¼ãƒ‡ã‚£ã‚ªã‚¯ãƒ©ã‚¹ã€€å®Ÿä½“
 */
 
 
@@ -9,7 +9,7 @@
 namespace basecross {
 
 	//--------------------------------------------------------------------------------------
-	//	XAudio2Manager::ImplƒNƒ‰ƒX
+	//	XAudio2Manager::Implã‚¯ãƒ©ã‚¹
 	//--------------------------------------------------------------------------------------
 	struct XAudio2Manager::Impl {
 		bool m_IsAudioActive;
@@ -38,7 +38,7 @@ namespace basecross {
 			m_IXAudio2.Reset();
 			m_IXAudio2 = nullptr;
 		}
-		//ƒAƒCƒeƒ€”z—ñ‚ğƒ`ƒFƒbƒN‚µ‚È‚ª‚ç•K—v‚Å‚ ‚ê‚Î’Ç‰Á‚·‚é
+		//ã‚¢ã‚¤ãƒ†ãƒ é…åˆ—ã‚’ãƒã‚§ãƒƒã‚¯ã—ãªãŒã‚‰å¿…è¦ã§ã‚ã‚Œã°è¿½åŠ ã™ã‚‹
 		std::shared_ptr<SoundItem> ChkAndPushBackItem(const SoundItem& Item) {
 			for (auto v : m_SoundItemVec) {
 				if (!v->m_SourceVoice) {
@@ -81,7 +81,7 @@ namespace basecross {
 
 
 	//--------------------------------------------------------------------------------------
-	/// XAudio2ƒ}ƒl[ƒWƒƒƒNƒ‰ƒX
+	/// XAudio2ãƒãƒãƒ¼ã‚¸ãƒ£ã‚¯ãƒ©ã‚¹
 	//--------------------------------------------------------------------------------------
 	XAudio2Manager::XAudio2Manager() :
 		pImpl(new Impl())
@@ -130,7 +130,7 @@ namespace basecross {
 		debug.BreakMask = XAUDIO2_LOG_ERRORS;
 		pImpl->m_IXAudio2->SetDebugConfiguration(&debug, 0);
 #endif
-		//ƒ}ƒXƒ^ƒŠƒ“ƒOƒ{ƒCƒX
+		//ãƒã‚¹ã‚¿ãƒªãƒ³ã‚°ãƒœã‚¤ã‚¹
 		if (FAILED(hr = pImpl->m_IXAudio2->CreateMasteringVoice(&pImpl->m_MasteringVoice)))
 		{
 			pImpl->m_IXAudio2.Reset();
@@ -154,7 +154,7 @@ namespace basecross {
 			return nullptr;
 		}
 		auto SoundRes = Scene::Get()->GetAudio(ResKey);
-		//ƒ\[ƒXƒ{ƒCƒX‚Ìì¬
+		//ã‚½ãƒ¼ã‚¹ãƒœã‚¤ã‚¹ã®ä½œæˆ
 		SoundItem Item;
 		HRESULT hr = pImpl->m_IXAudio2->CreateSourceVoice(&Item.m_SourceVoice, SoundRes->GetOutputWaveFormatEx());
 		if (FAILED(hr)) {
@@ -198,16 +198,16 @@ namespace basecross {
 
 	//--------------------------------------------------------------------------------------
 	//	struct AudioResource::Impl;
-	//	—p“r: ImplƒCƒfƒBƒIƒ€
+	//	ç”¨é€”: Implã‚¤ãƒ‡ã‚£ã‚ªãƒ 
 	//--------------------------------------------------------------------------------------
 	struct AudioResource::Impl {
-		WAVEFORMATEX m_WaveFormat;	//ƒEƒF[ƒuƒtƒH[ƒ}ƒbƒg
-		std::vector<byte> m_SoundData;	//ƒf[ƒ^
-		std::wstring m_FileName;		//ƒtƒ@ƒCƒ‹‚Ö‚ÌƒpƒX
+		WAVEFORMATEX m_WaveFormat;	//ã‚¦ã‚§ãƒ¼ãƒ–ãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆ
+		std::vector<byte> m_SoundData;	//ãƒ‡ãƒ¼ã‚¿
+		std::wstring m_FileName;		//ãƒ•ã‚¡ã‚¤ãƒ«ã¸ã®ãƒ‘ã‚¹
 		Impl(const std::wstring& FileName) :
 			m_FileName(FileName) {}
 		~Impl() {}
-		//ƒ~ƒ…[ƒeƒbƒNƒX
+		//ãƒŸãƒ¥ãƒ¼ãƒ†ãƒƒã‚¯ã‚¹
 		std::mutex Mutex;
 
 	};
@@ -216,7 +216,7 @@ namespace basecross {
 
 	//--------------------------------------------------------------------------------------
 	//	class AudioResource : public BaseResource;
-	//	—p“r: ƒI[ƒfƒBƒIƒŠƒ\[ƒXiwav‚È‚Çj‚Ìƒ‰ƒbƒsƒ“ƒOƒNƒ‰ƒX
+	//	ç”¨é€”: ã‚ªãƒ¼ãƒ‡ã‚£ã‚ªãƒªã‚½ãƒ¼ã‚¹ï¼ˆwavãªã©ï¼‰ã®ãƒ©ãƒƒãƒ”ãƒ³ã‚°ã‚¯ãƒ©ã‚¹
 	//--------------------------------------------------------------------------------------
 	AudioResource::AudioResource(const std::wstring& FileName) :
 		pImpl(new Impl(FileName))
@@ -224,14 +224,14 @@ namespace basecross {
 		try {
 
 			if (!Scene::Get()->GetXAudio2Manager()->IsAudioActive()) {
-				//ƒ}ƒl[ƒWƒƒ‚ª–³Œø‚È‚çƒŠƒ^[ƒ“
+				//ãƒãƒãƒ¼ã‚¸ãƒ£ãŒç„¡åŠ¹ãªã‚‰ãƒªã‚¿ãƒ¼ãƒ³
 				return;
 			}
 
 
 			ThrowIfFailedEx(
 				MFStartup(MF_VERSION),
-				L"MediaFoundation‚Ì‰Šú‰»‚É¸”s‚µ‚Ü‚µ‚½",
+				L"MediaFoundationã®åˆæœŸåŒ–ã«å¤±æ•—ã—ã¾ã—ãŸ",
 				L"MFStartup(MF_VERSION)",
 				L"AudioResource::AudioResource()"
 			);
@@ -240,7 +240,7 @@ namespace basecross {
 
 			ThrowIfFailedEx(
 				MFCreateSourceReaderFromURL(FileName.c_str(), nullptr, &reader),
-				L"ƒTƒEƒ“ƒhƒŠ[ƒ_[‚Ìì¬‚É¸”s‚µ‚Ü‚µ‚½",
+				L"ã‚µã‚¦ãƒ³ãƒ‰ãƒªãƒ¼ãƒ€ãƒ¼ã®ä½œæˆã«å¤±æ•—ã—ã¾ã—ãŸ",
 				L"MFCreateSourceReaderFromURL(FileName.c_str(),nullptr,&reader)",
 				L"AudioResource::AudioResource()"
 			);
@@ -252,28 +252,28 @@ namespace basecross {
 
 			ThrowIfFailedEx(
 				MFCreateMediaType(&mediaType),
-				L"ƒƒfƒBƒAƒ^ƒCƒv‚Ìì¬‚É¸”s‚µ‚Ü‚µ‚½",
+				L"ãƒ¡ãƒ‡ã‚£ã‚¢ã‚¿ã‚¤ãƒ—ã®ä½œæˆã«å¤±æ•—ã—ã¾ã—ãŸ",
 				L"MFCreateMediaType(&mediaType)",
 				L"AudioResource::AudioResource()"
 			);
 
 			ThrowIfFailedEx(
 				mediaType->SetGUID(MF_MT_MAJOR_TYPE, MFMediaType_Audio),
-				L"ƒƒfƒBƒAGUID‚Ìİ’è‚É¸”s‚µ‚Ü‚µ‚½",
+				L"ãƒ¡ãƒ‡ã‚£ã‚¢GUIDã®è¨­å®šã«å¤±æ•—ã—ã¾ã—ãŸ",
 				L"mediaType->SetGUID(MF_MT_MAJOR_TYPE, MFMediaType_Audio)",
 				L"AudioResource::AudioResource()"
 			);
 
 			ThrowIfFailedEx(
 				mediaType->SetGUID(MF_MT_SUBTYPE, MFAudioFormat_PCM),
-				L"ƒƒfƒBƒAƒTƒuGUID‚Ìİ’è‚É¸”s‚µ‚Ü‚µ‚½",
+				L"ãƒ¡ãƒ‡ã‚£ã‚¢ã‚µãƒ–GUIDã®è¨­å®šã«å¤±æ•—ã—ã¾ã—ãŸ",
 				L"mediaType->SetGUID(MF_MT_SUBTYPE, MFAudioFormat_PCM)",
 				L"AudioResource::AudioResource()"
 			);
 
 			ThrowIfFailedEx(
 				reader->SetCurrentMediaType(static_cast<uint32_t>(MF_SOURCE_READER_FIRST_AUDIO_STREAM), 0, mediaType.Get()),
-				L"ƒŠ[ƒ_[‚Ö‚ÌƒƒfƒBƒAƒ^ƒCƒv‚Ìİ’è‚É¸”s‚µ‚Ü‚µ‚½",
+				L"ãƒªãƒ¼ãƒ€ãƒ¼ã¸ã®ãƒ¡ãƒ‡ã‚£ã‚¢ã‚¿ã‚¤ãƒ—ã®è¨­å®šã«å¤±æ•—ã—ã¾ã—ãŸ",
 				L"reader->SetCurrentMediaType(static_cast<uint32_t>(MF_SOURCE_READER_FIRST_AUDIO_STREAM), 0, mediaType.Get())",
 				L"AudioResource::AudioResource()"
 			);
@@ -284,7 +284,7 @@ namespace basecross {
 
 			ThrowIfFailedEx(
 				reader->GetCurrentMediaType(static_cast<uint32_t>(MF_SOURCE_READER_FIRST_AUDIO_STREAM), &outputMediaType),
-				L"o—Í—p‚ÌƒƒfƒBƒAƒ^ƒCƒv‚Ìİ’è‚É¸”s‚µ‚Ü‚µ‚½",
+				L"å‡ºåŠ›ç”¨ã®ãƒ¡ãƒ‡ã‚£ã‚¢ã‚¿ã‚¤ãƒ—ã®è¨­å®šã«å¤±æ•—ã—ã¾ã—ãŸ",
 				L"reader->GetCurrentMediaType(static_cast<uint32_t>(MF_SOURCE_READER_FIRST_AUDIO_STREAM), &outputMediaType)",
 				L"AudioResource::AudioResource()"
 			);
@@ -294,7 +294,7 @@ namespace basecross {
 
 			ThrowIfFailedEx(
 				MFCreateWaveFormatExFromMFMediaType(outputMediaType.Get(), &waveFormat, &size),
-				L"ƒEƒF[ƒuƒtƒH[ƒ}ƒbƒg‚Ìİ’è‚É¸”s‚µ‚Ü‚µ‚½",
+				L"ã‚¦ã‚§ãƒ¼ãƒ–ãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆã®è¨­å®šã«å¤±æ•—ã—ã¾ã—ãŸ",
 				L"MFCreateWaveFormatExFromMFMediaType(outputMediaType.Get(), &waveFormat, &size)",
 				L"AudioResource::AudioResource()"
 			);
@@ -307,7 +307,7 @@ namespace basecross {
 
 			ThrowIfFailedEx(
 				reader->GetPresentationAttribute(static_cast<uint32_t>(MF_SOURCE_READER_MEDIASOURCE), MF_PD_DURATION, &propVariant),
-				L"ƒAƒgƒŠƒrƒ…[ƒg‚Ìİ’è‚É¸”s‚µ‚Ü‚µ‚½",
+				L"ã‚¢ãƒˆãƒªãƒ“ãƒ¥ãƒ¼ãƒˆã®è¨­å®šã«å¤±æ•—ã—ã¾ã—ãŸ",
 				L"reader->GetPresentationAttribute(static_cast<uint32_t>(MF_SOURCE_READER_MEDIASOURCE), MF_PD_DURATION, &propVariant)",
 				L"AudioResource::AudioResource()"
 			);
@@ -334,7 +334,7 @@ namespace basecross {
 
 				ThrowIfFailedEx(
 					reader->ReadSample(static_cast<uint32_t>(MF_SOURCE_READER_FIRST_AUDIO_STREAM), 0, nullptr, &flags, nullptr, &sample),
-					L"ƒTƒ“ƒvƒ‹‚Ì“Ç‚İ‚İ‚É¸”s‚µ‚Ü‚µ‚½",
+					L"ã‚µãƒ³ãƒ—ãƒ«ã®èª­ã¿è¾¼ã¿ã«å¤±æ•—ã—ã¾ã—ãŸ",
 					L"reader->ReadSample(static_cast<uint32_t>(MF_SOURCE_READER_FIRST_AUDIO_STREAM), 0, nullptr, &flags, nullptr, &sample)",
 					L"AudioResource::AudioResource()"
 				);
@@ -343,7 +343,7 @@ namespace basecross {
 				{
 					ThrowIfFailedEx(
 						sample->ConvertToContiguousBuffer(&mediaBuffer),
-						L"ƒTƒ“ƒvƒ‹‚ÌƒRƒ“ƒo[ƒg‚É¸”s‚µ‚Ü‚µ‚½",
+						L"ã‚µãƒ³ãƒ—ãƒ«ã®ã‚³ãƒ³ãƒãƒ¼ãƒˆã«å¤±æ•—ã—ã¾ã—ãŸ",
 						L"sample->ConvertToContiguousBuffer(&mediaBuffer)",
 						L"AudioResource::AudioResource()"
 					);
@@ -353,7 +353,7 @@ namespace basecross {
 
 					ThrowIfFailedEx(
 						mediaBuffer->Lock(&audioData, nullptr, &sampleBufferLength),
-						L"ƒoƒbƒtƒ@‚ÌLock‚É¸”s‚µ‚Ü‚µ‚½",
+						L"ãƒãƒƒãƒ•ã‚¡ã®Lockã«å¤±æ•—ã—ã¾ã—ãŸ",
 						L"mediaBuffer->Lock(&audioData, nullptr, &sampleBufferLength)",
 						L"AudioResource::AudioResource()"
 					);
@@ -368,8 +368,8 @@ namespace basecross {
 					done = true;
 				}
 			}
-			// “Ç‚İ‚ñ‚¾‘å‚«‚³‚ÖØ‚è‹l‚ß‚éBŠm•Û‚µ‚½‘å‚«‚³‚ÍuŠÛ‚ßã‚°v‚Å 1 ƒoƒCƒg‘½‚­‚È‚é‚±‚Æ‚ª‚ ‚èA
-			// ‚»‚Ì‚Ü‚Ü‚¾‚Æ XAudio2 ‚ÉƒuƒƒbƒN‹«ŠE‚Ì‡‚í‚È‚¢ƒoƒbƒtƒ@‚Æ‚µ‚Ä‹‘”Û‚³‚ê‚é
+			// èª­ã¿è¾¼ã‚“ã å¤§ãã•ã¸åˆ‡ã‚Šè©°ã‚ã‚‹ã€‚ç¢ºä¿ã—ãŸå¤§ãã•ã¯ã€Œä¸¸ã‚ä¸Šã’ã€ã§ 1 ãƒã‚¤ãƒˆå¤šããªã‚‹ã“ã¨ãŒã‚ã‚Šã€
+			// ãã®ã¾ã¾ã ã¨ XAudio2 ã«ãƒ–ãƒ­ãƒƒã‚¯å¢ƒç•Œã®åˆã‚ãªã„ãƒãƒƒãƒ•ã‚¡ã¨ã—ã¦æ‹’å¦ã•ã‚Œã‚‹
 			pImpl->m_SoundData.resize(static_cast<size_t>(positionInData));
 		}
 		catch (...) {

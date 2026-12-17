@@ -1,9 +1,9 @@
 /*!
 @file StandardInclude.h
-@brief ƒXƒ^ƒ“ƒ_[ƒhƒ‰ƒCƒuƒ‰ƒŠƒCƒ“ƒNƒ‹[ƒh
+@brief ã‚¹ã‚¿ãƒ³ãƒ€ãƒ¼ãƒ‰ãƒ©ã‚¤ãƒ–ãƒ©ãƒªã‚¤ãƒ³ã‚¯ãƒ«ãƒ¼ãƒ‰
 */
 #pragma once
-//ƒRƒ“ƒXƒ^ƒ“ƒgƒoƒbƒtƒ@’è‹`
+//ã‚³ãƒ³ã‚¹ã‚¿ãƒ³ãƒˆãƒãƒƒãƒ•ã‚¡å®šç¾©
 #include "Objects/Constants.h"
 
 #include "Components/Component.h"

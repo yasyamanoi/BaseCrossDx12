@@ -1,6 +1,6 @@
 /*!
 @file Transform.h
-@brief À•W•ÏŠ·ƒRƒ“ƒ|[ƒlƒ“ƒg
+@brief åº§æ¨™å¤‰æ›ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
 */
 
 
@@ -11,14 +11,14 @@
 namespace basecross {
 
 	//--------------------------------------------------------------------------------------
-	///	À•W•ÏŠ·ƒRƒ“ƒ|[ƒlƒ“ƒg
+	///	åº§æ¨™å¤‰æ›ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
 	//--------------------------------------------------------------------------------------
 	class Transform : public Component {
 	protected:
 		TransParam m_beforeParam;
 		TransParam m_param;
 		Mat4x4 m_worldMatrix;
-		//eƒIƒuƒWƒFƒNƒg
+		//è¦ªã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
 		std::weak_ptr<GameObject> m_parent;
 	public:
 		Transform(const std::shared_ptr<GameObject>& gameObjectPtr, const TransParam& param);

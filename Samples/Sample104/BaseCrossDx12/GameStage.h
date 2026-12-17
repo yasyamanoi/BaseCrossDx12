@@ -1,6 +1,6 @@
 /*!
 @file GameStage.h
-@brief ƒQ[ƒ€ƒXƒe[ƒWƒNƒ‰ƒX
+@brief ã‚²ãƒ¼ãƒ ã‚¹ãƒ†ãƒ¼ã‚¸ã‚¯ãƒ©ã‚¹
 */
 
 
@@ -11,12 +11,12 @@
 namespace basecross {
 
 	//--------------------------------------------------------------------------------------
-	// ƒ^ƒCƒgƒ‹ƒXƒe[ƒW
+	// ã‚¿ã‚¤ãƒˆãƒ«ã‚¹ãƒ†ãƒ¼ã‚¸
 	//--------------------------------------------------------------------------------------
 	class TitleStage : public Stage {
 		std::shared_ptr<Camera> m_camera;
 		std::shared_ptr<LightSet> m_lightSet;
-		//“ü—Íƒnƒ“ƒhƒ‰[
+		//å…¥åŠ›ãƒãƒ³ãƒ‰ãƒ©ãƒ¼
 		InputHandler<TitleStage> m_InputHandler;
 
 	public:
@@ -24,38 +24,38 @@ namespace basecross {
 			Stage(pDevice)
 		{}
 		virtual ~TitleStage() {}
-		//\’zŽžˆ—
+		//æ§‹ç¯‰æ™‚å‡¦ç†
 		virtual void OnCreate()override;
-		//ƒJƒƒ‰‚ð‚ð“¾‚é
+		//ã‚«ãƒ¡ãƒ©ã‚’ã‚’å¾—ã‚‹
 		virtual std::shared_ptr<Camera> GetCamera() const override {
 			return m_camera;
 		}
-		//ƒ‰ƒCƒgƒZƒbƒg‚ð“¾‚é
+		//ãƒ©ã‚¤ãƒˆã‚»ãƒƒãƒˆã‚’å¾—ã‚‹
 		virtual std::shared_ptr<LightSet> GetLightSet() const override {
 			return m_lightSet;
 		}
-		//ƒJƒƒ‰‚Æƒ‰ƒCƒgXV
+		//ã‚«ãƒ¡ãƒ©ã¨ãƒ©ã‚¤ãƒˆæ›´æ–°
 		virtual void UpdateCameraLight(double elapsedTime)override {
 			m_camera->OnUpdate(elapsedTime);
 			m_lightSet->OnUpdate(elapsedTime);
 		}
-		//ƒXƒvƒ‰ƒCƒgƒIƒuƒWƒFƒNƒg‚Ìì¬
+		//ã‚¹ãƒ—ãƒ©ã‚¤ãƒˆã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ä½œæˆ
 		void CreateSprite();
 
-		//XVŽžˆ—
+		//æ›´æ–°æ™‚å‡¦ç†
 		virtual void OnUpdate(double elapsedTime);
 
 
-		//Aƒ{ƒ^ƒ“
+		//Aãƒœã‚¿ãƒ³
 		void OnPushA();
-		//Bƒ{ƒ^ƒ“
+		//Bãƒœã‚¿ãƒ³
 		void OnPushB();
 
 	};
 
 
 	//--------------------------------------------------------------------------------------
-	// ƒQ[ƒ€ƒXƒe[ƒW
+	// ã‚²ãƒ¼ãƒ ã‚¹ãƒ†ãƒ¼ã‚¸
 	//--------------------------------------------------------------------------------------
 	class GameStage : public Stage {
 		std::shared_ptr<Camera> m_camera;
@@ -66,24 +66,24 @@ namespace basecross {
 		{
 		}
 		virtual ~GameStage() {}
-		//\’zŽžˆ—
+		//æ§‹ç¯‰æ™‚å‡¦ç†
 		virtual void OnCreate()override;
-		//ƒJƒƒ‰‚ð‚ð“¾‚é
+		//ã‚«ãƒ¡ãƒ©ã‚’ã‚’å¾—ã‚‹
 		virtual std::shared_ptr<Camera> GetCamera() const override {
 			return m_camera;
 		}
-		//ƒ‰ƒCƒgƒZƒbƒg‚ð“¾‚é
+		//ãƒ©ã‚¤ãƒˆã‚»ãƒƒãƒˆã‚’å¾—ã‚‹
 		virtual std::shared_ptr<LightSet> GetLightSet() const override {
 			return m_lightSet;
 		}
-		//ƒJƒƒ‰‚Æƒ‰ƒCƒgXV
+		//ã‚«ãƒ¡ãƒ©ã¨ãƒ©ã‚¤ãƒˆæ›´æ–°
 		virtual void UpdateCameraLight(double elapsedTime)override {
 			m_camera->OnUpdate(elapsedTime);
 			m_lightSet->OnUpdate(elapsedTime);
 		}
-		//ƒ{ƒbƒNƒXƒIƒuƒWƒFƒNƒg‚Ìì¬
+		//ãƒœãƒƒã‚¯ã‚¹ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ä½œæˆ
 		void CreateFixedBox();
-		//ƒvƒŒƒCƒ„[‚Ìì¬
+		//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ä½œæˆ
 		void CreatePlayer();
 
 	};

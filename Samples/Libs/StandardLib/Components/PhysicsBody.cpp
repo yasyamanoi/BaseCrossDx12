@@ -1,6 +1,6 @@
 /*!
 @file PhysicsBody.cpp
-@brief PhysX‚Ì‘Ì(“®‚©‚È‚¢E•¨—‚Å“®‚­EƒR[ƒh‚Å“®‚©‚·)‚ÆA¢ŠE‚Ö‚Ì–â‚¢‡‚í‚¹@À‘Ì
+@brief PhysXã®ä½“(å‹•ã‹ãªã„ãƒ»ç‰©ç†ã§å‹•ããƒ»ã‚³ãƒ¼ãƒ‰ã§å‹•ã‹ã™)ã¨ã€ä¸–ç•Œã¸ã®å•ã„åˆã‚ã›ã€€å®Ÿä½“
 */
 
 #include "stdafx.h"
@@ -9,16 +9,16 @@
 namespace basecross {
 
 	namespace {
-		//©•ª‚Ì•”•i‚ÌƒAƒNƒ^[‚É•t‚¯‚é–¼‘O(ƒ|ƒCƒ“ƒ^‚ğ”ä‚×‚ÄAuserData‚ğ“Ç‚ñ‚Å‚æ‚¢‚©’²‚×‚é)
+		//è‡ªåˆ†ã®éƒ¨å“ã®ã‚¢ã‚¯ã‚¿ãƒ¼ã«ä»˜ã‘ã‚‹åå‰(ãƒã‚¤ãƒ³ã‚¿ã‚’æ¯”ã¹ã¦ã€userDataã‚’èª­ã‚“ã§ã‚ˆã„ã‹èª¿ã¹ã‚‹)
 		const char* const kActorName = "BaseCrossPhysics";
 
-		//¢ŠE‚²‚Æ(ƒvƒƒOƒ‰ƒ€‚Å1‚Â)‚Ìæ‚è‚Ü‚Æ‚ß
+		//ä¸–ç•Œã”ã¨(ãƒ—ãƒ­ã‚°ãƒ©ãƒ ã§1ã¤)ã®å–ã‚Šã¾ã¨ã‚
 		struct Registry {
 			std::vector<PhysicsBody*> bodies;
 			std::vector<PhysicsCharacter*> characters;
-			//—­‚ß‚½’Ê’m
+			//æºœã‚ãŸé€šçŸ¥
 			std::vector<PhysicsEvent> events;
-			//ŠO‚µ‚½ƒAƒNƒ^[‚Ì‚¿å(Ÿ‚ÌfetchResults‚Ì’Ê’m‚Åg‚¤)
+			//å¤–ã—ãŸã‚¢ã‚¯ã‚¿ãƒ¼ã®æŒã¡ä¸»(æ¬¡ã®fetchResultsã®é€šçŸ¥ã§ä½¿ã†)
 			std::unordered_map<const physx::PxActor*, PhysicsHandle> graveyard;
 		};
 
@@ -28,7 +28,7 @@ namespace basecross {
 		}
 
 		//--------------------------------------------------------------------------------------
-		//	¢ŠE‚É“o˜^‚·‚éA’Ê’m‚ğó‚¯æ‚é–ğ
+		//	ä¸–ç•Œã«ç™»éŒ²ã™ã‚‹ã€é€šçŸ¥ã‚’å—ã‘å–ã‚‹å½¹
 		//--------------------------------------------------------------------------------------
 		class EventCallback : public physx::PxSimulationEventCallback {
 		public:
@@ -43,7 +43,7 @@ namespace basecross {
 				bool r0 = (header.flags & physx::PxContactPairHeaderFlag::eREMOVED_ACTOR_0) ? true : false;
 				bool r1 = (header.flags & physx::PxContactPairHeaderFlag::eREMOVED_ACTOR_1) ? true : false;
 				if (!Physics::ResolveHandle(header.actors[0], r0, h0) || !Physics::ResolveHandle(header.actors[1], r1, h1)) {
-					//V‚µ‚¢•”•i‚Ì‘Ì‚Ç‚¤‚µ‚Ì‘g‚¾‚¯‚ğˆµ‚¤
+					//æ–°ã—ã„éƒ¨å“ã®ä½“ã©ã†ã—ã®çµ„ã ã‘ã‚’æ‰±ã†
 					return;
 				}
 				for (physx::PxU32 i = 0; i < nbPairs; i++) {
@@ -70,8 +70,8 @@ namespace basecross {
 						physx::PxContactPairPoint pts[16];
 						physx::PxU32 n = cp.extractContacts(pts, 16);
 						if (n > 0) {
-							//PhysX‚Ì–Ê‚ÌŒü‚«‚ÍA2‚Â–Ú‚ÌŒ`‚©‚ç1‚Â–Ú‚ÌŒ`‚ÖŒü‚©‚¤B1‚Â–Ú‚Ì‘¤‚©‚çŒ©‚é‚Æu‘Šè‚©‚ç©•ª‚Öv
-							//ÚG“_‚ª•¡”‚ ‚é‚Æ‚«‚ÍA“_‚Í•½‹ÏA–Ê‚ÌŒü‚«‚Í•½‹Ï‚µ‚Ä’·‚³1‚É‚»‚ë‚¦A—Í‚Í‘«‚µ‡‚í‚¹‚é
+							//PhysXã®é¢ã®å‘ãã¯ã€2ã¤ç›®ã®å½¢ã‹ã‚‰1ã¤ç›®ã®å½¢ã¸å‘ã‹ã†ã€‚1ã¤ç›®ã®å´ã‹ã‚‰è¦‹ã‚‹ã¨ã€Œç›¸æ‰‹ã‹ã‚‰è‡ªåˆ†ã¸ã€
+							//æ¥è§¦ç‚¹ãŒè¤‡æ•°ã‚ã‚‹ã¨ãã¯ã€ç‚¹ã¯å¹³å‡ã€é¢ã®å‘ãã¯å¹³å‡ã—ã¦é•·ã•1ã«ãã‚ãˆã€åŠ›ã¯è¶³ã—åˆã‚ã›ã‚‹
 							physx::PxVec3 sumPos(0.0f);
 							physx::PxVec3 sumNormal(0.0f);
 							for (physx::PxU32 k = 0; k < n; k++) {
@@ -121,7 +121,7 @@ namespace basecross {
 		}
 
 		//--------------------------------------------------------------------------------------
-		//	üE‹…‚Å’²‚×‚é‚Æ‚«‚Ìi‚è‚İB‚Ù‚©‚ÌƒXƒe[ƒW‚Ì‘Ì‚ÆA–³‹‚·‚é•¨‚ğŠO‚·
+		//	ç·šãƒ»çƒã§èª¿ã¹ã‚‹ã¨ãã®çµã‚Šè¾¼ã¿ã€‚ã»ã‹ã®ã‚¹ãƒ†ãƒ¼ã‚¸ã®ä½“ã¨ã€ç„¡è¦–ã™ã‚‹ç‰©ã‚’å¤–ã™
 		//--------------------------------------------------------------------------------------
 		class QueryFilter : public physx::PxQueryFilterCallback {
 		public:
@@ -166,7 +166,7 @@ namespace basecross {
 	}
 
 	//--------------------------------------------------------------------------------------
-	///	Physics(¢ŠE‚Ö‚Ì–â‚¢‡‚í‚¹‚ÆA“à•”‚Ìæ‚è‚Ü‚Æ‚ß)
+	///	Physics(ä¸–ç•Œã¸ã®å•ã„åˆã‚ã›ã¨ã€å†…éƒ¨ã®å–ã‚Šã¾ã¨ã‚)
 	//--------------------------------------------------------------------------------------
 	const char* Physics::ActorName() {
 		return kActorName;
@@ -183,7 +183,7 @@ namespace basecross {
 		bool marked0 = (filterData0.word0 == FilterMark);
 		bool marked1 = (filterData1.word0 == FilterMark);
 		if (!marked0 && !marked1) {
-			//ˆó‚Ì–³‚¢Œ`‚Ç‚¤‚µ‚ÍA¡‚Ü‚Å‚ÌƒtƒBƒ‹ƒ^‚Æ“¯‚¶Œ‹‰Ê‚É‚·‚é
+			//å°ã®ç„¡ã„å½¢ã©ã†ã—ã¯ã€ä»Šã¾ã§ã®ãƒ•ã‚£ãƒ«ã‚¿ã¨åŒã˜çµæœã«ã™ã‚‹
 			return physx::PxDefaultSimulationFilterShader(attributes0, filterData0, attributes1, filterData1,
 				pairFlags, constantBlock, constantBlockSize);
 		}
@@ -195,7 +195,7 @@ namespace basecross {
 		bool chara0 = marked0 && (filterData0.word1 & FilterCharacter);
 		bool chara1 = marked1 && (filterData1.word1 & FilterCharacter);
 		if (!chara0 && !chara1) {
-			//ÚG‚Ì“ü‚éE‘±‚­Eo‚é‚ÆAÚG“_‚ğo‚·BƒLƒƒƒ‰ƒNƒ^[‚ÌŒ`‚Ì‘g‚ÍAƒLƒƒƒ‰ƒNƒ^[‘¤‚Ìƒqƒbƒg‚Ì’Ê’m‚Åo‚·
+			//æ¥è§¦ã®å…¥ã‚‹ãƒ»ç¶šããƒ»å‡ºã‚‹ã¨ã€æ¥è§¦ç‚¹ã‚’å‡ºã™ã€‚ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼ã®å½¢ã®çµ„ã¯ã€ã‚­ãƒ£ãƒ©ã‚¯ã‚¿ãƒ¼å´ã®ãƒ’ãƒƒãƒˆã®é€šçŸ¥ã§å‡ºã™
 			pairFlags |= physx::PxPairFlag::eNOTIFY_TOUCH_FOUND
 				| physx::PxPairFlag::eNOTIFY_TOUCH_PERSISTS
 				| physx::PxPairFlag::eNOTIFY_TOUCH_LOST
@@ -204,7 +204,7 @@ namespace basecross {
 		return physx::PxFilterFlags();
 	}
 
-	//ƒAƒNƒ^[‚©‚ç‚¿å‚ğ“¾‚éBŠO‚µ‚½‚ ‚Æ(removed)‚ÍAŠo‚¦‚Ä‚¨‚¢‚½•¨‚©‚ç’T‚·
+	//ã‚¢ã‚¯ã‚¿ãƒ¼ã‹ã‚‰æŒã¡ä¸»ã‚’å¾—ã‚‹ã€‚å¤–ã—ãŸã‚ã¨(removed)ã¯ã€è¦šãˆã¦ãŠã„ãŸç‰©ã‹ã‚‰æ¢ã™
 	bool Physics::ResolveHandle(const physx::PxActor* actor, bool removed, PhysicsHandle& out) {
 		if (!actor) {
 			return false;
@@ -225,12 +225,12 @@ namespace basecross {
 		return false;
 	}
 
-	//’Ê’m‚ğ2‚Â(©•ª‘¤E‘Šè‘¤)—­‚ß‚é
+	//é€šçŸ¥ã‚’2ã¤(è‡ªåˆ†å´ãƒ»ç›¸æ‰‹å´)æºœã‚ã‚‹
 	void Physics::PushPair(PhysicsEvent::Kind kind, const PhysicsHandle& h0, const PhysicsHandle& h1,
 		const void* key0, const void* key1,
 		const Vec3& point, const Vec3& normal, float impulse) {
 		if (h0.stage != h1.stage) {
-			//ƒXƒe[ƒW‚ğ‚Ü‚½‚®‘g‚É‚Í”z‚ç‚È‚¢
+			//ã‚¹ãƒ†ãƒ¼ã‚¸ã‚’ã¾ãŸãçµ„ã«ã¯é…ã‚‰ãªã„
 			return;
 		}
 		PhysicsEvent ev;
@@ -277,7 +277,7 @@ namespace basecross {
 	void Physics::PushEvent(const PhysicsEvent& ev) {
 		auto& events = Reg().events;
 		if (ev.kind == PhysicsEvent::ContactStay) {
-			//1ƒtƒŒ[ƒ€‚É‰½‰ñi‚ß‚Ä‚àA‘±‚­’Ê’m‚Í‘g‚²‚Æ‚É1‰ñ‚É‚·‚é
+			//1ãƒ•ãƒ¬ãƒ¼ãƒ ã«ä½•å›é€²ã‚ã¦ã‚‚ã€ç¶šãé€šçŸ¥ã¯çµ„ã”ã¨ã«1å›ã«ã™ã‚‹
 			for (auto& e : events) {
 				if (e.kind == PhysicsEvent::ContactStay && e.selfKey == ev.selfKey && e.otherKey == ev.otherKey) {
 					e = ev;
@@ -290,7 +290,7 @@ namespace basecross {
 
 	void Physics::ReleaseStage(Stage* stage) {
 		auto& reg = Reg();
-		//ŠO‚µ‚Ä‚¢‚éŠÔ‚É”z—ñ‚ª•Ï‚í‚Á‚Ä‚à‘åä•v‚È‚æ‚¤AÊ‚µ‚ğg‚¤
+		//å¤–ã—ã¦ã„ã‚‹é–“ã«é…åˆ—ãŒå¤‰ã‚ã£ã¦ã‚‚å¤§ä¸ˆå¤«ãªã‚ˆã†ã€å†™ã—ã‚’ä½¿ã†
 		auto bodies = reg.bodies;
 		for (auto* b : bodies) {
 			if (b->m_handle.stage == stage) {
@@ -308,7 +308,7 @@ namespace basecross {
 
 	void Physics::ReleaseAll() {
 		auto& reg = Reg();
-		//ƒRƒ“ƒgƒ[ƒ‰[ ¨ ‘Ì‚Ì‡‚ÉŠO‚·(ŠÇ—–ğ‚Æ¢ŠE‚ÍABaseScene‚ª‘±‚¯‚Ä‰ğ•ú‚·‚é)
+		//ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ãƒ¼ â†’ ä½“ã®é †ã«å¤–ã™(ç®¡ç†å½¹ã¨ä¸–ç•Œã¯ã€BaseSceneãŒç¶šã‘ã¦è§£æ”¾ã™ã‚‹)
 		auto chars = reg.characters;
 		for (auto* c : chars) {
 			c->ReleaseController();
@@ -329,7 +329,7 @@ namespace basecross {
 			return;
 		}
 		auto& reg = Reg();
-		//‚Ü‚¾ì‚Á‚Ä‚¢‚È‚¢‘Ì‚ğì‚é(ì‚Á‚½Œã‚É¶‚Ü‚ê‚½•¨‚ÍAŸ‚ÌƒtƒŒ[ƒ€‚Å)
+		//ã¾ã ä½œã£ã¦ã„ãªã„ä½“ã‚’ä½œã‚‹(ä½œã£ãŸå¾Œã«ç”Ÿã¾ã‚ŒãŸç‰©ã¯ã€æ¬¡ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã§)
 		{
 			auto bodies = reg.bodies;
 			for (auto* b : bodies) {
@@ -342,7 +342,7 @@ namespace basecross {
 		if ((scene->getGravity() - g).magnitudeSquared() > 0.0f) {
 			scene->setGravity(g);
 		}
-		//ˆê’è‚ÌŠÔŠu‚Åi‚ß‚éB1ƒtƒŒ[ƒ€‚ÅÅ‘å3‰ñB—]‚Á‚½ŠÔ‚Í‚¿‰z‚·(‚¿‰z‚µ‚Í1‰ñ•ª‚Ü‚Å)
+		//ä¸€å®šã®é–“éš”ã§é€²ã‚ã‚‹ã€‚1ãƒ•ãƒ¬ãƒ¼ãƒ ã§æœ€å¤§3å›ã€‚ä½™ã£ãŸæ™‚é–“ã¯æŒã¡è¶Šã™(æŒã¡è¶Šã—ã¯1å›åˆ†ã¾ã§)
 		const double dt = (double)FixedTimeStep;
 		accumulator += elapsedTime;
 		int steps = 0;
@@ -375,10 +375,10 @@ namespace basecross {
 					b->AfterStep();
 				}
 			}
-			//ŠO‚µ‚½ƒAƒNƒ^[‚Ì‚¿å‚ÍA‚±‚ÌfetchResults‚Ü‚Å‚Å—pÏ‚İ
+			//å¤–ã—ãŸã‚¢ã‚¯ã‚¿ãƒ¼ã®æŒã¡ä¸»ã¯ã€ã“ã®fetchResultsã¾ã§ã§ç”¨æ¸ˆã¿
 			reg.graveyard.clear();
 		}
-		//—­‚ß‚½’Ê’m‚ğ”z‚é(PhysX‚ÌƒR[ƒ‹ƒoƒbƒN‚ÌŠO‚È‚Ì‚ÅA’†‚ÅDestroy‚µ‚Ä‚à‚æ‚¢)
+		//æºœã‚ãŸé€šçŸ¥ã‚’é…ã‚‹(PhysXã®ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯ã®å¤–ãªã®ã§ã€ä¸­ã§Destroyã—ã¦ã‚‚ã‚ˆã„)
 		auto events = std::move(reg.events);
 		reg.events.clear();
 		for (auto& ev : events) {
@@ -388,7 +388,7 @@ namespace basecross {
 			auto self = ev.self.lock();
 			auto other = ev.other.lock();
 			if (!self || !other) {
-				//Á‚¦‚½‘Šè‚É‚Í”z‚ç‚È‚¢
+				//æ¶ˆãˆãŸç›¸æ‰‹ã«ã¯é…ã‚‰ãªã„
 				continue;
 			}
 			switch (ev.kind) {
@@ -468,7 +468,7 @@ namespace basecross {
 		physx::PxSweepBuffer buf;
 		physx::PxSphereGeometry geom(radius);
 		physx::PxTransform pose(bsmUtil::ToPxVec3(origin));
-		//n‚ß‚©‚çd‚È‚Á‚Ä‚¢‚é‚Æ‚«‚Ì–Ê‚ÌŒü‚«‚à“¾‚é(eMTD)
+		//å§‹ã‚ã‹ã‚‰é‡ãªã£ã¦ã„ã‚‹ã¨ãã®é¢ã®å‘ãã‚‚å¾—ã‚‹(eMTD)
 		if (!scene->sweep(geom, pose, dir, maxDistance, buf,
 			physx::PxHitFlag::eDEFAULT | physx::PxHitFlag::eMTD, fd, &filter) || !buf.hasBlock) {
 			return false;
@@ -478,7 +478,7 @@ namespace basecross {
 		hit.point = bsmUtil::ToVec3(b.position);
 		hit.normal = bsmUtil::ToVec3(b.normal);
 		if (b.hadInitialOverlap()) {
-			//n‚ß‚©‚çd‚È‚Á‚Ä‚¢‚éB‹——£‚Í0‚É‚»‚ë‚¦‚é
+			//å§‹ã‚ã‹ã‚‰é‡ãªã£ã¦ã„ã‚‹ã€‚è·é›¢ã¯0ã«ãã‚ãˆã‚‹
 			hit.distance = 0.0f;
 			hit.startedOverlapping = true;
 		}
@@ -489,7 +489,7 @@ namespace basecross {
 		return true;
 	}
 
-	//BaseScene‚ÖAƒtƒBƒ‹ƒ^‚Æ’Ê’m‚ğó‚¯æ‚é–ğ‚ğ“o˜^‚·‚é(‹N“®‘O‚ÌÃ“I‚È‰Šú‰»‚Ås‚¤BBasicLib‚¾‚¯‚ÌƒTƒ“ƒvƒ‹‚ÍA‚±‚Ì•”•i‚ğ‚½‚È‚¢‚Ì‚Å¡‚Ü‚Å‚Ç‚¨‚è)
+	//BaseSceneã¸ã€ãƒ•ã‚£ãƒ«ã‚¿ã¨é€šçŸ¥ã‚’å—ã‘å–ã‚‹å½¹ã‚’ç™»éŒ²ã™ã‚‹(èµ·å‹•å‰ã®é™çš„ãªåˆæœŸåŒ–ã§è¡Œã†ã€‚BasicLibã ã‘ã®ã‚µãƒ³ãƒ—ãƒ«ã¯ã€ã“ã®éƒ¨å“ã‚’æŒãŸãªã„ã®ã§ä»Šã¾ã§ã©ãŠã‚Š)
 	namespace {
 		struct PhysicsHookRegister {
 			PhysicsHookRegister() {
@@ -541,7 +541,7 @@ namespace basecross {
 	}
 
 	void PhysicsBody::OnUpdate(double elapsedTime) {
-		//ƒAƒNƒ^[‚ÍA•¨—‚ği‚ß‚é‚Æ‚«‚É‚Ü‚Æ‚ß‚Äì‚é(Stage::UpdatePhysics)
+		//ã‚¢ã‚¯ã‚¿ãƒ¼ã¯ã€ç‰©ç†ã‚’é€²ã‚ã‚‹ã¨ãã«ã¾ã¨ã‚ã¦ä½œã‚‹(Stage::UpdatePhysics)
 	}
 
 	void PhysicsBody::OnDestroy() {
@@ -564,7 +564,7 @@ namespace basecross {
 		auto& param = ptrTrans->GetTransParam();
 		auto pose = bsmUtil::ToPxTransform(param.position, param.quaternion);
 		pose.q.normalize();
-		//‘å‚«‚³Bw’è‚ª–³‚¯‚ê‚ÎTransform‚ÌƒXƒP[ƒ‹‚©‚ç
+		//å¤§ãã•ã€‚æŒ‡å®šãŒç„¡ã‘ã‚Œã°Transformã®ã‚¹ã‚±ãƒ¼ãƒ«ã‹ã‚‰
 		Vec3 sc((std::max)(std::fabs(param.scale.x), 0.001f), (std::max)(std::fabs(param.scale.y), 0.001f),
 			(std::max)(std::fabs(param.scale.z), 0.001f));
 		Vec3 boxSize = m_boxSize;
@@ -585,10 +585,10 @@ namespace basecross {
 		}
 		else if (m_shapeType == PhysicsShapeType::Capsule) {
 			geom = &capsuleGeom;
-			//PhysX‚ÌƒJƒvƒZƒ‹‚ÍX²Œü‚«Bc(Y²)‚É‹N‚±‚·
+			//PhysXã®ã‚«ãƒ—ã‚»ãƒ«ã¯Xè»¸å‘ãã€‚ç¸¦(Yè»¸)ã«èµ·ã“ã™
 			localPose.q = physx::PxQuat(physx::PxHalfPi, physx::PxVec3(0.0f, 0.0f, 1.0f));
 		}
-		//Ş¿‚Í•”•i‚ª‚¿AŠO‚·‚Æ‚«‚É‰ğ•ú‚·‚é
+		//æè³ªã¯éƒ¨å“ãŒæŒã¡ã€å¤–ã™ã¨ãã«è§£æ”¾ã™ã‚‹
 		m_material = ptrPxPhysics->createMaterial(m_staticFriction, m_dynamicFriction, m_restitution);
 		physx::PxShape* shape = ptrPxPhysics->createShape(*geom, *m_material, true);
 		shape->setLocalPose(localPose);
@@ -636,7 +636,7 @@ namespace basecross {
 		m_actor->userData = &m_handle;
 		ptrScene->addActor(*m_actor);
 		m_shape = shape;
-		//ƒAƒNƒ^[‚ªŒ`‚ğ‚Â‚Ì‚ÅA‚±‚¿‚ç‚ÌQÆ‚Íè•ú‚·
+		//ã‚¢ã‚¯ã‚¿ãƒ¼ãŒå½¢ã‚’æŒã¤ã®ã§ã€ã“ã¡ã‚‰ã®å‚ç…§ã¯æ‰‹æ”¾ã™
 		shape->release();
 		m_syncPos = param.position;
 		m_syncRot = param.quaternion;
@@ -659,7 +659,7 @@ namespace basecross {
 	}
 
 	void PhysicsBody::Invalidate() {
-		//ì‚Á‚½Œã‚ÉŒ`‚È‚Ç‚ğ•Ï‚¦‚½‚Æ‚«‚ÍAì‚è’¼‚·(‘¬‚³‚Í0‚É–ß‚é)
+		//ä½œã£ãŸå¾Œã«å½¢ãªã©ã‚’å¤‰ãˆãŸã¨ãã¯ã€ä½œã‚Šç›´ã™(é€Ÿã•ã¯0ã«æˆ»ã‚‹)
 		if (m_built) {
 			ReleaseActor();
 		}
@@ -669,7 +669,7 @@ namespace basecross {
 		auto ptrTrans = GetGameObject()->GetComponent<Transform>();
 		auto& param = ptrTrans->GetTransParam();
 		if (m_type == PhysicsBodyType::Dynamic) {
-			//Transform‚ğ‘‚«Š·‚¦‚½(“®‚©‚µ‚½E–ß‚µ‚½)‚Æ‚«‚ÍAƒAƒNƒ^[‚ğ‡‚í‚¹‚é
+			//Transformã‚’æ›¸ãæ›ãˆãŸ(å‹•ã‹ã—ãŸãƒ»æˆ»ã—ãŸ)ã¨ãã¯ã€ã‚¢ã‚¯ã‚¿ãƒ¼ã‚’åˆã‚ã›ã‚‹
 			if (param.position != m_syncPos || param.quaternion != m_syncRot) {
 				auto pose = bsmUtil::ToPxTransform(param.position, param.quaternion);
 				pose.q.normalize();
@@ -689,7 +689,7 @@ namespace basecross {
 		if (m_type != PhysicsBodyType::Kinematic || !m_dynamic) {
 			return;
 		}
-		//i‚ß‚é‰ñ”‚É‡‚í‚¹‚ÄA¡‚ÌˆÊ’u‚©‚ç–Ú•W‚Ö­‚µ‚¸‚Â“®‚©‚·
+		//é€²ã‚ã‚‹å›æ•°ã«åˆã‚ã›ã¦ã€ä»Šã®ä½ç½®ã‹ã‚‰ç›®æ¨™ã¸å°‘ã—ãšã¤å‹•ã‹ã™
 		physx::PxTransform p;
 		p.p = m_kineFrom.p + (m_kineTo.p - m_kineFrom.p) * t;
 		p.q = physx::PxSlerp(t, m_kineFrom.q, m_kineTo.q);

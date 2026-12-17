@@ -1,6 +1,6 @@
 //--------------------------------------------------------------------------------------
 // File: VSPCTStatic.hlsl
-// PCTStaticDraw—p‚Ì’¸“_ƒVƒF[ƒ_[(’¸“_‚ÌFEUV‚ÌŠg‘å‚Æ‚¸‚ç‚µBŒõE–¶‚È‚µ)
+// PCTStaticDrawç”¨ã®é ‚ç‚¹ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼(é ‚ç‚¹ã®è‰²ãƒ»UVã®æ‹¡å¤§ã¨ãšã‚‰ã—ã€‚å…‰ãƒ»éœ§ãªã—)
 //--------------------------------------------------------------------------------------
 
 #include "SpINCStructs.hlsli"
@@ -11,24 +11,24 @@ cbuffer PCTStaticBuffer : register(b0)
 	float4x4 View : packoffset(c4);
 	float4x4 Projection : packoffset(c8);
 	float4 Diffuse : packoffset(c12);
-	float4 UvTransform : packoffset(c13);	//xy=‚¸‚ç‚µAzw=Šg‘å
-	uint4 Activeflags : packoffset(c14);	//x=‰æ‘œ‚ğ“Ç‚Ş‚©Ay=æZ‚©
+	float4 UvTransform : packoffset(c13);	//xy=ãšã‚‰ã—ã€zw=æ‹¡å¤§
+	uint4 Activeflags : packoffset(c14);	//x=ç”»åƒã‚’èª­ã‚€ã‹ã€y=ä¹—ç®—ã‹
 };
 
 PSPCTInput main(VSPCTInput input)
 {
 	PSPCTInput result;
-	//’¸“_‚ÌˆÊ’u‚ğ•ÏŠ·
+	//é ‚ç‚¹ã®ä½ç½®ã‚’å¤‰æ›
 	float4 pos = float4(input.position.xyz, 1.0f);
-	//ƒ[ƒ‹ƒh•ÏŠ·
+	//ãƒ¯ãƒ¼ãƒ«ãƒ‰å¤‰æ›
 	pos = mul(pos, World);
-	//ƒrƒ…[•ÏŠ·
+	//ãƒ“ãƒ¥ãƒ¼å¤‰æ›
 	pos = mul(pos, View);
-	//Ë‰e•ÏŠ·
+	//å°„å½±å¤‰æ›
 	pos = mul(pos, Projection);
 	result.position = pos;
 	result.color = input.color;
-	//UV‚ÍAŠg‘å‚µ‚Ä‚©‚ç‚¸‚ç‚·
+	//UVã¯ã€æ‹¡å¤§ã—ã¦ã‹ã‚‰ãšã‚‰ã™
 	result.tex = input.tex * UvTransform.zw + UvTransform.xy;
 	return result;
 }

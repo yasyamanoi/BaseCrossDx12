@@ -1,6 +1,6 @@
 /*!
 @file PNTStaticDraw.h
-@brief ŒõE‰eE–¶‚ğŒvZ‚·‚éƒXƒ^ƒeƒBƒbƒN•`‰æƒRƒ“ƒ|[ƒlƒ“ƒg(–@ü‚ğ‚Â’¸“_—p)
+@brief å…‰ãƒ»å½±ãƒ»éœ§ã‚’è¨ˆç®—ã™ã‚‹ã‚¹ã‚¿ãƒ†ã‚£ãƒƒã‚¯æç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ(æ³•ç·šã‚’æŒã¤é ‚ç‚¹ç”¨)
 */
 
 #pragma once
@@ -14,17 +14,17 @@ namespace basecross {
 
 	//--------------------------------------------------------------------------------------
 	/*!
-	@brief	–@ü‚ğ‚Â’¸“_(VertexPositionNormalTexture)‚ÌƒƒbƒVƒ…‚ğAŒõE‰eE–¶‚ğŒvZ‚µ‚Ä•`‚­ƒRƒ“ƒ|[ƒlƒ“ƒgB<br />
-	F = ‰æ‘œ‚ÌF ~ Ş¿‚ÌŠgU(SetDiffuse) ~ (ŠÂ‹«Œõ + ‰e‚ÌŒW” ~ ŠgU‚ÌŒõ) + ‰e‚ÌŒW” ~ ‹¾–Ê + ”­Œõ(ÅŒã‚É saturate)B‚»‚Ì‚ ‚Æ–¶‚ğŠ|‚¯‚éB<br />
-	Œõ‚Í LightSet ‚Ìå‚ÌŒõ1‚Â(ŠgU‚Íƒ‰ƒ“ƒo[ƒgA‹¾–Ê‚ÍƒuƒŠƒ“EƒtƒHƒ“‚ÅŒõ‚Ì“–‚½‚é–Ê‚¾‚¯)B
-	ŠÂ‹«Œõ‚Í LightSet ‚Ì”¼‹…‚ÌŠÂ‹«Œõ(SetHemisphereAmbient ‚Ì‹ó‚Æ’n–Ê‚Ì2F)B
-	‰e‚ÌŒW”‚Í’¼Ú‚ÌŒõ(ŠgU‚Æ‹¾–Ê)‚¾‚¯‚ÉŠ|‚©‚èA‰e‚Ì’†‚ÍŠÂ‹«Œõ‚Æ”­Œõ‚¾‚¯‚ªc‚éB
-	‰e‚ğó‚¯‚é‚É‚Í SetOwnShadowActive(true)A‰e‚ğ—‚Æ‚·‚É‚Í•¨‚É Shadowmap ‚ğ•t‚¯‚éB<br />
-	•`‚«•û: ‰½‚à‘‚©‚È‚¢‚Æ•s“§–¾B•¨(GameObject)‚Ì SetAlphaActive(true) ‚Å”¼“§–¾ASetBlendAdditive(true) ‚Å‰ÁZ([“x‚ÍŒ©‚é‚ª‘‚«‚Ü‚È‚¢)B
-	‰æ‘œ‚ª–³‚­‚Ä‚à•`‚¯‚éB–@ü‚ÍAƒ[ƒ‹ƒhs—ñ‚Ì‹t“]’u‚Å‰ñ‚·B<br />
-	ƒƒbƒVƒ…‚Í SetBaseMesh(“®“I‚ÈƒƒbƒVƒ…‚ğŠÜ‚Ş)‚©Aì‚é‚Æ‚«‚É’¸“_‚ÆƒCƒ“ƒfƒbƒNƒX‚ğ“n‚·B
-	’¸“_‚ğ“n‚µ‚Äì‚Á‚½ƒƒbƒVƒ…‚ğ•¨‚Ì Shadowmap ‚É‚àg‚¤‚Æ‚«‚ÍAShadowmap ‚Ì SetBaseMesh ‚É GetBaseMesh() ‚ğ“n‚·B<br />
-	–Ê‚Í—¼–Ê‚Æ‚à“¯‚¶–@ü‚ÅŒõ‚ğŒvZ‚·‚é(— ‚©‚çŒ©‚Ä‚à–@ü‚Í”½“]‚µ‚È‚¢)
+	@brief	æ³•ç·šã‚’æŒã¤é ‚ç‚¹(VertexPositionNormalTexture)ã®ãƒ¡ãƒƒã‚·ãƒ¥ã‚’ã€å…‰ãƒ»å½±ãƒ»éœ§ã‚’è¨ˆç®—ã—ã¦æãã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã€‚<br />
+	è‰² = ç”»åƒã®è‰² Ã— æè³ªã®æ‹¡æ•£(SetDiffuse) Ã— (ç’°å¢ƒå…‰ + å½±ã®ä¿‚æ•° Ã— æ‹¡æ•£ã®å…‰) + å½±ã®ä¿‚æ•° Ã— é¡é¢ + ç™ºå…‰(æœ€å¾Œã« saturate)ã€‚ãã®ã‚ã¨éœ§ã‚’æ›ã‘ã‚‹ã€‚<br />
+	å…‰ã¯ LightSet ã®ä¸»ã®å…‰1ã¤(æ‹¡æ•£ã¯ãƒ©ãƒ³ãƒãƒ¼ãƒˆã€é¡é¢ã¯ãƒ–ãƒªãƒ³ãƒ»ãƒ•ã‚©ãƒ³ã§å…‰ã®å½“ãŸã‚‹é¢ã ã‘)ã€‚
+	ç’°å¢ƒå…‰ã¯ LightSet ã®åŠçƒã®ç’°å¢ƒå…‰(SetHemisphereAmbient ã®ç©ºã¨åœ°é¢ã®2è‰²)ã€‚
+	å½±ã®ä¿‚æ•°ã¯ç›´æ¥ã®å…‰(æ‹¡æ•£ã¨é¡é¢)ã ã‘ã«æ›ã‹ã‚Šã€å½±ã®ä¸­ã¯ç’°å¢ƒå…‰ã¨ç™ºå…‰ã ã‘ãŒæ®‹ã‚‹ã€‚
+	å½±ã‚’å—ã‘ã‚‹ã«ã¯ SetOwnShadowActive(true)ã€å½±ã‚’è½ã¨ã™ã«ã¯ç‰©ã« Shadowmap ã‚’ä»˜ã‘ã‚‹ã€‚<br />
+	æãæ–¹: ä½•ã‚‚æ›¸ã‹ãªã„ã¨ä¸é€æ˜ã€‚ç‰©(GameObject)ã® SetAlphaActive(true) ã§åŠé€æ˜ã€SetBlendAdditive(true) ã§åŠ ç®—(æ·±åº¦ã¯è¦‹ã‚‹ãŒæ›¸ãè¾¼ã¾ãªã„)ã€‚
+	ç”»åƒãŒç„¡ãã¦ã‚‚æã‘ã‚‹ã€‚æ³•ç·šã¯ã€ãƒ¯ãƒ¼ãƒ«ãƒ‰è¡Œåˆ—ã®é€†è»¢ç½®ã§å›ã™ã€‚<br />
+	ãƒ¡ãƒƒã‚·ãƒ¥ã¯ SetBaseMesh(å‹•çš„ãªãƒ¡ãƒƒã‚·ãƒ¥ã‚’å«ã‚€)ã‹ã€ä½œã‚‹ã¨ãã«é ‚ç‚¹ã¨ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã‚’æ¸¡ã™ã€‚
+	é ‚ç‚¹ã‚’æ¸¡ã—ã¦ä½œã£ãŸãƒ¡ãƒƒã‚·ãƒ¥ã‚’ç‰©ã® Shadowmap ã«ã‚‚ä½¿ã†ã¨ãã¯ã€Shadowmap ã® SetBaseMesh ã« GetBaseMesh() ã‚’æ¸¡ã™ã€‚<br />
+	é¢ã¯ä¸¡é¢ã¨ã‚‚åŒã˜æ³•ç·šã§å…‰ã‚’è¨ˆç®—ã™ã‚‹(è£ã‹ã‚‰è¦‹ã¦ã‚‚æ³•ç·šã¯åè»¢ã—ãªã„)
 	*/
 	//--------------------------------------------------------------------------------------
 	class PNTStaticDraw : public Component {
@@ -32,102 +32,102 @@ namespace basecross {
 		StaticLitState m_lit;
 		StaticLitConstant m_constant;
 		size_t m_constantIndex;
-		//ƒRƒ“ƒXƒgƒ‰ƒNƒ^‚Åì‚Á‚½ƒƒbƒVƒ…(Component::m_mesh ‚Í weak_ptr ‚È‚Ì‚ÅA‚±‚±‚Å‚¿‘±‚¯‚é)
+		//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã§ä½œã£ãŸãƒ¡ãƒƒã‚·ãƒ¥(Component::m_mesh ã¯ weak_ptr ãªã®ã§ã€ã“ã“ã§æŒã¡ç¶šã‘ã‚‹)
 		std::shared_ptr<BaseMesh> m_ownMesh;
-		//¡‚Ìİ’è‚É‡‚¤ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg‚ğ“¾‚é(ƒv[ƒ‹‚É–³‚¯‚ê‚Îì‚é)
+		//ä»Šã®è¨­å®šã«åˆã†ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆã‚’å¾—ã‚‹(ãƒ—ãƒ¼ãƒ«ã«ç„¡ã‘ã‚Œã°ä½œã‚‹)
 		ComPtr<ID3D12PipelineState> GetCurrentPipelineState();
 	public:
 		explicit PNTStaticDraw(const std::shared_ptr<GameObject>& gameObjectPtr);
-		//’¸“_‚ÆƒCƒ“ƒfƒbƒNƒX‚©‚çA©•ª—p‚ÌƒƒbƒVƒ…‚ğì‚é(ƒRƒ}ƒ“ƒhƒŠƒXƒg‚ª—v‚é)
+		//é ‚ç‚¹ã¨ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã‹ã‚‰ã€è‡ªåˆ†ç”¨ã®ãƒ¡ãƒƒã‚·ãƒ¥ã‚’ä½œã‚‹(ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆãŒè¦ã‚‹)
 		PNTStaticDraw(const std::shared_ptr<GameObject>& gameObjectPtr,
 			const std::vector<VertexPositionNormalTexture>& vertices, const std::vector<uint32_t>& indices);
 		virtual ~PNTStaticDraw() {}
 
-		//Ş¿‚ÌŠgU‚ÌF(Šù’è‚Í”’B“§–¾“x a ‚à‚±‚±)
+		//æè³ªã®æ‹¡æ•£ã®è‰²(æ—¢å®šã¯ç™½ã€‚é€æ˜åº¦ a ã‚‚ã“ã“)
 		Col4 GetDiffuse()const {
 			return m_state.m_diffuse;
 		}
 		void SetDiffuse(const Col4& col) {
 			m_state.m_diffuse = col;
 		}
-		//”­Œõ‚ÌF(Šù’è‚Í•)
+		//ç™ºå…‰ã®è‰²(æ—¢å®šã¯é»’)
 		Col4 GetEmissive()const {
 			return m_lit.m_emissive;
 		}
 		void SetEmissive(const Col4& col) {
 			m_lit.m_emissive = col;
 		}
-		//‹¾–Ê‚ÌF(Šù’è‚Íã‚¢ŠDF 0.1)
+		//é¡é¢ã®è‰²(æ—¢å®šã¯å¼±ã„ç°è‰² 0.1)
 		Col4 GetSpecular()const {
 			return m_lit.m_specular;
 		}
 		void SetSpecular(const Col4& col) {
 			m_lit.m_specular = col;
 		}
-		//‹¾–Ê‚Ì‰s‚³(Šù’è‚Í 32B‘å‚«‚¢‚Ù‚Ç¬‚³‚­‰s‚¢)
+		//é¡é¢ã®é‹­ã•(æ—¢å®šã¯ 32ã€‚å¤§ãã„ã»ã©å°ã•ãé‹­ã„)
 		float GetSpecularPower()const {
 			return m_lit.m_specularPower;
 		}
 		void SetSpecularPower(float f) {
 			m_lit.m_specularPower = f;
 		}
-		//‰e‚ğó‚¯‚é‚©(Šù’è false)B‰e‚ğ—‚Æ‚·‚Ì‚ÍA•¨‚É•t‚¯‚½ Shadowmap
+		//å½±ã‚’å—ã‘ã‚‹ã‹(æ—¢å®š false)ã€‚å½±ã‚’è½ã¨ã™ã®ã¯ã€ç‰©ã«ä»˜ã‘ãŸ Shadowmap
 		bool IsOwnShadowActive()const {
 			return m_lit.m_ownShadowActive;
 		}
 		void SetOwnShadowActive(bool b) {
 			m_lit.m_ownShadowActive = b;
 		}
-		//–¶(Šù’è‚Í—LŒø)BÅŒã‚ÉŠ|‚¯‚é‚Ì‚ÅA‰“‚¢Š‚Í–¶‚ÌF‚É‚»‚ë‚¤
+		//éœ§(æ—¢å®šã¯æœ‰åŠ¹)ã€‚æœ€å¾Œã«æ›ã‘ã‚‹ã®ã§ã€é ã„æ‰€ã¯éœ§ã®è‰²ã«ãã‚ã†
 		bool IsFogEnabled()const {
 			return m_lit.m_fogEnabled;
 		}
 		void SetFogEnabled(bool b) {
 			m_lit.m_fogEnabled = b;
 		}
-		//–¶‚ÌF(Šù’è‚ÍŠDF 0.8)
+		//éœ§ã®è‰²(æ—¢å®šã¯ç°è‰² 0.8)
 		Col4 GetFogColor()const {
 			return m_lit.m_fogColor;
 		}
 		void SetFogColor(const Col4& col) {
 			m_lit.m_fogColor = col;
 		}
-		//–¶‚ÌŠJn‹——£(ƒJƒƒ‰‚©‚ç‚Ì‹——£Aƒ[ƒgƒ‹AŠù’è 25)
+		//éœ§ã®é–‹å§‹è·é›¢(ã‚«ãƒ¡ãƒ©ã‹ã‚‰ã®è·é›¢ã€ãƒ¡ãƒ¼ãƒˆãƒ«ã€æ—¢å®š 25)
 		float GetFogStart()const {
 			return m_lit.m_fogStart;
 		}
 		void SetFogStart(float f) {
 			m_lit.m_fogStart = f;
 		}
-		//–¶‚ÌI—¹‹——£(ƒJƒƒ‰‚©‚ç‚Ì‹——£Aƒ[ƒgƒ‹AŠù’è 40)
+		//éœ§ã®çµ‚äº†è·é›¢(ã‚«ãƒ¡ãƒ©ã‹ã‚‰ã®è·é›¢ã€ãƒ¡ãƒ¼ãƒˆãƒ«ã€æ—¢å®š 40)
 		float GetFogEnd()const {
 			return m_lit.m_fogEnd;
 		}
 		void SetFogEnd(float f) {
 			m_lit.m_fogEnd = f;
 		}
-		//‰ÁZ‚Å•`‚­‚©(•¨‚Ì SetAlphaActive ‚ª false ‚Å‚à‚±‚Ì•`‚«•û‚Å•`‚­)
+		//åŠ ç®—ã§æãã‹(ç‰©ã® SetAlphaActive ãŒ false ã§ã‚‚ã“ã®æãæ–¹ã§æã)
 		bool IsBlendAdditive()const {
 			return m_state.m_blendAdditive;
 		}
 		void SetBlendAdditive(bool b) {
 			m_state.SetBlendAdditive(b);
 		}
-		//UV‚ğŒJ‚è•Ô‚·‚©(Šù’è false=LinearClampAtrue=LinearWrap)
+		//UVã‚’ç¹°ã‚Šè¿”ã™ã‹(æ—¢å®š false=LinearClampã€true=LinearWrap)
 		bool IsTextureWrapEnabled()const {
 			return m_state.m_textureWrapEnabled;
 		}
 		void SetTextureWrapEnabled(bool b) {
 			m_state.m_textureWrapEnabled = b;
 		}
-		//UV‚Ì‚¸‚ç‚µ(Šù’è (0,0))BƒVƒF[ƒ_[‚Å uv * scale + offset
+		//UVã®ãšã‚‰ã—(æ—¢å®š (0,0))ã€‚ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã§ uv * scale + offset
 		Vec2 GetUVOffset()const {
 			return m_state.m_uvOffset;
 		}
 		void SetUVOffset(const Vec2& offset) {
 			m_state.m_uvOffset = offset;
 		}
-		//UV‚ÌŠg‘å(Šù’è (1,1))
+		//UVã®æ‹¡å¤§(æ—¢å®š (1,1))
 		Vec2 GetUVScale()const {
 			return m_state.m_uvScale;
 		}
@@ -139,7 +139,7 @@ namespace basecross {
 		virtual void OnUpdate(double elapsedTime)override {}
 		virtual void OnUpdateConstantBuffers()override;
 		virtual void OnCommitConstantBuffers()override;
-		//‰e‚ğ—‚Æ‚·‚Ì‚Í Shadowmap ‚Ìd–‚È‚Ì‚ÅA‚±‚±‚Å‚Í‰½‚à‚µ‚È‚¢
+		//å½±ã‚’è½ã¨ã™ã®ã¯ Shadowmap ã®ä»•äº‹ãªã®ã§ã€ã“ã“ã§ã¯ä½•ã‚‚ã—ãªã„
 		virtual void OnShadowDraw(ID3D12GraphicsCommandList* pCommandList)override {}
 		virtual void OnSceneDraw(ID3D12GraphicsCommandList* pCommandList)override;
 		virtual void OnDestroy()override {}

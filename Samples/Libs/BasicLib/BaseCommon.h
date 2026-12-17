@@ -11,7 +11,7 @@
 
 /*!
 @file BaseCommon.h
-@brief \‘¢‘ÌéŒ¾“™
+@brief æ§‹é€ ä½“å®£è¨€ç­‰
 @copyright WiZ Tamura Hiroki,Yamanoi Yasushi MIT License (MIT).
  MIT License URL: https://opensource.org/license/mit
 */

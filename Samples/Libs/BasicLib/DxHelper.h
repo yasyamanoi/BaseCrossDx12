@@ -11,7 +11,7 @@
 
 /*!
 @file DxHelper.h
-@brief Šî–{“I‚Èƒwƒ‹ƒp[ƒNƒ‰ƒX
+@brief åŸºæœ¬çš„ãªãƒ˜ãƒ«ãƒ‘ãƒ¼ã‚¯ãƒ©ã‚¹
 @copyright WiZ Tamura Hiroki,Yamanoi Yasushi MIT License (MIT).
  MIT License URL: https://opensource.org/license/mit
 */
@@ -33,7 +33,7 @@ inline std::string HrToString(HRESULT hr)
 }
 
 //--------------------------------------------------------------------------------------
-///	—áŠOƒNƒ‰ƒX
+///	ä¾‹å¤–ã‚¯ãƒ©ã‚¹
 //--------------------------------------------------------------------------------------
 class HrException : public std::runtime_error
 {
@@ -51,20 +51,20 @@ private:
 #define SAFE_RELEASE(p) if (p) (p)->Release()
 
 //--------------------------------------------------------------------------------------
-///	¸”s‚µ‚½HRESULT‚ğ—áŠO‚É‚·‚é(’†g‚ÌŠÖ”)BThrowIfFailedƒ}ƒNƒ‚©‚çŒÄ‚Î‚ê‚éB
-///	¸”s‚µ‚½‚Æ‚«‚¾‚¯AƒR[ƒh‚ÌˆÓ–¡EêŠ(ƒtƒ@ƒCƒ‹–¼‚Æs)EŒÄ‚Ño‚µ‚Ì®‚ğ•¶‚É‚·‚éB
+///	å¤±æ•—ã—ãŸHRESULTã‚’ä¾‹å¤–ã«ã™ã‚‹(ä¸­èº«ã®é–¢æ•°)ã€‚ThrowIfFailedãƒã‚¯ãƒ­ã‹ã‚‰å‘¼ã°ã‚Œã‚‹ã€‚
+///	å¤±æ•—ã—ãŸã¨ãã ã‘ã€ã‚³ãƒ¼ãƒ‰ã®æ„å‘³ãƒ»å ´æ‰€(ãƒ•ã‚¡ã‚¤ãƒ«åã¨è¡Œ)ãƒ»å‘¼ã³å‡ºã—ã®å¼ã‚’æ–‡ã«ã™ã‚‹ã€‚
 //--------------------------------------------------------------------------------------
 inline void ThrowIfFailedAt(HRESULT hr, const char* file, int line, const char* expr)
 {
 	if (FAILED(hr))
 	{
 		std::string mess;
-		//ƒR[ƒh‚ÌˆÓ–¡(ƒVƒXƒeƒ€‚ÌƒƒbƒZ[ƒW)
+		//ã‚³ãƒ¼ãƒ‰ã®æ„å‘³(ã‚·ã‚¹ãƒ†ãƒ ã®ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸)
 		char sysMess[512] = {};
 		DWORD len = FormatMessageA(
 			FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS,
 			nullptr, static_cast<DWORD>(hr), 0, sysMess, static_cast<DWORD>(sizeof(sysMess)), nullptr);
-		//––”ö‚Ì‰üs‚Æ‹ó”’‚ğæ‚é
+		//æœ«å°¾ã®æ”¹è¡Œã¨ç©ºç™½ã‚’å–ã‚‹
 		while (len > 0 && (sysMess[len - 1] == '\r' || sysMess[len - 1] == '\n' || sysMess[len - 1] == ' ')) {
 			sysMess[--len] = '\0';
 		}
@@ -73,25 +73,25 @@ inline void ThrowIfFailedAt(HRESULT hr, const char* file, int line, const char* 
 			mess += sysMess;
 			mess += ")";
 		}
-		//êŠ(ƒtƒ‹ƒpƒX‚©‚çÅŒã‚Ì\‚æ‚èŒã‚ë‚¾‚¯)
+		//å ´æ‰€(ãƒ•ãƒ«ãƒ‘ã‚¹ã‹ã‚‰æœ€å¾Œã®\ã‚ˆã‚Šå¾Œã‚ã ã‘)
 		const char* name = file;
 		for (const char* p = file; *p; ++p) {
 			if (*p == '\\' || *p == '/') {
 				name = p + 1;
 			}
 		}
-		mess += "\nêŠ: ";
+		mess += "\nå ´æ‰€: ";
 		mess += name;
 		mess += " ";
 		mess += std::to_string(line);
-		mess += " s\nŒÄ‚Ño‚µ: ";
+		mess += " è¡Œ\nå‘¼ã³å‡ºã—: ";
 		mess += expr;
 		throw HrException(hr, mess);
 	}
 }
 
-//ŒÄ‚Ño‚µ‘¤‚Í¡‚Ü‚Å‚Ç‚¨‚è ThrowIfFailed(®) ‚Æ‘‚­B
-//__VA_ARGS__ ‚É‚·‚é‚Ì‚ÍAˆø”‚Ì’†‚É‚©‚Á‚±‚ÅˆÍ‚Ü‚ê‚Ä‚¢‚È‚¢ƒJƒ“ƒ}‚ª‚ ‚Á‚Ä‚à’Ê‚·‚½‚ßB
+//å‘¼ã³å‡ºã—å´ã¯ä»Šã¾ã§ã©ãŠã‚Š ThrowIfFailed(å¼) ã¨æ›¸ãã€‚
+//__VA_ARGS__ ã«ã™ã‚‹ã®ã¯ã€å¼•æ•°ã®ä¸­ã«ã‹ã£ã“ã§å›²ã¾ã‚Œã¦ã„ãªã„ã‚«ãƒ³ãƒãŒã‚ã£ã¦ã‚‚é€šã™ãŸã‚ã€‚
 #define ThrowIfFailed(...) ThrowIfFailedAt((__VA_ARGS__), __FILE__, __LINE__, #__VA_ARGS__)
 
 

@@ -1,6 +1,6 @@
 /*!
 @file Collision.cpp
-@brief Õ“Ë”»’èƒRƒ“ƒ|[ƒlƒ“ƒgÀ‘Ì
+@brief è¡çªåˆ¤å®šã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆå®Ÿä½“
 */
 #include "stdafx.h"
 
@@ -8,9 +8,9 @@ namespace basecross {
 
 	//--------------------------------------------------------------------------------------
 	//	class Collision : public Component ;
-	//	—p“r: Õ“Ë”»’èƒRƒ“ƒ|[ƒlƒ“ƒg‚ÌeƒNƒ‰ƒX
+	//	ç”¨é€”: è¡çªåˆ¤å®šã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®è¦ªã‚¯ãƒ©ã‚¹
 	//--------------------------------------------------------------------------------------
-	//\’z‚Æ”jŠü
+	//æ§‹ç¯‰ã¨ç ´æ£„
 	Collision::Collision(const std::shared_ptr<GameObject>& GameObjectPtr) :
 		Component(GameObjectPtr),
 		m_Fixed(false),
@@ -50,11 +50,11 @@ namespace basecross {
 	}
 
 	Mat4x4 Collision::ApplyCenterOffset(const Mat4x4& WorldMatrix) const {
-		//‚¸‚ê‚ª–³‚¢‚Æ‚«‚ÍAs—ñ‚ğˆêØŒvZ‚µ‚È‚¢(]—ˆ‚Æ“¯‚¶’l‚É‚È‚é)
+		//ãšã‚ŒãŒç„¡ã„ã¨ãã¯ã€è¡Œåˆ—ã‚’ä¸€åˆ‡è¨ˆç®—ã—ãªã„(å¾“æ¥ã¨åŒã˜å€¤ã«ãªã‚‹)
 		if (m_CenterOffset == Vec3(0)) {
 			return WorldMatrix;
 		}
-		//ƒ[ƒJƒ‹‚ÈˆÊ’u m_CenterOffset ‚ğ’Ê‚Á‚Ä‚©‚çƒ[ƒ‹ƒhs—ñ‚É“ü‚é
+		//ãƒ­ãƒ¼ã‚«ãƒ«ãªä½ç½® m_CenterOffset ã‚’é€šã£ã¦ã‹ã‚‰ãƒ¯ãƒ¼ãƒ«ãƒ‰è¡Œåˆ—ã«å…¥ã‚‹
 		Mat4x4 OffsetMat;
 		OffsetMat.translation(m_CenterOffset);
 		return OffsetMat * WorldMatrix;
@@ -113,9 +113,9 @@ namespace basecross {
 	}
 	void  Collision::AddExcludeCollisionTag(const std::wstring& tagstr) {
 		if (tagstr == L"") {
-			//‹ó”’‚È‚ç—áŠO
+			//ç©ºç™½ãªã‚‰ä¾‹å¤–
 			throw BaseException(
-				L"İ’è‚·‚éƒ^ƒO‚ª‹ó‚Å‚·",
+				L"è¨­å®šã™ã‚‹ã‚¿ã‚°ãŒç©ºã§ã™",
 				L"if (tagstr == L\"\")",
 				L"Collision::AddExcludeCollisionTag()"
 			);
@@ -215,7 +215,7 @@ namespace basecross {
 		}
 	}
 
-	//‘€ì
+	//æ“ä½œ
 	std::shared_ptr<CollisionManager> Collision::GetCollisionManager() const {
 		return GetGameObject()->GetStage()->GetCollisionManager();
 	}
@@ -225,9 +225,9 @@ namespace basecross {
 
 	//--------------------------------------------------------------------------------------
 	//	class CollisionSphere : public Collision ;
-	//	—p“r: ‹…Õ“Ë”»’èƒRƒ“ƒ|[ƒlƒ“ƒg
+	//	ç”¨é€”: çƒè¡çªåˆ¤å®šã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
 	//--------------------------------------------------------------------------------------
-	//\’z‚Æ”jŠü
+	//æ§‹ç¯‰ã¨ç ´æ£„
 	CollisionSphere::CollisionSphere(const std::shared_ptr<GameObject>& GameObjectPtr) :
 		Collision(GameObjectPtr),
 		m_BaseDiameter(1.0f),
@@ -241,7 +241,7 @@ namespace basecross {
 		SetDrawActive(false);
 	}
 
-	//ƒAƒNƒZƒT
+	//ã‚¢ã‚¯ã‚»ã‚µ
 	float CollisionSphere::GetBaseDiameter() const {
 		return m_BaseDiameter;
 	}
@@ -269,7 +269,7 @@ namespace basecross {
 		Mat4x4 MatBase;
 		MatBase.scale(Vec3(m_BaseDiameter, m_BaseDiameter, m_BaseDiameter));
 		MatBase *= ApplyCenterOffset(TransPtr->GetWorldMatrix());
-		//‚±‚ÌƒIƒuƒWƒFƒNƒg‚ÌSPHERE‚ğì¬
+		//ã“ã®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®SPHEREã‚’ä½œæˆ
 		SPHERE Ret(MatBase.transInMatrix(), MatBase.scaleInMatrix().x * 0.5f);
 		switch (m_CalcScaling) {
 		case CalcScaling::XScale:
@@ -293,7 +293,7 @@ namespace basecross {
 		Mat4x4 MatBase;
 		MatBase.scale(Vec3(m_BaseDiameter, m_BaseDiameter, m_BaseDiameter));
 		MatBase *= ApplyCenterOffset(TransPtr->GetBeforeWorldMatrix());
-		//‚±‚ÌƒIƒuƒWƒFƒNƒg‚ÌSPHERE‚ğì¬
+		//ã“ã®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®SPHEREã‚’ä½œæˆ
 		SPHERE Ret(MatBase.transInMatrix(), MatBase.scaleInMatrix().x * 0.5f);
 		switch (m_CalcScaling) {
 		case CalcScaling::XScale:
@@ -379,15 +379,15 @@ namespace basecross {
 		auto PtrDestTransform = DestColl->GetGameObject()->GetComponent<Transform>();
 		Vec3 SrcVelocity = PtrTransform->GetVelocity();
 		Vec3 DestVelocity = PtrDestTransform->GetVelocity();
-		//‘O‰ñ‚Ìƒ^[ƒ“‚©‚ç‚ÌŠÔ
+		//å‰å›ã®ã‚¿ãƒ¼ãƒ³ã‹ã‚‰ã®æ™‚é–“
 		float ElapsedTime = (float)Scene::GetElapsedTime();
-		//‹…‚Ìê‡‚ÍA‚·‚×‚ÄˆÚ“®ˆÈŠO•Ï‰»‚È‚µ‚Æ‚·‚é
+		//çƒã®å ´åˆã¯ã€ã™ã¹ã¦ç§»å‹•ä»¥å¤–å¤‰åŒ–ãªã—ã¨ã™ã‚‹
 		SPHERE SrcSphere = GetSphere();
 		SPHERE SrcBeforeSphere = GetBeforeSphere();
-		//‘Šè‚ÌCollisionSphere
+		//ç›¸æ‰‹ã®CollisionSphere
 		SPHERE DestSphere = DestColl->GetSphere();
 		SPHERE DestBeforeSphere = DestColl->GetBeforeSphere();
-		//ŠÈˆÕ“I‚È”»’è
+		//ç°¡æ˜“çš„ãªåˆ¤å®š
 		if (!HitTest::SPHERE_SPHERE(SrcSphere, DestSphere)) {
 			return;
 		}
@@ -416,15 +416,15 @@ namespace basecross {
 		auto PtrDestTransform = DestColl->GetGameObject()->GetComponent<Transform>();
 		Vec3 SrcVelocity = PtrTransform->GetVelocity();
 		Vec3 DestVelocity = PtrDestTransform->GetVelocity();
-		//‘O‰ñ‚Ìƒ^[ƒ“‚©‚ç‚ÌŠÔ
+		//å‰å›ã®ã‚¿ãƒ¼ãƒ³ã‹ã‚‰ã®æ™‚é–“
 		float ElapsedTime = (float)Scene::GetElapsedTime();
-		//ˆÚ“®ˆÈŠO•Ï‰»‚È‚µ
+		//ç§»å‹•ä»¥å¤–å¤‰åŒ–ãªã—
 		SPHERE SrcSphere = GetSphere();
 		SPHERE SrcBeforeSphere = GetBeforeSphere();
-		//‘Šè
+		//ç›¸æ‰‹
 		CAPSULE DestCap = DestColl->GetCapsule();
 		CAPSULE DestBeforeCap = DestColl->GetBeforeCapsule();
-		//ŠÈˆÕ“I‚È”»’è
+		//ç°¡æ˜“çš„ãªåˆ¤å®š
 		Vec3 ret;
 		if (!HitTest::SPHERE_CAPSULE(SrcSphere, DestCap, ret)) {
 			return;
@@ -443,7 +443,7 @@ namespace basecross {
 			DestChkCapsule.SetCenter(pair.m_DestCalcHitCenter);
 			Vec3 ret;
 			HitTest::SPHERE_CAPSULE(SrcChkSphere, DestChkCapsule, ret);
-			//Õ“Ë‚µ‚½uŠÔ‚Å–@ü‚ğŒvZ
+			//è¡çªã—ãŸç¬é–“ã§æ³•ç·šã‚’è¨ˆç®—
 			pair.m_SrcHitNormal = SrcChkSphere.m_Center - ret;
 			pair.m_SrcHitNormal.normalize();
 			pair.m_CalcHitPoint = ret;
@@ -458,15 +458,15 @@ namespace basecross {
 		auto PtrDestTransform = DestColl->GetGameObject()->GetComponent<Transform>();
 		Vec3 SrcVelocity = PtrTransform->GetVelocity();
 		Vec3 DestVelocity = PtrDestTransform->GetVelocity();
-		//‘O‰ñ‚Ìƒ^[ƒ“‚©‚ç‚ÌŠÔ
+		//å‰å›ã®ã‚¿ãƒ¼ãƒ³ã‹ã‚‰ã®æ™‚é–“
 		float ElapsedTime = (float)Scene::GetElapsedTime();
-		//ˆÚ“®ˆÈŠO•Ï‰»‚È‚µ
+		//ç§»å‹•ä»¥å¤–å¤‰åŒ–ãªã—
 		SPHERE SrcSphere = GetSphere();
 		SPHERE SrcBeforeSphere = GetBeforeSphere();
-		//‘Šè
+		//ç›¸æ‰‹
 		OBB DestObb = DestColl->GetObb();
 		OBB DestBeforeObb = DestColl->GetBeforeObb();
-		//ŠÈˆÕ“I‚È”»’è
+		//ç°¡æ˜“çš„ãªåˆ¤å®š
 		Vec3 ret;
 		if (!HitTest::SPHERE_OBB(SrcSphere, DestObb, ret)) {
 			return;
@@ -485,7 +485,7 @@ namespace basecross {
 			pair.m_DestCalcHitCenter = DestChkObb.m_Center;
 			Vec3 ret;
 			HitTest::SPHERE_OBB(SrcChkSphere, DestChkObb, ret);
-			//Õ“Ë‚µ‚½uŠÔ‚Å–@ü‚ğŒvZ
+			//è¡çªã—ãŸç¬é–“ã§æ³•ç·šã‚’è¨ˆç®—
 			pair.m_SrcHitNormal = SrcChkSphere.m_Center - ret;
 			pair.m_SrcHitNormal.normalize();
 			pair.m_CalcHitPoint = ret;
@@ -499,15 +499,15 @@ namespace basecross {
 		auto PtrDestTransform = DestColl->GetGameObject()->GetComponent<Transform>();
 		Vec3 SrcVelocity = PtrTransform->GetVelocity();
 		Vec3 DestVelocity = PtrDestTransform->GetVelocity();
-		//‘O‰ñ‚Ìƒ^[ƒ“‚©‚ç‚ÌŠÔ
+		//å‰å›ã®ã‚¿ãƒ¼ãƒ³ã‹ã‚‰ã®æ™‚é–“
 		float ElapsedTime = (float)Scene::GetElapsedTime();
-		//ˆÚ“®ˆÈŠO•Ï‰»‚È‚µ
+		//ç§»å‹•ä»¥å¤–å¤‰åŒ–ãªã—
 		SPHERE SrcSphere = GetSphere();
 		SPHERE SrcBeforeSphere = GetBeforeSphere();
-		//‘Šè
+		//ç›¸æ‰‹
 		COLRECT DestRect = DestColl->GetColRect();
 		COLRECT DestBeforeRect = DestColl->GetBeforeColRect();
-		//ŠÈˆÕ“I‚È”»’è
+		//ç°¡æ˜“çš„ãªåˆ¤å®š
 		Vec3 ret;
 		if (!HitTest::SPHERE_COLRECT(SrcSphere, DestRect, ret)) {
 			return;
@@ -526,7 +526,7 @@ namespace basecross {
 			pair.m_DestCalcHitCenter = DestChkRect.m_Center;
 			Vec3 ret;
 			HitTest::SPHERE_COLRECT(SrcChkSphere, DestChkRect, ret);
-			//Õ“Ë‚µ‚½uŠÔ‚Å–@ü‚ğŒvZ
+			//è¡çªã—ãŸç¬é–“ã§æ³•ç·šã‚’è¨ˆç®—
 			pair.m_SrcHitNormal = SrcChkSphere.m_Center - ret;
 			pair.m_SrcHitNormal.normalize();
 			pair.m_CalcHitPoint = ret;
@@ -552,9 +552,9 @@ namespace basecross {
 
 	//--------------------------------------------------------------------------------------
 	//	class CollisionCapsule : public Collision ;
-	//	—p“r: ƒJƒvƒZƒ‹Õ“Ë”»’èƒRƒ“ƒ|[ƒlƒ“ƒg
+	//	ç”¨é€”: ã‚«ãƒ—ã‚»ãƒ«è¡çªåˆ¤å®šã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
 	//--------------------------------------------------------------------------------------
-	//\’z‚Æ”jŠü
+	//æ§‹ç¯‰ã¨ç ´æ£„
 	CollisionCapsule::CollisionCapsule(const std::shared_ptr<GameObject>& GameObjectPtr) :
 		Collision(GameObjectPtr),
 		m_BaseDiameter(1.0f),
@@ -564,12 +564,12 @@ namespace basecross {
 	}
 	CollisionCapsule::~CollisionCapsule() {}
 
-	//‰Šú‰»
+	//åˆæœŸåŒ–
 	void CollisionCapsule::OnCreate() {
 		SetDrawActive(false);
 	}
 
-	//ƒAƒNƒZƒT
+	//ã‚¢ã‚¯ã‚»ã‚µ
 	float CollisionCapsule::GetBaseDiameter() const {
 		return m_BaseDiameter;
 	}
@@ -682,20 +682,20 @@ namespace basecross {
 		auto PtrDestTransform = DestColl->GetGameObject()->GetComponent<Transform>();
 		Vec3 SrcVelocity = PtrTransform->GetVelocity();
 		Vec3 DestVelocity = PtrDestTransform->GetVelocity();
-		//‘O‰ñ‚Ìƒ^[ƒ“‚©‚ç‚ÌŠÔ
+		//å‰å›ã®ã‚¿ãƒ¼ãƒ³ã‹ã‚‰ã®æ™‚é–“
 		float ElapsedTime = (float)Scene::GetElapsedTime();
-		//ˆÚ“®ˆÈŠO•Ï‰»‚È‚µ
+		//ç§»å‹•ä»¥å¤–å¤‰åŒ–ãªã—
 		CAPSULE SrcCapsule = GetCapsule();
 		CAPSULE SrcBeforeCapsule = GetBeforeCapsule();
-		//‘Šè‚ÌCollisionSphere
+		//ç›¸æ‰‹ã®CollisionSphere
 		SPHERE DestSphere = DestColl->GetSphere();
 		SPHERE DestBeforeSphere = DestColl->GetBeforeSphere();
-		//ŠÈˆÕ“I‚È”»’è
+		//ç°¡æ˜“çš„ãªåˆ¤å®š
 		Vec3 ret;
 		if (!HitTest::SPHERE_CAPSULE(DestSphere, SrcCapsule, ret)) {
 			return;
 		}
-		//SPHERE‚ÆCAPSULE‚Ìˆµ‚¢‚ª‹t‚É‚È‚é
+		//SPHEREã¨CAPSULEã®æ‰±ã„ãŒé€†ã«ãªã‚‹
 		Vec3 SpanVelocity = DestVelocity - SrcVelocity;
 		float HitTime = 0;
 		if (HitTest::CollisionTestSphereCapsule(DestBeforeSphere, SpanVelocity, SrcBeforeCapsule, 0, ElapsedTime, HitTime)) {
@@ -710,7 +710,7 @@ namespace basecross {
 			pair.m_DestCalcHitCenter = DestChkSphere.m_Center;
 			Vec3 ret;
 			HitTest::SPHERE_CAPSULE(DestChkSphere, SrcChkCapsule, ret);
-			//Õ“Ë‚µ‚½uŠÔ‚Å–@ü‚ğŒvZ
+			//è¡çªã—ãŸç¬é–“ã§æ³•ç·šã‚’è¨ˆç®—
 			pair.m_SrcHitNormal = ret - DestChkSphere.m_Center;
 			pair.m_SrcHitNormal.normalize();
 			pair.m_CalcHitPoint = ret;
@@ -724,15 +724,15 @@ namespace basecross {
 		auto PtrDestTransform = DestColl->GetGameObject()->GetComponent<Transform>();
 		Vec3 SrcVelocity = PtrTransform->GetVelocity();
 		Vec3 DestVelocity = PtrDestTransform->GetVelocity();
-		//‘O‰ñ‚Ìƒ^[ƒ“‚©‚ç‚ÌŠÔ
+		//å‰å›ã®ã‚¿ãƒ¼ãƒ³ã‹ã‚‰ã®æ™‚é–“
 		float ElapsedTime = (float)Scene::GetElapsedTime();
-		//ˆÚ“®ˆÈŠO•Ï‰»‚È‚µ
+		//ç§»å‹•ä»¥å¤–å¤‰åŒ–ãªã—
 		CAPSULE SrcCapsule = GetCapsule();
 		CAPSULE SrcBeforeCapsule = GetBeforeCapsule();
-		//‘Šè‚ÌCollisionCapsule
+		//ç›¸æ‰‹ã®CollisionCapsule
 		CAPSULE DestCapsule = DestColl->GetCapsule();
 		CAPSULE DestBeforeCapsule = DestColl->GetBeforeCapsule();
-		//ŠÈˆÕ“I‚È”»’è
+		//ç°¡æ˜“çš„ãªåˆ¤å®š
 		Vec3 ret1, ret2;
 		if (!HitTest::CAPSULE_CAPSULE(SrcCapsule, DestCapsule, ret1, ret2)) {
 			return;
@@ -751,8 +751,8 @@ namespace basecross {
 			DestChkCapsule.SetCenter(pair.m_DestCalcHitCenter);
 			Vec3 ret1, ret2;
 			HitTest::CAPSULE_CAPSULE(SrcChkCapsule, DestChkCapsule, ret1, ret2);
-			//Ú“_‚Ö‚ÌƒxƒNƒgƒ‹
-			//DestCap‚Ìü•ª‚ÆRetVec1‚Ìü•ªã‚ÌÅ‹ßÚ“_‚ÆRetVec1‚Ì–@ü
+			//æ¥ç‚¹ã¸ã®ãƒ™ã‚¯ãƒˆãƒ«
+			//DestCapã®ç·šåˆ†ã¨RetVec1ã®ç·šåˆ†ä¸Šã®æœ€è¿‘æ¥ç‚¹ã¨RetVec1ã®æ³•ç·š
 			Vec3 Start = DestChkCapsule.m_PointBottom;
 			Vec3 End = DestChkCapsule.m_PointTop;
 			float t;
@@ -771,15 +771,15 @@ namespace basecross {
 		auto PtrDestTransform = DestColl->GetGameObject()->GetComponent<Transform>();
 		Vec3 SrcVelocity = PtrTransform->GetVelocity();
 		Vec3 DestVelocity = PtrDestTransform->GetVelocity();
-		//‘O‰ñ‚Ìƒ^[ƒ“‚©‚ç‚ÌŠÔ
+		//å‰å›ã®ã‚¿ãƒ¼ãƒ³ã‹ã‚‰ã®æ™‚é–“
 		float ElapsedTime = (float)Scene::GetElapsedTime();
-		//ˆÚ“®ˆÈŠO•Ï‰»‚È‚µ
+		//ç§»å‹•ä»¥å¤–å¤‰åŒ–ãªã—
 		CAPSULE SrcCapsule = GetCapsule();
 		CAPSULE SrcBeforeCapsule = GetBeforeCapsule();
-		//‘Šè‚ÌCollisionObb
+		//ç›¸æ‰‹ã®CollisionObb
 		OBB DestObb = DestColl->GetObb();
 		OBB DestBeforeObb = DestColl->GetBeforeObb();
-		//ŠÈˆÕ“I‚È”»’è
+		//ç°¡æ˜“çš„ãªåˆ¤å®š
 		Vec3 ret;
 		if (!HitTest::CAPSULE_OBB(SrcCapsule, DestObb, ret)) {
 			return;
@@ -798,7 +798,7 @@ namespace basecross {
 			pair.m_DestCalcHitCenter = DestChkObb.m_Center;
 			Vec3 RetVec;
 			HitTest::CAPSULE_OBB(SrcChkCapsule, DestChkObb, RetVec);
-			//Ú“_‚Ö‚ÌƒxƒNƒgƒ‹
+			//æ¥ç‚¹ã¸ã®ãƒ™ã‚¯ãƒˆãƒ«
 			float t;
 			Vec3 SegPoint;
 			HitTest::ClosestPtPointSegment(RetVec, SrcChkCapsule.m_PointBottom, SrcChkCapsule.m_PointTop, t, SegPoint);
@@ -815,15 +815,15 @@ namespace basecross {
 		auto PtrDestTransform = DestColl->GetGameObject()->GetComponent<Transform>();
 		Vec3 SrcVelocity = PtrTransform->GetVelocity();
 		Vec3 DestVelocity = PtrDestTransform->GetVelocity();
-		//‘O‰ñ‚Ìƒ^[ƒ“‚©‚ç‚ÌŠÔ
+		//å‰å›ã®ã‚¿ãƒ¼ãƒ³ã‹ã‚‰ã®æ™‚é–“
 		float ElapsedTime = (float)Scene::GetElapsedTime();
-		//ˆÚ“®ˆÈŠO•Ï‰»‚È‚µ
+		//ç§»å‹•ä»¥å¤–å¤‰åŒ–ãªã—
 		CAPSULE SrcCapsule = GetCapsule();
 		CAPSULE SrcBeforeCapsule = GetBeforeCapsule();
-		//‘Šè
+		//ç›¸æ‰‹
 		COLRECT DestRect = DestColl->GetColRect();
 		COLRECT DestBeforeRect = DestColl->GetBeforeColRect();
-		//ŠÈˆÕ“I‚È”»’è
+		//ç°¡æ˜“çš„ãªåˆ¤å®š
 		Vec3 ret;
 		if (!HitTest::CAPSULE_COLRECT(SrcCapsule, DestRect, ret)) {
 			return;
@@ -841,7 +841,7 @@ namespace basecross {
 			DestChkRect.m_Center += DestVelocity * HitTime;
 			pair.m_DestCalcHitCenter = DestChkRect.m_Center;
 			HitTest::CAPSULE_COLRECT(SrcChkCapsule, DestChkRect, ret);
-			//Õ“Ë‚µ‚½uŠÔ‚Å–@ü‚ğŒvZ
+			//è¡çªã—ãŸç¬é–“ã§æ³•ç·šã‚’è¨ˆç®—
 			pair.m_SrcHitNormal = SrcChkCapsule.GetCenter() - ret;
 			pair.m_SrcHitNormal.normalize();
 			pair.m_CalcHitPoint = ret;
@@ -867,9 +867,9 @@ namespace basecross {
 
 	//--------------------------------------------------------------------------------------
 	//	class CollisionObb : public Collision ;
-	//	—p“r: ObbÕ“Ë”»’èƒRƒ“ƒ|[ƒlƒ“ƒg
+	//	ç”¨é€”: Obbè¡çªåˆ¤å®šã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
 	//--------------------------------------------------------------------------------------
-	//\’z‚Æ”jŠü
+	//æ§‹ç¯‰ã¨ç ´æ£„
 	CollisionObb::CollisionObb(const std::shared_ptr<GameObject>& GameObjectPtr) :
 		Collision(GameObjectPtr),
 		m_Size(1.0f),
@@ -878,13 +878,13 @@ namespace basecross {
 	}
 	CollisionObb::~CollisionObb() {}
 
-	//‰Šú‰»
+	//åˆæœŸåŒ–
 	void CollisionObb::OnCreate() {
 		SetDrawActive(false);
 	}
 
 
-	//ƒAƒNƒZƒT
+	//ã‚¢ã‚¯ã‚»ã‚µ
 	float CollisionObb::GetBaseSize() const {
 		return m_Size;
 	}
@@ -978,20 +978,20 @@ namespace basecross {
 		auto PtrDestTransform = DestColl->GetGameObject()->GetComponent<Transform>();
 		Vec3 SrcVelocity = PtrTransform->GetVelocity();
 		Vec3 DestVelocity = PtrDestTransform->GetVelocity();
-		//‘O‰ñ‚Ìƒ^[ƒ“‚©‚ç‚ÌŠÔ
+		//å‰å›ã®ã‚¿ãƒ¼ãƒ³ã‹ã‚‰ã®æ™‚é–“
 		float ElapsedTime = (float)Scene::GetElapsedTime();
-		//ˆÚ“®ˆÈŠO•Ï‰»‚È‚µ
+		//ç§»å‹•ä»¥å¤–å¤‰åŒ–ãªã—
 		OBB SrcObb = GetObb();
 		OBB SrcBeforeObb = GetBeforeObb();
-		//‘Šè
+		//ç›¸æ‰‹
 		SPHERE DestSphere = DestColl->GetSphere();
 		SPHERE DestBeforeSphere = DestColl->GetBeforeSphere();
-		//ŠÈˆÕ“I‚È”»’è
+		//ç°¡æ˜“çš„ãªåˆ¤å®š
 		Vec3 ret;
 		if (!HitTest::SPHERE_OBB(DestSphere, SrcObb, ret)) {
 			return;
 		}
-		//SPHERE‚ÆOBB‚Ìˆµ‚¢‚ª‹t‚É‚È‚é
+		//SPHEREã¨OBBã®æ‰±ã„ãŒé€†ã«ãªã‚‹
 		Vec3 SpanVelocity = DestVelocity - SrcVelocity;
 		float HitTime = 0;
 		if (HitTest::CollisionTestSphereObb(DestBeforeSphere, SpanVelocity, SrcBeforeObb, 0, ElapsedTime, HitTime)) {
@@ -1006,7 +1006,7 @@ namespace basecross {
 			pair.m_DestCalcHitCenter = DestChkSphere.m_Center;
 			Vec3 ret;
 			HitTest::SPHERE_OBB(DestChkSphere, SrcChkObb, ret);
-			//Õ“Ë‚µ‚½uŠÔ‚Å–@ü‚ğŒvZ
+			//è¡çªã—ãŸç¬é–“ã§æ³•ç·šã‚’è¨ˆç®—
 			pair.m_SrcHitNormal = ret - DestChkSphere.m_Center;
 			pair.m_CalcHitPoint = ret;
 			pair.m_SrcHitNormal.normalize();
@@ -1020,20 +1020,20 @@ namespace basecross {
 		auto PtrDestTransform = DestColl->GetGameObject()->GetComponent<Transform>();
 		Vec3 SrcVelocity = PtrTransform->GetVelocity();
 		Vec3 DestVelocity = PtrDestTransform->GetVelocity();
-		//‘O‰ñ‚Ìƒ^[ƒ“‚©‚ç‚ÌŠÔ
+		//å‰å›ã®ã‚¿ãƒ¼ãƒ³ã‹ã‚‰ã®æ™‚é–“
 		float ElapsedTime = (float)Scene::GetElapsedTime();
-		//ˆÚ“®ˆÈŠO•Ï‰»‚È‚µ
+		//ç§»å‹•ä»¥å¤–å¤‰åŒ–ãªã—
 		OBB SrcObb = GetObb();
 		OBB SrcBeforeObb = GetBeforeObb();
-		//‘Šè
+		//ç›¸æ‰‹
 		CAPSULE DestCapsule = DestColl->GetCapsule();
 		CAPSULE DestBeforeCapsule = DestColl->GetBeforeCapsule();
-		//ŠÈˆÕ“I‚È”»’è
+		//ç°¡æ˜“çš„ãªåˆ¤å®š
 		Vec3 ret;
 		if (!HitTest::CAPSULE_OBB(DestCapsule, SrcObb, ret)) {
 			return;
 		}
-		//SPHERE‚ÆOBB‚Ìˆµ‚¢‚ª‹t‚É‚È‚é
+		//SPHEREã¨OBBã®æ‰±ã„ãŒé€†ã«ãªã‚‹
 		Vec3 SpanVelocity = DestVelocity - SrcVelocity;
 		float HitTime = 0;
 		if (HitTest::CollisionTestCapsuleObb(DestBeforeCapsule, SpanVelocity, SrcBeforeObb, 0, ElapsedTime, HitTime)) {
@@ -1048,7 +1048,7 @@ namespace basecross {
 			DestChkCapsule.SetCenter(pair.m_DestCalcHitCenter);
 			Vec3 RetVec;
 			HitTest::CAPSULE_OBB(DestChkCapsule, SrcChkObb, RetVec);
-			//Ú“_‚Ö‚ÌƒxƒNƒgƒ‹
+			//æ¥ç‚¹ã¸ã®ãƒ™ã‚¯ãƒˆãƒ«
 			float t;
 			Vec3 SegPoint;
 			HitTest::ClosestPtPointSegment(RetVec, DestChkCapsule.m_PointBottom, DestChkCapsule.m_PointTop, t, SegPoint);
@@ -1066,15 +1066,15 @@ namespace basecross {
 		auto PtrDestTransform = DestColl->GetGameObject()->GetComponent<Transform>();
 		Vec3 SrcVelocity = PtrTransform->GetVelocity();
 		Vec3 DestVelocity = PtrDestTransform->GetVelocity();
-		//‘O‰ñ‚Ìƒ^[ƒ“‚©‚ç‚ÌŠÔ
+		//å‰å›ã®ã‚¿ãƒ¼ãƒ³ã‹ã‚‰ã®æ™‚é–“
 		float ElapsedTime = (float)Scene::GetElapsedTime();
-		//ˆÚ“®ˆÈŠO•Ï‰»‚È‚µ
+		//ç§»å‹•ä»¥å¤–å¤‰åŒ–ãªã—
 		OBB SrcObb = GetObb();
 		OBB SrcBeforeObb = GetBeforeObb();
-		//‘Šè
+		//ç›¸æ‰‹
 		OBB DestObb = DestColl->GetObb();
 		OBB DestBeforeObb = DestColl->GetBeforeObb();
-		//ŠÈˆÕ“I‚È”»’è
+		//ç°¡æ˜“çš„ãªåˆ¤å®š
 		if (!HitTest::OBB_OBB(SrcObb, DestObb)) {
 			return;
 		}
@@ -1091,10 +1091,10 @@ namespace basecross {
 			DestChkObb.m_Center += DestVelocity * HitTime;
 			pair.m_DestCalcHitCenter = DestChkObb.m_Center;
 			Vec3 RetVec;
-			//Src‚ÌOBB‚ÆDest‚ÌÅ‹ßÚ“_‚ğ“¾‚é
+			//Srcã®OBBã¨Destã®æœ€è¿‘æ¥ç‚¹ã‚’å¾—ã‚‹
 			HitTest::ClosestPtPointOBB(SrcChkObb.m_Center, DestChkObb, RetVec);
-			//Ú“_‚Ö‚ÌƒxƒNƒgƒ‹
-			//Õ“Ë‚µ‚½uŠÔ‚Å–@ü‚ğŒvZ
+			//æ¥ç‚¹ã¸ã®ãƒ™ã‚¯ãƒˆãƒ«
+			//è¡çªã—ãŸç¬é–“ã§æ³•ç·šã‚’è¨ˆç®—
 			pair.m_SrcHitNormal = SrcChkObb.m_Center - RetVec;
 			pair.m_CalcHitPoint = RetVec;
 			pair.m_SrcHitNormal.normalize();
@@ -1108,15 +1108,15 @@ namespace basecross {
 		auto PtrDestTransform = DestColl->GetGameObject()->GetComponent<Transform>();
 		Vec3 SrcVelocity = PtrTransform->GetVelocity();
 		Vec3 DestVelocity = PtrDestTransform->GetVelocity();
-		//‘O‰ñ‚Ìƒ^[ƒ“‚©‚ç‚ÌŠÔ
+		//å‰å›ã®ã‚¿ãƒ¼ãƒ³ã‹ã‚‰ã®æ™‚é–“
 		float ElapsedTime = (float)Scene::GetElapsedTime();
-		//ˆÚ“®ˆÈŠO•Ï‰»‚È‚µ
+		//ç§»å‹•ä»¥å¤–å¤‰åŒ–ãªã—
 		OBB SrcObb = GetObb();
 		OBB SrcBeforeObb = GetBeforeObb();
-		//‘Šè
+		//ç›¸æ‰‹
 		COLRECT DestRect = DestColl->GetColRect();
 		COLRECT DestBeforeRect = DestColl->GetBeforeColRect();
-		//ŠÈˆÕ“I‚È”»’è
+		//ç°¡æ˜“çš„ãªåˆ¤å®š
 		if (!HitTest::OBB_COLRECT(SrcObb, DestRect)) {
 			return;
 		}
@@ -1133,10 +1133,10 @@ namespace basecross {
 			DestChkRect.m_Center += DestVelocity * HitTime;
 			pair.m_DestCalcHitCenter = DestChkRect.m_Center;
 			Vec3 RetVec;
-			//Src‚ÌOBB‚ÆDest‚ÌÅ‹ßÚ“_‚ğ“¾‚é
+			//Srcã®OBBã¨Destã®æœ€è¿‘æ¥ç‚¹ã‚’å¾—ã‚‹
 			HitTest::ClosestPtPointPlane(SrcChkObb.m_Center, DestChkRect.GetPLANE(), RetVec);
-			//Ú“_‚Ö‚ÌƒxƒNƒgƒ‹
-			//Õ“Ë‚µ‚½uŠÔ‚Å–@ü‚ğŒvZ
+			//æ¥ç‚¹ã¸ã®ãƒ™ã‚¯ãƒˆãƒ«
+			//è¡çªã—ãŸç¬é–“ã§æ³•ç·šã‚’è¨ˆç®—
 			pair.m_SrcHitNormal = SrcChkObb.m_Center - RetVec;
 			pair.m_CalcHitPoint = RetVec;
 			pair.m_SrcHitNormal.normalize();
@@ -1163,9 +1163,9 @@ namespace basecross {
 
 	//--------------------------------------------------------------------------------------
 	//	class CollisionRect : public Collision ;
-	//	—p“r: Rect(‹éŒ`)Õ“Ë”»’èƒRƒ“ƒ|[ƒlƒ“ƒg
+	//	ç”¨é€”: Rect(çŸ©å½¢)è¡çªåˆ¤å®šã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
 	//--------------------------------------------------------------------------------------
-	//\’z‚Æ”jŠü
+	//æ§‹ç¯‰ã¨ç ´æ£„
 	CollisionRect::CollisionRect(const std::shared_ptr<GameObject>& GameObjectPtr) :
 		Collision(GameObjectPtr),
 		m_Size(1.0f)
@@ -1173,17 +1173,17 @@ namespace basecross {
 	}
 	CollisionRect::~CollisionRect() {}
 
-	//‰Šú‰»
+	//åˆæœŸåŒ–
 	void CollisionRect::OnCreate() {
 		SetFixed(true),
 			SetDrawActive(false);
 	}
 
-	//ƒAƒNƒZƒT
+	//ã‚¢ã‚¯ã‚»ã‚µ
 	void CollisionRect::SetFixed(bool b) {
 		if (!b) {
 			throw BaseException(
-				L"CollisionRect‚ÍFixedˆÈŠO‚Í‘I‘ğ‚Å‚«‚Ü‚¹‚ñ",
+				L"CollisionRectã¯Fixedä»¥å¤–ã¯é¸æŠã§ãã¾ã›ã‚“",
 				L"if (!b)",
 				L"CollisionRect::SetFixed()"
 			);

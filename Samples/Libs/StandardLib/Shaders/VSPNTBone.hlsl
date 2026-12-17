@@ -1,7 +1,7 @@
 //--------------------------------------------------------------------------------------
 // File: VSPNTBone.hlsl
-// PNTBoneDrawEPNTModelDraw—p‚Ì’¸“_ƒVƒF[ƒ_[(œ4–{‚ÌƒXƒLƒjƒ“ƒOBŒõE‰eE–¶‚ÌŒvZ‚Í INCPNTLighting.hlsli)
-// ƒsƒNƒZƒ‹ƒVƒF[ƒ_[‚Í PNTStaticDraw ‚Æ‹¤’Ê‚Ì PSPNTStatic
+// PNTBoneDrawãƒ»PNTModelDrawç”¨ã®é ‚ç‚¹ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼(éª¨4æœ¬ã®ã‚¹ã‚­ãƒ‹ãƒ³ã‚°ã€‚å…‰ãƒ»å½±ãƒ»éœ§ã®è¨ˆç®—ã¯ INCPNTLighting.hlsli)
+// ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã¯ PNTStaticDraw ã¨å…±é€šã® PSPNTStatic
 //--------------------------------------------------------------------------------------
 
 #define PNT_BONE
@@ -18,7 +18,7 @@ struct VSPNTBoneInput
 
 PSPNTLitInput main(VSPNTBoneInput input)
 {
-	//œ‚Å“®‚©‚·(ƒ‚ƒfƒ‹‚Ì‹óŠÔ‚Ì‚Ü‚Ü)
+	//éª¨ã§å‹•ã‹ã™(ãƒ¢ãƒ‡ãƒ«ã®ç©ºé–“ã®ã¾ã¾)
 	float4x3 skinning = 0;
 	[unroll]
 	for (int i = 0; i < 4; i++)
@@ -27,9 +27,9 @@ PSPNTLitInput main(VSPNTBoneInput input)
 	}
 	float3 skinnedPos = mul(float4(input.position.xyz, 1.0f), skinning);
 	float3 skinnedNormal = mul(input.normal, (float3x3)skinning);
-	//ƒ[ƒ‹ƒhˆÊ’u
+	//ãƒ¯ãƒ¼ãƒ«ãƒ‰ä½ç½®
 	float3 worldPos = mul(float4(skinnedPos, 1.0f), World).xyz;
-	//–@ü‚ÍAƒ[ƒ‹ƒhs—ñ‚Ì‹t“]’u‚Å‰ñ‚·(kÚ‚ªc‰¡‚Åˆá‚Á‚Ä‚à³‚µ‚¢)
+	//æ³•ç·šã¯ã€ãƒ¯ãƒ¼ãƒ«ãƒ‰è¡Œåˆ—ã®é€†è»¢ç½®ã§å›ã™(ç¸®å°ºãŒç¸¦æ¨ªã§é•ã£ã¦ã‚‚æ­£ã—ã„)
 	float3 worldNormal = mul(skinnedNormal, (float3x3)WorldInverseTranspose);
 	return PNTMakeLitOutput(worldPos, worldNormal, input.tex);
 }

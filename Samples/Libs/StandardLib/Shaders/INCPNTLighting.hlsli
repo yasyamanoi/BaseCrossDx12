@@ -1,14 +1,14 @@
 //--------------------------------------------------------------------------------------
 // File: INCPNTLighting.hlsli
-// PNTStaticDraw ‚ÆAœ‚Å“®‚­•¨‚Ì•”•i‚Å‹¤’Ê‚ÌAŒõE‰eE–¶‚ÌŒvZB
-// ’¸“_ƒVƒF[ƒ_[‚ÍAƒ[ƒ‹ƒhˆÊ’u‚Æƒ[ƒ‹ƒh–@ü‚ğì‚Á‚Ä PNTMakeLitOutput ‚ğŒÄ‚ÔB
-// ƒsƒNƒZƒ‹ƒVƒF[ƒ_[‚Í PNTComputeLitColor ‚ğŒÄ‚ÔB
-// F = ‰æ‘œ x Ş¿‚ÌŠgU x (ŠÂ‹«Œõ + ‰e‚ÌŒW” x ŠgU‚ÌŒõ) + ‰e‚ÌŒW” x ‹¾–Ê + ”­Œõ (saturate)B‚»‚Ì‚ ‚Æ–¶
+// PNTStaticDraw ã¨ã€éª¨ã§å‹•ãç‰©ã®éƒ¨å“ã§å…±é€šã®ã€å…‰ãƒ»å½±ãƒ»éœ§ã®è¨ˆç®—ã€‚
+// é ‚ç‚¹ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã¯ã€ãƒ¯ãƒ¼ãƒ«ãƒ‰ä½ç½®ã¨ãƒ¯ãƒ¼ãƒ«ãƒ‰æ³•ç·šã‚’ä½œã£ã¦ PNTMakeLitOutput ã‚’å‘¼ã¶ã€‚
+// ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã¯ PNTComputeLitColor ã‚’å‘¼ã¶ã€‚
+// è‰² = ç”»åƒ x æè³ªã®æ‹¡æ•£ x (ç’°å¢ƒå…‰ + å½±ã®ä¿‚æ•° x æ‹¡æ•£ã®å…‰) + å½±ã®ä¿‚æ•° x é¡é¢ + ç™ºå…‰ (saturate)ã€‚ãã®ã‚ã¨éœ§
 //--------------------------------------------------------------------------------------
 
 #include "INCPNTConstant.hlsli"
 
-//Ø‚è”²‚«‚ÌŞ¿(Flags.w ‚ª 0 ˆÈŠO)‚ÅAF‚Ì“§–¾“x‚ª‚±‚Ì’l‚æ‚è¬‚³‚¢Š‚Í•`‚©‚È‚¢(glTF ‚Ì MASK ‚ÌŠù’è‚Æ“¯‚¶)
+//åˆ‡ã‚ŠæŠœãã®æè³ª(Flags.w ãŒ 0 ä»¥å¤–)ã§ã€è‰²ã®é€æ˜åº¦ãŒã“ã®å€¤ã‚ˆã‚Šå°ã•ã„æ‰€ã¯æã‹ãªã„(glTF ã® MASK ã®æ—¢å®šã¨åŒã˜)
 static const float PNTAlphaCutoff = 0.5f;
 
 struct PSPNTLitInput
@@ -21,7 +21,7 @@ struct PSPNTLitInput
 };
 
 //--------------------------------------------------------------------------------------
-// ’¸“_ƒVƒF[ƒ_[—p: ƒ[ƒ‹ƒhˆÊ’u‚Æƒ[ƒ‹ƒh–@ü‚©‚çAƒsƒNƒZƒ‹ƒVƒF[ƒ_[‚Ö‚Ì“ü—Í‚ğì‚é
+// é ‚ç‚¹ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ç”¨: ãƒ¯ãƒ¼ãƒ«ãƒ‰ä½ç½®ã¨ãƒ¯ãƒ¼ãƒ«ãƒ‰æ³•ç·šã‹ã‚‰ã€ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã¸ã®å…¥åŠ›ã‚’ä½œã‚‹
 //--------------------------------------------------------------------------------------
 PSPNTLitInput PNTMakeLitOutput(float3 worldPos, float3 worldNormal, float2 tex)
 {
@@ -31,7 +31,7 @@ PSPNTLitInput PNTMakeLitOutput(float3 worldPos, float3 worldNormal, float2 tex)
 	result.worldPos = worldPos;
 	result.worldNormal = N;
 	result.tex = tex * UvTransform.zw + UvTransform.xy;
-	//‰e‚Ì”»’è—p: Œõ‚ÉÎ‚ß‚Ì–Ê‚Ù‚ÇA–@ü‚ÌŒü‚«‚É­‚µ‚¸‚ç‚µ‚ÄŒõ‚©‚çŒ©‚½ˆÊ’u‚ğ‹‚ß‚é(‰e‚Ì‚¸‚ê‚ğ–h‚®)
+	//å½±ã®åˆ¤å®šç”¨: å…‰ã«æ–œã‚ã®é¢ã»ã©ã€æ³•ç·šã®å‘ãã«å°‘ã—ãšã‚‰ã—ã¦å…‰ã‹ã‚‰è¦‹ãŸä½ç½®ã‚’æ±‚ã‚ã‚‹(å½±ã®ãšã‚Œã‚’é˜²ã)
 	float NdotL = saturate(dot(N, -LightDirection.xyz));
 	float3 shadowPos = worldPos + N * (ShadowParams.z * (1.0f - NdotL));
 	result.lightSpacePos = mul(float4(shadowPos, 1.0f), LightViewProjection);
@@ -39,7 +39,7 @@ PSPNTLitInput PNTMakeLitOutput(float3 worldPos, float3 worldNormal, float2 tex)
 }
 
 //--------------------------------------------------------------------------------------
-// ‰e‚ÌŒW”(0=‰e‚Ì’†A1=Œõ‚ª“–‚½‚é)B‰e‚Ì’n}‚Í2x2‚Ìƒn[ƒhƒEƒFƒA‚Ì‚Ú‚©‚µ‚Å”ä‚×‚é
+// å½±ã®ä¿‚æ•°(0=å½±ã®ä¸­ã€1=å…‰ãŒå½“ãŸã‚‹)ã€‚å½±ã®åœ°å›³ã¯2x2ã®ãƒãƒ¼ãƒ‰ã‚¦ã‚§ã‚¢ã®ã¼ã‹ã—ã§æ¯”ã¹ã‚‹
 //--------------------------------------------------------------------------------------
 float PNTShadowFactor(float4 lightSpacePos, float NdotL)
 {
@@ -47,9 +47,9 @@ float PNTShadowFactor(float4 lightSpacePos, float NdotL)
 	if (Flags.y != 0) {
 		float3 p = lightSpacePos.xyz / lightSpacePos.w;
 		float2 uv = float2(0.5f + p.x * 0.5f, 0.5f - p.y * 0.5f);
-		//‰e‚Ì’n}‚ÌŠO‚ÍŒõ‚ª“–‚½‚é‚Æ‚·‚é
+		//å½±ã®åœ°å›³ã®å¤–ã¯å…‰ãŒå½“ãŸã‚‹ã¨ã™ã‚‹
 		if (all(uv == saturate(uv)) && p.z > 0.0f && p.z < 1.0f) {
-			//Œõ‚ÉÎ‚ß‚Ì–Ê‚Ù‚ÇA[“x‚Ì”ä‚×•û‚ğŠÃ‚­‚·‚é(tan ‚ª‘å‚«‚¢‚Ù‚Ç)
+			//å…‰ã«æ–œã‚ã®é¢ã»ã©ã€æ·±åº¦ã®æ¯”ã¹æ–¹ã‚’ç”˜ãã™ã‚‹(tan ãŒå¤§ãã„ã»ã©)
 			float tanTheta = sqrt(saturate(1.0f - NdotL * NdotL)) / max(NdotL, 0.1f);
 			float bias = (ShadowParams.x + ShadowParams.y * min(tanTheta, 4.0f)) * ShadowParams.w;
 			result = g_depthMap.SampleCmpLevelZero(g_depthSampler, uv, p.z - bias);
@@ -59,7 +59,7 @@ float PNTShadowFactor(float4 lightSpacePos, float NdotL)
 }
 
 //--------------------------------------------------------------------------------------
-// –¶‚ÌŒW”(0=–¶‚È‚µA1=–¶‚ÌF)BƒJƒƒ‰‚©‚ç‚Ì‹——£‚ÅŒˆ‚ß‚é
+// éœ§ã®ä¿‚æ•°(0=éœ§ãªã—ã€1=éœ§ã®è‰²)ã€‚ã‚«ãƒ¡ãƒ©ã‹ã‚‰ã®è·é›¢ã§æ±ºã‚ã‚‹
 //--------------------------------------------------------------------------------------
 float PNTFogFactor(float3 worldPos)
 {
@@ -78,24 +78,24 @@ float PNTFogFactor(float3 worldPos)
 }
 
 //--------------------------------------------------------------------------------------
-// ƒsƒNƒZƒ‹ƒVƒF[ƒ_[—p: ŒõE‰eE–¶‚ğŒvZ‚µ‚½F
+// ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ç”¨: å…‰ãƒ»å½±ãƒ»éœ§ã‚’è¨ˆç®—ã—ãŸè‰²
 //--------------------------------------------------------------------------------------
 float4 PNTComputeLitColor(PSPNTLitInput input)
 {
 	float3 N = normalize(input.worldNormal);
 	float3 L = -normalize(LightDirection.xyz);
 	float3 V = normalize(EyePosition.xyz - input.worldPos);
-	//‰æ‘œ x Ş¿‚ÌŠgU(‰æ‘œ‚ª–³‚¢‚Æ‚«‚Í“Ç‚Ü‚È‚¢)
+	//ç”»åƒ x æè³ªã®æ‹¡æ•£(ç”»åƒãŒç„¡ã„ã¨ãã¯èª­ã¾ãªã„)
 	float4 albedo = Diffuse;
 	if (Flags.x) {
 		albedo *= g_texture.Sample(g_sampler, input.tex);
 	}
-	//Ø‚è”²‚«‚ÌŞ¿: “§–¾“x‚ª‹«–Ú‚æ‚è¬‚³‚¢Š‚ÍÌ‚Ä‚éB•`‚­Š‚Í•s“§–¾‚É‚·‚é
+	//åˆ‡ã‚ŠæŠœãã®æè³ª: é€æ˜åº¦ãŒå¢ƒç›®ã‚ˆã‚Šå°ã•ã„æ‰€ã¯æ¨ã¦ã‚‹ã€‚æãæ‰€ã¯ä¸é€æ˜ã«ã™ã‚‹
 	if (Flags.w != 0) {
 		clip(albedo.a - PNTAlphaCutoff);
 		albedo.a = 1.0f;
 	}
-	//ŠgU(ƒ‰ƒ“ƒo[ƒg)BŒõ‚Ì“–‚½‚ç‚È‚¢–Ê(NdotL ‚ª 0 ˆÈ‰º)‚ÍA‰e‚Ì”»’è‚à‹¾–Ê‚à‚µ‚È‚¢
+	//æ‹¡æ•£(ãƒ©ãƒ³ãƒãƒ¼ãƒˆ)ã€‚å…‰ã®å½“ãŸã‚‰ãªã„é¢(NdotL ãŒ 0 ä»¥ä¸‹)ã¯ã€å½±ã®åˆ¤å®šã‚‚é¡é¢ã‚‚ã—ãªã„
 	float NdotL = dot(N, L);
 	float shadow = 0.0f;
 	float3 direct = float3(0.0f, 0.0f, 0.0f);
@@ -103,16 +103,16 @@ float4 PNTComputeLitColor(PSPNTLitInput input)
 	if (NdotL > 0.0f) {
 		shadow = PNTShadowFactor(input.lightSpacePos, NdotL);
 		direct = shadow * LightDiffuse.rgb * NdotL;
-		//‹¾–Ê(ƒuƒŠƒ“EƒtƒHƒ“)BŒõ‚Ì“–‚½‚é–Ê‚¾‚¯
+		//é¡é¢(ãƒ–ãƒªãƒ³ãƒ»ãƒ•ã‚©ãƒ³)ã€‚å…‰ã®å½“ãŸã‚‹é¢ã ã‘
 		float3 H = normalize(L + V);
 		float specularAmount = pow(saturate(dot(N, H)), Specular.w);
 		specular = shadow * LightSpecular.rgb * Specular.rgb * specularAmount;
 	}
-	//”¼‹…‚ÌŠÂ‹«Œõ: –@ü‚ÌãŒü‚«¬•ª‚ÅA’n–Ê‚ÌF‚©‚ç‹ó‚ÌF‚Ö¬‚º‚é
+	//åŠçƒã®ç’°å¢ƒå…‰: æ³•ç·šã®ä¸Šå‘ãæˆåˆ†ã§ã€åœ°é¢ã®è‰²ã‹ã‚‰ç©ºã®è‰²ã¸æ··ãœã‚‹
 	float3 ambient = lerp(AmbientGround.rgb, AmbientSky.rgb, N.y * 0.5f + 0.5f);
 	float3 rgb = albedo.rgb * (ambient + direct) + specular + Emissive.rgb;
 	rgb = saturate(rgb);
-	//–¶‚ÍÅŒã‚ÉŠ|‚¯‚éB‰ÁZ‚Å•`‚­‚Æ‚«‚ÍA‰“‚¢‚Ù‚Ç‰½‚à‘«‚³‚È‚¢(•‚Ö)
+	//éœ§ã¯æœ€å¾Œã«æ›ã‘ã‚‹ã€‚åŠ ç®—ã§æãã¨ãã¯ã€é ã„ã»ã©ä½•ã‚‚è¶³ã•ãªã„(é»’ã¸)
 	float3 fogTarget = Flags.z ? float3(0.0f, 0.0f, 0.0f) : FogColor.rgb;
 	rgb = lerp(rgb, fogTarget, PNTFogFactor(input.worldPos));
 	return float4(rgb, albedo.a);

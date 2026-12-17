@@ -1,13 +1,13 @@
 /*!
 @file stdafx.h
-@brief �v���R���p�C���ς݃w�b�_�쐬�p
+@brief プリコンパイル済みヘッダ作成用
 */
 
 #pragma once
 
-//���C�u������
+//ライブラリ側
 #include "BasicInclude.h"
-//�ȉ��̃C���N���[�h�͕K�v
+//以下のインクルードは必要
 #include "Scene.h"
-//���\�[�X
+//リソース
 #include "resource.h"

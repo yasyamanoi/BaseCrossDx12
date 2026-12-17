@@ -1,6 +1,6 @@
 /*!
 @file Stage.cpp
-@brief eƒXƒe[ƒWƒNƒ‰ƒX@À‘Ì
+@brief è¦ªã‚¹ãƒ†ãƒ¼ã‚¸ã‚¯ãƒ©ã‚¹ã€€å®Ÿä½“
 */
 
 #include "stdafx.h"
@@ -21,18 +21,18 @@ namespace basecross {
 		}
 	}
 
-	//ƒXƒe[ƒW“à‚ÌXViƒV[ƒ“‚©‚ç‚æ‚Î‚ê‚éj
+	//ã‚¹ãƒ†ãƒ¼ã‚¸å†…ã®æ›´æ–°ï¼ˆã‚·ãƒ¼ãƒ³ã‹ã‚‰ã‚ˆã°ã‚Œã‚‹ï¼‰
 	void Stage::UpdateStage(double elapsedTime) {
-		//’Ç‰ÁEíœ‚Ü‚¿ƒIƒuƒWƒFƒNƒg‚Ì’Ç‰Á‚Æíœ
+		//è¿½åŠ ãƒ»å‰Šé™¤ã¾ã¡ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®è¿½åŠ ã¨å‰Šé™¤
 		SetWaitToObjectVec();
-		//TransformƒRƒ“ƒ|[ƒlƒ“ƒg‚Ì’l‚ğƒoƒbƒNƒAƒbƒv‚ÉƒRƒs[
+		//Transformã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®å€¤ã‚’ãƒãƒƒã‚¯ã‚¢ãƒƒãƒ—ã«ã‚³ãƒ”ãƒ¼
 		for (auto& ptr : GetGameObjectVec()) {
 			if (ptr->IsUpdateActive()) {
 				auto ptr2 = ptr->GetComponent<Transform>();
 				ptr2->SetToBefore();
 			}
 		}
-		//”z’uƒIƒuƒWƒFƒNƒg‚ÌXVˆ—
+		//é…ç½®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®æ›´æ–°å‡¦ç†
 		for (auto& ptr : GetGameObjectVec()) {
 			if (ptr->IsUpdateActive()) {
 				ptr->OnUpdate(elapsedTime);
@@ -41,7 +41,7 @@ namespace basecross {
 		if (m_destroyFlg) {
 			return;
 		}
-		//©g‚ÌXVˆ—
+		//è‡ªèº«ã®æ›´æ–°å‡¦ç†
 		if (IsUpdateActive()) {
 			OnUpdate(elapsedTime);
 		}
@@ -50,42 +50,42 @@ namespace basecross {
 		}
 
 
-		//”z’uƒIƒuƒWƒFƒNƒg‚ÌƒRƒ“ƒ|[ƒlƒ“ƒgXV
+		//é…ç½®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆæ›´æ–°
 		for (auto& ptr : GetGameObjectVec()) {
 			if (ptr->IsUpdateActive()) {
 				ptr->ComponentUpdate();
 			}
 		}
-		//PhysX‚ÌXViSetPhysicsActive(true)‚ÌƒXƒe[ƒW‚¾‚¯j
+		//PhysXã®æ›´æ–°ï¼ˆSetPhysicsActive(true)ã®ã‚¹ãƒ†ãƒ¼ã‚¸ã ã‘ï¼‰
 		if (m_physicsActive) {
 			UpdatePhysics(elapsedTime);
 		}
-		////Õ“Ë”»’è
+		////è¡çªåˆ¤å®š
 		UpdateCollision();
-		//”z’uƒIƒuƒWƒFƒNƒg‚ÌXVŒãˆ—
+		//é…ç½®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®æ›´æ–°å¾Œå‡¦ç†
 		for (auto& ptr : GetGameObjectVec()) {
 			if (ptr->IsUpdateActive()) {
 				ptr->OnUpdate2(elapsedTime);
 			}
 		}
-		//©g‚ÌXVŒãˆ—
+		//è‡ªèº«ã®æ›´æ–°å¾Œå‡¦ç†
 		if (IsUpdateActive()) {
 			OnUpdate2(elapsedTime);
 		}
-		//ƒJƒƒ‰‚Æƒ‰ƒCƒgXV
+		//ã‚«ãƒ¡ãƒ©ã¨ãƒ©ã‚¤ãƒˆæ›´æ–°
 		UpdateCameraLight(elapsedTime);
 	}
 
-	//Õ“Ë”»’è‚ÌXViƒXƒe[ƒW‚©‚çŒÄ‚Ôj
-	//Õ“Ë”»’è‚ğƒJƒXƒ^ƒ}ƒCƒY‚·‚é‚½‚ß‚É‚Í
-	//‚±‚ÌŠÖ”‚ğ‘½d’è‹`‚·‚é
+	//è¡çªåˆ¤å®šã®æ›´æ–°ï¼ˆã‚¹ãƒ†ãƒ¼ã‚¸ã‹ã‚‰å‘¼ã¶ï¼‰
+	//è¡çªåˆ¤å®šã‚’ã‚«ã‚¹ã‚¿ãƒã‚¤ã‚ºã™ã‚‹ãŸã‚ã«ã¯
+	//ã“ã®é–¢æ•°ã‚’å¤šé‡å®šç¾©ã™ã‚‹
 	void Stage::UpdateCollision() {
-		//Õ“Ë”»’èŠÇ—Ò‚ÌUpdate(”»’è)
+		//è¡çªåˆ¤å®šç®¡ç†è€…ã®Update(åˆ¤å®š)
 		m_collisionManager->OnUpdate(Scene::GetElapsedTime());
 	}
 
 
-	//PhysX‚ÌXViƒXƒe[ƒW‚©‚çŒÄ‚Ôj
+	//PhysXã®æ›´æ–°ï¼ˆã‚¹ãƒ†ãƒ¼ã‚¸ã‹ã‚‰å‘¼ã¶ï¼‰
 	void Stage::UpdatePhysics(double elapsedTime) {
 		if (m_destroyFlg) {
 			return;
@@ -95,15 +95,15 @@ namespace basecross {
 
 
 	void Stage::OnPreCreate() {
-		//ƒRƒŠƒWƒ‡ƒ“ŠÇ—Ò‚Ìì¬
+		//ã‚³ãƒªã‚¸ãƒ§ãƒ³ç®¡ç†è€…ã®ä½œæˆ
 		m_collisionManager = ObjectFactory::Create<CollisionManager>(GetThis<Stage>());
-		//ƒp[ƒeƒBƒNƒ‹ŠÇ—Ò‚Ìì¬
+		//ãƒ‘ãƒ¼ãƒ†ã‚£ã‚¯ãƒ«ç®¡ç†è€…ã®ä½œæˆ
 		m_particleManager = ObjectFactory::Create<ParticleManager>(GetThis<Stage>());
 	}
 
 	void Stage::OnShadowDraw(ID3D12GraphicsCommandList* pCommandList) {
 		for (auto& v : m_gameObjectVec) {
-			//•`‰æ‚ª–³Œø‚ÌƒIƒuƒWƒFƒNƒg‚ÍA‰e‚à•`‚©‚È‚¢
+			//æç”»ãŒç„¡åŠ¹ã®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã¯ã€å½±ã‚‚æã‹ãªã„
 			if (!v->IsDrawActive()) {
 				continue;
 			}
@@ -114,7 +114,7 @@ namespace basecross {
 		std::vector<std::shared_ptr<GameObject>> alphaVec;
 		std::vector<std::shared_ptr<GameObject>> normalVec;
 		for (auto& v : m_gameObjectVec) {
-			//•`‰æ‚ª–³Œø‚ÌƒIƒuƒWƒFƒNƒg‚Í•`‚©‚È‚¢
+			//æç”»ãŒç„¡åŠ¹ã®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã¯æã‹ãªã„
 			if (!v->IsDrawActive()) {
 				continue;
 			}
@@ -125,10 +125,10 @@ namespace basecross {
 				normalVec.push_back(v);
 			}
 		}
-		//ƒJƒƒ‰‚ÌˆÊ’u
+		//ã‚«ãƒ¡ãƒ©ã®ä½ç½®
 		Vec3 CameraEye = GetCamera()->GetEye();
-		//“§–¾‚Ì3DƒIƒuƒWƒFƒNƒg‚ğƒJƒƒ‰‚©‚ç‚Ì‹——£‚Åƒ\[ƒg
-		//ˆÈ‰º‚ÍAƒIƒuƒWƒFƒNƒg‚ğˆø”‚Éæ‚èbool‚ğ•Ô‚·ƒ‰ƒ€ƒ_®
+		//é€æ˜ã®3Dã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’ã‚«ãƒ¡ãƒ©ã‹ã‚‰ã®è·é›¢ã§ã‚½ãƒ¼ãƒˆ
+		//ä»¥ä¸‹ã¯ã€ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’å¼•æ•°ã«å–ã‚Šboolã‚’è¿”ã™ãƒ©ãƒ ãƒ€å¼
 		//--------------------------------------------------------
 		auto func = [&](std::shared_ptr<GameObject>& Left, std::shared_ptr<GameObject>& Right)->bool {
 			auto PtrLeftTrans = Left->GetComponent<Transform>();
@@ -149,7 +149,7 @@ namespace basecross {
 		for (auto& v : alphaVec) {
 			v->OnSceneDraw(pCommandList);
 		}
-		//ƒp[ƒeƒBƒNƒ‹‚Ì•`‰æ
+		//ãƒ‘ãƒ¼ãƒ†ã‚£ã‚¯ãƒ«ã®æç”»
 		m_particleManager->OnSceneDraw(pCommandList);
 
 	}
@@ -158,7 +158,7 @@ namespace basecross {
 		for (auto& v : m_gameObjectVec) {
 			v->OnDestroy();
 		}
-		//PhysX‚Ì‘Ì‚ÍA‚»‚ÌƒtƒŒ[ƒ€‚ÌXV‚ªI‚í‚é‚Ü‚ÅŒÃ‚¢ƒXƒe[ƒW‚ªc‚Á‚Ä‚àAV‚µ‚¢ƒXƒe[ƒW‚Æ“–‚½‚ç‚È‚¢‚æ‚¤A‚±‚±‚Å¢ŠE‚©‚çŠO‚·
+		//PhysXã®ä½“ã¯ã€ãã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®æ›´æ–°ãŒçµ‚ã‚ã‚‹ã¾ã§å¤ã„ã‚¹ãƒ†ãƒ¼ã‚¸ãŒæ®‹ã£ã¦ã‚‚ã€æ–°ã—ã„ã‚¹ãƒ†ãƒ¼ã‚¸ã¨å½“ãŸã‚‰ãªã„ã‚ˆã†ã€ã“ã“ã§ä¸–ç•Œã‹ã‚‰å¤–ã™
 		Physics::ReleaseStage(this);
 		m_particleManager->OnDestroy();
 		m_destroyFlg = true;
@@ -172,18 +172,18 @@ namespace basecross {
 
 
 	void Stage::PushBackGameObject(const std::shared_ptr<GameObject>& Ptr) {
-		//‚±‚ÌƒXƒe[ƒW‚ÍƒNƒŠƒGƒCƒgŒã‚Å‚ ‚é
+		//ã“ã®ã‚¹ãƒ†ãƒ¼ã‚¸ã¯ã‚¯ãƒªã‚¨ã‚¤ãƒˆå¾Œã§ã‚ã‚‹
 		if (IsCreated()) {
 			m_waitAddObjectVec.push_back(Ptr);
 		}
 		else {
-			//ƒNƒŠƒGƒCƒg‘O
+			//ã‚¯ãƒªã‚¨ã‚¤ãƒˆå‰
 			m_gameObjectVec.push_back(Ptr);
 		}
 		Ptr->TransformInit();
 	}
 
-	//íœƒIƒuƒWƒFƒNƒg‚Ìİ’è
+	//å‰Šé™¤ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®è¨­å®š
 	void Stage::RemoveBackGameObject(const std::shared_ptr<GameObject>& Ptr) {
 		m_waitRemoveObjectVec.push_back(Ptr);
 	}
@@ -192,7 +192,7 @@ namespace basecross {
 		auto it = m_gameObjectVec.begin();
 		while (it != m_gameObjectVec.end()) {
 			if (*it == targetobj) {
-				//íœ‚³‚ê‚é‚±‚Æ‚ğƒIƒuƒWƒFƒNƒg‚É“`‚¦‚é
+				//å‰Šé™¤ã•ã‚Œã‚‹ã“ã¨ã‚’ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã«ä¼ãˆã‚‹
 				targetobj->ComponentDestroy();
 				targetobj->OnDestroy();
 				m_gameObjectVec.erase(it);
@@ -219,7 +219,7 @@ namespace basecross {
 	}
 	std::shared_ptr<GameObject> Stage::GetSharedGameObject(const std::wstring& key, bool exceptionActive)const {
 		std::map<const std::wstring, std::weak_ptr<GameObject> >::const_iterator it;
-		//d•¡ƒL[‚ÌŒŸ¸
+		//é‡è¤‡ã‚­ãƒ¼ã®æ¤œæŸ»
 		it = m_SharedMap.find(key);
 		if (it != m_SharedMap.end()) {
 			auto shptr = it->second.lock();
@@ -227,12 +227,12 @@ namespace basecross {
 				return shptr;
 			}
 			else {
-				//‚·‚Å‚É–³Œø
+				//ã™ã§ã«ç„¡åŠ¹
 				if (exceptionActive) {
-					//—áŠO”­¶
+					//ä¾‹å¤–ç™ºç”Ÿ
 					std::wstring keyerr = key;
 					throw BaseException(
-						L"ƒIƒuƒWƒFƒNƒg‚ª–³Œø‚Å‚·",
+						L"ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆãŒç„¡åŠ¹ã§ã™",
 						keyerr,
 						L"Stage::GetSharedGameObject()"
 					);
@@ -240,12 +240,12 @@ namespace basecross {
 			}
 		}
 		else {
-			//w’è‚Ì–¼‘O‚ªŒ©‚Â‚©‚ç‚È‚©‚Á‚½
+			//æŒ‡å®šã®åå‰ãŒè¦‹ã¤ã‹ã‚‰ãªã‹ã£ãŸ
 			if (exceptionActive) {
-				//—áŠO”­¶
+				//ä¾‹å¤–ç™ºç”Ÿ
 				std::wstring keyerr = key;
 				throw BaseException(
-					L"ƒIƒuƒWƒFƒNƒg‚ªŒ©‚Â‚©‚è‚Ü‚¹‚ñ",
+					L"ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆãŒè¦‹ã¤ã‹ã‚Šã¾ã›ã‚“",
 					keyerr,
 					L"Stage::GetSharedGameObject()"
 				);
@@ -256,14 +256,14 @@ namespace basecross {
 
 	void Stage::SetSharedGameObject(const std::wstring& key, const std::shared_ptr<GameObject>& ptr) {
 		std::map<const std::wstring, std::weak_ptr<GameObject> >::iterator it;
-		//d•¡ƒL[‚ÌŒŸ¸
+		//é‡è¤‡ã‚­ãƒ¼ã®æ¤œæŸ»
 		it = m_SharedMap.find(key);
 		if (it != m_SharedMap.end()) {
-			//Šù‚É‘¶İ‚µ‚½
-			//—áŠO”­¶
+			//æ—¢ã«å­˜åœ¨ã—ãŸ
+			//ä¾‹å¤–ç™ºç”Ÿ
 			std::wstring keyerr = key;
 			throw BaseException(
-				L"“¯–¼‚ÌƒVƒFƒAƒIƒuƒWƒFƒNƒg‚ª‚ ‚è‚Ü‚·",
+				L"åŒåã®ã‚·ã‚§ã‚¢ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆãŒã‚ã‚Šã¾ã™",
 				keyerr,
 				L"Stage::SetSharedGameObject()"
 			);
@@ -277,14 +277,14 @@ namespace basecross {
 	std::shared_ptr<GameObjectGroup> Stage::CreateSharedObjectGroup(const std::wstring& Key) {
 		try {
 			std::map<const std::wstring, std::shared_ptr<GameObjectGroup> >::iterator it;
-			//d•¡ƒL[‚ÌŒŸ¸
+			//é‡è¤‡ã‚­ãƒ¼ã®æ¤œæŸ»
 			it = m_SharedGroupMap.find(Key);
 			if (it != m_SharedGroupMap.end()) {
-				//Šù‚É‘¶İ‚µ‚½
-				//—áŠO”­¶
+				//æ—¢ã«å­˜åœ¨ã—ãŸ
+				//ä¾‹å¤–ç™ºç”Ÿ
 				std::wstring keyerr = Key;
 				throw BaseException(
-					L"“¯–¼‚ÌƒVƒFƒAƒIƒuƒWƒFƒNƒg”z—ñ‚ª‚ ‚è‚Ü‚·",
+					L"åŒåã®ã‚·ã‚§ã‚¢ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆé…åˆ—ãŒã‚ã‚Šã¾ã™",
 					keyerr,
 					L"Stage::CreateSharedObjectGroup()"
 				);
@@ -301,19 +301,19 @@ namespace basecross {
 	}
 
 	std::shared_ptr<GameObjectGroup> Stage::GetSharedObjectGroup(const std::wstring& Key, bool ExceptionActive)const {
-		//d•¡ƒL[‚ÌŒŸ¸
+		//é‡è¤‡ã‚­ãƒ¼ã®æ¤œæŸ»
 		auto it = m_SharedGroupMap.find(Key);
 		if (it != m_SharedGroupMap.end()) {
-			//ƒyƒA‚Ìsecond‚ğ•Ô‚·
+			//ãƒšã‚¢ã®secondã‚’è¿”ã™
 			return it->second;
 		}
 		else {
-			//w’è‚Ì–¼‘O‚ªŒ©‚Â‚©‚ç‚È‚©‚Á‚½
+			//æŒ‡å®šã®åå‰ãŒè¦‹ã¤ã‹ã‚‰ãªã‹ã£ãŸ
 			if (ExceptionActive) {
-				//—áŠO”­¶
+				//ä¾‹å¤–ç™ºç”Ÿ
 				std::wstring keyerr = Key;
 				throw BaseException(
-					L"w’è‚ÌƒL[‚ªŒ©‚Â‚©‚è‚Ü‚¹‚ñ",
+					L"æŒ‡å®šã®ã‚­ãƒ¼ãŒè¦‹ã¤ã‹ã‚Šã¾ã›ã‚“",
 					keyerr,
 					L"Stage::GetSharedObjectGroup() const"
 				);
@@ -323,20 +323,20 @@ namespace basecross {
 	}
 
 	void Stage::SetSharedObjectGroup(const std::wstring& Key, const std::shared_ptr<GameObjectGroup>& NewPtr) {
-		//d•¡ƒL[‚ÌŒŸ¸
+		//é‡è¤‡ã‚­ãƒ¼ã®æ¤œæŸ»
 		auto it = m_SharedGroupMap.find(Key);
 		if (it != m_SharedGroupMap.end()) {
-			//—áŠO”­¶
+			//ä¾‹å¤–ç™ºç”Ÿ
 			std::wstring keyerr = Key;
 			throw BaseException(
-				L"“¯–¼‚ÌƒVƒFƒAƒIƒuƒWƒFƒNƒg”z—ñ‚ª‚ ‚è‚Ü‚·",
+				L"åŒåã®ã‚·ã‚§ã‚¢ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆé…åˆ—ãŒã‚ã‚Šã¾ã™",
 				keyerr,
 				L"Stage::SetSharedObjectGroup()"
 			);
 		}
 		else {
-			//w’è‚Ì–¼‘O‚ªŒ©‚Â‚©‚ç‚È‚©‚Á‚½
-			//“o˜^‚Å‚«‚é
+			//æŒ‡å®šã®åå‰ãŒè¦‹ã¤ã‹ã‚‰ãªã‹ã£ãŸ
+			//ç™»éŒ²ã§ãã‚‹
 			m_SharedGroupMap[Key] = NewPtr;
 		}
 	}
@@ -349,7 +349,7 @@ namespace basecross {
 				return;
 			}
 		}
-		//‘¶İ‚µ‚È‚­‚Ä‚à‰½‚à‚µ‚È‚¢
+		//å­˜åœ¨ã—ãªãã¦ã‚‚ä½•ã‚‚ã—ãªã„
 	}
 
 

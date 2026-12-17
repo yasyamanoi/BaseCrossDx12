@@ -1,6 +1,6 @@
 /*!
 @file Scene.cpp
-@brief ÉVÅ[ÉìÉNÉâÉXÅ@é¿ëÃ
+@brief „Ç∑„Éº„É≥„ÇØ„É©„Çπ„ÄÄÂÆü‰Ωì
 */
 #include "stdafx.h"
 #include "Project.h"
@@ -10,7 +10,7 @@ namespace basecross {
 	using namespace SceneEnums;
 
 	//--------------------------------------------------------------------------------------
-	// ÉVÅ[Éì
+	// „Ç∑„Éº„É≥
 	//--------------------------------------------------------------------------------------
 	Scene::Scene(UINT frameCount, PrimDevice* pPrimDevice) :
 		BaseScene(frameCount, pPrimDevice)
@@ -23,7 +23,7 @@ namespace basecross {
 
 	void Scene::CreateAssetResources(ID3D12Device* pDevice, ID3D12GraphicsCommandList* pCommandList)
 	{
-		//ÉeÉNÉXÉ`ÉÉ
+		//„ÉÜ„ÇØ„Çπ„ÉÅ„É£
 		auto texFile = App::GetRelativeAssetsDir() + L"wall.jpg";
 		auto texture = BaseTexture::CreateTextureFromFile(pCommandList, texFile);
 		RegisterTexture(L"WALL_TX", texture);
@@ -42,7 +42,7 @@ namespace basecross {
 		texture = BaseTexture::CreateTextureFromFile(pCommandList, texFile);
 		RegisterTexture(L"MESSAGE_TX", texture);
 
-		//ÉXÉeÅ[ÉWçÏê¨
+		//„Çπ„ÉÜ„Éº„Ç∏‰ΩúÊàê
 		ResetActiveStage<TitleStage>(pDevice);
 	}
 
@@ -61,9 +61,9 @@ namespace basecross {
 
 	void Scene::UpdateUI(std::unique_ptr<UILayer>& uiLayer) {
 		auto device = BaseDevice::GetBaseDevice();
-		//1ïbä‘Ç…ÇPâÒçXêVÇ≥ÇÍÇÈà¿íËÇµÇΩfpsÇìæÇÈ
+		//1ÁßíÈñì„Å´ÔºëÂõûÊõ¥Êñ∞„Åï„Çå„ÇãÂÆâÂÆö„Åó„Åüfps„ÇíÂæó„Çã
 		auto fps = device->GetStableFps();
-		//1ïbä‘Ç…ÇPâÒçXêVÇ≥ÇÍÇÈà¿íËÇµÇΩelapsedTimeÇìæÇÈ
+		//1ÁßíÈñì„Å´ÔºëÂõûÊõ¥Êñ∞„Åï„Çå„ÇãÂÆâÂÆö„Åó„ÅüelapsedTime„ÇíÂæó„Çã
 		auto elapsedTime = device->GetStableElapsedTime();
 
 		std::wstring uiText = L"";
@@ -76,7 +76,7 @@ namespace basecross {
 	}
 
 	void Scene::Update(double elapsedTime) {
-		//êeÉNÉâÉXÇÃstaticïœêîÇ…elapsedTimeÇÉRÉsÅ[
+		//Ë¶™„ÇØ„É©„Çπ„ÅÆstaticÂ§âÊï∞„Å´elapsedTime„Çí„Ç≥„Éî„Éº
 		s_elapsedTime = elapsedTime;
 		if (m_activeStage) {
 			m_activeStage->UpdateStage(elapsedTime);

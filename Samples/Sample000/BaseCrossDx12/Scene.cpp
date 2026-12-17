@@ -1,6 +1,6 @@
 /*!
 @file Scene.cpp
-@brief ÉVÅ[ÉìÉNÉâÉXÅ@é¿ëÃ
+@brief „Ç∑„Éº„É≥„ÇØ„É©„Çπ„ÄÄÂÆü‰Ωì
 */
 #include "stdafx.h"
 #include "Project.h"
@@ -8,7 +8,7 @@
 namespace basecross {
 
 	//--------------------------------------------------------------------------------------
-	// ÉVÅ[Éì
+	// „Ç∑„Éº„É≥
 	//--------------------------------------------------------------------------------------
 	Scene::Scene(UINT frameCount, PrimDevice* pPrimDevice) :
 		BaseScene(frameCount, pPrimDevice)
@@ -22,9 +22,9 @@ namespace basecross {
 	void Scene::UpdateUI(std::unique_ptr<UILayer>& uiLayer)
 	{
 		auto device = BaseDevice::GetBaseDevice();
-		//1ïbä‘Ç…ÇPâÒçXêVÇ≥ÇÍÇÈà¿íËÇµÇΩfpsÇìæÇÈ
+		//1ÁßíÈñì„Å´ÔºëÂõûÊõ¥Êñ∞„Åï„Çå„ÇãÂÆâÂÆö„Åó„Åüfps„ÇíÂæó„Çã
 		auto fps = device->GetStableFps();
-		//1ïbä‘Ç…ÇPâÒçXêVÇ≥ÇÍÇÈà¿íËÇµÇΩelapsedTimeÇìæÇÈ
+		//1ÁßíÈñì„Å´ÔºëÂõûÊõ¥Êñ∞„Åï„Çå„ÇãÂÆâÂÆö„Åó„ÅüelapsedTime„ÇíÂæó„Çã
 		auto elapsedTime = device->GetStableElapsedTime();
 		std::wstring uiText = L"";
 		wchar_t buff[512];

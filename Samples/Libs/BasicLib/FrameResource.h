@@ -11,7 +11,7 @@
 
 /*!
 @file FrameResource.h
-@brief フレームクラス
+@brief 繝輔Ξ繝ｼ繝繧ｯ繝ｩ繧ｹ
 @copyright WiZ Tamura Hiroki,Yamanoi Yasushi MIT License (MIT).
  MIT License URL: https://opensource.org/license/mit
 */
@@ -37,7 +37,7 @@ namespace basecross {
 		ComPtr<ID3D12CommandAllocator> m_commandAllocator;
 		ComPtr<ID3D12CommandAllocator> m_contextCommandAllocator;
 
-		//BaseCross用
+		//BaseCross逕ｨ
 		std::vector<BaseConstantBufferSet> m_baseConstantBufferSetVec;
 
 

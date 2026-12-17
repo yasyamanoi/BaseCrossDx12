@@ -11,7 +11,7 @@
 
 /*!
 @file App.cpp
-@brief ƒAƒvƒŠƒP[ƒVƒ‡ƒ“ƒNƒ‰ƒX@À‘Ì
+@brief ã‚¢ãƒ—ãƒªã‚±ãƒ¼ã‚·ãƒ§ãƒ³ã‚¯ãƒ©ã‚¹ã€€å®Ÿä½“
 @copyright WiZ Tamura Hiroki,Yamanoi Yasushi MIT License (MIT).
  MIT License URL: https://opensource.org/license/mit
 */
@@ -27,22 +27,22 @@ namespace basecross {
 	PrimDevice* App::m_pPrimDevice = nullptr;
 	using Microsoft::WRL::ComPtr;
 
-	std::wstring App::m_wstrModulePath;		///< ƒ‚ƒWƒ…[ƒ‹–¼ƒtƒ‹ƒpƒX
-	std::wstring App::m_wstrDir;				///< ƒ‚ƒWƒ…[ƒ‹‚ª‚ ‚éƒfƒBƒŒƒNƒgƒŠ
-	std::wstring App::m_wstrMediaDir;			///< â‘ÎƒpƒX‚ÌƒƒfƒBƒAƒfƒBƒŒƒNƒgƒŠ
-	std::wstring App::m_wstrShadersDir;		///< â‘ÎƒpƒX‚ÌƒVƒF[ƒ_ƒfƒBƒŒƒNƒgƒŠ
-	std::wstring App::m_wstrRelativeMediaDir;	///< ‘Š‘ÎƒpƒX‚ÌƒƒfƒBƒAƒfƒBƒŒƒNƒgƒŠ
-	std::wstring App::m_wstrRelativeShadersDir;	///< ‘Š‘ÎƒpƒX‚ÌƒVƒF[ƒ_ƒfƒBƒŒƒNƒgƒŠ
-	std::wstring App::m_wstrRelativeAssetsDir;	///< ‘Š‘ÎƒpƒX‚ÌƒAƒZƒbƒgƒfƒBƒŒƒNƒgƒŠ
+	std::wstring App::m_wstrModulePath;		///< ãƒ¢ã‚¸ãƒ¥ãƒ¼ãƒ«åãƒ•ãƒ«ãƒ‘ã‚¹
+	std::wstring App::m_wstrDir;				///< ãƒ¢ã‚¸ãƒ¥ãƒ¼ãƒ«ãŒã‚ã‚‹ãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒª
+	std::wstring App::m_wstrMediaDir;			///< çµ¶å¯¾ãƒ‘ã‚¹ã®ãƒ¡ãƒ‡ã‚£ã‚¢ãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒª
+	std::wstring App::m_wstrShadersDir;		///< çµ¶å¯¾ãƒ‘ã‚¹ã®ã‚·ã‚§ãƒ¼ãƒ€ãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒª
+	std::wstring App::m_wstrRelativeMediaDir;	///< ç›¸å¯¾ãƒ‘ã‚¹ã®ãƒ¡ãƒ‡ã‚£ã‚¢ãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒª
+	std::wstring App::m_wstrRelativeShadersDir;	///< ç›¸å¯¾ãƒ‘ã‚¹ã®ã‚·ã‚§ãƒ¼ãƒ€ãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒª
+	std::wstring App::m_wstrRelativeAssetsDir;	///< ç›¸å¯¾ãƒ‘ã‚¹ã®ã‚¢ã‚»ãƒƒãƒˆãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒª
 
 	InputDevice App::m_inputDevice;
 
 
 	void App::SetInitData() {
 
-		//Šî€ƒfƒBƒŒƒNƒgƒŠ‚Ìİ’è
-		//‘Š‘ÎƒpƒX‚É‚·‚é‚ÆAƒtƒ@ƒCƒ‹ƒ_ƒCƒAƒƒO‚ÅƒJƒŒƒ“ƒgƒpƒX‚ª‹¶‚¤‚Ì‚Å
-		//â‘ÎƒpƒXw’è
+		//åŸºæº–ãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªã®è¨­å®š
+		//ç›¸å¯¾ãƒ‘ã‚¹ã«ã™ã‚‹ã¨ã€ãƒ•ã‚¡ã‚¤ãƒ«ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã§ã‚«ãƒ¬ãƒ³ãƒˆãƒ‘ã‚¹ãŒç‹‚ã†ã®ã§
+		//çµ¶å¯¾ãƒ‘ã‚¹æŒ‡å®š
 		wchar_t Modulebuff[MAX_PATH];
 		wchar_t Drivebuff[_MAX_DRIVE];
 		wchar_t Dirbuff[_MAX_DIR];
@@ -55,64 +55,64 @@ namespace basecross {
 		::ZeroMemory(FileNamebuff, sizeof(FileNamebuff));
 		::ZeroMemory(Extbuff, sizeof(Extbuff));
 
-		//ƒ‚ƒWƒ…[ƒ‹–¼iƒvƒƒOƒ‰ƒ€ƒtƒ@ƒCƒ‹–¼j‚ğ“¾‚é
+		//ãƒ¢ã‚¸ãƒ¥ãƒ¼ãƒ«åï¼ˆãƒ—ãƒ­ã‚°ãƒ©ãƒ ãƒ•ã‚¡ã‚¤ãƒ«åï¼‰ã‚’å¾—ã‚‹
 		if (!::GetModuleFileName(nullptr, Modulebuff, sizeof(Modulebuff))) {
-			throw std::runtime_error("ƒ‚ƒWƒ…[ƒ‹‚ªæ“¾‚Å‚«‚Ü‚¹‚ñB");
+			throw std::runtime_error("ãƒ¢ã‚¸ãƒ¥ãƒ¼ãƒ«ãŒå–å¾—ã§ãã¾ã›ã‚“ã€‚");
 		}
 		m_wstrModulePath = Modulebuff;
-		//ƒ‚ƒWƒ…[ƒ‹–¼‚©‚çAŠeƒuƒƒbƒN‚É•ª‚¯‚é
+		//ãƒ¢ã‚¸ãƒ¥ãƒ¼ãƒ«åã‹ã‚‰ã€å„ãƒ–ãƒ­ãƒƒã‚¯ã«åˆ†ã‘ã‚‹
 		_wsplitpath_s(Modulebuff,
 			Drivebuff, _MAX_DRIVE,
 			Dirbuff, _MAX_DIR,
 			FileNamebuff, _MAX_FNAME,
 			Extbuff, _MAX_EXT);
 
-		//ƒhƒ‰ƒCƒu–¼‚Ìæ“¾
+		//ãƒ‰ãƒ©ã‚¤ãƒ–åã®å–å¾—
 		m_wstrDir = Drivebuff;
-		//ƒfƒBƒŒƒNƒgƒŠ–¼‚Ìæ“¾
+		//ãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªåã®å–å¾—
 		m_wstrDir += Dirbuff;
-		//mediaƒfƒBƒŒƒNƒgƒŠ‚ğ’T‚·
+		//mediaãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªã‚’æ¢ã™
 		m_wstrMediaDir = m_wstrDir;
 		m_wstrMediaDir += L"media";
-		//‚Ü‚¸AÀsƒtƒ@ƒCƒ‹‚Æ“¯‚¶ƒfƒBƒŒƒNƒgƒŠ‚ğ’T‚·
+		//ã¾ãšã€å®Ÿè¡Œãƒ•ã‚¡ã‚¤ãƒ«ã¨åŒã˜ãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªã‚’æ¢ã™
 		DWORD RetCode;
 		RetCode = GetFileAttributes(m_wstrMediaDir.c_str());
 		if (RetCode == 0xFFFFFFFF) {
-			//¸”s‚µ‚½
+			//å¤±æ•—ã—ãŸ
 			m_wstrMediaDir = m_wstrDir;
 			m_wstrMediaDir += L"..\\media";
 			RetCode = GetFileAttributes(m_wstrMediaDir.c_str());
 			if (RetCode == 0xFFFFFFFF) {
-				//Ä‚Ñ¸”s‚µ‚½
-				throw std::runtime_error("mediaƒfƒBƒŒƒNƒgƒŠ‚ğŠm”F‚Å‚«‚Ü‚¹‚ñB");
+				//å†ã³å¤±æ•—ã—ãŸ
+				throw std::runtime_error("mediaãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªã‚’ç¢ºèªã§ãã¾ã›ã‚“ã€‚");
 			}
 			else {
 				m_wstrMediaDir += L"\\";
-				//‘Š‘ÎƒpƒX‚Ìİ’è
+				//ç›¸å¯¾ãƒ‘ã‚¹ã®è¨­å®š
 				m_wstrRelativeMediaDir = L"..\\media\\";
 			}
 		}
 		else {
 			m_wstrMediaDir += L"\\";
-			//‘Š‘ÎƒpƒX‚Ìİ’è
+			//ç›¸å¯¾ãƒ‘ã‚¹ã®è¨­å®š
 			m_wstrRelativeMediaDir = L"media\\";
 		}
 		m_wstrShadersDir = m_wstrMediaDir + L"Shaders\\";
 		m_wstrRelativeShadersDir = m_wstrRelativeMediaDir + L"Shaders\\";
-		//AssetsƒfƒBƒŒƒNƒgƒŠ‚ğ’T‚·
+		//Assetsãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªã‚’æ¢ã™
 		m_wstrRelativeAssetsDir = L"..\\..\\Assets";
-		//‘Š‘ÎƒfƒBƒŒƒNƒgƒŠ‚ğ’T‚·
+		//ç›¸å¯¾ãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªã‚’æ¢ã™
 		RetCode = GetFileAttributes(m_wstrRelativeAssetsDir.c_str());
 		if (RetCode == 0xFFFFFFFF) {
-			//¸”s‚µ‚½
-			//ƒAƒZƒbƒgƒfƒBƒŒƒNƒgƒŠ‚ğƒƒfƒBƒAƒfƒBƒŒƒNƒgƒŠ‚É‚·‚é
+			//å¤±æ•—ã—ãŸ
+			//ã‚¢ã‚»ãƒƒãƒˆãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªã‚’ãƒ¡ãƒ‡ã‚£ã‚¢ãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªã«ã™ã‚‹
 			m_wstrRelativeAssetsDir = m_wstrRelativeMediaDir;
 		}
 		else {
-			//¬Œ÷‚µ‚½
+			//æˆåŠŸã—ãŸ
 			m_wstrRelativeAssetsDir += L"\\";
 		}
-		//—”‚Ì‰Šú‰»
+		//ä¹±æ•°ã®åˆæœŸåŒ–
 		srand((unsigned)time(nullptr));
 
 	}
@@ -121,17 +121,17 @@ namespace basecross {
 
 	int App::Run(PrimDevice* pPrimDevice, HINSTANCE hInstance, int nCmdShow)
 	{
-		//I—¹ƒR[ƒh
+		//çµ‚äº†ã‚³ãƒ¼ãƒ‰
 		int retCode = 0;
-		//ƒEƒCƒ“ƒhƒEî•ñBƒƒbƒZ[ƒWƒ{ƒbƒNƒX•\¦ƒ`ƒFƒbƒN‚Ég—p
+		//ã‚¦ã‚¤ãƒ³ãƒ‰ã‚¦æƒ…å ±ã€‚ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãƒœãƒƒã‚¯ã‚¹è¡¨ç¤ºãƒã‚§ãƒƒã‚¯ã«ä½¿ç”¨
 		WINDOWINFO winInfo;
 		ZeroMemory(&winInfo, sizeof(winInfo));
 		try
 		{
-			// ƒfƒoƒbƒOAdelete‚à‚ê‚Ìƒ`ƒFƒbƒN—p
+			// ãƒ‡ãƒãƒƒã‚°æ™‚ã€deleteã‚‚ã‚Œã®ãƒã‚§ãƒƒã‚¯ç”¨
 			_CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF);
-			//ƒƒP[ƒ‹‚Ìİ’è
-			setlocale(LC_ALL, "JPN");
+			//ãƒ­ã‚±ãƒ¼ãƒ«ã®è¨­å®š
+			setlocale(LC_ALL, ".UTF-8");
 			// Parse the command line parameters
 			int argc;
 			LPWSTR* argv = CommandLineToArgvW(GetCommandLineW(), &argc);
@@ -165,11 +165,11 @@ namespace basecross {
 				hInstance,
 				pPrimDevice);
 			SetInitData();
-			//COM‚Ì‰Šú‰»
-			//ƒTƒEƒ“ƒh‚È‚Ç‚Åg—p‚·‚é
+			//COMã®åˆæœŸåŒ–
+			//ã‚µã‚¦ãƒ³ãƒ‰ãªã©ã§ä½¿ç”¨ã™ã‚‹
 			if (FAILED(::CoInitialize(nullptr))) {
-				// ‰Šú‰»¸”s
-				throw std::exception("Com‰Šú‰»‚É¸”s‚µ‚Ü‚µ‚½B");
+				// åˆæœŸåŒ–å¤±æ•—
+				throw std::exception("ComåˆæœŸåŒ–ã«å¤±æ•—ã—ã¾ã—ãŸã€‚");
 			}
 
 			// Initialize the sample. OnInit is defined in each child-implementation of DXSample.
@@ -191,85 +191,85 @@ namespace basecross {
 			retCode = static_cast<char>(msg.wParam);
 		}
 		catch (BaseException& e) {
-			//ƒfƒoƒbƒOo—Í‚ğ‚·‚éB
-			//ƒfƒoƒbƒOƒŒƒCƒ„[‚Ì•¶‚ÍAƒfƒoƒCƒX‚ğ‰ó‚·‘O‚Éæ‚é
+			//ãƒ‡ãƒãƒƒã‚°å‡ºåŠ›ã‚’ã™ã‚‹ã€‚
+			//ãƒ‡ãƒãƒƒã‚°ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®æ–‡ã¯ã€ãƒ‡ãƒã‚¤ã‚¹ã‚’å£Šã™å‰ã«å–ã‚‹
 			std::string mess = e.what_m() + GetD3D12ErrorText(pPrimDevice->GetD3D12Device());
 			std::string str = mess + "\n";
-			OutputDebugStringA(str.c_str());
+			OutputDebugStringW(Util::Utf8toRetWstring(str).c_str());
 			if (primDeviceActive) {
 				pPrimDevice->OnDestroy();
 			}
 			if (GetWindowInfo(m_hwnd, &winInfo)) {
-				//Às¸”s‚µ‚½
-				MessageBoxA(m_hwnd, mess.c_str(), "ƒGƒ‰[", MB_OK);
+				//å®Ÿè¡Œå¤±æ•—ã—ãŸ
+				MessageBoxW(m_hwnd, Util::Utf8toRetWstring(mess).c_str(), L"ã‚¨ãƒ©ãƒ¼", MB_OK);
 			}
 			else {
-				//Às¸”s‚µ‚½
-				MessageBoxA(nullptr, mess.c_str(), "ƒGƒ‰[", MB_OK);
+				//å®Ÿè¡Œå¤±æ•—ã—ãŸ
+				MessageBoxW(nullptr, Util::Utf8toRetWstring(mess).c_str(), L"ã‚¨ãƒ©ãƒ¼", MB_OK);
 			}
 			retCode = 1;
 		}
 		catch (std::runtime_error& e) {
-			//ƒfƒoƒbƒOo—Í‚ğ‚·‚éB
-			//ƒfƒoƒbƒOƒŒƒCƒ„[‚Ì•¶‚ÍAƒfƒoƒCƒX‚ğ‰ó‚·‘O‚Éæ‚é
+			//ãƒ‡ãƒãƒƒã‚°å‡ºåŠ›ã‚’ã™ã‚‹ã€‚
+			//ãƒ‡ãƒãƒƒã‚°ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®æ–‡ã¯ã€ãƒ‡ãƒã‚¤ã‚¹ã‚’å£Šã™å‰ã«å–ã‚‹
 			std::string mess(e.what());
 			mess += GetD3D12ErrorText(pPrimDevice->GetD3D12Device());
 			std::string str = mess + "\n";
-			OutputDebugStringA(str.c_str());
+			OutputDebugStringW(Util::Utf8toRetWstring(str).c_str());
 			if (primDeviceActive) {
 				pPrimDevice->OnDestroy();
 			}
 			if (GetWindowInfo(m_hwnd, &winInfo)) {
-				//Às¸”s‚µ‚½
-				MessageBoxA(m_hwnd, mess.c_str(), "ƒGƒ‰[", MB_OK);
+				//å®Ÿè¡Œå¤±æ•—ã—ãŸ
+				MessageBoxW(m_hwnd, Util::Utf8toRetWstring(mess).c_str(), L"ã‚¨ãƒ©ãƒ¼", MB_OK);
 			}
 			else {
-				//Às¸”s‚µ‚½
-				MessageBoxA(nullptr, mess.c_str(), "ƒGƒ‰[", MB_OK);
+				//å®Ÿè¡Œå¤±æ•—ã—ãŸ
+				MessageBoxW(nullptr, Util::Utf8toRetWstring(mess).c_str(), L"ã‚¨ãƒ©ãƒ¼", MB_OK);
 			}
 			retCode = 1;
 		}
 		catch (std::exception& e) {
-			//ƒfƒoƒbƒOo—Í‚ğ‚·‚éB
-			//ƒfƒoƒbƒOƒŒƒCƒ„[‚Ì•¶‚ÍAƒfƒoƒCƒX‚ğ‰ó‚·‘O‚Éæ‚é
+			//ãƒ‡ãƒãƒƒã‚°å‡ºåŠ›ã‚’ã™ã‚‹ã€‚
+			//ãƒ‡ãƒãƒƒã‚°ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®æ–‡ã¯ã€ãƒ‡ãƒã‚¤ã‚¹ã‚’å£Šã™å‰ã«å–ã‚‹
 			std::string mess(e.what());
 			mess += GetD3D12ErrorText(pPrimDevice->GetD3D12Device());
 			std::string str = mess + "\n";
-			OutputDebugStringA(str.c_str());
+			OutputDebugStringW(Util::Utf8toRetWstring(str).c_str());
 			if (primDeviceActive) {
 				pPrimDevice->OnDestroy();
 			}
-			//STLƒGƒ‰[
-			//ƒ}ƒ‹ƒ`ƒoƒCƒgƒo[ƒWƒ‡ƒ“‚ÌƒƒbƒZ[ƒWƒ{ƒbƒNƒX‚ğŒÄ‚Ô
+			//STLã‚¨ãƒ©ãƒ¼
+			//ãƒãƒ«ãƒãƒã‚¤ãƒˆãƒãƒ¼ã‚¸ãƒ§ãƒ³ã®ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãƒœãƒƒã‚¯ã‚¹ã‚’å‘¼ã¶
 			if (GetWindowInfo(m_hwnd, &winInfo)) {
-				MessageBoxA(m_hwnd, mess.c_str(), "ƒGƒ‰[", MB_OK);
+				MessageBoxW(m_hwnd, Util::Utf8toRetWstring(mess).c_str(), L"ã‚¨ãƒ©ãƒ¼", MB_OK);
 			}
 			else {
-				MessageBoxA(nullptr, mess.c_str(), "ƒGƒ‰[", MB_OK);
+				MessageBoxW(nullptr, Util::Utf8toRetWstring(mess).c_str(), L"ã‚¨ãƒ©ãƒ¼", MB_OK);
 			}
 			retCode = 1;
 		}
 		catch (...) {
-			//ƒfƒoƒbƒOo—Í‚ğ‚·‚éB
-			//ƒfƒoƒbƒOƒŒƒCƒ„[‚Ì•¶‚ÍAƒfƒoƒCƒX‚ğ‰ó‚·‘O‚Éæ‚é
-			std::string mess = "Œ´ˆö•s–¾‚ÌƒGƒ‰[‚Å‚·";
+			//ãƒ‡ãƒãƒƒã‚°å‡ºåŠ›ã‚’ã™ã‚‹ã€‚
+			//ãƒ‡ãƒãƒƒã‚°ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®æ–‡ã¯ã€ãƒ‡ãƒã‚¤ã‚¹ã‚’å£Šã™å‰ã«å–ã‚‹
+			std::string mess = "åŸå› ä¸æ˜ã®ã‚¨ãƒ©ãƒ¼ã§ã™";
 			mess += GetD3D12ErrorText(pPrimDevice->GetD3D12Device());
 			std::string str = mess + "\n";
-			OutputDebugStringA(str.c_str());
+			OutputDebugStringW(Util::Utf8toRetWstring(str).c_str());
 			if (primDeviceActive) {
 				pPrimDevice->OnDestroy();
 			}
-			//Œ´ˆö•s–¾¸”s‚µ‚½
+			//åŸå› ä¸æ˜å¤±æ•—ã—ãŸ
 			if (GetWindowInfo(m_hwnd, &winInfo)) {
-				MessageBoxA(m_hwnd, mess.c_str(), "ƒGƒ‰[", MB_OK);
+				MessageBoxW(m_hwnd, Util::Utf8toRetWstring(mess).c_str(), L"ã‚¨ãƒ©ãƒ¼", MB_OK);
 			}
 			else {
-				MessageBoxA(nullptr, mess.c_str(), "ƒGƒ‰[", MB_OK);
+				MessageBoxW(nullptr, Util::Utf8toRetWstring(mess).c_str(), L"ã‚¨ãƒ©ãƒ¼", MB_OK);
 			}
 			retCode = 1;
 		}
-		//—áŠOˆ—I—¹
-		//COM‚ÌƒŠƒŠ[ƒX
+		//ä¾‹å¤–å‡¦ç†çµ‚äº†
+		//COMã®ãƒªãƒªãƒ¼ã‚¹
 		::CoUninitialize();
 		if (retCode) {
 			PostQuitMessage(0);
@@ -399,7 +399,7 @@ namespace basecross {
 				if (pPrimDevice->IsQuiteEscapeKey()) {
 					switch (wParam) {
 					case VK_ESCAPE:
-						//ƒEƒCƒ“ƒhƒE‚ğ”jŠü‚·‚é
+						//ã‚¦ã‚¤ãƒ³ãƒ‰ã‚¦ã‚’ç ´æ£„ã™ã‚‹
 						DestroyWindow(hWnd);
 						return 0;
 					}
@@ -431,7 +431,7 @@ namespace basecross {
 		case WM_PAINT:
 			if (pPrimDevice)
 			{
-				//XV•`‰æˆ—
+				//æ›´æ–°æç”»å‡¦ç†
 				pPrimDevice->OnUpdateDraw();
 			}
 			return 0;
