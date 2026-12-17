@@ -1,35 +1,35 @@
 /*!
 @file Steering.h
-@brief �i�ތ����Ƒ̂̌����̌v�Z(�x�N�g���v�Z)�̊֐����܂Ƃ߂��w�b�_
+@brief 進む向きと体の向きの計算(ベクトル計算)の関数をまとめたヘッダ
 */
 
 
 #pragma once
 #include "stdafx.h"
-// std::atan2 ���g��
+// std::atan2 を使う
 #include <cmath>
-// �p�x�̕�Ԃ̊֐�(WrapAngleRadians �� Lerp)
+// 角度の補間の関数(WrapAngleRadians と Lerp)
 #include "Interpolation.h"
 
 namespace basecross
 {
-	// �i�ތ����Ƒ̂̌����̌v�Z���܂Ƃ߂����O��ԁBInterpolation.h �Ɠ����u�����B
-	// �����̊֐��́A�ǂ̃I�u�W�F�N�g�̃����o�ϐ����g�킸�A���������œ��������܂�B
-	// ���������v�Z�́A�����o�֐��ł͂Ȃ����R�֐�(�N���X�ɑ����Ȃ��֐�)�ɂ���ƁAPlayer ����� Enemy ������A
-	// ����̃N���X��m��Ȃ��Ă��Ăׂ�B�t�ɁAm_yawRadians �̂悤�Ȏ����̏�Ԃ����������鏈��(FaceDirection)�́A
-	// ��Ԃ����N���X�̃����o�֐��̂܂܂ɂ���B
-	// �w�b�_�ɒu���֐��ɂ� inline ��t����(Interpolation.h �Ɠ������R�B�t���Ȃ��ƁA�����N�̂Ƃ��Ɂu���x����`����Ă���v�Ƃ����G���[�ɂȂ�)
+	// 進む向きと体の向きの計算をまとめた名前空間。Interpolation.h と同じ置き方。
+	// ここの関数は、どのオブジェクトのメンバ変数も使わず、引数だけで答えが決まる。
+	// そういう計算は、メンバ関数ではなく自由関数(クラスに属さない関数)にすると、Player からも Enemy からも、
+	// 相手のクラスを知らなくても呼べる。逆に、m_yawRadians のような自分の状態を書き換える処理(FaceDirection)は、
+	// 状態を持つクラスのメンバ関数のままにする。
+	// ヘッダに置く関数には inline を付ける(Interpolation.h と同じ理由。付けないと、リンクのときに「何度も定義されている」というエラーになる)
 	namespace Steering
 	{
-		// ���������܂�Ȃ��قǋ߂��Ƃ��̋���(m)�B���� 0 �̃x�N�g���́A���� 1 �ɂł��Ȃ�(0 �Ŋ��邱�ƂɂȂ�)�̂ŁA������߂��Ƃ��́A���������߂Ȃ��B
-		// 1�t���[���ɓG����������(1.5 m/�b �� 60 = 0.025m)���傫���A�R�m�ƓG�̑̂��G��鋗��(0.75m)��菬�����l�ɂ���
+		// 向きが決まらないほど近いときの距離(m)。長さ 0 のベクトルは、長さ 1 にできない(0 で割ることになる)ので、これより近いときは、向きを求めない。
+		// 1フレームに敵が動く距離(1.5 m/秒 ÷ 60 = 0.025m)より大きく、騎士と敵の体が触れる距離(0.75m)より小さい値にした
 		inline constexpr float MinDirectionLength = 0.1f;
 
-		// from ���� to �֌������A�����̌���(Y �� 0 �ɂ����A���� 1 �̃x�N�g��)��Ԃ��B
-		// �����̋����� MinDirectionLength ���߂��Ƃ��́A���������܂�Ȃ��̂ŁA���� 0 �̃x�N�g����Ԃ�
+		// from から to へ向かう、水平の向き(Y を 0 にした、長さ 1 のベクトル)を返す。
+		// 水平の距離が MinDirectionLength より近いときは、向きが決まらないので、長さ 0 のベクトルを返す
 		inline Vec3 GetHorizontalDirection(const Vec3& from, const Vec3& to)
 		{
-			// �������x�N�g�� = �s���� - �����鏊�B�����͎g��Ȃ��̂ŁAY �� 0 �ɂ���
+			// 向かうベクトル = 行き先 - 今いる所。高さは使わないので、Y を 0 にする
 			Vec3 direction = to - from;
 			direction.y = 0.0f;
 
@@ -38,30 +38,30 @@ namespace basecross
 				return Vec3(0.0f, 0.0f, 0.0f);
 			}
 
-			// ������ 1 �ɂ���(���K��)
+			// 長さを 1 にする(正規化)
 			direction.normalize();
 			return direction;
 		}
 
-		// �����̌���(direction)���������߂ɁA���f���� Y ���܂��ɉ񂷊p�x(���W�A��)��Ԃ��B
-		// ���f���̐��ʂ� -Z�BY ���܂��� ��(���W�A��)�񂷂ƁA���ʂ� (-sin��, 0, -cos��) ������
-		// (BaseCross �� Y ��]�́AX ���� Z �̃}�C�i�X���։�)�B����� direction �ɍ��킹��� �� = atan2(-direction.x, -direction.z) �ɂȂ�B
-		// direction �̒����� 1 �łȂ��Ă悢���A0 �̂Ƃ��͌��������܂�Ȃ�(atan2(-0.0, -0.0) �� -�� ��Ԃ�)�̂ŁA�ĂԑO�Ɋm���߂�
+		// 水平の向き(direction)を向くために、モデルを Y 軸まわりに回す角度(ラジアン)を返す。
+		// モデルの正面は -Z。Y 軸まわりに θ(ラジアン)回すと、正面は (-sinθ, 0, -cosθ) を向く
+		// (BaseCross の Y 回転は、X 軸を Z のマイナス側へ回す)。これを direction に合わせると θ = atan2(-direction.x, -direction.z) になる。
+		// direction の長さは 1 でなくてよいが、0 のときは向きが決まらない(atan2(-0.0, -0.0) は -π を返す)ので、呼ぶ前に確かめる
 		inline float GetYawRadians(const Vec3& direction)
 		{
 			return std::atan2(-direction.x, -direction.z);
 		}
 
-		// ���̌���(currentYawRadians)���A�ڕW�̌���(targetYawRadians)�ցAturnRatio(0 ���� 1)�̊��������߂Â����p�x��Ԃ��B
-		// ���ʂ� -�� ���� �� �Ɏ��߂�(���������Ȃ��悤��)
+		// 今の向き(currentYawRadians)を、目標の向き(targetYawRadians)へ、turnRatio(0 から 1)の割合だけ近づけた角度を返す。
+		// 結果は -π から π に収める(増え続けないように)
 		inline float TurnTowards(float currentYawRadians, float targetYawRadians, float turnRatio)
 		{
-			// �܂��A���̌�������ڕW�܂ł̍����A-�� ���� �� �ɒ����B�����Ȃ��ƁA���Ƃ��� +170�x ���� -170�x �֌����Ƃ��A
-			// ���� -340�x �ɂȂ�A20�x�ōςނƂ�����A�t���� 340�x������Ă��܂�
+			// まず、今の向きから目標までの差を、-π から π に直す。直さないと、たとえば +170度 から -170度 へ向くとき、
+			// 差が -340度 になり、20度で済むところを、逆回りに 340度も回ってしまう
 			const float differenceRadians = Interpolation::WrapAngleRadians(targetYawRadians - currentYawRadians);
-			// ���������𑫂������̂��A����肵�Ȃ��ڕW�̌���
+			// 直した差を足したものが、遠回りしない目標の向き
 			const float nearestTargetRadians = currentYawRadians + differenceRadians;
-			// ���̌�������A����肵�Ȃ��ڕW�̌����ցAturnRatio �̊��������i��
+			// 今の向きから、遠回りしない目標の向きへ、turnRatio の割合だけ進む
 			return Interpolation::WrapAngleRadians(Interpolation::Lerp(currentYawRadians, nearestTargetRadians, turnRatio));
 		}
 	}

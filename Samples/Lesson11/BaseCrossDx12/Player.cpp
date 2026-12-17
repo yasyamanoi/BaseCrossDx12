@@ -1,48 +1,48 @@
 /*!
 @file Player.cpp
-@brief �v���C���[(�R���g���[���œ������L�����N�^�[) ����
+@brief プレイヤー(コントローラで動かすキャラクター) 実体
 */
 
 #include "stdafx.h"
 #include "Player.h"
-// ���f���E�e�N�X�`���E�A�j���[�V�����̃L�[
+// モデル・テクスチャ・アニメーションのキー
 #include "ResourceKeys.h"
-// std::clamp ���g��
+// std::clamp を使う
 #include <algorithm>
-// std::atan2 ���g��
+// std::atan2 を使う
 #include <cmath>
 
 namespace basecross
 {
-	// �X�e�B�b�N���ő�܂œ|�����Ƃ��́A�����̑���(m/�b)�B�����̃A�j���[�V�����̑��̓���(��0.8m/�b)�ɋ߂Â��邽�߁A���̂Ƃ��� 4.0 ����x������
+	// スティックを最大まで倒したときの、歩きの速さ(m/秒)。歩きのアニメーションの足の動き(約0.8m/秒)に近づけるため、球のときの 4.0 から遅くした
 	constexpr float MoveSpeed = 2.0f;
-	// �_�b�V�����̑������A�ӂ���̉��{�ɂȂ邩(�{���Ȃ̂ŒP�ʂ͖���)
+	// ダッシュ中の速さが、ふだんの何倍になるか(倍率なので単位は無い)
 	constexpr float DashSpeedScale = 2.0f;
-	// �����痎���Ȃ����߂́A���_����̋����̏��(m)�B��(20m x 14m)�̔�������A�̂̕��̔���(0.5m)���������l
+	// 床から落ちないための、原点からの距離の上限(m)。床(20m x 14m)の半分から、体の幅の半分(0.5m)を引いた値
 	constexpr float MoveLimitX = 9.5f;
 	constexpr float MoveLimitZ = 6.5f;
-	// �R�m�̃��f���̃}�e���A��(�͗l��\��P��)�̔ԍ��B�}�e���A����1�����Ȃ̂� 0
+	// 騎士のモデルのマテリアル(模様を貼る単位)の番号。マテリアルは1つだけなので 0
 	constexpr size_t KnightMaterialIndex = 0;
-	// �A�j���[�V������؂�ւ���Ƃ��A�O�̓����ƍ������킹��b��(0�Ȃ瑦���ɐ؂�ւ��)
+	// アニメーションを切り替えるとき、前の動きと混ぜ合わせる秒数(0なら即座に切り替わる)
 	constexpr float AnimationFadeSeconds = 0.2f;
-	// �W�����v�̃N���b�v(Jump_Full_Short)�̒��ŁA�����n�ʂ��痣��鎞��(�b)�B����܂ł͂��Ⴊ�ޓ���
+	// ジャンプのクリップ(Jump_Full_Short)の中で、足が地面から離れる時刻(秒)。それまではしゃがむ動き
 	constexpr float JumpAirStartSeconds = 0.27f;
-	// �����n�ʂ��痣��Ă��鎞��(�b)
+	// 足が地面から離れている時間(秒)
 	constexpr float JumpAirSeconds = 0.45f;
-	// �W�����v�̍ō��_�̍���(m)
+	// ジャンプの最高点の高さ(m)
 	constexpr float JumpHeight = 1.0f;
-	// �󒆂̐i�݋ p(0����1)���獂�������߂鎮 p * (1 - p) �́A�ő傪 0.25 �ɂȂ�B����� 1 �ɂ��낦��{��
+	// 空中の進み具合 p(0から1)から高さを求める式 p * (1 - p) は、最大が 0.25 になる。これを 1 にそろえる倍率
 	constexpr float JumpCurveScale = 4.0f;
 
-	// �R���X�g���N�^
-	// �󂯎�����l���A�������q���X�g�Ń����o�ϐ��ɓ����
+	// コンストラクタ
+	// 受け取った値を、初期化子リストでメンバ変数に入れる
 	Player::Player(const std::shared_ptr<Stage>& stage, const Vec3& position) :
 		GameObject(stage),
 		m_startPosition(position)
 	{
 	}
 
-	// ����������
+	// 初期化処理
 	void Player::OnCreate()
 	{
 		SetupShadow();
@@ -51,15 +51,15 @@ namespace basecross
 		SetupTransform();
 	}
 
-	// �X�V����
+	// 更新処理
 	void Player::OnUpdate(double delta)
 	{
-		// STEP6: �X�e�B�b�N�̓��͂��A�J�������猩�������ɒ����B�ړ��E�̂̌����E�A�j���[�V�����̑I���́A���ׂĂ��̕������g��
+		// STEP6: スティックの入力を、カメラから見た向きに直す。移動・体の向き・アニメーションの選択は、すべてこの方向を使う
 		const Vec3 moveDirection = CalculateMoveDirection();
 		Move(moveDirection, static_cast<float>(delta));
 		FaceDirection(moveDirection);
 
-		// A ���������u�ԂɃW�����v���n�߂�B�W�����v���̍����ƏI���̔���́A���t���[�� UpdateJump ���s��
+		// A を押した瞬間にジャンプを始める。ジャンプ中の高さと終わりの判定は、毎フレーム UpdateJump が行う
 		if (m_input.IsJumpTriggered())
 		{
 			StartJump();
@@ -71,31 +71,31 @@ namespace basecross
 			ResetPosition();
 		}
 
-		// ���̏󋵂ɍ����A�j���[�V������I��ŁA�Ⴄ�Ƃ������؂�ւ���
+		// 今の状況に合うアニメーションを選んで、違うときだけ切り替える
 		ChangeAnimation(SelectAnimation(moveDirection));
 	}
 
-	// �e(�V���h�E�}�b�v)��p�ӂ���
+	// 影(シャドウマップ)を用意する
 	void Player::SetupShadow()
 	{
-		// ���̃v���C���[�̉e�����B�A�j���[�V�����̎p���ɍ��킹�ĉe�������悤�AShadowmapBone ���g���B
-		// �e�̌`�Ɏg�����b�V���́A���f���������Ă���
+		// このプレイヤーの影を作る。アニメーションの姿勢に合わせて影も動くよう、ShadowmapBone を使う。
+		// 影の形に使うメッシュは、モデルが持っている
 		const std::shared_ptr<BaseModel> model = BaseScene::Get()->GetModel(ModelKey::Player);
 		auto shadow = AddComponent<ShadowmapBone>();
 		shadow->SetBaseMesh(model->GetMesh());
 	}
 
-	// ������(�`��R���|�[�l���g)��p�ӂ���
+	// 見た目(描画コンポーネント)を用意する
 	void Player::SetupDraw()
 	{
-		// �`��R���|�[�l���g��t���āAScene �ɓo�^�������f�����w�肷��
+		// 描画コンポーネントを付けて、Scene に登録したモデルを指定する
 		auto draw = AddComponent<PNTModelDraw>();
 		draw->SetModel(ModelKey::Player);
-		// ���f����ǂނƂ��ɖ͗l�͓ǂ܂Ȃ������̂ŁAScene �ɓo�^�����͗l�������œ\��
+		// モデルを読むときに模様は読まなかったので、Scene に登録した模様をここで貼る
 		draw->SetMaterialTexture(KnightMaterialIndex, BaseScene::Get()->GetTexture(TextureKey::Player));
 	}
 
-	// �A�j���[�V�������Đ�����R���|�[�l���g��p�ӂ��A�ŏ��͑ҋ@�̓����ɂ���
+	// アニメーションを再生するコンポーネントを用意し、最初は待機の動きにする
 	void Player::SetupAnimator()
 	{
 		auto animator = AddComponent<Animator>();
@@ -103,95 +103,95 @@ namespace basecross
 		animator->Play(AnimationKey::Idle);
 	}
 
-	// �ŏ��̈ʒu��ݒ肷��
+	// 最初の位置を設定する
 	void Player::SetupTransform()
 	{
 		auto transform = GetComponent<Transform>();
 		transform->SetPosition(m_startPosition);
 	}
 
-	// STEP6: �X�e�B�b�N�̓��͂��A�J�������猩�������ɒ����āA�ړ������ɂ���
+	// STEP6: スティックの入力を、カメラから見た向きに直して、移動方向にする
 	Vec3 Player::CalculateMoveDirection() const
 	{
-		// �X�e�B�b�N�̓��͂́A�E�� +X�A�オ +Z(��)�B����́A�J������ +Z �������Ă���Ƃ��̌���
+		// スティックの入力は、右が +X、上が +Z(奥)。これは、カメラが +Z を向いているときの向き
 		const Vec3 input = m_input.GetMoveDirection();
 
-		// �J�����̌���(�O)�́A�����_ - �J�����̈ʒu�B�����̌��������g�������̂ŁAY �� 0 �ɂ���
+		// カメラの向き(前)は、注視点 - カメラの位置。水平の向きだけ使いたいので、Y を 0 にする
 		const std::shared_ptr<Camera> camera = GetStage()->GetCamera();
 		Vec3 forward = camera->GetAt() - camera->GetEye();
 		forward.y = 0.0f;
 
-		// �^�ォ�猩���낵�Ă���ƁA�����̌��������܂�Ȃ�(����0�̂��̂𒷂�1�ɂ͂ł��Ȃ�)�̂ŁA�ϊ������ɂ��̂܂ܕԂ�
+		// 真上から見下ろしていると、水平の向きが決まらない(長さ0のものを長さ1にはできない)ので、変換せずにそのまま返す
 		if (forward.length() == 0.0f)
 		{
 			return input;
 		}
 		forward.normalize();
 
-		// �E�́A�O�� Y ���܂���90�x�񂵂������B�O�� +Z (0, 0, 1) �̂Ƃ��A�E�� +X (1, 0, 0) �ɂȂ�
+		// 右は、前を Y 軸まわりに90度回した向き。前が +Z (0, 0, 1) のとき、右は +X (1, 0, 0) になる
 		const Vec3 right(forward.z, 0.0f, -forward.x);
 
-		// �E�ւ̓��� �~ �E + ���ւ̓��� �~ �O�B�E�ƑO�͒���1�Œ��p�Ȃ̂ŁA�X�e�B�b�N�̓|���(����)�͕ς��Ȃ�
+		// 右への入力 × 右 + 奥への入力 × 前。右と前は長さ1で直角なので、スティックの倒し具合(長さ)は変わらない
 		return right * input.x + forward * input.z;
 	}
 
-	// �ړ���������ړ��ʂ����߂āA�ʒu�ɑ���
+	// 移動方向から移動量を求めて、位置に足す
 	void Player::Move(const Vec3& moveDirection, float deltaSeconds)
 	{
-		// �_�b�V���������Ƃ�(�{�^���������Ă����)�́A������ DashSpeedScale �{�ɂ���
+		// ダッシュしたいとき(ボタンを押している間)は、速さを DashSpeedScale 倍にする
 		float speed = MoveSpeed;
 		if (m_input.IsDashing())
 		{
 			speed *= DashSpeedScale;
 		}
 
-		// ����(����0����1) �~ ����(m/�b) �~ �o�ߎ���(�b) = ���̃t���[���̈ړ���(m)�B�ő�܂œ|���� speed �̑����ɂȂ�
+		// 方向(長さ0から1) × 速さ(m/秒) × 経過時間(秒) = このフレームの移動量(m)。最大まで倒すと speed の速さになる
 		const Vec3 movement = moveDirection * (speed * deltaSeconds);
 
 		auto transform = GetComponent<Transform>();
 		Vec3 position = transform->GetPosition() + movement;
 
-		// ���̊O�ɏo�Ȃ��悤�A�ʒu��͈͂̒��Ɏ��߂�
+		// 床の外に出ないよう、位置を範囲の中に収める
 		position.x = std::clamp(position.x, -MoveLimitX, MoveLimitX);
 		position.z = std::clamp(position.z, -MoveLimitZ, MoveLimitZ);
 
 		transform->SetPosition(position);
 	}
 
-	// �i�ޕ����ɑ̂�������
+	// 進む方向に体を向ける
 	void Player::FaceDirection(const Vec3& direction)
 	{
-		// �~�܂��Ă���Ƃ�(����0)�͌��������܂�Ȃ��̂ŁA���̌����̂܂܂ɂ���B
-		// �X�e�B�b�N���V�т̒��ɂ���Ƃ��́APlayerInput �����傤�� 0 ��Ԃ�
+		// 止まっているとき(長さ0)は向きが決まらないので、今の向きのままにする。
+		// スティックが遊びの中にあるときは、PlayerInput がちょうど 0 を返す
 		if (direction.length() == 0.0f)
 		{
 			return;
 		}
 
-		// ���f���̐��ʂ� -Z�BY ���܂��� ��(���W�A��)�񂷂ƁA���ʂ� (-sin��, 0, -cos��) ������
-		// (BaseCross �� Y ��]�́AX ���� Z �̃}�C�i�X���։�)�B
-		// ����� direction �ɍ��킹��� �� = atan2(-direction.x, -direction.z) �ɂȂ�B
-		// �����͂����ɐ؂�ւ���(�Ȃ߂炩�ɉ񂷂̂́A��Ԃ��w�ԑ�17��ň���)
+		// モデルの正面は -Z。Y 軸まわりに θ(ラジアン)回すと、正面は (-sinθ, 0, -cosθ) を向く
+		// (BaseCross の Y 回転は、X 軸を Z のマイナス側へ回す)。
+		// これを direction に合わせると θ = atan2(-direction.x, -direction.z) になる。
+		// 向きはすぐに切り替える(なめらかに回すのは、補間を学ぶ第17回で扱う)
 		const float rotationYRadians = std::atan2(-direction.x, -direction.z);
 		GetComponent<Transform>()->SetRotation(0.0f, rotationYRadians, 0.0f);
 	}
 
-	// ���̏󋵂���A�Đ����ׂ��A�j���[�V�����̃L�[��1�Ԃ��B�؂�ւ��̏����͂��������ɏ���
+	// 今の状況から、再生すべきアニメーションのキーを1つ返す。切り替えの条件はここだけに書く
 	std::wstring Player::SelectAnimation(const Vec3& moveDirection) const
 	{
-		// �W�����v���́A�ق��̏��������D�悷��
+		// ジャンプ中は、ほかの条件よりも優先する
 		if (m_isJumping)
 		{
 			return AnimationKey::Jump;
 		}
 
-		// �����Ă��Ȃ�(����0)�Ȃ�ҋ@
+		// 動いていない(長さ0)なら待機
 		if (moveDirection.length() == 0.0f)
 		{
 			return AnimationKey::Idle;
 		}
 
-		// �_�b�V�����Ȃ瑖��A����ȊO�͕���
+		// ダッシュ中なら走り、それ以外は歩き
 		if (m_input.IsDashing())
 		{
 			return AnimationKey::Run;
@@ -199,11 +199,11 @@ namespace basecross
 		return AnimationKey::Walk;
 	}
 
-	// ���Đ����Ă�����̂ƈႤ�Ƃ������A�A�j���[�V������؂�ւ���
+	// 今再生しているものと違うときだけ、アニメーションを切り替える
 	void Player::ChangeAnimation(const std::wstring& animationKey)
 	{
-		// Play �͌ĂԂ��тɍŏ�����Đ��������̂ŁA���t���[���ĂԂƍŏ��̎p���Ŏ~�܂��Č�����B
-		// ���̃N���b�v�̖��O�� Animator ���o���Ă���̂ŁA�����Ŋo����ϐ��͗v��Ȃ�
+		// Play は呼ぶたびに最初から再生し直すので、毎フレーム呼ぶと最初の姿勢で止まって見える。
+		// 今のクリップの名前は Animator が覚えているので、自分で覚える変数は要らない
 		const auto animator = GetComponent<Animator>();
 		if (animator->GetCurrentClipName() != animationKey)
 		{
@@ -211,29 +211,29 @@ namespace basecross
 		}
 	}
 
-	// �A�j���[�V�������Đ�����B�W�����v�����́A�J��Ԃ�����1�񂾂��Đ�����
+	// アニメーションを再生する。ジャンプだけは、繰り返さずに1回だけ再生する
 	void Player::PlayAnimation(const std::wstring& animationKey)
 	{
 		const bool isLoop = (animationKey != AnimationKey::Jump);
 		GetComponent<Animator>()->Play(animationKey, AnimationFadeSeconds, isLoop);
 	}
 
-	// �W�����v���n�߂�
+	// ジャンプを始める
 	void Player::StartJump()
 	{
-		// �W�����v���ɂ�����x������Ă��A��蒼���Ȃ�
+		// ジャンプ中にもう一度押されても、やり直さない
 		if (m_isJumping)
 		{
 			return;
 		}
 
 		m_isJumping = true;
-		// �؂�ւ��̔���(ChangeAnimation)��҂����ɁA�����ōĐ����n�߂�B
-		// �������Ƃ� UpdateJump ���A�W�����v�̃N���b�v�̎������獂�������߂邽��
+		// 切り替えの判定(ChangeAnimation)を待たずに、ここで再生を始める。
+		// すぐあとの UpdateJump が、ジャンプのクリップの時刻から高さを求めるため
 		PlayAnimation(AnimationKey::Jump);
 	}
 
-	// �W�����v���̍��������߂Ĉʒu�ɔ��f���A�A�j���[�V�������I�������W�����v���I����
+	// ジャンプ中の高さを求めて位置に反映し、アニメーションが終わったらジャンプを終える
 	void Player::UpdateJump()
 	{
 		if (!m_isJumping)
@@ -242,42 +242,42 @@ namespace basecross
 		}
 
 		const auto animator = GetComponent<Animator>();
-		// �W�����v�̍����́A�N���b�v�̒��̍��̎���(�b)���狁�߂�
+		// ジャンプの高さは、クリップの中の今の時刻(秒)から求める
 		const float jumpSeconds = static_cast<float>(animator->GetTime());
 
-		// �����́u���̍��� + �W�����v�̍����v�B���̈ʒu�� Move �����߂����̂����̂܂܎g��
+		// 高さは「床の高さ + ジャンプの高さ」。横の位置は Move が決めたものをそのまま使う
 		auto transform = GetComponent<Transform>();
 		Vec3 position = transform->GetPosition();
 		position.y = m_startPosition.y + CalculateJumpHeight(jumpSeconds);
 		transform->SetPosition(position);
 
-		// ���[�v���Ȃ��N���b�v���I���܂ōĐ����ꂽ��A�W�����v�͏I���
+		// ループしないクリップが終わりまで再生されたら、ジャンプは終わり
 		if (animator->IsFinished())
 		{
 			m_isJumping = false;
 		}
 	}
 
-	// �W�����v���n�߂Ă���̎���(�b)����A�W�����v�̍���(m)�����߂�
+	// ジャンプを始めてからの時間(秒)から、ジャンプの高さ(m)を求める
 	float Player::CalculateJumpHeight(float jumpSeconds) const
 	{
-		// �󒆂ɂ����Ԃ̒��ł̐i�݋ p�B��Ԃ̎n�܂�� 0�A�I���� 1
+		// 空中にいる区間の中での進み具合 p。区間の始まりで 0、終わりで 1
 		const float airProgress = (jumpSeconds - JumpAirStartSeconds) / JumpAirSeconds;
 
-		// ���Ⴊ��ł���ԂƁA���n�������Ƃ́A���̍����̂܂�
+		// しゃがんでいる間と、着地したあとは、床の高さのまま
 		if (airProgress < 0.0f || airProgress > 1.0f)
 		{
 			return 0.0f;
 		}
 
-		// p * (1 - p) �� p = 0.5 �ōő�Ap = 0 �� 1 �� 0 �ɂȂ�B�{���������āA�ő傪 JumpHeight �ɂȂ�悤�ɂ���
+		// p * (1 - p) は p = 0.5 で最大、p = 0 と 1 で 0 になる。倍率をかけて、最大が JumpHeight になるようにする
 		return JumpHeight * JumpCurveScale * airProgress * (1.0f - airProgress);
 	}
 
-	// �ŏ��̈ʒu�ɖ߂�
+	// 最初の位置に戻す
 	void Player::ResetPosition()
 	{
-		// �W�����v���Ȃ�A�W�����v��������(�A�j���[�V�����͎��� ChangeAnimation �őҋ@�Ȃǂɖ߂�)
+		// ジャンプ中なら、ジャンプも取り消す(アニメーションは次の ChangeAnimation で待機などに戻る)
 		m_isJumping = false;
 		GetComponent<Transform>()->SetPosition(m_startPosition);
 	}

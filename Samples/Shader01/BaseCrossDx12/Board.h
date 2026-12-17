@@ -1,14 +1,14 @@
 /*!
 @file Board.h
-@brief ��(����̃V�F�[�_�[�ŕ`���Ŕ�)�̃I�u�W�F�N�g
+@brief 板(自作のシェーダーで描く看板)のオブジェクト
 */
 
 
 #pragma once
 #include "stdafx.h"
-// �y��̃N���X���p������̂ŁA�w�b�_�œǂݍ���
+// 土台のクラスを継承するので、ヘッダで読み込む
 #include "GameObjectEx.h"
-// STEP4: PlayerInput �������o�ϐ��̌^�Ɏg���̂ŁA�w�b�_�œǂݍ���
+// STEP4: PlayerInput をメンバ変数の型に使うので、ヘッダで読み込む
 #include "PlayerInput.h"
 
 namespace basecross
@@ -16,36 +16,36 @@ namespace basecross
 	class Board : public GameObjectEx
 	{
 	public :
-		// �R���X�g���N�^�ƃf�X�g���N�^
-		// �ʒu(�̒��S�B�P�ʂ�m)�ƁA�̈�ӂ̒���(m)���󂯎��
+		// コンストラクタとデストラクタ
+		// 位置(板の中心。単位はm)と、板の一辺の長さ(m)を受け取る
 		Board(const std::shared_ptr<Stage>& stage, const Vec3& position, float size);
 		~Board() override = default;
 
-		// ��������1�x�����Ă΂�鏉�����p�֐�
+		// 生成時に1度だけ呼ばれる初期化用関数
 		void OnCreate() override;
 
-		// ���t���[���Ă΂��X�V�p�֐�
+		// 毎フレーム呼ばれる更新用関数
 		void OnUpdate(double delta) override;
 
 	private:
-		// ������(����̕`��R���|�[�l���g)��p�ӂ���
+		// 見た目(自作の描画コンポーネント)を用意する
 		void SetupDraw();
 
-		// �ʒu�Ƒ傫����ݒ肷��
+		// 位置と大きさを設定する
 		void SetupTransform();
 
-		// �����̃{�f�B��p�ӂ���
+		// 物理のボディを用意する
 		void SetupCollision();
 
-		// �������Ɏ󂯎�����l���o���Ă��������o�ϐ�
+		// 生成時に受け取った値を覚えておくメンバ変数
 		Vec3 m_startPosition;
 		float m_size;
 
-		// STEP4: ���񂵂��������𕷂��N���X�BPlayer �Ƃ͕ʂɁA�������Ŏ��B
-		// ���g���̂� GetBoardTurn �����ŁA�_�b�V���̐؂�ւ��̏��(Update �Ői�߂�)�͎g��Ȃ�
+		// STEP4: 板を回したい向きを聞くクラス。Player とは別に、板が自分で持つ。
+		// 板が使うのは GetBoardTurn だけで、ダッシュの切り替えの状態(Update で進める)は使わない
 		PlayerInput m_input;
 
-		// STEP4: ���̌���(Y���܂��̊p�x�B�P�ʂ͓x)�B�O�̃t���[���̒l���o���Ă����̂Ń����o�ϐ��ɂ���
+		// STEP4: 今の向き(Y軸まわりの角度。単位は度)。前のフレームの値を覚えておくのでメンバ変数にする
 		float m_rotationYDegrees = 0.0f;
 	};
 }

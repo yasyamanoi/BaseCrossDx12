@@ -1,34 +1,34 @@
 /*!
 @file EnemyStates.cpp
-@brief “G‚Ìó‘Ô(‘Ò‚ÂE„‰ñ‚·‚éE’Ç‚¤E–ß‚éE“¦‚°‚éEŒ©‰ñ‚·) À‘Ì
+@brief æ•µã®çŠ¶æ…‹(å¾…ã¤ãƒ»å·¡å›ã™ã‚‹ãƒ»è¿½ã†ãƒ»æˆ»ã‚‹ãƒ»é€ƒã’ã‚‹ãƒ»è¦‹å›ã™) å®Ÿä½“
 */
 
 #include "stdafx.h"
 #include "EnemyStates.h"
-// ó‘Ô‚ªA“G‚Ì—lq‚ğ“Ç‚Ş‚½‚ß‚ÉA“G‚ÌŠÖ”‚ğŒÄ‚ÔB
-// “Ç‚İ‚Ş‚Ì‚ÍA‚±‚Ì .cpp ‚¾‚¯(EnemyState.h ‚Í“G‚Ì‘O•ûéŒ¾‚¾‚¯‚ÅÏ‚Ü‚¹‚Ä‚ ‚é)
+// çŠ¶æ…‹ãŒã€æ•µã®æ§˜å­ã‚’èª­ã‚€ãŸã‚ã«ã€æ•µã®é–¢æ•°ã‚’å‘¼ã¶ã€‚
+// èª­ã¿è¾¼ã‚€ã®ã¯ã€ã“ã® .cpp ã ã‘(EnemyState.h ã¯æ•µã®å‰æ–¹å®£è¨€ã ã‘ã§æ¸ˆã¾ã›ã¦ã‚ã‚‹)
 #include "Enemy.h"
-// i‚ŞŒü‚«‚ÌŒvZ(©—RŠÖ”)
+// é€²ã‚€å‘ãã®è¨ˆç®—(è‡ªç”±é–¢æ•°)
 #include "Steering.h"
 
 namespace basecross
 {
-	// ---------------------------------------------------------------- ‘Ò‚Â
+	// ---------------------------------------------------------------- å¾…ã¤
 
-	// ó‘Ô‚Ì–¼‘O
+	// çŠ¶æ…‹ã®åå‰
 	std::wstring WaitState::GetName() const
 	{
 		return L"Wait";
 	}
 
-	// ‘Ò‚Â: ~‚Ü‚Á‚Ä‚¢‚½‚¢B
-	// g‚í‚È‚¢ˆø”‚ÍA–¼‘O‚ğ‘‚©‚¸‚ÉƒRƒƒ“ƒg‚É‚µ‚ÄAg‚Á‚Ä‚¢‚È‚¢‚±‚Æ‚ª“Ç‚ß‚é‚æ‚¤‚É‚·‚é
+	// å¾…ã¤: æ­¢ã¾ã£ã¦ã„ãŸã„ã€‚
+	// ä½¿ã‚ãªã„å¼•æ•°ã¯ã€åå‰ã‚’æ›¸ã‹ãšã«ã‚³ãƒ¡ãƒ³ãƒˆã«ã—ã¦ã€ä½¿ã£ã¦ã„ãªã„ã“ã¨ãŒèª­ã‚ã‚‹ã‚ˆã†ã«ã™ã‚‹
 	Vec3 WaitState::CalculateDesiredVelocity(const Enemy& /*enemy*/) const
 	{
 		return Vec3(0.0f, 0.0f, 0.0f);
 	}
 
-	// ‘Ò‚Â: ‹Rm‚ªŒ©‚Â‚¯‚é‹——£ˆÈ“à‚É“ü‚Á‚½‚çA’Ç‚¤
+	// å¾…ã¤: é¨å£«ãŒè¦‹ã¤ã‘ã‚‹è·é›¢ä»¥å†…ã«å…¥ã£ãŸã‚‰ã€è¿½ã†
 	std::unique_ptr<EnemyState> WaitState::Update(const Enemy& enemy, float /*deltaSeconds*/)
 	{
 		if (enemy.IsPlayerDetected())
@@ -38,29 +38,29 @@ namespace basecross
 		return nullptr;
 	}
 
-	// ---------------------------------------------------------------- „‰ñ
+	// ---------------------------------------------------------------- å·¡å›
 
-	// STEP1: „‰ñ: Å‰‚ÉŒü‚©‚¤„‰ñ“_‚Ì”Ô†‚ğŠo‚¦‚é
+	// STEP1: å·¡å›: æœ€åˆã«å‘ã‹ã†å·¡å›ç‚¹ã®ç•ªå·ã‚’è¦šãˆã‚‹
 	PatrolState::PatrolState(size_t startIndex) :
 		m_index(startIndex)
 	{
 	}
 
-	// STEP1: ó‘Ô‚Ì–¼‘O
+	// STEP1: çŠ¶æ…‹ã®åå‰
 	std::wstring PatrolState::GetName() const
 	{
 		return L"Patrol";
 	}
 
-	// STEP1: „‰ñ: ¡‚Ì„‰ñ“_‚ÖA„‰ñ‚Ì‘¬‚³‚ÅŒü‚©‚¢‚½‚¢B
-	// –ß‚éE’Ç‚¤‚Æˆá‚¢A‹ß‚Ã‚¢‚Ä‚à’x‚­‚È‚ç‚È‚¢(GetSeekVelocityB’…‚¢‚½‚©‚Ç‚¤‚©‚Í Update ‚ª’²‚×‚ÄAŸ‚Ì“_‚ÖØ‚è‘Ö‚¦‚é)
+	// STEP1: å·¡å›: ä»Šã®å·¡å›ç‚¹ã¸ã€å·¡å›ã®é€Ÿã•ã§å‘ã‹ã„ãŸã„ã€‚
+	// æˆ»ã‚‹ãƒ»è¿½ã†ã¨é•ã„ã€è¿‘ã¥ã„ã¦ã‚‚é…ããªã‚‰ãªã„(GetSeekVelocityã€‚ç€ã„ãŸã‹ã©ã†ã‹ã¯ Update ãŒèª¿ã¹ã¦ã€æ¬¡ã®ç‚¹ã¸åˆ‡ã‚Šæ›¿ãˆã‚‹)
 	Vec3 PatrolState::CalculateDesiredVelocity(const Enemy& enemy) const
 	{
 		const std::vector<Vec3>& waypoints = enemy.GetWaypoints();
 		return Steering::GetSeekVelocity(enemy.GetPosition(), waypoints[m_index], enemy.GetSettings().patrolSpeed);
 	}
 
-	// STEP1: „‰ñ: ‹Rm‚É‹C‚Ã‚¢‚½‚ç(IsPlayerDetected)A’Ç‚¤B‚»‚¤‚Å‚È‚­‚ÄA„‰ñ“_‚É’…‚¢‚½‚çAŸ‚Ì“_‚Öi‚Ş
+	// STEP1: å·¡å›: é¨å£«ã«æ°—ã¥ã„ãŸã‚‰(IsPlayerDetected)ã€è¿½ã†ã€‚ãã†ã§ãªãã¦ã€å·¡å›ç‚¹ã«ç€ã„ãŸã‚‰ã€æ¬¡ã®ç‚¹ã¸é€²ã‚€
 	std::unique_ptr<EnemyState> PatrolState::Update(const Enemy& enemy, float /*deltaSeconds*/)
 	{
 		if (enemy.IsPlayerDetected())
@@ -71,31 +71,31 @@ namespace basecross
 		const std::vector<Vec3>& waypoints = enemy.GetWaypoints();
 		if (Steering::GetHorizontalDistance(enemy.GetPosition(), waypoints[m_index]) <= enemy.GetSettings().patrolArriveDistance)
 		{
-			// Ÿ‚Ì“_‚Ì”Ô†BÅŒã‚Ì“_‚ÌŸ‚ÍAÅ‰‚Ì“_(”Ô† 0)‚É–ß‚éB
-			// u“_‚Ì”‚ÅŠ„‚Á‚½—]‚èv(%)‚É‚·‚é‚ÆA”Ô†‚ª“_‚Ì”‚É’B‚µ‚½‚Æ‚«‚É 0 ‚É‚È‚é(ÅŒã‚Ì“_‚Ì”Ô†‚Í “_‚Ì” - 1)
-			// À‘ª: —]‚è‚ğg‚í‚¸um_index + 1v‚¾‚¯‚É‚·‚é‚ÆAÅŒã‚Ì“_(”Ô† 3)‚É’…‚¢‚½’¼Œã‚ÉA”Ô† 4 ‚Ì“_‚ğ“Ç‚ñ‚ÅADebug ƒrƒ‹ƒh‚Ì vector ‚ÌŒŸ¸(vector subscript out of range)‚Å~‚Ü‚Á‚½
+			// æ¬¡ã®ç‚¹ã®ç•ªå·ã€‚æœ€å¾Œã®ç‚¹ã®æ¬¡ã¯ã€æœ€åˆã®ç‚¹(ç•ªå· 0)ã«æˆ»ã‚‹ã€‚
+			// ã€Œç‚¹ã®æ•°ã§å‰²ã£ãŸä½™ã‚Šã€(%)ã«ã™ã‚‹ã¨ã€ç•ªå·ãŒç‚¹ã®æ•°ã«é”ã—ãŸã¨ãã« 0 ã«ãªã‚‹(æœ€å¾Œã®ç‚¹ã®ç•ªå·ã¯ ç‚¹ã®æ•° - 1)
+			// å®Ÿæ¸¬: ä½™ã‚Šã‚’ä½¿ã‚ãšã€Œm_index + 1ã€ã ã‘ã«ã™ã‚‹ã¨ã€æœ€å¾Œã®ç‚¹(ç•ªå· 3)ã«ç€ã„ãŸç›´å¾Œã«ã€ç•ªå· 4 ã®ç‚¹ã‚’èª­ã‚“ã§ã€Debug ãƒ“ãƒ«ãƒ‰ã® vector ã®æ¤œæŸ»(vector subscript out of range)ã§æ­¢ã¾ã£ãŸ
 			m_index = (m_index + 1) % waypoints.size();
 		}
-		// ó‘Ô‚Í•Ï‚¦‚È‚¢(Ÿ‚Ì“_‚ÖŒü‚©‚¤‚Ì‚ÍA“¯‚¶„‰ñ‚Ìó‘Ô‚Ì‚Ü‚ÜB”Ô†‚ª•Ï‚í‚é‚¾‚¯)
+		// çŠ¶æ…‹ã¯å¤‰ãˆãªã„(æ¬¡ã®ç‚¹ã¸å‘ã‹ã†ã®ã¯ã€åŒã˜å·¡å›ã®çŠ¶æ…‹ã®ã¾ã¾ã€‚ç•ªå·ãŒå¤‰ã‚ã‚‹ã ã‘)
 		return nullptr;
 	}
 
-	// ---------------------------------------------------------------- ’Ç‚¤
+	// ---------------------------------------------------------------- è¿½ã†
 
-	// ó‘Ô‚Ì–¼‘O
+	// çŠ¶æ…‹ã®åå‰
 	std::wstring ChaseState::GetName() const
 	{
 		return L"Chase";
 	}
 
-	// ’Ç‚¤: ‹Rm‚ÖŒü‚©‚¤B‹ß‚Ã‚­‚Æ’x‚­‚È‚èA‹Rm‚ÌˆÊ’u‚Å~‚Ü‚è‚½‚¢
+	// è¿½ã†: é¨å£«ã¸å‘ã‹ã†ã€‚è¿‘ã¥ãã¨é…ããªã‚Šã€é¨å£«ã®ä½ç½®ã§æ­¢ã¾ã‚ŠãŸã„
 	Vec3 ChaseState::CalculateDesiredVelocity(const Enemy& enemy) const
 	{
 		const EnemyMovementSettings& settings = enemy.GetSettings();
 		return Steering::GetArrivalVelocity(enemy.GetPosition(), enemy.GetPlayerPosition(), settings.maxSpeed, settings.slowRadius);
 	}
 
-	// ’Ç‚¤: ‹Rm‚ªŒ©¸‚¤‹——£‚æ‚è‰“‚­‚È‚Á‚½‚çAŒ©‰ñ‚·
+	// è¿½ã†: é¨å£«ãŒè¦‹å¤±ã†è·é›¢ã‚ˆã‚Šé ããªã£ãŸã‚‰ã€è¦‹å›ã™
 	std::unique_ptr<EnemyState> ChaseState::Update(const Enemy& enemy, float /*deltaSeconds*/)
 	{
 		if (enemy.GetPlayerDistance() > enemy.GetSettings().loseDistance)
@@ -105,28 +105,28 @@ namespace basecross
 		return nullptr;
 	}
 
-	// STEP4: ’Ç‚¤: ’Ç‚Á‚Ä‚¢‚éó‘Ô
+	// STEP4: è¿½ã†: è¿½ã£ã¦ã„ã‚‹çŠ¶æ…‹
 	bool ChaseState::IsChasing() const
 	{
 		return true;
 	}
 
-	// ---------------------------------------------------------------- –ß‚é
+	// ---------------------------------------------------------------- æˆ»ã‚‹
 
-	// ó‘Ô‚Ì–¼‘O
+	// çŠ¶æ…‹ã®åå‰
 	std::wstring ReturnState::GetName() const
 	{
 		return L"Return";
 	}
 
-	// –ß‚é: o”­“_‚ÖŒü‚©‚¤B‹Rm‚ÖŒü‚©‚¤‚Æ‚«‚Æ“¯‚¶ŠÖ”‚ÅAs‚«æ‚¾‚¯‚ªˆá‚¤
+	// æˆ»ã‚‹: å‡ºç™ºç‚¹ã¸å‘ã‹ã†ã€‚é¨å£«ã¸å‘ã‹ã†ã¨ãã¨åŒã˜é–¢æ•°ã§ã€è¡Œãå…ˆã ã‘ãŒé•ã†
 	Vec3 ReturnState::CalculateDesiredVelocity(const Enemy& enemy) const
 	{
 		const EnemyMovementSettings& settings = enemy.GetSettings();
 		return Steering::GetArrivalVelocity(enemy.GetPosition(), enemy.GetStartPosition(), settings.maxSpeed, settings.slowRadius);
 	}
 
-	// –ß‚é: ‹Rm‚ªŒ©‚Â‚¯‚é‹——£ˆÈ“à‚É“ü‚Á‚½‚çA‚Ü‚½’Ç‚¤B‚»‚¤‚Å‚È‚­‚ÄAo”­“_‚É’…‚¢‚½‚çA‘Ò‚Â
+	// æˆ»ã‚‹: é¨å£«ãŒè¦‹ã¤ã‘ã‚‹è·é›¢ä»¥å†…ã«å…¥ã£ãŸã‚‰ã€ã¾ãŸè¿½ã†ã€‚ãã†ã§ãªãã¦ã€å‡ºç™ºç‚¹ã«ç€ã„ãŸã‚‰ã€å¾…ã¤
 	std::unique_ptr<EnemyState> ReturnState::Update(const Enemy& enemy, float /*deltaSeconds*/)
 	{
 		if (enemy.IsPlayerDetected())
@@ -140,25 +140,25 @@ namespace basecross
 		return nullptr;
 	}
 
-	// ---------------------------------------------------------------- “¦‚°‚é
+	// ---------------------------------------------------------------- é€ƒã’ã‚‹
 
-	// ó‘Ô‚Ì–¼‘O
+	// çŠ¶æ…‹ã®åå‰
 	std::wstring FleeState::GetName() const
 	{
 		return L"Flee";
 	}
 
-	// “¦‚°‚é: ‹Rm‚©‚ç—£‚ê‚éŒü‚«‚ÉAÅ‚‘¬“x‚Å“¦‚°‚½‚¢B‹Rm‚ÌˆÊ’u‚©‚ç©•ª‚ÖŒü‚©‚¤Œü‚«‚ªA—£‚ê‚éŒü‚«B
-	// Œü‚«‚ÌŒvZ‚ÍA’Ç‚¢‚©‚¯‚é‚Æ‚«‚Æ“¯‚¶ŠÖ”(from ‚Æ to ‚ğ“ü‚ê‘Ö‚¦‚é‚¾‚¯)
+	// é€ƒã’ã‚‹: é¨å£«ã‹ã‚‰é›¢ã‚Œã‚‹å‘ãã«ã€æœ€é«˜é€Ÿåº¦ã§é€ƒã’ãŸã„ã€‚é¨å£«ã®ä½ç½®ã‹ã‚‰è‡ªåˆ†ã¸å‘ã‹ã†å‘ããŒã€é›¢ã‚Œã‚‹å‘ãã€‚
+	// å‘ãã®è¨ˆç®—ã¯ã€è¿½ã„ã‹ã‘ã‚‹ã¨ãã¨åŒã˜é–¢æ•°(from ã¨ to ã‚’å…¥ã‚Œæ›¿ãˆã‚‹ã ã‘)
 	Vec3 FleeState::CalculateDesiredVelocity(const Enemy& enemy) const
 	{
 		return Steering::GetSeekVelocity(enemy.GetPlayerPosition(), enemy.GetPosition(), enemy.GetSettings().maxSpeed);
 	}
 
-	// “¦‚°‚é: “¦‚°‚éŠÔ‚ª‰ß‚¬‚½‚çA‹Rm‚É‹C‚Ã‚¢‚Ä‚¢‚ê‚Î(IsPlayerDetected)’Ç‚¤B‚»‚¤‚Å‚È‚¯‚ê‚ÎAŒ©¸‚Á‚½‚ ‚Æ‚Ìó‘Ô‚Ö
+	// é€ƒã’ã‚‹: é€ƒã’ã‚‹æ™‚é–“ãŒéããŸã‚‰ã€é¨å£«ã«æ°—ã¥ã„ã¦ã„ã‚Œã°(IsPlayerDetected)è¿½ã†ã€‚ãã†ã§ãªã‘ã‚Œã°ã€è¦‹å¤±ã£ãŸã‚ã¨ã®çŠ¶æ…‹ã¸
 	std::unique_ptr<EnemyState> FleeState::Update(const Enemy& enemy, float deltaSeconds)
 	{
-		// “¦‚°n‚ß‚Ä‚©‚ç‚ÌŠÔ‚ği‚ß‚é
+		// é€ƒã’å§‹ã‚ã¦ã‹ã‚‰ã®æ™‚é–“ã‚’é€²ã‚ã‚‹
 		m_seconds += deltaSeconds;
 		if (m_seconds < enemy.GetSettings().fleeSeconds)
 		{
@@ -169,25 +169,25 @@ namespace basecross
 		{
 			return std::make_unique<ChaseState>();
 		}
-		// STEP3: ‹Rm‚É‹C‚Ã‚©‚È‚¯‚ê‚ÎAŒ©¸‚Á‚½‚ ‚Æ‚Ìó‘Ô‚Ö(„‰ñ‚·‚é“G‚ÍA‹ß‚¢„‰ñ“_‚©‚ç„‰ñA‚µ‚È‚¢“G‚Í–ß‚é)
+		// STEP3: é¨å£«ã«æ°—ã¥ã‹ãªã‘ã‚Œã°ã€è¦‹å¤±ã£ãŸã‚ã¨ã®çŠ¶æ…‹ã¸(å·¡å›ã™ã‚‹æ•µã¯ã€è¿‘ã„å·¡å›ç‚¹ã‹ã‚‰å·¡å›ã€ã—ãªã„æ•µã¯æˆ»ã‚‹)
 		return enemy.CreateStateAfterLost();
 	}
 
-	// ---------------------------------------------------------------- Œ©‰ñ‚·
+	// ---------------------------------------------------------------- è¦‹å›ã™
 
-	// ó‘Ô‚Ì–¼‘O
+	// çŠ¶æ…‹ã®åå‰
 	std::wstring LookState::GetName() const
 	{
 		return L"Look";
 	}
 
-	// Œ©‰ñ‚·: ~‚Ü‚Á‚Ä‚¢‚½‚¢
+	// è¦‹å›ã™: æ­¢ã¾ã£ã¦ã„ãŸã„
 	Vec3 LookState::CalculateDesiredVelocity(const Enemy& /*enemy*/) const
 	{
 		return Vec3(0.0f, 0.0f, 0.0f);
 	}
 
-	// Œ©‰ñ‚·: ‹Rm‚É‹C‚Ã‚¢‚½‚ç(IsPlayerDetected)A‚Ü‚½’Ç‚¤BŒ©‰ñ‚·ŠÔ‚ª‰ß‚¬‚½‚çAŒ©¸‚Á‚½‚ ‚Æ‚Ìó‘Ô‚Ö
+	// è¦‹å›ã™: é¨å£«ã«æ°—ã¥ã„ãŸã‚‰(IsPlayerDetected)ã€ã¾ãŸè¿½ã†ã€‚è¦‹å›ã™æ™‚é–“ãŒéããŸã‚‰ã€è¦‹å¤±ã£ãŸã‚ã¨ã®çŠ¶æ…‹ã¸
 	std::unique_ptr<EnemyState> LookState::Update(const Enemy& enemy, float deltaSeconds)
 	{
 		if (enemy.IsPlayerDetected())
@@ -198,7 +198,7 @@ namespace basecross
 		m_seconds += deltaSeconds;
 		if (m_seconds >= enemy.GetSettings().lookSeconds)
 		{
-			// STEP3: Œ©‰ñ‚µI‚í‚Á‚½‚çAŒ©¸‚Á‚½‚ ‚Æ‚Ìó‘Ô‚Ö(„‰ñ‚·‚é“G‚ÍA‹ß‚¢„‰ñ“_‚©‚ç„‰ñA‚µ‚È‚¢“G‚Í–ß‚é)
+			// STEP3: è¦‹å›ã—çµ‚ã‚ã£ãŸã‚‰ã€è¦‹å¤±ã£ãŸã‚ã¨ã®çŠ¶æ…‹ã¸(å·¡å›ã™ã‚‹æ•µã¯ã€è¿‘ã„å·¡å›ç‚¹ã‹ã‚‰å·¡å›ã€ã—ãªã„æ•µã¯æˆ»ã‚‹)
 			return enemy.CreateStateAfterLost();
 		}
 		return nullptr;

@@ -1,6 +1,6 @@
 /*!
 @file Door.h
-@brief �߂Â��ƊJ���A�����ƕ����
+@brief 近づくと開き、離れると閉じる扉
 */
 
 
@@ -9,71 +9,71 @@
 
 namespace basecross
 {
-	// STEP1: ���̏�ԁBenum class �́A�l�� DoorState::Closed �̂悤�ɁA�^�̖��O��t���ď����B
-	// �̂� enum �ƈ���āA���O���O�ɘR�ꂸ(Closed �����ł͎g���Ȃ�)�A�����ɏ���ɕς�邱�Ƃ��Ȃ�
+	// STEP1: 扉の状態。enum class は、値を DoorState::Closed のように、型の名前を付けて書く。
+	// 昔の enum と違って、名前が外に漏れず(Closed だけでは使えない)、整数に勝手に変わることもない
 	enum class DoorState
 	{
-		Closed,		// �������Ă���(�~�܂��Ă���)
-		Opening,	// �J���Ă���r��
-		Open,		// �J�������Ă���(�~�܂��Ă���)
-		Closing,	// ���Ă���r��
+		Closed,		// 閉じきっている(止まっている)
+		Opening,	// 開いている途中
+		Open,		// 開ききっている(止まっている)
+		Closing,	// 閉じている途中
 	};
 
 	class Door : public GameObject
 	{
 	public :
-		// �R���X�g���N�^�ƃf�X�g���N�^
-		// STEP1: ���Ă���Ƃ��̈ʒu(���S�B�P�ʂ�m)�ƁA�傫��(m)���󂯎��
+		// コンストラクタとデストラクタ
+		// STEP1: 閉じているときの位置(中心。単位はm)と、大きさ(m)を受け取る
 		Door(const std::shared_ptr<Stage>& stage, const Vec3& closedPosition, const Vec3& size);
 		~Door() override = default;
 
-		// ��������1�x�����Ă΂�鏉�����p�֐�
+		// 生成時に1度だけ呼ばれる初期化用関数
 		void OnCreate() override;
 
-		// ���t���[���Ă΂��X�V�p�֐�
+		// 毎フレーム呼ばれる更新用関数
 		void OnUpdate(double delta) override;
 
-		// STEP1: �߂Â������ǂ����𒲂ׂ鑊��(�R�m)���o����
+		// STEP1: 近づいたかどうかを調べる相手(騎士)を覚える
 		void SetTarget(const std::shared_ptr<GameObject>& target);
 
 	private:
-		// �e(�V���h�E�}�b�v)��p�ӂ���
+		// 影(シャドウマップ)を用意する
 		void SetupShadow();
 
-		// ������(�`��R���|�[�l���g)��p�ӂ���
+		// 見た目(描画コンポーネント)を用意する
 		void SetupDraw();
 
-		// �ʒu�Ƒ傫����ݒ肷��
+		// 位置と大きさを設定する
 		void SetupTransform();
 
-		// �Փ˔����p�ӂ���
+		// 衝突判定を用意する
 		void SetupCollision();
 
-		// STEP1: ���肪�A���̋߂�(OpenDistance ���߂�)�ɂ���� true ��Ԃ��B���肪���Ȃ���� false
+		// STEP1: 相手が、扉の近く(OpenDistance より近く)にいれば true を返す。相手がいなければ false
 		bool IsTargetNear() const;
 
-		// STEP1: ��Ԃ����āA�J�����i�߁A���̏�Ԃ����߂�
+		// STEP1: 状態を見て、開き具合を進め、次の状態を決める
 		void UpdateState(float deltaSeconds);
 
-		// STEP1: �J�������A���̈ʒu�����߂�
+		// STEP1: 開き具合から、扉の位置を決める
 		void ApplyPosition();
 
-		// �������Ɏ󂯎�����l���o���Ă��������o�ϐ�
-		// STEP1: ���Ă���Ƃ��̈ʒu(m)
+		// 生成時に受け取った値を覚えておくメンバ変数
+		// STEP1: 閉じているときの位置(m)
 		Vec3 m_closedPosition;
-		// STEP1: �J���������Ƃ��̈ʒu(m)�B�����ʒu��艺(���̉�)
+		// STEP1: 開ききったときの位置(m)。閉じた位置より下(床の下)
 		Vec3 m_openPosition;
-		// STEP1: �傫��(m)
+		// STEP1: 大きさ(m)
 		Vec3 m_size;
 
-		// STEP1: �߂Â������ǂ����𒲂ׂ鑊��B���͑�����u�����Ă���v�̂ł͂Ȃ��u���Ă��邾���v�Ȃ̂� weak_ptr �ɂ���
+		// STEP1: 近づいたかどうかを調べる相手。扉は相手を「持っている」のではなく「見ているだけ」なので weak_ptr にする
 		std::weak_ptr<GameObject> m_target;
 
-		// STEP1: ���̏�ԁB�ŏ��͕��Ă���
+		// STEP1: 今の状態。最初は閉じている
 		DoorState m_state = DoorState::Closed;
 
-		// STEP1: �J���(0 ���� 1�B�P�ʂ͖���)�B0 ������������ԁA1 ���J����������ԁB
-		// ���Ԃɔ�Ⴕ�đ������茸�����肷��̂ŁA�O�̃t���[���̒l���o���Ă��������o�ϐ��ɂ���
+		// STEP1: 開き具合(0 から 1。単位は無い)。0 が閉じきった状態、1 が開ききった状態。
+		// 時間に比例して増えたり減ったりするので、前のフレームの値を覚えておくメンバ変数にする
 		float m_openRatio = 0.0f;
 	};
 }

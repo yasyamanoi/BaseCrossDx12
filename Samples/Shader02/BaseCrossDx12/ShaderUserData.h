@@ -1,66 +1,66 @@
 /*!
 @file ShaderUserData.h
-@brief ƒVƒF[ƒ_[‚²‚Æ‚Ìu©—R‚È—“v(’è”ƒoƒbƒtƒ@ b0 ‚ÌŒã”¼)‚É“n‚·’l‚Ì\‘¢‘Ì
+@brief ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã”ã¨ã®ã€Œè‡ªç”±ãªæ¬„ã€(å®šæ•°ãƒãƒƒãƒ•ã‚¡ b0 ã®å¾ŒåŠ)ã«æ¸¡ã™å€¤ã®æ§‹é€ ä½“
 */
 
 
 #pragma once
 #include "stdafx.h"
-// offsetof ‚ğg‚¤
+// offsetof ã‚’ä½¿ã†
 #include <cstddef>
 
 namespace basecross
 {
-	// STEP3: \‘¢‘Ì‚ÍAƒVƒF[ƒ_[‚Ì INC<–¼‘O>.hlsli ‚Ì struct UserData ‚ÆA•À‚Ñ‚ğ•K‚¸‡‚í‚¹‚éB
-	// GPU ‚ÍAƒƒ‚ƒŠ‚É•À‚ñ‚¾ƒoƒCƒg‚Ì•À‚Ñ‚¾‚¯‚ğŒ©‚ÄAC++ ‚Ì•Ï”‚ÆƒVƒF[ƒ_[‚Ì•Ï”‚ğ‘Î‰‚³‚¹‚éB
-	// •Ï”‚Ì–¼‘O‚ÍŠÖŒW‚È‚¢‚Ì‚ÅA‡”ÔEŒ^EŒ„ŠÔ‚ª‘å–‚É‚È‚éB
-	// ‘å‚«‚³‚Í 16 ‚Ì”{”‚É‚·‚é(float 4‚Â = 16 ƒoƒCƒg‚ªAHLSL ‚Ì1‚Â‚Ì‹æØ‚èB‹æØ‚è‚ğuƒŒƒWƒXƒ^v‚ÆŒÄ‚ÑAc0 ‚Ì‚æ‚¤‚É 0 ‚©‚ç”‚¦‚é)B
-	// •À‚Ñ‚ª‚¸‚ê‚½‚Ü‚Üƒrƒ‹ƒh‚ª’Ê‚é‚ÆA‰æ–Ê‚ª‚¨‚©‚µ‚­‚È‚é——R‚ğ’T‚·‚Ì‚ª‘å•Ï‚È‚Ì‚ÅAstatic_assert ‚Åƒrƒ‹ƒh‚Ì“_‚Å~‚ß‚é
+	// STEP3: æ§‹é€ ä½“ã¯ã€ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã® INC<åå‰>.hlsli ã® struct UserData ã¨ã€ä¸¦ã³ã‚’å¿…ãšåˆã‚ã›ã‚‹ã€‚
+	// GPU ã¯ã€ãƒ¡ãƒ¢ãƒªã«ä¸¦ã‚“ã ãƒã‚¤ãƒˆã®ä¸¦ã³ã ã‘ã‚’è¦‹ã¦ã€C++ ã®å¤‰æ•°ã¨ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®å¤‰æ•°ã‚’å¯¾å¿œã•ã›ã‚‹ã€‚
+	// å¤‰æ•°ã®åå‰ã¯é–¢ä¿‚ãªã„ã®ã§ã€é †ç•ªãƒ»å‹ãƒ»éš™é–“ãŒå¤§äº‹ã«ãªã‚‹ã€‚
+	// å¤§ãã•ã¯ 16 ã®å€æ•°ã«ã™ã‚‹(float 4ã¤ = 16 ãƒã‚¤ãƒˆãŒã€HLSL ã®1ã¤ã®åŒºåˆ‡ã‚Šã€‚åŒºåˆ‡ã‚Šã‚’ã€Œãƒ¬ã‚¸ã‚¹ã‚¿ã€ã¨å‘¼ã³ã€c0 ã®ã‚ˆã†ã« 0 ã‹ã‚‰æ•°ãˆã‚‹)ã€‚
+	// ä¸¦ã³ãŒãšã‚ŒãŸã¾ã¾ãƒ“ãƒ«ãƒ‰ãŒé€šã‚‹ã¨ã€ç”»é¢ãŒãŠã‹ã—ããªã‚‹ç†ç”±ã‚’æ¢ã™ã®ãŒå¤§å¤‰ãªã®ã§ã€static_assert ã§ãƒ“ãƒ«ãƒ‰ã®æ™‚ç‚¹ã§æ­¢ã‚ã‚‹
 
-	// STEP3: F‚ÍAƒ‰ƒCƒuƒ‰ƒŠ‚Ì Col4 ‚Å‚Í‚È‚­ADirectXMath ‚Ì XMFLOAT4 ‚Å‚ÂBCol4 ‚ÍAƒRƒs[‚ÌŠÖ”‚ğ©•ª‚Å‚Á‚Ä‚¢‚é‚Ì‚ÅA
-	// uƒoƒCƒg—ñ‚Ì‚Ü‚ÜƒRƒs[‚Å‚«‚éŒ^v‚Æ‚ÍŒ©‚È‚³‚ê‚¸ASetUserData ‚Ì static_assert(is_trivially_copyable_v)‚Å~‚Ü‚éB
-	// XMFLOAT4 ‚Í float ‚ª4‚Â•À‚ñ‚¾‚¾‚¯‚ÌŒ^‚ÅACol4 ‚ğ‘ã“ü‚·‚é‚ÆA’†g‚Ì4‚Â‚Ì’l‚ª‚»‚Ì‚Ü‚Ü“ü‚é
+	// STEP3: è‰²ã¯ã€ãƒ©ã‚¤ãƒ–ãƒ©ãƒªã® Col4 ã§ã¯ãªãã€DirectXMath ã® XMFLOAT4 ã§æŒã¤ã€‚Col4 ã¯ã€ã‚³ãƒ”ãƒ¼ã®é–¢æ•°ã‚’è‡ªåˆ†ã§æŒã£ã¦ã„ã‚‹ã®ã§ã€
+	// ã€Œãƒã‚¤ãƒˆåˆ—ã®ã¾ã¾ã‚³ãƒ”ãƒ¼ã§ãã‚‹å‹ã€ã¨ã¯è¦‹ãªã•ã‚Œãšã€SetUserData ã® static_assert(is_trivially_copyable_v)ã§æ­¢ã¾ã‚‹ã€‚
+	// XMFLOAT4 ã¯ float ãŒ4ã¤ä¸¦ã‚“ã ã ã‘ã®å‹ã§ã€Col4 ã‚’ä»£å…¥ã™ã‚‹ã¨ã€ä¸­èº«ã®4ã¤ã®å€¤ãŒãã®ã¾ã¾å…¥ã‚‹
 
-	// STEP3: Board —p(INCBoard.hlsli ‚Ì UserData)BShader01 ‚Ì”Â‚ÅA’è”ƒoƒbƒtƒ@‚É’¼‚É•À‚×‚Ä‚¢‚½’l
+	// STEP3: Board ç”¨(INCBoard.hlsli ã® UserData)ã€‚Shader01 ã®æ¿ã§ã€å®šæ•°ãƒãƒƒãƒ•ã‚¡ã«ç›´ã«ä¸¦ã¹ã¦ã„ãŸå€¤
 	struct BoardUserData
 	{
-		// 1‚Â–Ú‚Ì‹æØ‚è(c0): ”Â‚ÌF
+		// 1ã¤ç›®ã®åŒºåˆ‡ã‚Š(c0): æ¿ã®è‰²
 		XMFLOAT4 baseColor = XMFLOAT4(0.0f, 0.0f, 0.0f, 0.0f);
-		// 2‚Â–Ú‚Ì‹æØ‚è(c1): ‚µ‚Ü‚Ì‚à‚¤1F
+		// 2ã¤ç›®ã®åŒºåˆ‡ã‚Š(c1): ã—ã¾ã®ã‚‚ã†1è‰²
 		XMFLOAT4 accentColor = XMFLOAT4(0.0f, 0.0f, 0.0f, 0.0f);
-		// 3‚Â–Ú‚Ì‹æØ‚è(c2): F‚Ì—h‚êE‚µ‚ÜEŠÂ‹«Œõ
-		float colorSpeed = 0.0f;	// F‚ª—h‚ê‚é‘¬‚³(ƒ‰ƒWƒAƒ“/•b)
-		float stripeCount = 0.0f;	// ‚µ‚Ü‚Ì”(”Â‚Ì•‚ÉA2F1‘g‚ª‚¢‚­‚Â“ü‚é‚©)
-		float stripeSpeed = 0.0f;	// ‚µ‚Ü‚ª—¬‚ê‚é‘¬‚³(‘g/•b)
-		float ambient = 0.0f;		// ŠÂ‹«Œõ‚Ì‹­‚³(0 ‚©‚ç 1)B‚±‚Ì”Â‚¾‚¯‚Ì’l‚ÅAƒ‰ƒCƒuƒ‰ƒŠ‚ÌŠÂ‹«Œõ(‹ó‚Æ’n–Ê‚Ì2F)‚Íg‚í‚È‚¢
-		// 4‚Â–Ú‚Ì‹æØ‚è(c3): ”g
-		float waveAmplitude = 0.0f;	// ”g‚Ì‚‚³(”Â‚Ìˆê•Ó‚ğ 1 ‚Æ‚µ‚½Š„‡)
-		float waveNumberX = 0.0f;	// ”g‚Ì×‚©‚³E‰¡(”Â‚Ìˆê•Ó‚ ‚½‚è‚Ìƒ‰ƒWƒAƒ“)
-		float waveNumberY = 0.0f;	// ”g‚Ì×‚©‚³Ec
-		float waveSpeed = 0.0f;		// ”g‚ªi‚Ş‘¬‚³(ƒ‰ƒWƒAƒ“/•b)
+		// 3ã¤ç›®ã®åŒºåˆ‡ã‚Š(c2): è‰²ã®æºã‚Œãƒ»ã—ã¾ãƒ»ç’°å¢ƒå…‰
+		float colorSpeed = 0.0f;	// è‰²ãŒæºã‚Œã‚‹é€Ÿã•(ãƒ©ã‚¸ã‚¢ãƒ³/ç§’)
+		float stripeCount = 0.0f;	// ã—ã¾ã®æ•°(æ¿ã®å¹…ã«ã€2è‰²1çµ„ãŒã„ãã¤å…¥ã‚‹ã‹)
+		float stripeSpeed = 0.0f;	// ã—ã¾ãŒæµã‚Œã‚‹é€Ÿã•(çµ„/ç§’)
+		float ambient = 0.0f;		// ç’°å¢ƒå…‰ã®å¼·ã•(0 ã‹ã‚‰ 1)ã€‚ã“ã®æ¿ã ã‘ã®å€¤ã§ã€ãƒ©ã‚¤ãƒ–ãƒ©ãƒªã®ç’°å¢ƒå…‰(ç©ºã¨åœ°é¢ã®2è‰²)ã¯ä½¿ã‚ãªã„
+		// 4ã¤ç›®ã®åŒºåˆ‡ã‚Š(c3): æ³¢
+		float waveAmplitude = 0.0f;	// æ³¢ã®é«˜ã•(æ¿ã®ä¸€è¾ºã‚’ 1 ã¨ã—ãŸå‰²åˆ)
+		float waveNumberX = 0.0f;	// æ³¢ã®ç´°ã‹ã•ãƒ»æ¨ª(æ¿ã®ä¸€è¾ºã‚ãŸã‚Šã®ãƒ©ã‚¸ã‚¢ãƒ³)
+		float waveNumberY = 0.0f;	// æ³¢ã®ç´°ã‹ã•ãƒ»ç¸¦
+		float waveSpeed = 0.0f;		// æ³¢ãŒé€²ã‚€é€Ÿã•(ãƒ©ã‚¸ã‚¢ãƒ³/ç§’)
 	};
-	static_assert(sizeof(BoardUserData) == 4 * 16, "BoardUserData ‚Ì‘å‚«‚³‚ÍAINCBoard.hlsli ‚Ì UserData(4‚Â‚Ì‹æØ‚è)‚Æ‡‚í‚¹‚é");
-	static_assert(offsetof(BoardUserData, accentColor) == 1 * 16, "accentColor ‚Í c1 ‚É’u‚­(INCBoard.hlsli ‚Æ‡‚í‚¹‚é)");
-	static_assert(offsetof(BoardUserData, colorSpeed) == 2 * 16, "colorSpeed ‚Í c2 ‚Ì x ‚É’u‚­(INCBoard.hlsli ‚Æ‡‚í‚¹‚é)");
-	static_assert(offsetof(BoardUserData, ambient) == 2 * 16 + 12, "ambient ‚Í c2 ‚Ì w ‚É’u‚­(INCBoard.hlsli ‚Æ‡‚í‚¹‚é)");
-	static_assert(offsetof(BoardUserData, waveAmplitude) == 3 * 16, "waveAmplitude ‚Í c3 ‚Ì x ‚É’u‚­(INCBoard.hlsli ‚Æ‡‚í‚¹‚é)");
-	static_assert(offsetof(BoardUserData, waveSpeed) == 3 * 16 + 12, "waveSpeed ‚Í c3 ‚Ì w ‚É’u‚­(INCBoard.hlsli ‚Æ‡‚í‚¹‚é)");
+	static_assert(sizeof(BoardUserData) == 4 * 16, "BoardUserData ã®å¤§ãã•ã¯ã€INCBoard.hlsli ã® UserData(4ã¤ã®åŒºåˆ‡ã‚Š)ã¨åˆã‚ã›ã‚‹");
+	static_assert(offsetof(BoardUserData, accentColor) == 1 * 16, "accentColor ã¯ c1 ã«ç½®ã(INCBoard.hlsli ã¨åˆã‚ã›ã‚‹)");
+	static_assert(offsetof(BoardUserData, colorSpeed) == 2 * 16, "colorSpeed ã¯ c2 ã® x ã«ç½®ã(INCBoard.hlsli ã¨åˆã‚ã›ã‚‹)");
+	static_assert(offsetof(BoardUserData, ambient) == 2 * 16 + 12, "ambient ã¯ c2 ã® w ã«ç½®ã(INCBoard.hlsli ã¨åˆã‚ã›ã‚‹)");
+	static_assert(offsetof(BoardUserData, waveAmplitude) == 3 * 16, "waveAmplitude ã¯ c3 ã® x ã«ç½®ã(INCBoard.hlsli ã¨åˆã‚ã›ã‚‹)");
+	static_assert(offsetof(BoardUserData, waveSpeed) == 3 * 16 + 12, "waveSpeed ã¯ c3 ã® w ã«ç½®ã(INCBoard.hlsli ã¨åˆã‚ã›ã‚‹)");
 
-	// STEP6: Dissolve —p(INCDissolve.hlsli ‚Ì UserData)BPSDissolve ‚ÆA‰e‚ÌƒpƒX‚Ì PSDissolveShadow(STEP8)‚ª“¯‚¶•À‚Ñ‚Å“Ç‚Ş
+	// STEP6: Dissolve ç”¨(INCDissolve.hlsli ã® UserData)ã€‚PSDissolve ã¨ã€å½±ã®ãƒ‘ã‚¹ã® PSDissolveShadow(STEP8)ãŒåŒã˜ä¸¦ã³ã§èª­ã‚€
 	struct DissolveUserData
 	{
-		// 1‚Â–Ú‚Ì‹æØ‚è(c0)
-		float threshold = 0.0f;		// ‚µ‚«‚¢’lBƒmƒCƒY‚Ì’l‚ª‚±‚ê‚æ‚è¬‚³‚¢Š‚ªÁ‚¦‚é
-		float edgeWidth = 0.0f;		// Á‚¦‚éŠ‚Ì‰‚ÅŒõ‚é•(ƒmƒCƒY‚Ì’l‚Ì•)
-		// c0 ‚Ìc‚è(8 ƒoƒCƒg)‚ğ–„‚ß‚é‹ó‚«BHLSL ‚Ì float4 ‚ÍA‹æØ‚è‚Ì“r’†‚©‚ç‚Ín‚ß‚ç‚ê‚¸AŸ‚Ì‹æØ‚è(c1)‚Ìæ“ª‚É’u‚©‚ê‚éB
-		// C++ ‚Ì XMFLOAT4 ‚ÍA’¼‘O‚Ì float ‚ÌŸ‚É‚»‚Ì‚Ü‚Ü‘±‚¯‚Ä’u‚©‚ê‚é‚Ì‚ÅA‹ó‚«‚Å–„‚ß‚Ä‚¨‚©‚È‚¢‚ÆA‰‚ÌF‚ÌˆÊ’u‚ª 8 ƒoƒCƒg‚¸‚ê‚é
+		// 1ã¤ç›®ã®åŒºåˆ‡ã‚Š(c0)
+		float threshold = 0.0f;		// ã—ãã„å€¤ã€‚ãƒã‚¤ã‚ºã®å€¤ãŒã“ã‚Œã‚ˆã‚Šå°ã•ã„æ‰€ãŒæ¶ˆãˆã‚‹
+		float edgeWidth = 0.0f;		// æ¶ˆãˆã‚‹æ‰€ã®ç¸ã§å…‰ã‚‹å¹…(ãƒã‚¤ã‚ºã®å€¤ã®å¹…)
+		// c0 ã®æ®‹ã‚Š(8 ãƒã‚¤ãƒˆ)ã‚’åŸ‹ã‚ã‚‹ç©ºãã€‚HLSL ã® float4 ã¯ã€åŒºåˆ‡ã‚Šã®é€”ä¸­ã‹ã‚‰ã¯å§‹ã‚ã‚‰ã‚Œãšã€æ¬¡ã®åŒºåˆ‡ã‚Š(c1)ã®å…ˆé ­ã«ç½®ã‹ã‚Œã‚‹ã€‚
+		// C++ ã® XMFLOAT4 ã¯ã€ç›´å‰ã® float ã®æ¬¡ã«ãã®ã¾ã¾ç¶šã‘ã¦ç½®ã‹ã‚Œã‚‹ã®ã§ã€ç©ºãã§åŸ‹ã‚ã¦ãŠã‹ãªã„ã¨ã€ç¸ã®è‰²ã®ä½ç½®ãŒ 8 ãƒã‚¤ãƒˆãšã‚Œã‚‹
 		float padding[2] = {};
-		// 2‚Â–Ú‚Ì‹æØ‚è(c1): ‰‚ÌF(ÔE—ÎEÂE•s“§–¾“x)
+		// 2ã¤ç›®ã®åŒºåˆ‡ã‚Š(c1): ç¸ã®è‰²(èµ¤ãƒ»ç·‘ãƒ»é’ãƒ»ä¸é€æ˜åº¦)
 		XMFLOAT4 edgeColor = XMFLOAT4(0.0f, 0.0f, 0.0f, 0.0f);
 	};
-	static_assert(sizeof(DissolveUserData) == 2 * 16, "DissolveUserData ‚Ì‘å‚«‚³‚ÍAINCDissolve.hlsli ‚Ì UserData(2‚Â‚Ì‹æØ‚è)‚Æ‡‚í‚¹‚é");
-	static_assert(offsetof(DissolveUserData, threshold) == 0, "threshold ‚Í c0 ‚Ì x ‚É’u‚­(INCDissolve.hlsli ‚Æ‡‚í‚¹‚é)");
-	static_assert(offsetof(DissolveUserData, edgeWidth) == 4, "edgeWidth ‚Í c0 ‚Ì y ‚É’u‚­(INCDissolve.hlsli ‚Æ‡‚í‚¹‚é)");
-	static_assert(offsetof(DissolveUserData, edgeColor) == 1 * 16, "edgeColor ‚Í c1 ‚É’u‚­(INCDissolve.hlsli ‚Æ‡‚í‚¹‚é)");
+	static_assert(sizeof(DissolveUserData) == 2 * 16, "DissolveUserData ã®å¤§ãã•ã¯ã€INCDissolve.hlsli ã® UserData(2ã¤ã®åŒºåˆ‡ã‚Š)ã¨åˆã‚ã›ã‚‹");
+	static_assert(offsetof(DissolveUserData, threshold) == 0, "threshold ã¯ c0 ã® x ã«ç½®ã(INCDissolve.hlsli ã¨åˆã‚ã›ã‚‹)");
+	static_assert(offsetof(DissolveUserData, edgeWidth) == 4, "edgeWidth ã¯ c0 ã® y ã«ç½®ã(INCDissolve.hlsli ã¨åˆã‚ã›ã‚‹)");
+	static_assert(offsetof(DissolveUserData, edgeColor) == 1 * 16, "edgeColor ã¯ c1 ã«ç½®ã(INCDissolve.hlsli ã¨åˆã‚ã›ã‚‹)");
 }
 // end namespace basecross

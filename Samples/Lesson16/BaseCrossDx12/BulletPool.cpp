@@ -1,21 +1,21 @@
 /*!
 @file BulletPool.cpp
-@brief ’e‚Ìƒv[ƒ‹(‚ ‚ç‚©‚¶‚ßì‚Á‚Ä‚¨‚¢‚½’e‚ğAg‚¢‰ñ‚·‚½‚ß‚Ì“ü‚ê•¨) À‘Ì
+@brief å¼¾ã®ãƒ—ãƒ¼ãƒ«(ã‚ã‚‰ã‹ã˜ã‚ä½œã£ã¦ãŠã„ãŸå¼¾ã‚’ã€ä½¿ã„å›ã™ãŸã‚ã®å…¥ã‚Œç‰©) å®Ÿä½“
 */
 
 #include "stdafx.h"
 #include "BulletPool.h"
-// ’e‚ğì‚Á‚ÄAŒ‚‚Â‚Ì‚Å“Ç‚İ‚Ş
+// å¼¾ã‚’ä½œã£ã¦ã€æ’ƒã¤ã®ã§èª­ã¿è¾¼ã‚€
 #include "Bullet.h"
-// STEP4: std::find_ifAstd::count_if ‚ğg‚¤
+// STEP4: std::find_ifã€std::count_if ã‚’ä½¿ã†
 #include <algorithm>
 
 namespace basecross
 {
-	// ’e‚ğ count ŒÂì‚é
+	// å¼¾ã‚’ count å€‹ä½œã‚‹
 	void BulletPool::Create(const std::shared_ptr<Stage>& stage, const std::shared_ptr<GameObject>& owner, int count)
 	{
-		// “ü‚ê‚é”‚ªŒˆ‚Ü‚Á‚Ä‚¢‚é‚Ì‚ÅAæ‚ÉêŠ‚ğŠm•Û‚µ‚Ä‚¨‚­(“ü‚ê‚é‚½‚Ñ‚Éˆø‚Á‰z‚µ‚ğ‚µ‚È‚¢‚½‚ß)
+		// å…¥ã‚Œã‚‹æ•°ãŒæ±ºã¾ã£ã¦ã„ã‚‹ã®ã§ã€å…ˆã«å ´æ‰€ã‚’ç¢ºä¿ã—ã¦ãŠã(å…¥ã‚Œã‚‹ãŸã³ã«å¼•ã£è¶Šã—ã‚’ã—ãªã„ãŸã‚)
 		m_bullets.reserve(static_cast<size_t>(count));
 		for (int index = 0; index < count; ++index)
 		{
@@ -23,33 +23,33 @@ namespace basecross
 		}
 	}
 
-	// ‹ó‚¢‚Ä‚¢‚é’e‚ğ’T‚µ‚ÄŒ‚‚Â
+	// ç©ºã„ã¦ã„ã‚‹å¼¾ã‚’æ¢ã—ã¦æ’ƒã¤
 	bool BulletPool::Fire(const Vec3& position, const Vec3& direction)
 	{
-		// STEP4: ”ÍˆÍ for ‚Å‘‚¢‚Ä‚¢‚½uæ“ª‚©‚ç‡‚ÉŒ©‚ÄAğŒ‚É‡‚¤Å‰‚Ì•¨‚ğ’T‚·v‚ÍAstd::find_if ‚ª1s‚Å‚µ‚Ä‚­‚ê‚éB
-		// 3‚Â–Ú‚Ì [](...) { ... } ‚ªƒ‰ƒ€ƒ_®‚ÅAu’e‚ğ1‚Âó‚¯æ‚Á‚ÄA‹ó‚«‚È‚ç true ‚ğ•Ô‚·v‚Æ‚¢‚¤–¼‘O‚Ì–³‚¢¬‚³‚ÈŠÖ”B
-		// Œ©‚Â‚©‚ê‚ÎA‚»‚ÌêŠ(iterator)‚ğ•Ô‚µAŒ©‚Â‚©‚ç‚È‚¯‚ê‚Î m_bullets.end() ‚ğ•Ô‚·
+		// STEP4: ç¯„å›² for ã§æ›¸ã„ã¦ã„ãŸã€Œå…ˆé ­ã‹ã‚‰é †ã«è¦‹ã¦ã€æ¡ä»¶ã«åˆã†æœ€åˆã®ç‰©ã‚’æ¢ã™ã€ã¯ã€std::find_if ãŒ1è¡Œã§ã—ã¦ãã‚Œã‚‹ã€‚
+		// 3ã¤ç›®ã® [](...) { ... } ãŒãƒ©ãƒ ãƒ€å¼ã§ã€ã€Œå¼¾ã‚’1ã¤å—ã‘å–ã£ã¦ã€ç©ºããªã‚‰ true ã‚’è¿”ã™ã€ã¨ã„ã†åå‰ã®ç„¡ã„å°ã•ãªé–¢æ•°ã€‚
+		// è¦‹ã¤ã‹ã‚Œã°ã€ãã®å ´æ‰€(iterator)ã‚’è¿”ã—ã€è¦‹ã¤ã‹ã‚‰ãªã‘ã‚Œã° m_bullets.end() ã‚’è¿”ã™
 		const auto freeBullet = std::find_if(m_bullets.begin(), m_bullets.end(),
 			[](const std::shared_ptr<Bullet>& bullet)
 			{
 				return !bullet->IsActive();
 			});
 
-		// Œ©‚Â‚©‚ç‚È‚©‚Á‚½‚Æ‚«(‘S•”g—p’†)‚ÍAend() ‚Æ“¯‚¶Bend() ‚Ìæ‚Í‰½‚à–³‚¢‚Ì‚ÅAg‚¤‘O‚É•K‚¸Šm‚©‚ß‚éB
+		// è¦‹ã¤ã‹ã‚‰ãªã‹ã£ãŸã¨ã(å…¨éƒ¨ä½¿ç”¨ä¸­)ã¯ã€end() ã¨åŒã˜ã€‚end() ã®å…ˆã¯ä½•ã‚‚ç„¡ã„ã®ã§ã€ä½¿ã†å‰ã«å¿…ãšç¢ºã‹ã‚ã‚‹ã€‚
 		if (freeBullet == m_bullets.end())
 		{
 			return false;
 		}
 
-		// iterator ‚ÍAƒ|ƒCƒ“ƒ^‚Ì‚æ‚¤‚É * ‚Å’†g(shared_ptr<Bullet>)‚ğæ‚èo‚·
+		// iterator ã¯ã€ãƒã‚¤ãƒ³ã‚¿ã®ã‚ˆã†ã« * ã§ä¸­èº«(shared_ptr<Bullet>)ã‚’å–ã‚Šå‡ºã™
 		(*freeBullet)->Launch(position, direction);
 		return true;
 	}
 
-	// STEP4: g—p’†‚Ì’e‚ğ”‚¦‚é
+	// STEP4: ä½¿ç”¨ä¸­ã®å¼¾ã‚’æ•°ãˆã‚‹
 	int BulletPool::GetActiveCount() const
 	{
-		// std::count_if ‚ÍAğŒ‚É‡‚¤•¨‚Ì”‚ğ•Ô‚·BŒ^‚ª‘å‚«‚¢®”‚È‚Ì‚ÅAint ‚É’¼‚·
+		// std::count_if ã¯ã€æ¡ä»¶ã«åˆã†ç‰©ã®æ•°ã‚’è¿”ã™ã€‚å‹ãŒå¤§ãã„æ•´æ•°ãªã®ã§ã€int ã«ç›´ã™
 		const auto activeCount = std::count_if(m_bullets.begin(), m_bullets.end(),
 			[](const std::shared_ptr<Bullet>& bullet)
 			{
@@ -58,7 +58,7 @@ namespace basecross
 		return static_cast<int>(activeCount);
 	}
 
-	// STEP4: ì‚Á‚½’e‚Ì”‚ğ•Ô‚·
+	// STEP4: ä½œã£ãŸå¼¾ã®æ•°ã‚’è¿”ã™
 	int BulletPool::GetCount() const
 	{
 		return static_cast<int>(m_bullets.size());

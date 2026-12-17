@@ -1,6 +1,6 @@
 /*!
 @file SparkBoard.h
-@brief �ΉԂ̗�1�Ԃ�̌����ڂɂȂ���̔�
+@brief 火花の粒1つぶんの見た目になる光の板
 */
 
 
@@ -9,52 +9,52 @@
 
 namespace basecross
 {
-	// �ΉԂ̗�1�Ԃ�̌����ڂɂȂ�A���̔B�e(Bullet)�Ɠ������̉摜(point.png)���A���Z�ŕ`���B
-	// ���̔͎����ł͓����Ȃ��B�ʒu�E�傫���E�F�͊O���� Show �œn����A�n���ꂽ�Ƃ���ɏo�������B
-	// ���̓���(�d�͂����)�́ASpark �̐����Ƃ��ĕʂ̏��Ōv�Z����B�����ڂƓ����𕪂��Ă����ƁA������ς���Ƃ��ɔ̃N���X��G��Ȃ��Ă悢
+	// 火花の粒1つぶんの見た目になる、光の板。弾(Bullet)と同じ光の画像(point.png)を、加算で描く。
+	// この板は自分では動かない。位置・大きさ・色は外から Show で渡され、渡されたとおりに出すだけ。
+	// 粒の動き(重力や寿命)は、Spark の数字として別の所で計算する。見た目と動きを分けておくと、動きを変えるときに板のクラスを触らなくてよい
 	class SparkBoard : public GameObject
 	{
 	public :
-		// �R���X�g���N�^�ƃf�X�g���N�^
+		// コンストラクタとデストラクタ
 		SparkBoard(const std::shared_ptr<Stage>& stage);
 		~SparkBoard() override = default;
 
-		// ��������1�x�����Ă΂�鏉�����p�֐�
+		// 生成時に1度だけ呼ばれる初期化用関数
 		void OnCreate() override;
 
-		// ���t���[���Ă΂��X�V�p�֐��B�ʒu�E�傫���E�F�� Show �œn�����̂ŁA�����ł��邱�Ƃ͖���(��)�B
-		// GameObject �Ō��܂��Ă���֐��Ȃ̂ŁA�����Ȃ��Ɣ����Ȃ�
+		// 毎フレーム呼ばれる更新用関数。位置・大きさ・色は Show で渡されるので、ここですることは無い(空)。
+		// GameObject で決まっている関数なので、書かないと板を作れない
 		void OnUpdate(double delta) override;
 
-		// ���t���[���A�S���� OnUpdate �ƏՓ˔��肪�I��������ƂɌĂ΂��֐��B�����Ŕ��J�����̂ق��֌�����
+		// 毎フレーム、全部の OnUpdate と衝突判定が終わったあとに呼ばれる関数。ここで板をカメラのほうへ向ける
 		void OnUpdate2(double delta) override;
 
-		// �ʒu(m)�E��ӂ̒���(m)�E�F(�ԁE�΁E�̖��邳)��n���āA���o���B�o���Ă���Ԃ́A���t���[���Ă�ōX�V����
+		// 位置(m)・一辺の長さ(m)・色(赤・緑・青の明るさ)を渡して、板を出す。出している間は、毎フレーム呼んで更新する
 		void Show(const Vec3& position, float size, const Col4& color);
 
-		// ���B���B�X�V���~�܂�
+		// 板を隠す。更新も止まる
 		void Hide();
 
 	private:
-		// ������(�`��R���|�[�l���g)��p�ӂ���
+		// 見た目(描画コンポーネント)を用意する
 		void SetupDraw();
 
-		// Transform �̃R���|�[�l���g���o����
+		// Transform のコンポーネントを覚える
 		void SetupTransform();
 
-		// �g�p�����󂫂���؂�ւ���B�X�V�ƕ`������낦�Đ؂�ւ���(Bullet::SetActive �Ɠ���)
+		// 使用中か空きかを切り替える。更新と描画をそろえて切り替える(Bullet::SetActive と同じ)
 		void SetActive(bool isActive);
 
-		// ���̌���(x ���s�b�`�Ay �����[�Az �����[���B���W�A��)�BTransform ����ǂݖ߂����Ƃ͂ł��Ȃ��̂ŁA�����Ŋo����(Bullet �� m_rotationRadians �Ɠ������R)
+		// 今の向き(x がピッチ、y がヨー、z がロール。ラジアン)。Transform から読み戻すことはできないので、自分で覚える(Bullet の m_rotationRadians と同じ理由)
 		Vec3 m_rotationRadians = Vec3(0.0f, 0.0f, 0.0f);
 
-		// Transform �ƕ`��̃R���|�[�l���g�B����100�ȏ�ɂȂ�A���t���[���S���� Show �� OnUpdate2 �Ŏg���̂ŁA������Ƃ���1�񂾂��o����(Bullet �Ɠ���)�B
-		// �o����̂� AddComponent / GetComponent �̂���(SetupDraw �� SetupTransform �̒�)�B
-		// �o������ʂ𑪂����BDebug �r���h�ŁA1�t���[���̍X�V(UpdateStage)�̎��Ԃ𑪂���(3��̒����l)�B
-		// ���̔� 1024 ���p�ӂ��Ė� 940 ���𓯎��ɔ�΂��ƁA���� GetComponent �ŒT���`�� 15.7ms�A�o����`�� 10.9ms�B
-		// �� 128 ���Ŗ� 120 ���Ȃ�A�T���`�� 4.4ms�A�o����`�� 3.8ms�B
-		// �̍X�V(Update �� OnUpdate2)�����𑪂�ƁA�� 940 ���ŁA�T���`�� 4.3 ���� 5.0ms�A�o����`�� 1.2 ���� 1.5ms�B
-		// �����Ȃ������͍����������A������قǍ����J��
+		// Transform と描画のコンポーネント。粒は100個以上になり、毎フレーム全部が Show と OnUpdate2 で使うので、作ったときに1回だけ覚える(Bullet と同じ)。
+		// 覚えるのは AddComponent / GetComponent のあと(SetupDraw と SetupTransform の中)。
+		// 覚える効果を測った。Debug ビルドで、1フレームの更新(UpdateStage)の時間を測った(3回の中央値)。
+		// 粒の板を 1024 枚用意して約 940 粒を同時に飛ばすと、毎回 GetComponent で探す形が 15.7ms、覚える形が 10.9ms。
+		// 板 128 枚で約 120 粒なら、探す形が 4.4ms、覚える形が 3.8ms。
+		// 板の更新(Update と OnUpdate2)だけを測ると、約 940 粒で、探す形が 4.3 から 5.0ms、覚える形が 1.2 から 1.5ms。
+		// 板が少ないうちは差が小さく、増えるほど差が開く
 		std::shared_ptr<Transform> m_transform;
 		std::shared_ptr<PCTStaticDraw> m_draw;
 	};

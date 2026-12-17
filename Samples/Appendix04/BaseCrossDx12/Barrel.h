@@ -1,66 +1,66 @@
 /*!
 @file Barrel.h
-@brief �M(���ŉ󂹂镨)
+@brief 樽(剣で壊せる物)
 */
 
 
 #pragma once
 #include "stdafx.h"
-// �y��̃N���X���p������̂ŁA�w�b�_�œǂݍ���
+// 土台のクラスを継承するので、ヘッダで読み込む
 #include "GameObjectEx.h"
-// ���Œ@����镨�̋��ʂ̑���
+// 剣で叩かれる物の共通の窓口
 #include "Hittable.h"
 
 namespace basecross
 {
-	// ���Œ@����镨�Ȃ̂ŁAHittable ���p������(�e��2�ɂȂ�BHittable �͊֐������̑���)
+	// 剣で叩かれる物なので、Hittable も継承する(親が2つになる。Hittable は関数だけの窓口)
 	class Barrel : public GameObjectEx, public Hittable
 	{
 	public :
-		// �R���X�g���N�^�ƃf�X�g���N�^
-		// �u���ʒu(�M�̒�̒��S�B�P�ʂ�m)���󂯎��
+		// コンストラクタとデストラクタ
+		// 置く位置(樽の底の中心。単位はm)を受け取る
 		Barrel(const std::shared_ptr<Stage>& stage, const Vec3& position);
 		~Barrel() override = default;
 
-		// ��������1�x�����Ă΂�鏉�����p�֐�
+		// 生成時に1度だけ呼ばれる初期化用関数
 		void OnCreate() override;
 
-		// ���t���[���Ă΂��X�V�p�֐�
+		// 毎フレーム呼ばれる更新用関数
 		void OnUpdate(double delta) override;
 
-		// �M�́A���ł��@�����
+		// 樽は、いつでも叩かれる
 		bool CanBeHit() const override;
 
-		// �M�̐^�񒆂̈ʒu(�P�ʂ�m)��Ԃ��B��̈ʒu(GetPosition)�ł͂Ȃ��A����Ƃ̋����𑪂�Ƃ��̊�ɂ���
+		// 樽の真ん中の位置(単位はm)を返す。底の位置(GetPosition)ではなく、剣先との距離を測るときの基準にする
 		Vec3 GetHitCenter() const override;
 
-		// �M�̑傫����\�����a(�P�ʂ�m)��Ԃ�
+		// 樽の大きさを表す半径(単位はm)を返す
 		float GetHitRadius() const override;
 
-		// ���Œ@���ꂽ�Ƃ��ɌĂԁB1��ڂ͒M��������΂��A2��ڂ͉󂷁B
-		// direction �́A�@����������M�֌����������̌���(����1�B0�ł��悢)�B��Ԍ����́A����ɏ�����̐����𑫂��Č��܂�
+		// 剣で叩かれたときに呼ぶ。1回目は樽を押し飛ばし、2回目は壊す。
+		// direction は、叩いた側から樽へ向かう水平の向き(長さ1。0でもよい)。飛ぶ向きは、これに上向きの成分を足して決まる
 		void TakeHit(const Vec3& direction) override;
 
 	private:
-		// ��ꂽ�Ƃ��̏����B�X�e�[�W����O���ď����B�@���ꂽ2��ڂɁATakeHit ���Ă�
+		// 壊れたときの処理。ステージから外して消す。叩かれた2回目に、TakeHit が呼ぶ
 		void Break();
 
-		// �e(�V���h�E�}�b�v)��p�ӂ���
+		// 影(シャドウマップ)を用意する
 		void SetupShadow();
 
-		// ������(�`��R���|�[�l���g)��p�ӂ���
+		// 見た目(描画コンポーネント)を用意する
 		void SetupDraw();
 
-		// �ʒu�Ƒ傫����ݒ肷��
+		// 位置と大きさを設定する
 		void SetupTransform();
 
-		// �����̃{�f�B��p�ӂ���
+		// 物理のボディを用意する
 		void SetupCollision();
 
-		// �������Ɏ󂯎�����l���o���Ă��������o�ϐ�
+		// 生成時に受け取った値を覚えておくメンバ変数
 		Vec3 m_startPosition;
 
-		// ���ł�1��@����āA��΂��ꂽ�Ƃ� true�B���ɒ@���ꂽ�Ƃ��͉���
+		// すでに1回叩かれて、飛ばされたとき true。次に叩かれたときは壊れる
 		bool m_isLaunched = false;
 	};
 }

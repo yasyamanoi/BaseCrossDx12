@@ -1,6 +1,6 @@
 /*!
 @file ScoreSettings.h
-@brief �_���̌��ߕ�(1������̓_)���܂Ƃ߂��w�b�_
+@brief 点数の決め方(1つあたりの点)をまとめたヘッダ
 */
 
 
@@ -8,16 +8,16 @@
 
 namespace basecross
 {
-	// �_���̐ݒ�BStageSettings.h �� SoundSettings.h �Ɠ������A�w�b�_�ɒu���萔�ɂ� inline constexpr ��t����B
-	// �_���̌��ߕ��������ɂ܂Ƃ߂Ă����΁A�Q�[���̓���𒲐�����Ƃ��A���������𒼂��΂悢�B
-	// �_���͐���(�_)�ɂ���B�����ɂ���ƁA���v�ɍׂ����[�����o�āA��ʂɏo���Ƃ��ɍ���
+	// 点数の設定。StageSettings.h や SoundSettings.h と同じく、ヘッダに置く定数には inline constexpr を付ける。
+	// 点数の決め方をここにまとめておけば、ゲームの難しさを調整するとき、ここだけを直せばよい。
+	// 点数は整数(点)にする。小数にすると、合計に細かい端数が出て、画面に出すときに困る
 	namespace ScoreSetting
 	{
-		// �R�C��1���̓_(�_)
+		// コイン1枚の点(点)
 		inline constexpr int CoinPoints = 100;
-		// �M��1�󂵂��Ƃ��̓_(�_)�B�e��3�����Ă��Ԃ�������̂ŁA�R�C����荂������
+		// 樽を1個壊したときの点(点)。弾を3発当てる手間がかかるので、コインより高くした
 		inline constexpr int BarrelPoints = 300;
-		// �S���W�߂ăN���A�����Ƃ��́A�c�莞��1�b������̓_(�_/�b)�B�����N���A����قǍ����Ȃ�
+		// 全部集めてクリアしたときの、残り時間1秒あたりの点(点/秒)。早くクリアするほど高くなる
 		inline constexpr int TimeBonusPerSecond = 10;
 	}
 }

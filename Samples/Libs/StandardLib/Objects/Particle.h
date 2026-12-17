@@ -1,6 +1,6 @@
 /*!
 @file Particle.h
-@brief ƒp[ƒeƒBƒNƒ‹ƒNƒ‰ƒX
+@brief ãƒ‘ãƒ¼ãƒ†ã‚£ã‚¯ãƒ«ã‚¯ãƒ©ã‚¹
 */
 
 
@@ -14,19 +14,19 @@ namespace basecross {
 	class Particle : public ObjectInterface {
 	public:
 		enum DrawOption {
-			Billboard,	//ƒrƒ‹ƒ{[ƒh
-			Facing,	//ƒtƒFƒCƒVƒ“ƒO
-			FacingY,	//ƒtƒFƒCƒVƒ“ƒO(Y²‚Ì‚İ)
-			Normal		//’Êí(è“®)
+			Billboard,	//ãƒ“ãƒ«ãƒœãƒ¼ãƒ‰
+			Facing,	//ãƒ•ã‚§ã‚¤ã‚·ãƒ³ã‚°
+			FacingY,	//ãƒ•ã‚§ã‚¤ã‚·ãƒ³ã‚°(Yè»¸ã®ã¿)
+			Normal		//é€šå¸¸(æ‰‹å‹•)
 		};
-		//\’zƒpƒ‰ƒ[ƒ^
-		DrawOption m_drawOption;		//•\¦ƒIƒvƒVƒ‡ƒ“
-		Vec3 m_emitterPos;			//ƒGƒ~ƒbƒ^[ˆÊ’u
-		float m_totalTime;				//—LŒøŠÔ
-		std::shared_ptr<BaseMesh> m_baseMesh;	//ƒƒbƒVƒ…
-		std::weak_ptr<BaseTexture> m_texture;	//ƒeƒNƒXƒ`ƒƒ
-		std::wstring m_name; //–¼‘O
-		//ƒ‰ƒ“ƒ^ƒCƒ€ƒpƒ‰ƒ[ƒ^
+		//æ§‹ç¯‰æ™‚ãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿
+		DrawOption m_drawOption;		//è¡¨ç¤ºã‚ªãƒ—ã‚·ãƒ§ãƒ³
+		Vec3 m_emitterPos;			//ã‚¨ãƒŸãƒƒã‚¿ãƒ¼ä½ç½®
+		float m_totalTime;				//æœ‰åŠ¹æ™‚é–“
+		std::shared_ptr<BaseMesh> m_baseMesh;	//ãƒ¡ãƒƒã‚·ãƒ¥
+		std::weak_ptr<BaseTexture> m_texture;	//ãƒ†ã‚¯ã‚¹ãƒãƒ£
+		std::wstring m_name; //åå‰
+		//ãƒ©ãƒ³ã‚¿ã‚¤ãƒ æ™‚ãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿
 		float m_nowTime;
 
 		explicit Particle(const ParticleParam& param);
@@ -35,15 +35,15 @@ namespace basecross {
 		virtual void OnUpdate(double elapsedTime)override {}
 	};
 
-	//Particle‚ğì‚èo‚·‚½‚ß‚Ìƒpƒ‰ƒ[ƒ^
+	//Particleã‚’ä½œã‚Šå‡ºã™ãŸã‚ã®ãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿
 	struct ParticleParam {
-		Particle::DrawOption m_drawOption;		//•\¦ƒIƒvƒVƒ‡ƒ“
-		Vec3 m_emitterPos;			//ƒGƒ~ƒbƒ^[ˆÊ’u
-		float m_totalTime;				//—LŒøŠÔ
-		std::shared_ptr<BaseMesh> m_baseMesh;	//ƒƒbƒVƒ…
-		std::shared_ptr<BaseTexture> m_texture;	//ƒeƒNƒXƒ`ƒƒ
-		bool m_addtype; ////‰ÁZˆ—‚·‚é‚©‚Ç‚¤‚©
-		std::wstring m_name; //–¼‘O
+		Particle::DrawOption m_drawOption;		//è¡¨ç¤ºã‚ªãƒ—ã‚·ãƒ§ãƒ³
+		Vec3 m_emitterPos;			//ã‚¨ãƒŸãƒƒã‚¿ãƒ¼ä½ç½®
+		float m_totalTime;				//æœ‰åŠ¹æ™‚é–“
+		std::shared_ptr<BaseMesh> m_baseMesh;	//ãƒ¡ãƒƒã‚·ãƒ¥
+		std::shared_ptr<BaseTexture> m_texture;	//ãƒ†ã‚¯ã‚¹ãƒãƒ£
+		bool m_addtype; ////åŠ ç®—å‡¦ç†ã™ã‚‹ã‹ã©ã†ã‹
+		std::wstring m_name; //åå‰
 	};
 
 

@@ -1,6 +1,6 @@
 /*!
 @file PlayerInput.cpp
-@brief ƒvƒŒƒCƒ„[‚Ì“ü—Í(‰½‚ğ‚µ‚½‚¢‚©)‚ğ“š‚¦‚éƒNƒ‰ƒX À‘Ì
+@brief ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®å…¥åŠ›(ä½•ã‚’ã—ãŸã„ã‹)ã‚’ç­”ãˆã‚‹ã‚¯ãƒ©ã‚¹ å®Ÿä½“
 */
 
 #include "stdafx.h"
@@ -8,30 +8,30 @@
 
 namespace basecross
 {
-	// “®‚©‚·ƒRƒ“ƒgƒ[ƒ‰‚Ì”Ô†B0 ‚Í1l–Ú‚ÌƒRƒ“ƒgƒ[ƒ‰(GetControllerVec ‚Í4‘ä‚Ô‚ñ‚Ìó‘Ô‚ğ‚Â)
+	// å‹•ã‹ã™ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ã®ç•ªå·ã€‚0 ã¯1äººç›®ã®ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©(GetControllerVec ã¯4å°ã¶ã‚“ã®çŠ¶æ…‹ã‚’æŒã¤)
 	constexpr int ControllerIndex = 0;
 
-	// ƒ{ƒ^ƒ“‚ÌŠ„‚è“–‚ÄBŠ„‚è“–‚Ä‚ğ•Ï‚¦‚é‚Æ‚«‚ÍA‚±‚±‚¾‚¯’¼‚¹‚Î‚æ‚¢
+	// ãƒœã‚¿ãƒ³ã®å‰²ã‚Šå½“ã¦ã€‚å‰²ã‚Šå½“ã¦ã‚’å¤‰ãˆã‚‹ã¨ãã¯ã€ã“ã“ã ã‘ç›´ã›ã°ã‚ˆã„
 	constexpr WORD DashButton = XINPUT_GAMEPAD_X;
 	constexpr WORD JumpButton = XINPUT_GAMEPAD_A;
 	constexpr WORD ResetButton = XINPUT_GAMEPAD_B;
 
-	// ¶ƒXƒeƒBƒbƒN‚Ì“ü—Í‚ğAXZ•½–Ê‚ÌˆÚ“®•ûŒü‚É‚µ‚Ä•Ô‚·
+	// å·¦ã‚¹ãƒ†ã‚£ãƒƒã‚¯ã®å…¥åŠ›ã‚’ã€XZå¹³é¢ã®ç§»å‹•æ–¹å‘ã«ã—ã¦è¿”ã™
 	Vec3 PlayerInput::GetMoveDirection() const
 	{
 		const CONTROLLER_STATE& controller = GetController();
 
-		// Ú‘±‚³‚ê‚Ä‚¢‚È‚¯‚ê‚Î“ü—Í‚È‚µ(’·‚³0)‚ğ•Ô‚·
+		// æ¥ç¶šã•ã‚Œã¦ã„ãªã‘ã‚Œã°å…¥åŠ›ãªã—(é•·ã•0)ã‚’è¿”ã™
 		if (!controller.bConnected)
 		{
 			return Vec3(0.0f, 0.0f, 0.0f);
 		}
 
-		// ƒXƒeƒBƒbƒN‚ğ‰E‚É“|‚·‚Æ +XAã‚É“|‚·‚Æ +Z(‰œ)B
-		// ƒXƒeƒBƒbƒN‚Ìã‰º(fThumbLY)‚ğA‰æ–Ê‚Ì‰œs‚«(Z)‚É‘Î‰‚³‚¹‚é
+		// ã‚¹ãƒ†ã‚£ãƒƒã‚¯ã‚’å³ã«å€’ã™ã¨ +Xã€ä¸Šã«å€’ã™ã¨ +Z(å¥¥)ã€‚
+		// ã‚¹ãƒ†ã‚£ãƒƒã‚¯ã®ä¸Šä¸‹(fThumbLY)ã‚’ã€ç”»é¢ã®å¥¥è¡Œã(Z)ã«å¯¾å¿œã•ã›ã‚‹
 		Vec3 moveDirection(controller.fThumbLX, 0.0f, controller.fThumbLY);
 
-		// Î‚ß‚É“|‚·‚Æ’·‚³‚ª1‚ğ’´‚¦‚é(–ñ1.4)‚Ì‚ÅA1‚Éû‚ß‚éB1ˆÈ‰º‚È‚ç‚»‚Ì‚Ü‚Ü(ã‚­“|‚¹‚Î‚ä‚Á‚­‚è“®‚­)
+		// æ–œã‚ã«å€’ã™ã¨é•·ã•ãŒ1ã‚’è¶…ãˆã‚‹(ç´„1.4)ã®ã§ã€1ã«åã‚ã‚‹ã€‚1ä»¥ä¸‹ãªã‚‰ãã®ã¾ã¾(å¼±ãå€’ã›ã°ã‚†ã£ãã‚Šå‹•ã)
 		if (moveDirection.length() > 1.0f)
 		{
 			moveDirection.normalize();
@@ -40,42 +40,42 @@ namespace basecross
 		return moveDirection;
 	}
 
-	// ƒ_ƒbƒVƒ…‚Íu‰Ÿ‚µ‚Ä‚¢‚éŠÔv‚Ì“ü—Í
+	// ãƒ€ãƒƒã‚·ãƒ¥ã¯ã€ŒæŠ¼ã—ã¦ã„ã‚‹é–“ã€ã®å…¥åŠ›
 	bool PlayerInput::IsDashing() const
 	{
 		return IsButtonDown(DashButton);
 	}
 
-	// STEP6: ƒWƒƒƒ“ƒv‚Íu‰Ÿ‚µ‚½uŠÔv‚Ì“ü—ÍB‰Ÿ‚µ‚Á‚Ï‚È‚µ‚Å–ˆƒtƒŒ[ƒ€n‚Ü‚ç‚È‚¢‚æ‚¤‚É‚·‚é
+	// STEP6: ã‚¸ãƒ£ãƒ³ãƒ—ã¯ã€ŒæŠ¼ã—ãŸç¬é–“ã€ã®å…¥åŠ›ã€‚æŠ¼ã—ã£ã±ãªã—ã§æ¯ãƒ•ãƒ¬ãƒ¼ãƒ å§‹ã¾ã‚‰ãªã„ã‚ˆã†ã«ã™ã‚‹
 	bool PlayerInput::IsJumpTriggered() const
 	{
 		return IsButtonPressed(JumpButton);
 	}
 
-	// ƒŠƒZƒbƒg‚àu‰Ÿ‚µ‚½uŠÔv‚Ì“ü—Í
+	// ãƒªã‚»ãƒƒãƒˆã‚‚ã€ŒæŠ¼ã—ãŸç¬é–“ã€ã®å…¥åŠ›
 	bool PlayerInput::IsResetTriggered() const
 	{
 		return IsButtonPressed(ResetButton);
 	}
 
-	// “®‚©‚·ƒRƒ“ƒgƒ[ƒ‰‚Ìó‘Ô‚ğ•Ô‚·
+	// å‹•ã‹ã™ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ã®çŠ¶æ…‹ã‚’è¿”ã™
 	const CONTROLLER_STATE& PlayerInput::GetController() const
 	{
-		// 4‘ä‚Ô‚ñ‚ÌƒRƒ“ƒgƒ[ƒ‰‚Ìó‘Ô‚ğAƒRƒs[‚¹‚¸‚É const QÆ‚Åó‚¯‚é
+		// 4å°ã¶ã‚“ã®ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ã®çŠ¶æ…‹ã‚’ã€ã‚³ãƒ”ãƒ¼ã›ãšã« const å‚ç…§ã§å—ã‘ã‚‹
 		const auto& controllers = App::GetInputDevice().GetControllerVec();
 		return controllers[ControllerIndex];
 	}
 
-	// ƒ{ƒ^ƒ“‚ğ‰Ÿ‚µ‚Ä‚¢‚éŠÔ true ‚ğ•Ô‚·
+	// ãƒœã‚¿ãƒ³ã‚’æŠ¼ã—ã¦ã„ã‚‹é–“ true ã‚’è¿”ã™
 	bool PlayerInput::IsButtonDown(WORD button) const
 	{
 		const CONTROLLER_STATE& controller = GetController();
-		// Ú‘±‚³‚ê‚Ä‚¢‚È‚¢‚Æ‚«‚ÍAƒ{ƒ^ƒ“‚Ì’l‚ªŒÃ‚¢‚Ü‚Üc‚é‚Ì‚ÅA•K‚¸Ú‘±‚ğŠm‚©‚ß‚éB
-		// ƒrƒbƒg‰‰Z‚ÌŒ‹‰Ê‚Í0‚©‚Ç‚¤‚©‚Å”ä‚×‚ÄAbool ‚É‚·‚é
+		// æ¥ç¶šã•ã‚Œã¦ã„ãªã„ã¨ãã¯ã€ãƒœã‚¿ãƒ³ã®å€¤ãŒå¤ã„ã¾ã¾æ®‹ã‚‹ã®ã§ã€å¿…ãšæ¥ç¶šã‚’ç¢ºã‹ã‚ã‚‹ã€‚
+		// ãƒ“ãƒƒãƒˆæ¼”ç®—ã®çµæœã¯0ã‹ã©ã†ã‹ã§æ¯”ã¹ã¦ã€bool ã«ã™ã‚‹
 		return controller.bConnected && (controller.wButtons & button) != 0;
 	}
 
-	// ƒ{ƒ^ƒ“‚ğ‰Ÿ‚µ‚½uŠÔ(‰Ÿ‚µ‚½Å‰‚Ì1ƒtƒŒ[ƒ€‚¾‚¯) true ‚ğ•Ô‚·
+	// ãƒœã‚¿ãƒ³ã‚’æŠ¼ã—ãŸç¬é–“(æŠ¼ã—ãŸæœ€åˆã®1ãƒ•ãƒ¬ãƒ¼ãƒ ã ã‘) true ã‚’è¿”ã™
 	bool PlayerInput::IsButtonPressed(WORD button) const
 	{
 		const CONTROLLER_STATE& controller = GetController();

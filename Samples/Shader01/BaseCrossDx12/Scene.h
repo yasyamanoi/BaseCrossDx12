@@ -1,6 +1,6 @@
 /*!
 @file Scene.h
-@brief ƒV[ƒ“ƒNƒ‰ƒX
+@brief ã‚·ãƒ¼ãƒ³ã‚¯ãƒ©ã‚¹
 */
 #pragma once
 #include "stdafx.h"
@@ -9,7 +9,7 @@ namespace basecross {
 
 
 	//--------------------------------------------------------------------------------------
-	// ƒV[ƒ“
+	// ã‚·ãƒ¼ãƒ³
 	//--------------------------------------------------------------------------------------
 	class Scene : public BaseScene
 	{
@@ -26,25 +26,25 @@ namespace basecross {
 		virtual void ScenePass(ID3D12GraphicsCommandList* pCommandList)override;
 
 	private:
-		// ‰æ‘œƒtƒ@ƒCƒ‹‚ğ“Ç‚İ‚İAƒL[‚ğ•t‚¯‚ÄƒeƒNƒXƒ`ƒƒ‚Æ‚µ‚Ä“o˜^‚·‚é(media/Textures ƒtƒHƒ‹ƒ_‚Ì’†‚Ìƒtƒ@ƒCƒ‹–¼‚ğ“n‚·)
+		// ç”»åƒãƒ•ã‚¡ã‚¤ãƒ«ã‚’èª­ã¿è¾¼ã¿ã€ã‚­ãƒ¼ã‚’ä»˜ã‘ã¦ãƒ†ã‚¯ã‚¹ãƒãƒ£ã¨ã—ã¦ç™»éŒ²ã™ã‚‹(media/Textures ãƒ•ã‚©ãƒ«ãƒ€ã®ä¸­ã®ãƒ•ã‚¡ã‚¤ãƒ«åã‚’æ¸¡ã™)
 		void LoadTexture(ID3D12GraphicsCommandList* pCommandList, const std::wstring& key, const std::wstring& fileName);
 
-		// ƒvƒŒƒCƒ„[‚Ìƒ‚ƒfƒ‹(‹Rm)‚ÆƒAƒjƒ[ƒVƒ‡ƒ“‚ğ“Ç‚İ‚İAƒL[‚ğ•t‚¯‚Ä“o˜^‚·‚é
+		// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ãƒ¢ãƒ‡ãƒ«(é¨å£«)ã¨ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚’èª­ã¿è¾¼ã¿ã€ã‚­ãƒ¼ã‚’ä»˜ã‘ã¦ç™»éŒ²ã™ã‚‹
 		void LoadPlayerModel(ID3D12GraphicsCommandList* pCommandList);
 
-		// Œ•‚Ìƒ‚ƒfƒ‹‚Æ–Í—l‚ğ“Ç‚İ‚İAƒL[‚ğ•t‚¯‚Ä“o˜^‚·‚é
+		// å‰£ã®ãƒ¢ãƒ‡ãƒ«ã¨æ¨¡æ§˜ã‚’èª­ã¿è¾¼ã¿ã€ã‚­ãƒ¼ã‚’ä»˜ã‘ã¦ç™»éŒ²ã™ã‚‹
 		void LoadSwordModel(ID3D12GraphicsCommandList* pCommandList);
 
-		// ’M‚Ìƒ‚ƒfƒ‹‚Æ–Í—l‚ğ“Ç‚İ‚İAƒL[‚ğ•t‚¯‚Ä“o˜^‚·‚é
+		// æ¨½ã®ãƒ¢ãƒ‡ãƒ«ã¨æ¨¡æ§˜ã‚’èª­ã¿è¾¼ã¿ã€ã‚­ãƒ¼ã‚’ä»˜ã‘ã¦ç™»éŒ²ã™ã‚‹
 		void LoadBarrelModel(ID3D12GraphicsCommandList* pCommandList);
 
-		// STEP1: ”Â‚ÌƒƒbƒVƒ…(’¸“_‚ÆƒCƒ“ƒfƒbƒNƒX)‚ğì‚èAƒL[‚ğ•t‚¯‚Ä“o˜^‚·‚é
+		// STEP1: æ¿ã®ãƒ¡ãƒƒã‚·ãƒ¥(é ‚ç‚¹ã¨ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹)ã‚’ä½œã‚Šã€ã‚­ãƒ¼ã‚’ä»˜ã‘ã¦ç™»éŒ²ã™ã‚‹
 		void LoadBoardMesh(ID3D12GraphicsCommandList* pCommandList);
 
-		// STEP5: ˆê•Ó 1m ‚Ì”Â‚ğAc‰¡ divisions ŒÂ‚¸‚Â‚Ìƒ}ƒX–Ú‚É•ª‚¯‚½‚Æ‚«‚ÌA’¸“_‚ğ•À‚×‚Ä•Ô‚·
+		// STEP5: ä¸€è¾º 1m ã®æ¿ã‚’ã€ç¸¦æ¨ª divisions å€‹ãšã¤ã®ãƒã‚¹ç›®ã«åˆ†ã‘ãŸã¨ãã®ã€é ‚ç‚¹ã‚’ä¸¦ã¹ã¦è¿”ã™
 		static std::vector<VertexPositionNormalTexture> CreateGridVertices(uint32_t divisions);
 
-		// STEP5: Šiq‚Ìƒ}ƒX–Ú‚²‚Æ‚ÉAOŠpŒ`2‚Â‚Ô‚ñ‚ÌƒCƒ“ƒfƒbƒNƒX‚ğ•À‚×‚Ä•Ô‚·
+		// STEP5: æ ¼å­ã®ãƒã‚¹ç›®ã”ã¨ã«ã€ä¸‰è§’å½¢2ã¤ã¶ã‚“ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã‚’ä¸¦ã¹ã¦è¿”ã™
 		static std::vector<uint32_t> CreateGridIndices(uint32_t divisions);
 	};
 }

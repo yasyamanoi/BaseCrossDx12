@@ -1,6 +1,6 @@
 /*!
 @file ResourceKeys.h
-@brief ���\�[�X(�e�N�X�`���E���b�V���E���f���E�A�j���[�V����)�̃L�[���܂Ƃ߂��w�b�_
+@brief リソース(テクスチャ・メッシュ・モデル・アニメーション)のキーをまとめたヘッダ
 */
 
 
@@ -9,48 +9,48 @@
 
 namespace basecross
 {
-	// �e�N�X�`���̃L�[(Scene �œo�^����Ƃ��ƁASetBaseTexture �Ŏg���Ƃ��̖��O)
-	// ������𒼐ڂ��������ɏ����ƁA�ł��ԈႦ�Ă����s����܂ŋC�Â��Ȃ��B
-	// ���O�t���萔�ɂ��Ă����΁A�ł��ԈႦ�̓R���p�C���G���[�ɂȂ�
-	// ������̒萔�� std::wstring �ɂ���B�w�b�_�ɒu���ϐ��ɂ� inline ��t����(C++17)�B
-	// inline �������ƁA���̃w�b�_��ǂݍ��� .cpp ���ƂɕʁX�̕ϐ����ł��Ă��܂��B
-	// inline ��t����΁A�v���O�����S�̂�1�̕ϐ��ɂ܂Ƃ܂�
+	// テクスチャのキー(Scene で登録するときと、SetBaseTexture で使うときの名前)
+	// 文字列を直接あちこちに書くと、打ち間違えても実行するまで気づけない。
+	// 名前付き定数にしておけば、打ち間違えはコンパイルエラーになる
+	// 文字列の定数は std::wstring にする。ヘッダに置く変数には inline を付ける(C++17)。
+	// inline が無いと、このヘッダを読み込んだ .cpp ごとに別々の変数ができてしまう。
+	// inline を付ければ、プログラム全体で1つの変数にまとまる
 	namespace TextureKey
 	{
 		inline const std::wstring Wall = L"WALL_TX";
 		inline const std::wstring Floor = L"FLOOR_TX";
 		inline const std::wstring Ball = L"BALL_TX";
-		// STEP2: �v���C���[(�R�m�̃��f��)�ɓ\��͗l(knight_texture.png)
+		// STEP2: プレイヤー(騎士のモデル)に貼る模様(knight_texture.png)
 		inline const std::wstring Player = L"PLAYER_TX";
 	}
 
-	// ���b�V���̃L�[(���C�u�������ŏ�����o�^���Ă��闧���̂Ƌ�)
+	// メッシュのキー(ライブラリが最初から登録している立方体と球)
 	namespace MeshKey
 	{
 		inline const std::wstring Cube = L"DEFAULT_CUBE";
 		inline const std::wstring Sphere = L"DEFAULT_SPHERE";
 	}
 
-	// STEP1: ���f���̃L�[(Scene �� RegisterModel ����Ƃ��ƁA���f�����g���Ƃ��̖��O)
+	// STEP1: モデルのキー(Scene で RegisterModel するときと、モデルを使うときの名前)
 	namespace ModelKey
 	{
-		// �v���C���[�̋R�m(Knight.fbx)
+		// プレイヤーの騎士(Knight.fbx)
 		inline const std::wstring Player = L"PLAYER_MODEL";
 	}
 
-	// STEP4: �A�j���[�V�����̃L�[�B�e�N�X�`���⃂�f���̃L�[�ƈႢ�AScene �ŕt�������O�ł͂Ȃ��A
-	// �A�j���[�V�����̃t�@�C���̒��ɓ����Ă��閼�O(�N���b�v��)���̂��́B
-	// �����ԈႦ��ƃR���p�C���͒ʂ�A���s�����Ƃ��ɗ�O�ɂȂ�B�����ŁA���O�������̂͂��������ɂ��āA
-	// �����������ւ������Ƃ����A������1�s�𒼂������ōςނ悤�ɂ���
+	// STEP4: アニメーションのキー。テクスチャやモデルのキーと違い、Scene で付けた名前ではなく、
+	// アニメーションのファイルの中に入っている名前(クリップ名)そのもの。
+	// 書き間違えるとコンパイルは通り、実行したときに例外になる。そこで、名前を書くのはここだけにして、
+	// 動きを差し替えたいときも、ここの1行を直すだけで済むようにする
 	namespace AnimationKey
 	{
-		// �ҋ@
+		// 待機
 		inline const std::wstring Idle = L"Idle_A";
-		// ����
+		// 歩き
 		inline const std::wstring Walk = L"Walking_A";
-		// ����
+		// 走り
 		inline const std::wstring Run = L"Running_A";
-		// �W�����v(���̏�̓��������ŁA�ړ��͓����Ă��Ȃ�)
+		// ジャンプ(その場の動きだけで、移動は入っていない)
 		inline const std::wstring Jump = L"Jump_Full_Short";
 	}
 }

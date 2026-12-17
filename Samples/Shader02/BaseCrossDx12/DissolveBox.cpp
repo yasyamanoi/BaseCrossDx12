@@ -1,33 +1,33 @@
 /*!
 @file DissolveBox.cpp
-@brief �n���ď����锠�̃I�u�W�F�N�g ����
+@brief 溶けて消える箱のオブジェクト 実体
 */
 
 #include "stdafx.h"
 #include "DissolveBox.h"
-// �`��R���|�[�l���g�ƁA�V�F�[�_�[���Ƃ̎��R�ȗ��̍\����
+// 描画コンポーネントと、シェーダーごとの自由な欄の構造体
 #include "PNTShaderDraw.h"
 #include "ShaderUserData.h"
-// �e�N�X�`���E���b�V���̃L�[�ƁA�V�F�[�_�[�̃t�@�C����
+// テクスチャ・メッシュのキーと、シェーダーのファイル名
 #include "ResourceKeys.h"
-// STEP7: ���̑傫���̂����΂񒷂��ӂ��Astd::max �ŋ��߂�
+// STEP7: 箱の大きさのいちばん長い辺を、std::max で求める
 #include <algorithm>
 
 namespace basecross
 {
-	// STEP6: �n����̂ɂ����鎞��(�b)�B�i�݋�� 0 ���� 1 �ɂȂ�܂ŁB�Z���ƈ�u�ŏI����āA��������Ȃ��������l�q�������Ȃ��B
-	// �����ƁA�҂Ԃ������Ȃ�(STEP7 �ł́A�@���Ă������N���Ȃ��悤�Ɍ�����)�B1.5 �b�Ȃ�A�m�C�Y�̌����L����l�q��ڂŒǂ���
+	// STEP6: 溶けるのにかかる時間(秒)。進み具合が 0 から 1 になるまで。短いと一瞬で終わって、縁が光りながら消える様子が見えない。
+	// 長いと、待つ間が長くなる(STEP7 では、叩いても何も起きないように見える)。1.5 秒なら、ノイズの穴が広がる様子を目で追える
 	constexpr float DissolveSeconds = 1.5f;
-	// STEP6: ���Ō��镝(�m�C�Y�̒l�̕�)�B�m�C�Y�͒l�̏��ʂ��ς��Ă���̂ŁA�� 0.08 �́A�\�ʂ̖� 8% �����Ƃ��Č���
+	// STEP6: 縁で光る幅(ノイズの値の幅)。ノイズは値の順位を均してあるので、幅 0.08 は、表面の約 8% が縁として光る
 	constexpr float EdgeWidth = 0.08f;
-	// STEP6: ���̐F(�ԁE�΁E�E�s�����x)�B�R����悤�Ȟ�
+	// STEP6: 縁の色(赤・緑・青・不透明度)。燃えるような橙
 	const Col4 EdgeColor(1.0f, 0.45f, 0.1f, 1.0f);
-	// STEP7: �������l�����̒l�ɓ͂�����A��������~�߂�(�߂�Ƃ��́A���̒l�����������߂�)�B�m�C�Y�̏��ʂ��ς��Ă���̂ŁA�������l 0.5 �́A��������������ԁB
-	// ������������΁A�R�m���ʂ�錊���ł��Ă���̂ŁA�����ڂɍ��킹�Ēʂ��悤�ɂ���
+	// STEP7: しきい値がこの値に届いたら、当たりを止める(戻るときは、この値を下回ったら戻す)。ノイズの順位を均してあるので、しきい値 0.5 は、半分が消えた状態。
+	// 半分も消えれば、騎士が通れる穴ができているので、見た目に合わせて通れるようにする
 	constexpr float CollisionOffThreshold = 0.5f;
 
-	// �R���X�g���N�^
-	// �󂯎�����l���A�������q���X�g�Ń����o�ϐ��ɓ����(�������̏��Ԃ́A�w�b�_�ł̐錾�̏��Ԃɂ��낦��)
+	// コンストラクタ
+	// 受け取った値を、初期化子リストでメンバ変数に入れる(初期化の順番は、ヘッダでの宣言の順番にそろえる)
 	DissolveBox::DissolveBox(const std::shared_ptr<Stage>& stage, const Vec3& position, const Vec3& scale) :
 		GameObjectEx(stage),
 		m_startPosition(position),
@@ -35,34 +35,34 @@ namespace basecross
 	{
 	}
 
-	// ����������
+	// 初期化処理
 	void DissolveBox::OnCreate()
 	{
-		// STEP8: �e�͕`��R���|�[�l���g�����Ƃ��̂ŁA���C�u������ Shadowmap ��t���� SetupShadow �͌Ă΂Ȃ�
+		// STEP8: 影は描画コンポーネントが落とすので、ライブラリの Shadowmap を付ける SetupShadow は呼ばない
 		SetupDraw();
 		SetupTransform();
 		SetupCollision();
-		// �ŏ��̏�Ԃ��A�`��R���|�[�l���g�ɔ��f���Ă���
+		// 最初の状態を、描画コンポーネントに反映しておく
 		ApplyDissolve();
 	}
 
-	// STEP7: �X�V����
+	// STEP7: 更新処理
 	void DissolveBox::OnUpdate(double delta)
 	{
-		// STEP7: �{�^���������ꂽ��A�߂�
+		// STEP7: ボタンが押されたら、戻す
 		if (m_input.IsRestoreTriggered())
 		{
 			Restore();
 		}
 
-		// STEP7: �i�݋�𓮂����B�o�ߎ���(�b) �� �n����̂ɂ����鎞��(�b) = ���̃t���[���Ői�ފ���
+		// STEP7: 進み具合を動かす。経過時間(秒) ÷ 溶けるのにかかる時間(秒) = このフレームで進む割合
 		const float progressStep = ToSeconds(delta) / DissolveSeconds;
 		if (m_state == DissolveState::Dissolving)
 		{
 			m_progress += progressStep;
 			if (m_progress >= 1.0f)
 			{
-				// �n���؂����B�S�������Ă���̂ŁA�`���̂���߂�(�e���`���Ȃ�)�B�X�V�͑�����̂ŁA�߂��{�^���͌���
+				// 溶け切った。全部消えているので、描くのをやめる(影も描かない)。更新は続けるので、戻すボタンは効く
 				m_progress = 1.0f;
 				m_state = DissolveState::Gone;
 				SetDrawActive(false);
@@ -80,116 +80,116 @@ namespace basecross
 		ApplyDissolve();
 	}
 
-	// STEP7: �@����镨���ǂ�����Ԃ��B�ӂ��̔��̂Ƃ�����
+	// STEP7: 叩かれる物かどうかを返す。ふつうの箱のときだけ
 	bool DissolveBox::CanBeHit() const
 	{
 		return m_state == DissolveState::Solid;
 	}
 
-	// STEP7: ���̐^�񒆂̈ʒu��Ԃ��B���̌��_�͐^�񒆂ɂ���
+	// STEP7: 箱の真ん中の位置を返す。箱の原点は真ん中にある
 	Vec3 DissolveBox::GetHitCenter() const
 	{
 		return GetPosition();
 	}
 
-	// STEP7: ���̑傫����\�����a��Ԃ��B�傫��(Transform �̑傫��)�́A�����΂񒷂��ӂ̔���
+	// STEP7: 箱の大きさを表す半径を返す。大きさ(Transform の大きさ)の、いちばん長い辺の半分
 	float DissolveBox::GetHitRadius() const
 	{
 		const Vec3 scale = GetScale();
-		// Windows.h �� max �}�N���Ɏז�����Ȃ��悤�Astd::max �����ʂŕ��
+		// Windows.h の max マクロに邪魔されないよう、std::max を括弧で包む
 		return (std::max)({ scale.x, scale.y, scale.z }) / 2.0f;
 	}
 
-	// STEP7: �@���ꂽ�Ƃ��̏����B�n���n�߂�
+	// STEP7: 叩かれたときの処理。溶け始める
 	void DissolveBox::TakeHit(const Vec3& direction)
 	{
-		// �ӂ��̔��̂Ƃ������n�߂�(CanBeHit �� false �̔��́A���̑����@���Ȃ�)�B
-		// �n���Ă���r���ɁA���x�@����Ă��A�i�݋�͕ς��Ȃ�
+		// ふつうの箱のときだけ始める(CanBeHit が false の箱は、剣の側が叩かない)。
+		// 溶けている途中に、何度叩かれても、進み具合は変わらない
 		if (m_state == DissolveState::Solid)
 		{
 			m_state = DissolveState::Dissolving;
 		}
 	}
 
-	// STEP7: ���̔��ɖ߂�
+	// STEP7: 元の箱に戻す
 	void DissolveBox::Restore()
 	{
-		// �ӂ��̔��́A�߂����̂�����
+		// ふつうの箱は、戻すものが無い
 		if (m_state == DissolveState::Solid)
 		{
 			return;
 		}
-		// �n���؂��ĕ`���Ȃ��Ȃ��������A�߂�n�߂�ŏ��̃t���[������`��(�i�݋�� 1 �Ȃ̂ŁA�ŏ��͑S�������Ă���)
+		// 溶け切って描かなくなった箱も、戻り始める最初のフレームから描く(進み具合が 1 なので、最初は全部消えている)
 		SetDrawActive(true);
 		m_state = DissolveState::Restoring;
 	}
 
 
-	// ������(�`��R���|�[�l���g)��p�ӂ���
+	// 見た目(描画コンポーネント)を用意する
 	void DissolveBox::SetupDraw()
 	{
-		// ����̃V�F�[�_�[�ŕ`���A�ėp�̕`��R���|�[�l���g��t���āA�����̂̃��b�V�����w�肷��
+		// 自作のシェーダーで描く、汎用の描画コンポーネントを付けて、立方体のメッシュを指定する
 		auto draw = AddComponent<PNTShaderDraw>();
 		draw->SetBaseMesh(MeshKey::Cube);
-		// STEP1: �`���V�F�[�_�[���A.cso �̃t�@�C�����őI�ԁB���_�V�F�[�_�[�ƃs�N�Z���V�F�[�_�[�́A�ʁX�ɓn���B
-		// �t�@�C�����́AResourceKeys.h �� ShaderFile �̒萔(media/Shaders �̒��́A�r���h�łł��� .cso)
+		// STEP1: 描くシェーダーを、.cso のファイル名で選ぶ。頂点シェーダーとピクセルシェーダーは、別々に渡す。
+		// ファイル名は、ResourceKeys.h の ShaderFile の定数(media/Shaders の中の、ビルドでできた .cso)
 		draw->SetCompiledVertexShader(ShaderFile::VSLit);
-		// STEP6: �s�N�Z���V�F�[�_�[�������A�m�C�Y�ŏ����� PSDissolve �ɑւ���B���_�V�F�[�_�[�́AVSLit �����̂܂܎g����
+		// STEP6: ピクセルシェーダーだけを、ノイズで消える PSDissolve に替える。頂点シェーダーは、VSLit をそのまま使い回す
 		draw->SetCompiledPixelShader(ShaderFile::PSDissolve);
-		// STEP2: �摜�� t0 �ɒu��(�ǂ̉摜)
+		// STEP2: 画像を t0 に置く(壁の画像)
 		draw->SetTexture(0, TextureKey::Wall);
-		// STEP6: �m�C�Y�̉摜�� t1 �ɒu��(PSDissolve ���ǂ�)
+		// STEP6: ノイズの画像を t1 に置く(PSDissolve が読む)
 		draw->SetTexture(1, TextureKey::Noise);
-		// STEP5: ���̕������Ƃ����e���A���̔��̕\�ʂɂ��f��悤�ɂ���
+		// STEP5: 他の物が落とした影が、この箱の表面にも映るようにする
 		draw->SetOwnShadowActive(true);
-		// STEP8: �n�������̉e�������e�p�̃V�F�[�_�[(VSShadowUV�EPSDissolveShadow)�B
-		// �e�́A���̂��ƕ`��R���|�[�l���g�����Ƃ�(���C�u������ Shadowmap �͕t���Ȃ��B�t����ƁA�n���Ȃ��e����d�ɏo��)�B
-		// �e�̃p�X�ł��A�����ڂƓ��� t1 �̃m�C�Y�ƁA�����������l(���R�ȗ�)���g���B�m�C�Y��ǂނɂ� UV ���v��̂ŁAUV ���n�� VSShadowUV �ɂ���
+		// STEP8: 溶けた所の影も抜く影用のシェーダー(VSShadowUV・PSDissolveShadow)。
+		// 影は、このあと描画コンポーネントが落とす(ライブラリの Shadowmap は付けない。付けると、溶けない影が二重に出る)。
+		// 影のパスでも、見た目と同じ t1 のノイズと、同じしきい値(自由な欄)を使う。ノイズを読むには UV が要るので、UV も渡す VSShadowUV にする
 		draw->SetCompiledShadowVertexShader(ShaderFile::VSShadowUV);
 		draw->SetCompiledShadowPixelShader(ShaderFile::PSDissolveShadow);
 	}
 
-	// �ʒu�E�傫����ݒ肷��
+	// 位置・大きさを設定する
 	void DissolveBox::SetupTransform()
 	{
-		// �y��� SetPosition �� SetScale �Őݒ肷��
+		// 土台の SetPosition と SetScale で設定する
 		SetPosition(m_startPosition);
 		SetScale(m_startScale);
 	}
 
-	// �����̃{�f�B��p�ӂ���
+	// 物理のボディを用意する
 	void DissolveBox::SetupCollision()
 	{
-		// ���͓����Ȃ����Ȃ̂ŁAStatic �̃{�f�B�ɂ���B
-		// �V�F�C�v�͎w�肵�Ȃ��B�w�肵�Ȃ���΁ATransform �̑傫���ƌ��������̂܂ܔ��̃V�F�C�v�ɂȂ�(���C�u������ Box �Ɠ���)�B
-		// �V�F�C�v��{�f�B�̐ݒ�́A�������ŏ��ɐi�ޑO(����)�ōς܂���
+		// 箱は動かない物なので、Static のボディにする。
+		// シェイプは指定しない。指定しなければ、Transform の大きさと向きがそのまま箱のシェイプになる(ライブラリの Box と同じ)。
+		// シェイプやボディの設定は、物理が最初に進む前(ここ)で済ませる
 		AddComponent<PhysicsBody>(PhysicsBodyType::Static);
 	}
 
-	// STEP6: �i�݋����A�������l�����߂�B
-	// �i�݋�� 0 �̂Ƃ��A�����܂߂ĉ�������Ȃ��悤�A�������l�� 0 ��� EdgeWidth �����Ⴂ������n�߂�
-	// (�������l�� 0 ���ƁA�m�C�Y�̒l�� 0 ���� EdgeWidth �̉�f���A�n�߂��牏�Ƃ��Č����Ă��܂�)�B
-	// �i�݋�� 1 �̂Ƃ��A�����܂߂đS��������悤�A1 ��� EdgeWidth �����������ŏI����
+	// STEP6: 進み具合から、しきい値を求める。
+	// 進み具合が 0 のとき、縁も含めて何も光らないよう、しきい値は 0 より EdgeWidth だけ低い所から始める
+	// (しきい値が 0 だと、ノイズの値が 0 から EdgeWidth の画素が、始めから縁として光ってしまう)。
+	// 進み具合が 1 のとき、縁も含めて全部消えるよう、1 より EdgeWidth だけ高い所で終える
 	float DissolveBox::CalculateThreshold() const
 	{
 		return -EdgeWidth + m_progress * (1.0f + 2.0f * EdgeWidth);
 	}
 
-	// STEP6: �������l��`��R���|�[�l���g�֓n��(STEP7 ����́A��������~�߂邩�߂��������߂�)
+	// STEP6: しきい値を描画コンポーネントへ渡す(STEP7 からは、当たりを止めるか戻すかも決める)
 	void DissolveBox::ApplyDissolve()
 	{
 		const float threshold = CalculateThreshold();
 
-		// �V�F�[�_�[�̎��R�ȗ��֓n���B������(PSDissolve)�Ɖe(STEP8 �� PSDissolveShadow)�́A�����l��ǂ�
+		// シェーダーの自由な欄へ渡す。見た目(PSDissolve)と影(STEP8 の PSDissolveShadow)は、同じ値を読む
 		DissolveUserData data;
 		data.threshold = threshold;
 		data.edgeWidth = EdgeWidth;
 		data.edgeColor = EdgeColor;
 		GetComponent<PNTShaderDraw>()->SetUserData(data);
 
-		// STEP7: �������l�����ڂ𒴂��Ă���Ԃ́A��������~�߂Ēʂ蔲������B
-		// �n��������ł��߂�����ł��������ڂȂ̂ŁA�߂�Ƃ��́A�������߂��Ă��猳�̌ł����ɖ߂�B
-		// ���t���[�������ݒ���������Ȃ��悤�A�����肪�ς��Ƃ����� SetCollisionActive ���Ă�
+		// STEP7: しきい値が境目を超えている間は、当たりを止めて通り抜けられる。
+		// 溶ける向きでも戻る向きでも同じ境目なので、戻るときは、半分を過ぎてから元の固い箱に戻る。
+		// 毎フレーム同じ設定をし直さないよう、当たりが変わるときだけ SetCollisionActive を呼ぶ
 		const bool shouldBeActive = threshold < CollisionOffThreshold;
 		if (shouldBeActive != m_isCollisionActive)
 		{
@@ -197,9 +197,9 @@ namespace basecross
 		}
 	}
 
-	// STEP7: ��������~�߂�(false)���A�߂�(true)�B
-	// �g���K�[�ɂ���ƁA�����Ԃ��Ȃ��Ȃ�A�R�m���ʂ蔲������B
-	// �߂��Ƃ�(SetTrigger(false))�́A�ł����ɖ߂�
+	// STEP7: 当たりを止める(false)か、戻す(true)。
+	// トリガーにすると、押し返さなくなり、騎士が通り抜けられる。
+	// 戻すとき(SetTrigger(false))は、固い箱に戻る
 	void DissolveBox::SetCollisionActive(bool isActive)
 	{
 		m_isCollisionActive = isActive;

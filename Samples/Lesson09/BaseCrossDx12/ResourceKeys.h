@@ -1,6 +1,6 @@
 /*!
 @file ResourceKeys.h
-@brief ���\�[�X(�e�N�X�`���E���b�V��)�̃L�[���܂Ƃ߂��w�b�_
+@brief リソース(テクスチャ・メッシュ)のキーをまとめたヘッダ
 */
 
 
@@ -9,24 +9,24 @@
 
 namespace basecross
 {
-	// �e�N�X�`���̃L�[(Scene �œo�^����Ƃ��ƁASetBaseTexture �Ŏg���Ƃ��̖��O)
-	// ������𒼐ڂ��������ɏ����ƁA�ł��ԈႦ�Ă����s����܂ŋC�Â��Ȃ��B
-	// ���O�t���萔�ɂ��Ă����΁A�ł��ԈႦ�̓R���p�C���G���[�ɂȂ�
-	// ������̒萔�� std::wstring �ɂ���B�w�b�_�ɒu���ϐ��ɂ� inline ��t����(C++17)�B
-	// inline �������ƁA���̃w�b�_��ǂݍ��� .cpp ���ƂɕʁX�̕ϐ����ł��Ă��܂��B
-	// inline ��t����΁A�v���O�����S�̂�1�̕ϐ��ɂ܂Ƃ܂�
+	// テクスチャのキー(Scene で登録するときと、SetBaseTexture で使うときの名前)
+	// 文字列を直接あちこちに書くと、打ち間違えても実行するまで気づけない。
+	// 名前付き定数にしておけば、打ち間違えはコンパイルエラーになる
+	// 文字列の定数は std::wstring にする。ヘッダに置く変数には inline を付ける(C++17)。
+	// inline が無いと、このヘッダを読み込んだ .cpp ごとに別々の変数ができてしまう。
+	// inline を付ければ、プログラム全体で1つの変数にまとまる
 	namespace TextureKey
 	{
 		inline const std::wstring Wall = L"WALL_TX";
 		inline const std::wstring Floor = L"FLOOR_TX";
 		inline const std::wstring Ball = L"BALL_TX";
-		// �v���C���[�̋��ɓ\��͗l
+		// プレイヤーの球に貼る模様
 		inline const std::wstring Player = L"PLAYER_TX";
-		// A�{�^���Ő؂�ւ���A����1�̖͗l
+		// Aボタンで切り替える、もう1つの模様
 		inline const std::wstring PlayerAlternate = L"PLAYER_ALTERNATE_TX";
 	}
 
-	// ���b�V���̃L�[(���C�u�������ŏ�����o�^���Ă��闧���̂Ƌ�)
+	// メッシュのキー(ライブラリが最初から登録している立方体と球)
 	namespace MeshKey
 	{
 		inline const std::wstring Cube = L"DEFAULT_CUBE";

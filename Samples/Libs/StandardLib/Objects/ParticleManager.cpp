@@ -1,6 +1,6 @@
 /*!
 @file ParticleManager.cpp
-@brief ƒp[ƒeƒBƒNƒ‹ƒ}ƒl[ƒWƒƒƒNƒ‰ƒX@À‘Ì
+@brief ãƒ‘ãƒ¼ãƒ†ã‚£ã‚¯ãƒ«ãƒãƒãƒ¼ã‚¸ãƒ£ã‚¯ãƒ©ã‚¹ã€€å®Ÿä½“
 */
 
 
@@ -18,7 +18,7 @@ namespace basecross {
 	}
 	ParticleManager::~ParticleManager() {}
 
-	//Particle‚Ì’Ç‰Á
+	//Particleã®è¿½åŠ 
 	void InsertParticle(const ParticleParam& param) {
 
 	}

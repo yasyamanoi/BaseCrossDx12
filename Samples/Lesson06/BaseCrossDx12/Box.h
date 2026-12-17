@@ -1,6 +1,6 @@
 /*!
 @file Box.h
-@brief ���̃I�u�W�F�N�g
+@brief 箱のオブジェクト
 */
 
 
@@ -12,39 +12,39 @@ namespace basecross
 	class Box : public GameObject
 	{
 	public :
-		// �R���X�g���N�^�ƃf�X�g���N�^
-		// STEP4: ������(�e�N�X�`���̃L�[)�E�ʒu�E�傫���E����(Y���܂��̊p�x�B�P�ʂ͓x)�E��鑬��(�P�ʂ͓x/�b�B0�Ȃ���Ȃ�)���󂯎��
+		// コンストラクタとデストラクタ
+		// STEP4: 見た目(テクスチャのキー)・位置・大きさ・向き(Y軸まわりの角度。単位は度)・回る速さ(単位は度/秒。0なら回らない)を受け取る
 		Box(const std::shared_ptr<Stage>& stage, const std::wstring& textureKey, const Vec3& position, const Vec3& scale, float rotationYDegrees, float spinSpeedDegrees);
 		~Box() override = default;
 
-		// ��������1�x�����Ă΂�鏉�����p�֐�
+		// 生成時に1度だけ呼ばれる初期化用関数
 		void OnCreate() override;
 
-		// ���t���[���Ă΂��X�V�p�֐�
+		// 毎フレーム呼ばれる更新用関数
 		void OnUpdate(double delta) override;
 
 	private:
-		// STEP6: �e(�V���h�E�}�b�v)��p�ӂ���
+		// STEP6: 影(シャドウマップ)を用意する
 		void SetupShadow();
 
-		// ������(�`��R���|�[�l���g)��p�ӂ���
+		// 見た目(描画コンポーネント)を用意する
 		void SetupDraw();
 
-		// �ʒu�E�傫���E������ݒ肷��
+		// 位置・大きさ・向きを設定する
 		void SetupTransform();
 
-		// ���̌���(m_rotationYDegrees)�� Transform �ɐݒ肷��BSetupTransform �� OnUpdate �̗�������Ă�
+		// 今の向き(m_rotationYDegrees)を Transform に設定する。SetupTransform と OnUpdate の両方から呼ぶ
 		void ApplyRotation();
 
-		// �������Ɏ󂯎�����l���o���Ă��������o�ϐ�
-		// STEP4: �\��e�N�X�`���̃L�[(SetupDraw �Ŏg��)
+		// 生成時に受け取った値を覚えておくメンバ変数
+		// STEP4: 貼るテクスチャのキー(SetupDraw で使う)
 		std::wstring m_textureKey;
 		Vec3 m_startPosition;
 		Vec3 m_startScale;
-		// Y���܂��ɉ�鑬��(�P�ʂ͓x/�b�B���̒l�Ȃ�t��])
+		// Y軸まわりに回る速さ(単位は度/秒。負の値なら逆回転)
 		float m_spinSpeedDegrees;
 
-		// ���̌���(Y���܂��̊p�x�B�P�ʂ͓x)�B�O�̃t���[���̒l���o���Ă����̂Ń����o�ϐ��ɂ���
+		// 今の向き(Y軸まわりの角度。単位は度)。前のフレームの値を覚えておくのでメンバ変数にする
 		float m_rotationYDegrees;
 	};
 }

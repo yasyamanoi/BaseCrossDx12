@@ -1,8 +1,8 @@
 //--------------------------------------------------------------------------------------
 // File: INCPNTConstant.hlsli
-// PNTStaticDraw ‚ÆAœ‚Å“®‚­•¨‚Ì•”•i‚Å‹¤’Ê‚Ì’è”ƒoƒbƒtƒ@‚ÆƒŠƒ\[ƒXB
-// æ“ª(c0`c33)‚Ì•À‚Ñ‚ÍAC++ ‚Ì StaticLitConstant ‚Æ“¯‚¶‚É‚·‚éB
-// œ—p‚Ì’¸“_ƒVƒF[ƒ_[‚ÍA‚±‚Ìƒtƒ@ƒCƒ‹‚ğ include ‚·‚é‘O‚É PNT_BONE ‚ğ’è‹`‚·‚é(œ‚Ìs—ñ‚ª c34 ‚©‚ç‘±‚­)
+// PNTStaticDraw ã¨ã€éª¨ã§å‹•ãç‰©ã®éƒ¨å“ã§å…±é€šã®å®šæ•°ãƒãƒƒãƒ•ã‚¡ã¨ãƒªã‚½ãƒ¼ã‚¹ã€‚
+// å…ˆé ­(c0ï½c33)ã®ä¸¦ã³ã¯ã€C++ ã® StaticLitConstant ã¨åŒã˜ã«ã™ã‚‹ã€‚
+// éª¨ç”¨ã®é ‚ç‚¹ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã¯ã€ã“ã®ãƒ•ã‚¡ã‚¤ãƒ«ã‚’ include ã™ã‚‹å‰ã« PNT_BONE ã‚’å®šç¾©ã™ã‚‹(éª¨ã®è¡Œåˆ—ãŒ c34 ã‹ã‚‰ç¶šã)
 //--------------------------------------------------------------------------------------
 
 cbuffer PNTStaticBuffer : register(b0)
@@ -10,22 +10,22 @@ cbuffer PNTStaticBuffer : register(b0)
 	float4x4 World : packoffset(c0);
 	float4x4 View : packoffset(c4);
 	float4x4 Projection : packoffset(c8);
-	float4x4 WorldInverseTranspose : packoffset(c12);	//–@ü—p‚Ìs—ñBmul(–@ü, (float3x3)‚±‚ê) ‚ÅAƒ[ƒ‹ƒhs—ñ‚Ì‹t“]’u‚Æ“¯‚¶Œü‚«‚É‰ñ‚é
+	float4x4 WorldInverseTranspose : packoffset(c12);	//æ³•ç·šç”¨ã®è¡Œåˆ—ã€‚mul(æ³•ç·š, (float3x3)ã“ã‚Œ) ã§ã€ãƒ¯ãƒ¼ãƒ«ãƒ‰è¡Œåˆ—ã®é€†è»¢ç½®ã¨åŒã˜å‘ãã«å›ã‚‹
 	float4x4 LightViewProjection : packoffset(c16);
-	float4 Diffuse : packoffset(c20);					//Ş¿‚ÌŠgU‚ÌF(a=“§–¾“x)
+	float4 Diffuse : packoffset(c20);					//æè³ªã®æ‹¡æ•£ã®è‰²(a=é€æ˜åº¦)
 	float4 Emissive : packoffset(c21);
-	float4 Specular : packoffset(c22);					//xyz=FAw=‰s‚³
-	float4 UvTransform : packoffset(c23);				//xy=‚¸‚ç‚µAzw=Šg‘å
-	float4 LightDirection : packoffset(c24);			//Œõ‚Ìi‚ŞŒü‚«
+	float4 Specular : packoffset(c22);					//xyz=è‰²ã€w=é‹­ã•
+	float4 UvTransform : packoffset(c23);				//xy=ãšã‚‰ã—ã€zw=æ‹¡å¤§
+	float4 LightDirection : packoffset(c24);			//å…‰ã®é€²ã‚€å‘ã
 	float4 LightDiffuse : packoffset(c25);
 	float4 LightSpecular : packoffset(c26);
 	float4 AmbientSky : packoffset(c27);
 	float4 AmbientGround : packoffset(c28);
 	float4 FogColor : packoffset(c29);
-	float4 FogParams : packoffset(c30);					//x=ŠJn‹——£Ay=I—¹‹——£Az=–¶‚ğg‚¤‚©
+	float4 FogParams : packoffset(c30);					//x=é–‹å§‹è·é›¢ã€y=çµ‚äº†è·é›¢ã€z=éœ§ã‚’ä½¿ã†ã‹
 	float4 EyePosition : packoffset(c31);
-	float4 ShadowParams : packoffset(c32);				//x=’è”‚ÌƒoƒCƒAƒXAy=ŒX‚«‚ÌƒoƒCƒAƒXAz=–@ü•ûŒü‚Ì‚¸‚ç‚µ(ƒ[ƒgƒ‹)Aw=1/(far-near)
-	uint4 Flags : packoffset(c33);						//x=‰æ‘œ‚ğ“Ç‚Ş‚©Ay=‰e‚ğó‚¯‚é‚©Az=‰ÁZ‚Å•`‚­‚©Aw=Ø‚è”²‚«(“§–¾“x‚ª0.5‚æ‚è¬‚³‚¢Š‚ğÌ‚Ä‚é)
+	float4 ShadowParams : packoffset(c32);				//x=å®šæ•°ã®ãƒã‚¤ã‚¢ã‚¹ã€y=å‚¾ãã®ãƒã‚¤ã‚¢ã‚¹ã€z=æ³•ç·šæ–¹å‘ã®ãšã‚‰ã—(ãƒ¡ãƒ¼ãƒˆãƒ«)ã€w=1/(far-near)
+	uint4 Flags : packoffset(c33);						//x=ç”»åƒã‚’èª­ã‚€ã‹ã€y=å½±ã‚’å—ã‘ã‚‹ã‹ã€z=åŠ ç®—ã§æãã‹ã€w=åˆ‡ã‚ŠæŠœã(é€æ˜åº¦ãŒ0.5ã‚ˆã‚Šå°ã•ã„æ‰€ã‚’æ¨ã¦ã‚‹)
 #ifdef PNT_BONE
 	float4x3 Bones[200] : packoffset(c34);
 #endif

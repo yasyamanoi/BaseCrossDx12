@@ -1,12 +1,12 @@
 /*!
 @file Player.h
-@brief �v���C���[(�R���g���[���œ������L�����N�^�[)
+@brief プレイヤー(コントローラで動かすキャラクター)
 */
 
 
 #pragma once
 #include "stdafx.h"
-// PlayerInput �������o�ϐ��̌^�Ɏg���̂ŁA�w�b�_�œǂݍ���
+// PlayerInput をメンバ変数の型に使うので、ヘッダで読み込む
 #include "PlayerInput.h"
 
 namespace basecross
@@ -14,79 +14,79 @@ namespace basecross
 	class Player : public GameObject
 	{
 	public :
-		// �R���X�g���N�^�ƃf�X�g���N�^
-		// �ŏ��̈ʒu(�P�ʂ�m)���󂯎��
+		// コンストラクタとデストラクタ
+		// 最初の位置(単位はm)を受け取る
 		Player(const std::shared_ptr<Stage>& stage, const Vec3& position);
 		~Player() override = default;
 
-		// ��������1�x�����Ă΂�鏉�����p�֐�
+		// 生成時に1度だけ呼ばれる初期化用関数
 		void OnCreate() override;
 
-		// ���t���[���Ă΂��X�V�p�֐�
+		// 毎フレーム呼ばれる更新用関数
 		void OnUpdate(double delta) override;
 
-		// STEP3: ���̕��ɂԂ������ŏ��̃t���[���ɁA���C�u����(�Փ˔���)���Ă�ł����֐�
+		// STEP3: 他の物にぶつかった最初のフレームに、ライブラリ(衝突判定)が呼んでくれる関数
 		void OnCollisionEnter(const CollisionPair& pair) override;
 
-		// STEP3: ���̕��ɂԂ��葱���Ă���ԁA���t���[���A���C�u�������Ă�ł����֐�
+		// STEP3: 他の物にぶつかり続けている間、毎フレーム、ライブラリが呼んでくれる関数
 		void OnCollisionExecute(const CollisionPair& pair) override;
 
 	private:
-		// �e(�V���h�E�}�b�v)��p�ӂ���
+		// 影(シャドウマップ)を用意する
 		void SetupShadow();
 
-		// ������(�`��R���|�[�l���g)��p�ӂ���
+		// 見た目(描画コンポーネント)を用意する
 		void SetupDraw();
 
-		// �A�j���[�V�������Đ�����R���|�[�l���g��p�ӂ��A�ŏ��͑ҋ@�̓����ɂ���
+		// アニメーションを再生するコンポーネントを用意し、最初は待機の動きにする
 		void SetupAnimator();
 
-		// �ŏ��̈ʒu��ݒ肷��
+		// 最初の位置を設定する
 		void SetupTransform();
 
-		// STEP1: �Փ˔���(�̂̌`)��p�ӂ���
+		// STEP1: 衝突判定(体の形)を用意する
 		void SetupCollision();
 
-		// ���X�e�B�b�N�̓��͂��A�J�������猩�������ɒ������ړ�����(XZ���ʁB����0����1)��Ԃ�
+		// 左スティックの入力を、カメラから見た向きに直した移動方向(XZ平面。長さ0から1)を返す
 		Vec3 CalculateMoveDirection() const;
 
-		// �ړ������Ƒ�������A�o�ߎ���(�b)�Ԃ񂾂��ʒu�𓮂���
+		// 移動方向と速さから、経過時間(秒)ぶんだけ位置を動かす
 		void Move(const Vec3& moveDirection, float deltaSeconds);
 
-		// �W�����v����B�c�̑������A������̑����ɂ���B���ɗ����Ă��Ȃ��Ƃ��͉������Ȃ�
+		// ジャンプする。縦の速さを、上向きの速さにする。床に立っていないときは何もしない
 		void Jump();
 
-		// �o�ߎ���(�b)�Ԃ񂾂��A���ɗ��Ƃ��B�d�͂ŁA�����鑬���������������Ă����B
-		// STEP3: ���ɒ��������ǂ����͒��ׂȂ��B���Ƃ̏Փ˔��肪���߂�
+		// 経過時間(秒)ぶんだけ、下に落とす。重力で、落ちる速さが少しずつ増えていく。
+		// STEP3: 床に着いたかどうかは調べない。あとの衝突判定が決める
 		void Fall(float deltaSeconds);
 
-		// STEP3: �Ԃ���������̖ʂ̌���(�@��)�����āA���̏�ɗ������E�����Ԃ����A����������
+		// STEP3: ぶつかった相手の面の向き(法線)を見て、床の上に立った・頭をぶつけた、を処理する
 		void HandleCollision(const CollisionPair& pair);
 
-		// �i�ޕ����ɑ̂�������B�����̒�����0(�~�܂��Ă���)�Ƃ��́A���̌����̂܂܂ɂ���
+		// 進む方向に体を向ける。方向の長さが0(止まっている)ときは、今の向きのままにする
 		void FaceDirection(const Vec3& direction);
 
-		// ���̏󋵂���A�Đ����ׂ��A�j���[�V�����̃L�[��1�Ԃ��B�؂�ւ��̏����͂��������ɏ���
+		// 今の状況から、再生すべきアニメーションのキーを1つ返す。切り替えの条件はここだけに書く
 		std::wstring SelectAnimation(const Vec3& moveDirection) const;
 
-		// ���Đ����Ă�����̂ƈႤ�Ƃ������A�A�j���[�V������؂�ւ���
+		// 今再生しているものと違うときだけ、アニメーションを切り替える
 		void ChangeAnimation(const std::wstring& animationKey);
 
-		// �ŏ��̈ʒu�ɖ߂��B�c�̑����� 0 �ɖ߂��BSTEP6: �O�̃t���[���̈ʒu���ꏏ�ɐݒ肷��(�u�Ԉړ�)
+		// 最初の位置に戻す。縦の速さも 0 に戻す。STEP6: 前のフレームの位置も一緒に設定する(瞬間移動)
 		void ResetPosition();
 
-		// �������Ɏ󂯎�����l���o���Ă��������o�ϐ�
+		// 生成時に受け取った値を覚えておくメンバ変数
 		Vec3 m_startPosition;
 
-		// �c�̑���(m/�b)�B����������A�����������B�d�͂����t���[�������ς���
+		// 縦の速さ(m/秒)。上向きが正、下向きが負。重力が毎フレームこれを変える
 		float m_verticalSpeed = 0.0f;
 
-		// ���┠�̏�ɗ����Ă���Ƃ� true�B�ŏ��͋󒆂���n�܂�̂� false�B
-		// STEP3: ���t���[���AOnUpdate �̍Ō�� false �ɖ߂��B�����Ă���΁A���̂��Ƃ̏Փ˔���̃R�[���o�b�N�� true �ɕt������
+		// 床や箱の上に立っているとき true。最初は空中から始まるので false。
+		// STEP3: 毎フレーム、OnUpdate の最後で false に戻す。立っていれば、そのあとの衝突判定のコールバックが true に付け直す
 		bool m_isGrounded = false;
 
-		// �v���C���[��������������(�ړ��E�_�b�V���E�W�����v�E���Z�b�g)�𓚂��Ă����N���X�B
-		// Player �������g���A������ Player �Ɠ����Ȃ̂ŁA�|�C���^�ł͂Ȃ��A���̂܂܎���
+		// プレイヤーが何をしたいか(移動・ダッシュ・ジャンプ・リセット)を答えてくれるクラス。
+		// Player だけが使い、寿命も Player と同じなので、ポインタではなく、そのまま持つ
 		PlayerInput m_input;
 	};
 }

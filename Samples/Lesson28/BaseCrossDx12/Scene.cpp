@@ -1,15 +1,15 @@
 /*!
 @file Scene.cpp
-@brief ƒV[ƒ“ƒNƒ‰ƒX@À‘Ì
+@brief ã‚·ãƒ¼ãƒ³ã‚¯ãƒ©ã‚¹ã€€å®Ÿä½“
 */
 #include "stdafx.h"
 #include "GameStage.h"
-// Å‰‚ÌƒXƒe[ƒW(ƒ^ƒCƒgƒ‹)‚ğì‚é‚Ì‚Å“Ç‚İ‚Ş
+// æœ€åˆã®ã‚¹ãƒ†ãƒ¼ã‚¸(ã‚¿ã‚¤ãƒˆãƒ«)ã‚’ä½œã‚‹ã®ã§èª­ã¿è¾¼ã‚€
 #include "TitleStage.h"
-// ƒeƒNƒXƒ`ƒƒ‚Æƒ‚ƒfƒ‹‚ÌƒL[
+// ãƒ†ã‚¯ã‚¹ãƒãƒ£ã¨ãƒ¢ãƒ‡ãƒ«ã®ã‚­ãƒ¼
 #include "ResourceKeys.h"
 #include <iomanip>
-// –Â‚Á‚Ä‚¢‚é‰¹‚ğ”‚¦‚é std::count_if ‚ğg‚¤
+// é³´ã£ã¦ã„ã‚‹éŸ³ã‚’æ•°ãˆã‚‹ std::count_if ã‚’ä½¿ã†
 #include <algorithm>
 #include <sstream>
 
@@ -17,11 +17,11 @@ namespace basecross
 {
 	using namespace SceneEnums;
 
-	// ³•ûŒ`‚Ì”Â‚Ìˆê•Ó(m)BÀÛ‚Ì‘å‚«‚³‚Í Transform ‚ÌŠg‘å‚ÅŒˆ‚ß‚é‚Ì‚ÅAŠ|‚¯‚Ä‚à•Ï‚í‚ç‚È‚¢ 1m ‚É‚µ‚Ä‚¨‚­
+	// æ­£æ–¹å½¢ã®æ¿ã®ä¸€è¾º(m)ã€‚å®Ÿéš›ã®å¤§ãã•ã¯ Transform ã®æ‹¡å¤§ã§æ±ºã‚ã‚‹ã®ã§ã€æ›ã‘ã¦ã‚‚å¤‰ã‚ã‚‰ãªã„ 1m ã«ã—ã¦ãŠã
 	constexpr float SquareSize = 1.0f;
 
 	//--------------------------------------------------------------------------------------
-	// ƒV[ƒ“
+	// ã‚·ãƒ¼ãƒ³
 	//--------------------------------------------------------------------------------------
 	Scene::Scene(UINT frameCount, PrimDevice* pPrimDevice) :
 		BaseScene(frameCount, pPrimDevice)
@@ -34,38 +34,38 @@ namespace basecross
 
 	void Scene::CreateAssetResources(ID3D12Device* pDevice, ID3D12GraphicsCommandList* pCommandList)
 	{
-		// ƒeƒNƒXƒ`ƒƒ‚ğ“o˜^‚·‚éBƒXƒe[ƒW‚ªì‚ç‚ê‚é‚Æ‚«‚Ég‚¤‚Ì‚ÅAƒXƒe[ƒWì¬‚æ‚è‘O‚És‚¤
-		// “o˜^‚Ìè‡‚Í LoadTexture ‚É‚Ü‚Æ‚ßA‚±‚±‚ÍƒL[‚Æƒtƒ@ƒCƒ‹–¼‚Ì‘Î‰‚¾‚¯‚ğ•À‚×‚é
+		// ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’ç™»éŒ²ã™ã‚‹ã€‚ã‚¹ãƒ†ãƒ¼ã‚¸ãŒä½œã‚‰ã‚Œã‚‹ã¨ãã«ä½¿ã†ã®ã§ã€ã‚¹ãƒ†ãƒ¼ã‚¸ä½œæˆã‚ˆã‚Šå‰ã«è¡Œã†
+		// ç™»éŒ²ã®æ‰‹é †ã¯ LoadTexture ã«ã¾ã¨ã‚ã€ã“ã“ã¯ã‚­ãƒ¼ã¨ãƒ•ã‚¡ã‚¤ãƒ«åã®å¯¾å¿œã ã‘ã‚’ä¸¦ã¹ã‚‹
 		LoadTexture(pCommandList, TextureKey::Wall, L"wall.jpg");
 		LoadTexture(pCommandList, TextureKey::Floor, L"Floor.png");
 		LoadTexture(pCommandList, TextureKey::Ball, L"trace3.png");
-		// ‰æ–Ê‚Éo‚·”š‚Ì‰æ‘œ
+		// ç”»é¢ã«å‡ºã™æ•°å­—ã®ç”»åƒ
 		LoadTexture(pCommandList, TextureKey::Number, L"number.png");
-		// ’e‚ÌŒõ‚Ì‰æ‘œ
-		// 256 x 256 ƒsƒNƒZƒ‹‚Ì‰æ‘œ‚ÅA’†S‚ª”’‚­AŠO‚ÖŒü‚©‚Á‚Ä•‚­‚È‚éBƒAƒ‹ƒtƒ@(“§–¾“x)‚Í•t‚¢‚Ä‚¢‚È‚¢
+		// å¼¾ã®å…‰ã®ç”»åƒ
+		// 256 x 256 ãƒ”ã‚¯ã‚»ãƒ«ã®ç”»åƒã§ã€ä¸­å¿ƒãŒç™½ãã€å¤–ã¸å‘ã‹ã£ã¦é»’ããªã‚‹ã€‚ã‚¢ãƒ«ãƒ•ã‚¡(é€æ˜åº¦)ã¯ä»˜ã„ã¦ã„ãªã„
 		LoadTexture(pCommandList, TextureKey::Point, L"point.png");
-		// STEP4: “G‚Ì“ªã‚Ìu!v‚Ì‰æ‘œBmedia/Textures ‚É’u‚¢‚Ä‚ ‚é(”wŒi‚ª“§–¾‚Ì‰æ‘œ)
+		// STEP4: æ•µã®é ­ä¸Šã®ã€Œ!ã€ã®ç”»åƒã€‚media/Textures ã«ç½®ã„ã¦ã‚ã‚‹(èƒŒæ™¯ãŒé€æ˜ã®ç”»åƒ)
 		LoadTexture(pCommandList, TextureKey::Alert, L"alert.png");
-		// UI ‚Ì‰æ‘œ‚ğ‚Ü‚Æ‚ß‚½ƒAƒgƒ‰ƒXBmedia/Textures ‚É’u‚¢‚Ä‚ ‚é(•¶š‚Ì‚Ü‚í‚è‚ª“§–¾‚È‰æ‘œ‚ğA1 –‡‚É•À‚×‚Ä‚ ‚é)
+		// UI ã®ç”»åƒã‚’ã¾ã¨ã‚ãŸã‚¢ãƒˆãƒ©ã‚¹ã€‚media/Textures ã«ç½®ã„ã¦ã‚ã‚‹(æ–‡å­—ã®ã¾ã‚ã‚ŠãŒé€æ˜ãªç”»åƒã‚’ã€1 æšã«ä¸¦ã¹ã¦ã‚ã‚‹)
 		LoadTexture(pCommandList, TextureKey::UiAtlas, L"ui_atlas.png");
-		// ’e‚ÌŒõE‰Î‰ÔE‘Ì—ÍƒQ[ƒWEu!v‚Ì”Â‚Ég‚¤A³•ûŒ`‚Ì”Â‚ÌƒƒbƒVƒ…
+		// å¼¾ã®å…‰ãƒ»ç«èŠ±ãƒ»ä½“åŠ›ã‚²ãƒ¼ã‚¸ãƒ»ã€Œ!ã€ã®æ¿ã«ä½¿ã†ã€æ­£æ–¹å½¢ã®æ¿ã®ãƒ¡ãƒƒã‚·ãƒ¥
 		LoadColorSquareMesh(pCommandList);
 
-		// ƒvƒŒƒCƒ„[‚Ìƒ‚ƒfƒ‹‚ğ“o˜^‚·‚éBƒXƒe[ƒW‚ªì‚ç‚ê‚é‚Æ‚«‚Ég‚¤‚Ì‚ÅAƒXƒe[ƒWì¬‚æ‚è‘O‚És‚¤B
-		// ƒ‚ƒfƒ‹‚Ìì¬‚É‚ÍƒRƒ}ƒ“ƒhƒŠƒXƒg‚ª—v‚èA‚±‚ê‚Í CreateAssetResources ‚ªŒÄ‚Î‚ê‚Ä‚¢‚éŠÔ‚µ‚©—LŒø‚Å‚È‚¢‚½‚ßA
-		// ‚±‚ÌŠÖ”‚Ì’†‚Å‚µ‚©ì‚ê‚È‚¢
+		// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ãƒ¢ãƒ‡ãƒ«ã‚’ç™»éŒ²ã™ã‚‹ã€‚ã‚¹ãƒ†ãƒ¼ã‚¸ãŒä½œã‚‰ã‚Œã‚‹ã¨ãã«ä½¿ã†ã®ã§ã€ã‚¹ãƒ†ãƒ¼ã‚¸ä½œæˆã‚ˆã‚Šå‰ã«è¡Œã†ã€‚
+		// ãƒ¢ãƒ‡ãƒ«ã®ä½œæˆã«ã¯ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆãŒè¦ã‚Šã€ã“ã‚Œã¯ CreateAssetResources ãŒå‘¼ã°ã‚Œã¦ã„ã‚‹é–“ã—ã‹æœ‰åŠ¹ã§ãªã„ãŸã‚ã€
+		// ã“ã®é–¢æ•°ã®ä¸­ã§ã—ã‹ä½œã‚Œãªã„
 		LoadPlayerModel(pCommandList);
-		// “G‚Ìƒ‚ƒfƒ‹‚à“¯‚¶‚æ‚¤‚É“o˜^‚·‚é
+		// æ•µã®ãƒ¢ãƒ‡ãƒ«ã‚‚åŒã˜ã‚ˆã†ã«ç™»éŒ²ã™ã‚‹
 		LoadEnemyModel(pCommandList);
-		// ƒRƒCƒ“‚Æ’M‚ªg‚¤–Í—l‚ğæ‚É“o˜^‚µ‚Ä‚©‚çA‚»‚ê‚¼‚ê‚Ìƒ‚ƒfƒ‹‚ğ“o˜^‚·‚é
+		// ã‚³ã‚¤ãƒ³ã¨æ¨½ãŒä½¿ã†æ¨¡æ§˜ã‚’å…ˆã«ç™»éŒ²ã—ã¦ã‹ã‚‰ã€ãã‚Œãã‚Œã®ãƒ¢ãƒ‡ãƒ«ã‚’ç™»éŒ²ã™ã‚‹
 		LoadDungeonTexture(pCommandList);
-		// ƒRƒCƒ“‚Ìƒ‚ƒfƒ‹‚à“¯‚¶‚æ‚¤‚É“o˜^‚·‚é
+		// ã‚³ã‚¤ãƒ³ã®ãƒ¢ãƒ‡ãƒ«ã‚‚åŒã˜ã‚ˆã†ã«ç™»éŒ²ã™ã‚‹
 		LoadCoinModel(pCommandList);
-		// ’M‚Ìƒ‚ƒfƒ‹‚à“o˜^‚·‚é
+		// æ¨½ã®ãƒ¢ãƒ‡ãƒ«ã‚‚ç™»éŒ²ã™ã‚‹
 		LoadBarrelModel(pCommandList);
 
-		// ‰¹‚ğ“o˜^‚·‚éBƒXƒe[ƒW‚Ì’†‚Ì•¨‚©‚ç–Â‚ç‚·‚Ì‚ÅAƒXƒe[ƒWì¬‚æ‚è‘O‚És‚¤B
-		// ‰æ‘œ‚âƒ‚ƒfƒ‹‚Æˆá‚Á‚ÄAƒRƒ}ƒ“ƒhƒŠƒXƒg(GPU ‚Ö‚Ì–½—ß‚ğ“ü‚ê‚é” )‚Í—v‚ç‚È‚¢B‚±‚±‚ÍƒL[‚Æƒtƒ@ƒCƒ‹–¼‚Ì‘Î‰‚¾‚¯‚ğ•À‚×‚é
+		// éŸ³ã‚’ç™»éŒ²ã™ã‚‹ã€‚ã‚¹ãƒ†ãƒ¼ã‚¸ã®ä¸­ã®ç‰©ã‹ã‚‰é³´ã‚‰ã™ã®ã§ã€ã‚¹ãƒ†ãƒ¼ã‚¸ä½œæˆã‚ˆã‚Šå‰ã«è¡Œã†ã€‚
+		// ç”»åƒã‚„ãƒ¢ãƒ‡ãƒ«ã¨é•ã£ã¦ã€ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆ(GPU ã¸ã®å‘½ä»¤ã‚’å…¥ã‚Œã‚‹ç®±)ã¯è¦ã‚‰ãªã„ã€‚ã“ã“ã¯ã‚­ãƒ¼ã¨ãƒ•ã‚¡ã‚¤ãƒ«åã®å¯¾å¿œã ã‘ã‚’ä¸¦ã¹ã‚‹
 		LoadSound(SoundKey::Shot, L"shot.wav");
 		LoadSound(SoundKey::Jump, L"jump.wav");
 		LoadSound(SoundKey::Hit, L"hit.wav");
@@ -73,28 +73,28 @@ namespace basecross
 		LoadSound(SoundKey::Coin, L"coin.wav");
 		LoadSound(SoundKey::Door, L"open.wav");
 		LoadSound(SoundKey::Bgm, L"bgm1.wav");
-		// ƒ^ƒCƒgƒ‹‚ÆŒ‹‰Ê‚Ì BGM
+		// ã‚¿ã‚¤ãƒˆãƒ«ã¨çµæœã® BGM
 		LoadSound(SoundKey::MenuBgm, L"bgm2.wav");
 
-		// ƒXƒe[ƒWì¬BÅ‰‚Íƒ^ƒCƒgƒ‹BƒQ[ƒ€‚ÌƒXƒe[ƒW‚ÍAƒ^ƒCƒgƒ‹‚Å A ƒ{ƒ^ƒ“‚ª‰Ÿ‚³‚ê‚½‚Æ‚«‚Éì‚é
+		// ã‚¹ãƒ†ãƒ¼ã‚¸ä½œæˆã€‚æœ€åˆã¯ã‚¿ã‚¤ãƒˆãƒ«ã€‚ã‚²ãƒ¼ãƒ ã®ã‚¹ãƒ†ãƒ¼ã‚¸ã¯ã€ã‚¿ã‚¤ãƒˆãƒ«ã§ A ãƒœã‚¿ãƒ³ãŒæŠ¼ã•ã‚ŒãŸã¨ãã«ä½œã‚‹
 		ResetActiveStage<TitleStage>(pDevice);
 	}
 
-	// ‰æ‘œƒtƒ@ƒCƒ‹‚ğ“Ç‚İ‚İAƒL[‚ğ•t‚¯‚ÄƒeƒNƒXƒ`ƒƒ‚Æ‚µ‚Ä“o˜^‚·‚é
+	// ç”»åƒãƒ•ã‚¡ã‚¤ãƒ«ã‚’èª­ã¿è¾¼ã¿ã€ã‚­ãƒ¼ã‚’ä»˜ã‘ã¦ãƒ†ã‚¯ã‚¹ãƒãƒ£ã¨ã—ã¦ç™»éŒ²ã™ã‚‹
 	void Scene::LoadTexture(ID3D12GraphicsCommandList* pCommandList, const std::wstring& key, const std::wstring& fileName)
 	{
-		// ‚±‚ÌƒvƒƒWƒFƒNƒg‚Ì media/Textures ƒtƒHƒ‹ƒ_‚Ì’†‚Ìƒtƒ@ƒCƒ‹‚ğw‚·
+		// ã“ã®ãƒ—ãƒ­ã‚¸ã‚§ã‚¯ãƒˆã® media/Textures ãƒ•ã‚©ãƒ«ãƒ€ã®ä¸­ã®ãƒ•ã‚¡ã‚¤ãƒ«ã‚’æŒ‡ã™
 		const std::wstring filePath = App::GetMediaDir() + L"Textures\\" + fileName;
 		const std::shared_ptr<BaseTexture> texture = BaseTexture::CreateTextureFromFile(pCommandList, filePath);
 		RegisterTexture(key, texture);
 	}
 
-	// ’¸“_‚ÌF‚ğ‚Â³•ûŒ`‚Ì”Â‚ÌƒƒbƒVƒ…‚ğì‚èAƒL[‚ğ•t‚¯‚Ä“o˜^‚·‚é
+	// é ‚ç‚¹ã®è‰²ã‚’æŒã¤æ­£æ–¹å½¢ã®æ¿ã®ãƒ¡ãƒƒã‚·ãƒ¥ã‚’ä½œã‚Šã€ã‚­ãƒ¼ã‚’ä»˜ã‘ã¦ç™»éŒ²ã™ã‚‹
 	void Scene::LoadColorSquareMesh(ID3D12GraphicsCommandList* pCommandList)
 	{
-		// ˆê•Ó SquareSize ‚Ì”ÂBXY •½–Ê(Z = 0)‚ÉL‚ª‚èA•\‚Í -Z ‘¤‚ğŒü‚­(— ‚©‚ç‚àŒ©‚¦‚é)B
-		// ˆÊ’u‚Æ UV ‚ÍAƒ‰ƒCƒuƒ‰ƒŠ‚Ì³•ûŒ`‚Ì”Â(–@ü‚Â‚«)‚Æ“¯‚¶B’¸“_‚ÌF‚Í”’‚É‚·‚é(F‚Í•`‰æƒRƒ“ƒ|[ƒlƒ“ƒg‚Ì SetDiffuse ‚Å•t‚¯‚é)B
-		// ƒƒbƒVƒ…‚Ìì¬‚É‚ÍƒRƒ}ƒ“ƒhƒŠƒXƒg‚ª—v‚èA‚±‚ê‚Í CreateAssetResources ‚ªŒÄ‚Î‚ê‚Ä‚¢‚éŠÔ‚µ‚©—LŒø‚Å‚È‚¢‚½‚ßA‚±‚ÌŠÖ”‚Ì’†‚Å‚µ‚©ì‚ê‚È‚¢
+		// ä¸€è¾º SquareSize ã®æ¿ã€‚XY å¹³é¢(Z = 0)ã«åºƒãŒã‚Šã€è¡¨ã¯ -Z å´ã‚’å‘ã(è£ã‹ã‚‰ã‚‚è¦‹ãˆã‚‹)ã€‚
+		// ä½ç½®ã¨ UV ã¯ã€ãƒ©ã‚¤ãƒ–ãƒ©ãƒªã®æ­£æ–¹å½¢ã®æ¿(æ³•ç·šã¤ã)ã¨åŒã˜ã€‚é ‚ç‚¹ã®è‰²ã¯ç™½ã«ã™ã‚‹(è‰²ã¯æç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã® SetDiffuse ã§ä»˜ã‘ã‚‹)ã€‚
+		// ãƒ¡ãƒƒã‚·ãƒ¥ã®ä½œæˆã«ã¯ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆãŒè¦ã‚Šã€ã“ã‚Œã¯ CreateAssetResources ãŒå‘¼ã°ã‚Œã¦ã„ã‚‹é–“ã—ã‹æœ‰åŠ¹ã§ãªã„ãŸã‚ã€ã“ã®é–¢æ•°ã®ä¸­ã§ã—ã‹ä½œã‚Œãªã„
 		std::vector<VertexPositionNormalTexture> sourceVertices;
 		std::vector<uint32_t> indices;
 		MeshUtil::CreateSquare(SquareSize, sourceVertices, indices);
@@ -107,94 +107,94 @@ namespace basecross
 		RegisterMesh(MeshKey::ColorSquare, mesh);
 	}
 
-	// ƒvƒŒƒCƒ„[‚Ìƒ‚ƒfƒ‹(‹Rm)‚ÆƒAƒjƒ[ƒVƒ‡ƒ“‚ğ“Ç‚İ‚İAƒL[‚ğ•t‚¯‚Ä“o˜^‚·‚é
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ãƒ¢ãƒ‡ãƒ«(é¨å£«)ã¨ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚’èª­ã¿è¾¼ã¿ã€ã‚­ãƒ¼ã‚’ä»˜ã‘ã¦ç™»éŒ²ã™ã‚‹
 	void Scene::LoadPlayerModel(ID3D12GraphicsCommandList* pCommandList)
 	{
-		// ƒ‚ƒfƒ‹‚Ì‘fŞ‚ÍA‚±‚ÌƒTƒ“ƒvƒ‹‚Ì media/Models ƒtƒHƒ‹ƒ_‚Ì’†‚É’u‚¢‚Ä‚ ‚é
+		// ãƒ¢ãƒ‡ãƒ«ã®ç´ æã¯ã€ã“ã®ã‚µãƒ³ãƒ—ãƒ«ã® media/Models ãƒ•ã‚©ãƒ«ãƒ€ã®ä¸­ã«ç½®ã„ã¦ã‚ã‚‹
 		const std::wstring modelDir = App::GetMediaDir() + L"Models\\";
 
-		// Knight.fbx ‚Ì’†‚É‚ÍA–Í—l‚Ì‰æ‘œ‚ÌêŠ‚ªìÒ‚Ìƒpƒ\ƒRƒ“‚Ìâ‘ÎƒpƒX‚Å‘‚©‚ê‚Ä‚¢‚ÄA‚±‚Ì PC ‚Å‚ÍŒ©‚Â‚©‚ç‚È‚¢B
-		// ‚»‚±‚ÅAƒ‚ƒfƒ‹‚ğ“Ç‚Ş‚Æ‚«‚Í–Í—l‚ğ“Ç‚Ü‚¸(loadTextures = false)A–Í—l‚Í‚ ‚Æ‚Å•Ê‚É“Ç‚İ‚ñ‚Å“\‚é
+		// Knight.fbx ã®ä¸­ã«ã¯ã€æ¨¡æ§˜ã®ç”»åƒã®å ´æ‰€ãŒä½œè€…ã®ãƒ‘ã‚½ã‚³ãƒ³ã®çµ¶å¯¾ãƒ‘ã‚¹ã§æ›¸ã‹ã‚Œã¦ã„ã¦ã€ã“ã® PC ã§ã¯è¦‹ã¤ã‹ã‚‰ãªã„ã€‚
+		// ãã“ã§ã€ãƒ¢ãƒ‡ãƒ«ã‚’èª­ã‚€ã¨ãã¯æ¨¡æ§˜ã‚’èª­ã¾ãš(loadTextures = false)ã€æ¨¡æ§˜ã¯ã‚ã¨ã§åˆ¥ã«èª­ã¿è¾¼ã‚“ã§è²¼ã‚‹
 		ModelLoadOptions options;
 		options.loadTextures = false;
 		const std::shared_ptr<BaseModel> model = BaseModel::CreateFromFile(pCommandList, modelDir + L"Knight.fbx", options);
 
-		// “®‚«(ƒAƒjƒ[ƒVƒ‡ƒ“)‚Í•Ê‚Ìƒtƒ@ƒCƒ‹‚É“ü‚Á‚Ä‚¢‚éB“¯‚¶ƒ{[ƒ“\¬(Rig_Medium)‚Ìƒ‚ƒfƒ‹‚È‚çA‚»‚Ì‚Ü‚Üg‚¦‚é
+		// å‹•ã(ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³)ã¯åˆ¥ã®ãƒ•ã‚¡ã‚¤ãƒ«ã«å…¥ã£ã¦ã„ã‚‹ã€‚åŒã˜ãƒœãƒ¼ãƒ³æ§‹æˆ(Rig_Medium)ã®ãƒ¢ãƒ‡ãƒ«ãªã‚‰ã€ãã®ã¾ã¾ä½¿ãˆã‚‹
 		model->AddAnimationsFromFile(modelDir + L"Rig_Medium_General.fbx");
 		model->AddAnimationsFromFile(modelDir + L"Rig_Medium_MovementBasic.fbx");
 
-		// “¯‚¶ƒ‚ƒfƒ‹‚ğ‚à‚¤ˆê“xì‚é‚ÆƒAƒjƒ[ƒVƒ‡ƒ“‚Ì’Ç‰Á‚à•K—v‚É‚È‚é‚Ì‚ÅA1‚Â‚¾‚¯“o˜^‚µ‚Äg‚¢‰ñ‚·
+		// åŒã˜ãƒ¢ãƒ‡ãƒ«ã‚’ã‚‚ã†ä¸€åº¦ä½œã‚‹ã¨ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®è¿½åŠ ã‚‚å¿…è¦ã«ãªã‚‹ã®ã§ã€1ã¤ã ã‘ç™»éŒ²ã—ã¦ä½¿ã„å›ã™
 		RegisterModel(ModelKey::Player, model);
 
-		// ‹Rm‚Ì–Í—l‚ğ“Ç‚İ‚ñ‚Å“o˜^‚·‚éBƒ‚ƒfƒ‹‚Ì‰æ‘œ‚Íƒ‚ƒfƒ‹‚Æ“¯‚¶ media/Models ‚É‚ ‚é‚Ì‚ÅA‚±‚±‚Å’¼Ú“Ç‚İ‚Ş
+		// é¨å£«ã®æ¨¡æ§˜ã‚’èª­ã¿è¾¼ã‚“ã§ç™»éŒ²ã™ã‚‹ã€‚ãƒ¢ãƒ‡ãƒ«ã®ç”»åƒã¯ãƒ¢ãƒ‡ãƒ«ã¨åŒã˜ media/Models ã«ã‚ã‚‹ã®ã§ã€ã“ã“ã§ç›´æ¥èª­ã¿è¾¼ã‚€
 		const std::shared_ptr<BaseTexture> texture = BaseTexture::CreateTextureFromFile(pCommandList, modelDir + L"knight_texture.png");
 		RegisterTexture(TextureKey::Player, texture);
 	}
 
-	// “G‚Ìƒ‚ƒfƒ‹(ƒXƒPƒ‹ƒgƒ“)‚ÆƒAƒjƒ[ƒVƒ‡ƒ“‚ğ“Ç‚İ‚İAƒL[‚ğ•t‚¯‚Ä“o˜^‚·‚é
+	// æ•µã®ãƒ¢ãƒ‡ãƒ«(ã‚¹ã‚±ãƒ«ãƒˆãƒ³)ã¨ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚’èª­ã¿è¾¼ã¿ã€ã‚­ãƒ¼ã‚’ä»˜ã‘ã¦ç™»éŒ²ã™ã‚‹
 	void Scene::LoadEnemyModel(ID3D12GraphicsCommandList* pCommandList)
 	{
 		const std::wstring modelDir = App::GetMediaDir() + L"Models\\";
 
-		// Skeleton_Minion.fbx ‚àAKnight.fbx ‚Æ“¯‚¶‚­A–Í—l‚Ì‰æ‘œ‚ÌêŠ‚ªìÒ‚Ìƒpƒ\ƒRƒ“‚Ìâ‘ÎƒpƒX‚È‚Ì‚ÅA–Í—l‚Í“Ç‚Ü‚È‚¢(loadTextures = false)
+		// Skeleton_Minion.fbx ã‚‚ã€Knight.fbx ã¨åŒã˜ãã€æ¨¡æ§˜ã®ç”»åƒã®å ´æ‰€ãŒä½œè€…ã®ãƒ‘ã‚½ã‚³ãƒ³ã®çµ¶å¯¾ãƒ‘ã‚¹ãªã®ã§ã€æ¨¡æ§˜ã¯èª­ã¾ãªã„(loadTextures = false)
 		ModelLoadOptions options;
 		options.loadTextures = false;
 		const std::shared_ptr<BaseModel> model = BaseModel::CreateFromFile(pCommandList, modelDir + L"Skeleton_Minion.fbx", options);
 
-		// “®‚«‚ÍA‹Rm‚Æ“¯‚¶ƒtƒ@ƒCƒ‹‚ğg‚¤BƒXƒPƒ‹ƒgƒ“‚à“¯‚¶ƒ{[ƒ“\¬(Rig_Medium)‚ÅAƒ{[ƒ“‚Ì–¼‘O‚ª“¯‚¶‚È‚Ì‚ÅA‚»‚Ì‚Ü‚Üg‚¦‚é
+		// å‹•ãã¯ã€é¨å£«ã¨åŒã˜ãƒ•ã‚¡ã‚¤ãƒ«ã‚’ä½¿ã†ã€‚ã‚¹ã‚±ãƒ«ãƒˆãƒ³ã‚‚åŒã˜ãƒœãƒ¼ãƒ³æ§‹æˆ(Rig_Medium)ã§ã€ãƒœãƒ¼ãƒ³ã®åå‰ãŒåŒã˜ãªã®ã§ã€ãã®ã¾ã¾ä½¿ãˆã‚‹
 		model->AddAnimationsFromFile(modelDir + L"Rig_Medium_General.fbx");
 		model->AddAnimationsFromFile(modelDir + L"Rig_Medium_MovementBasic.fbx");
 
 		RegisterModel(ModelKey::Enemy, model);
 
-		// ƒXƒPƒ‹ƒgƒ“‚Ì–Í—l‚ğ“Ç‚İ‚ñ‚Å“o˜^‚·‚éB‹Rm‚Ì–Í—l‚Æ“¯‚¶‚­Amedia/Models ‚Ì’†‚É‚ ‚é
+		// ã‚¹ã‚±ãƒ«ãƒˆãƒ³ã®æ¨¡æ§˜ã‚’èª­ã¿è¾¼ã‚“ã§ç™»éŒ²ã™ã‚‹ã€‚é¨å£«ã®æ¨¡æ§˜ã¨åŒã˜ãã€media/Models ã®ä¸­ã«ã‚ã‚‹
 		const std::shared_ptr<BaseTexture> texture = BaseTexture::CreateTextureFromFile(pCommandList, modelDir + L"skeleton_texture.png");
 		RegisterTexture(TextureKey::Skeleton, texture);
 	}
 
-	// ƒRƒCƒ“‚Æ’M‚ª‹¤’Ê‚Åg‚¤–Í—l(dungeon_texture.png)‚ğ“Ç‚İ‚İAƒL[‚ğ•t‚¯‚Ä“o˜^‚·‚é
+	// ã‚³ã‚¤ãƒ³ã¨æ¨½ãŒå…±é€šã§ä½¿ã†æ¨¡æ§˜(dungeon_texture.png)ã‚’èª­ã¿è¾¼ã¿ã€ã‚­ãƒ¼ã‚’ä»˜ã‘ã¦ç™»éŒ²ã™ã‚‹
 	void Scene::LoadDungeonTexture(ID3D12GraphicsCommandList* pCommandList)
 	{
 		const std::wstring modelDir = App::GetMediaDir() + L"Models\\";
 
-		// ƒ‚ƒfƒ‹‚Ì‰æ‘œ‚Íƒ‚ƒfƒ‹‚Æ“¯‚¶ media/Models ‚É‚ ‚é‚Ì‚ÅA‚±‚±‚Å’¼Ú“Ç‚İ‚ŞB
-		// –Í—l‚ÍƒRƒCƒ“‚Æ’M‚Ì—¼•û‚ªg‚¤‚Ì‚ÅA‚Ç‚¿‚ç‚Ìƒ‚ƒfƒ‹‚ğ“Ç‚ŞŠÖ”‚É‚à“ü‚ê‚¸A‚±‚±‚É“Æ—§‚³‚¹‚½
-		// (“ü‚ê‚Ä‚µ‚Ü‚¤‚ÆA’M‚ğo‚·‚½‚ß‚ÉƒRƒCƒ“‚Ì“Ç‚İ‚İ‚ª—v‚éA‚Æ‚¢‚¤Œ©‚¦‚É‚­‚¢Œˆ‚Ü‚è‚ª‚Å‚«‚é)
+		// ãƒ¢ãƒ‡ãƒ«ã®ç”»åƒã¯ãƒ¢ãƒ‡ãƒ«ã¨åŒã˜ media/Models ã«ã‚ã‚‹ã®ã§ã€ã“ã“ã§ç›´æ¥èª­ã¿è¾¼ã‚€ã€‚
+		// æ¨¡æ§˜ã¯ã‚³ã‚¤ãƒ³ã¨æ¨½ã®ä¸¡æ–¹ãŒä½¿ã†ã®ã§ã€ã©ã¡ã‚‰ã®ãƒ¢ãƒ‡ãƒ«ã‚’èª­ã‚€é–¢æ•°ã«ã‚‚å…¥ã‚Œãšã€ã“ã“ã«ç‹¬ç«‹ã•ã›ãŸ
+		// (å…¥ã‚Œã¦ã—ã¾ã†ã¨ã€æ¨½ã‚’å‡ºã™ãŸã‚ã«ã‚³ã‚¤ãƒ³ã®èª­ã¿è¾¼ã¿ãŒè¦ã‚‹ã€ã¨ã„ã†è¦‹ãˆã«ãã„æ±ºã¾ã‚ŠãŒã§ãã‚‹)
 		const std::shared_ptr<BaseTexture> texture = BaseTexture::CreateTextureFromFile(pCommandList, modelDir + L"dungeon_texture.png");
 		RegisterTexture(TextureKey::Dungeon, texture);
 	}
 
-	// ƒRƒCƒ“‚Ìƒ‚ƒfƒ‹‚ğ“Ç‚İ‚İAƒL[‚ğ•t‚¯‚Ä“o˜^‚·‚é
+	// ã‚³ã‚¤ãƒ³ã®ãƒ¢ãƒ‡ãƒ«ã‚’èª­ã¿è¾¼ã¿ã€ã‚­ãƒ¼ã‚’ä»˜ã‘ã¦ç™»éŒ²ã™ã‚‹
 	void Scene::LoadCoinModel(ID3D12GraphicsCommandList* pCommandList)
 	{
 		const std::wstring modelDir = App::GetMediaDir() + L"Models\\";
 
-		// coin.fbx ‚àA–Í—l‚Ì‰æ‘œ‚ÌêŠ‚ªìÒ‚Ìƒpƒ\ƒRƒ“‚Ìâ‘ÎƒpƒX‚Å‘‚©‚ê‚Ä‚¢‚é‚Ì‚ÅAKnight.fbx ‚Æ“¯‚¶‚­–Í—l‚Í“Ç‚Ü‚È‚¢B
-		// ƒAƒjƒ[ƒVƒ‡ƒ“‚Ì–³‚¢ƒ‚ƒfƒ‹‚¾‚ªA“Ç‚İ‚İ‚Ìè‡‚Í“¯‚¶‚Å‚æ‚¢
+		// coin.fbx ã‚‚ã€æ¨¡æ§˜ã®ç”»åƒã®å ´æ‰€ãŒä½œè€…ã®ãƒ‘ã‚½ã‚³ãƒ³ã®çµ¶å¯¾ãƒ‘ã‚¹ã§æ›¸ã‹ã‚Œã¦ã„ã‚‹ã®ã§ã€Knight.fbx ã¨åŒã˜ãæ¨¡æ§˜ã¯èª­ã¾ãªã„ã€‚
+		// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®ç„¡ã„ãƒ¢ãƒ‡ãƒ«ã ãŒã€èª­ã¿è¾¼ã¿ã®æ‰‹é †ã¯åŒã˜ã§ã‚ˆã„
 		ModelLoadOptions options;
 		options.loadTextures = false;
 		const std::shared_ptr<BaseModel> model = BaseModel::CreateFromFile(pCommandList, modelDir + L"coin.fbx", options);
 		RegisterModel(ModelKey::Coin, model);
 	}
 
-	// ’M‚Ìƒ‚ƒfƒ‹‚ğ“Ç‚İ‚İAƒL[‚ğ•t‚¯‚Ä“o˜^‚·‚é
+	// æ¨½ã®ãƒ¢ãƒ‡ãƒ«ã‚’èª­ã¿è¾¼ã¿ã€ã‚­ãƒ¼ã‚’ä»˜ã‘ã¦ç™»éŒ²ã™ã‚‹
 	void Scene::LoadBarrelModel(ID3D12GraphicsCommandList* pCommandList)
 	{
 		const std::wstring modelDir = App::GetMediaDir() + L"Models\\";
 
-		// barrel_small.fbx ‚àAKnight.fbx ‚Æ“¯‚¶‚­–Í—l‚Í“Ç‚Ü‚È‚¢(–Í—l‚Í LoadDungeonTexture ‚Å“o˜^‚µ‚½‰æ‘œ‚ğ“\‚é)B
-		// ƒAƒjƒ[ƒVƒ‡ƒ“‚Ì–³‚¢ƒ‚ƒfƒ‹‚È‚Ì‚ÅA“Ç‚İ‚İ‚Ìè‡‚ÍƒRƒCƒ“‚Æ“¯‚¶‚Å‚æ‚¢
+		// barrel_small.fbx ã‚‚ã€Knight.fbx ã¨åŒã˜ãæ¨¡æ§˜ã¯èª­ã¾ãªã„(æ¨¡æ§˜ã¯ LoadDungeonTexture ã§ç™»éŒ²ã—ãŸç”»åƒã‚’è²¼ã‚‹)ã€‚
+		// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®ç„¡ã„ãƒ¢ãƒ‡ãƒ«ãªã®ã§ã€èª­ã¿è¾¼ã¿ã®æ‰‹é †ã¯ã‚³ã‚¤ãƒ³ã¨åŒã˜ã§ã‚ˆã„
 		ModelLoadOptions options;
 		options.loadTextures = false;
 		const std::shared_ptr<BaseModel> model = BaseModel::CreateFromFile(pCommandList, modelDir + L"barrel_small.fbx", options);
 		RegisterModel(ModelKey::Barrel, model);
 	}
 
-	// ‰¹‚Ìƒtƒ@ƒCƒ‹‚ğ“Ç‚İ‚İAƒL[‚ğ•t‚¯‚Ä“o˜^‚·‚é
+	// éŸ³ã®ãƒ•ã‚¡ã‚¤ãƒ«ã‚’èª­ã¿è¾¼ã¿ã€ã‚­ãƒ¼ã‚’ä»˜ã‘ã¦ç™»éŒ²ã™ã‚‹
 	void Scene::LoadSound(const std::wstring& key, const std::wstring& fileName)
 	{
-		// ‰¹‚Ì‘fŞ‚ÍA‚±‚ÌƒTƒ“ƒvƒ‹‚Ì media/Sounds ƒtƒHƒ‹ƒ_‚Ì’†‚É’u‚¢‚Ä‚ ‚é(’e‚ÌŒõ‚Ì point.png ‚Æ“¯‚¶)B
-		// RegisterWav ‚ÍA“o˜^‚Æ“¯‚É“Ç‚İ‚İ‚à‚·‚éBƒtƒ@ƒCƒ‹‚ªŒ©‚Â‚©‚ç‚È‚¢‚ÆA‚±‚±‚Å—áŠO‚É‚È‚é
+		// éŸ³ã®ç´ æã¯ã€ã“ã®ã‚µãƒ³ãƒ—ãƒ«ã® media/Sounds ãƒ•ã‚©ãƒ«ãƒ€ã®ä¸­ã«ç½®ã„ã¦ã‚ã‚‹(å¼¾ã®å…‰ã® point.png ã¨åŒã˜)ã€‚
+		// RegisterWav ã¯ã€ç™»éŒ²ã¨åŒæ™‚ã«èª­ã¿è¾¼ã¿ã‚‚ã™ã‚‹ã€‚ãƒ•ã‚¡ã‚¤ãƒ«ãŒè¦‹ã¤ã‹ã‚‰ãªã„ã¨ã€ã“ã“ã§ä¾‹å¤–ã«ãªã‚‹
 		const std::wstring soundDir = App::GetMediaDir() + L"Sounds\\";
 		RegisterWav(key, soundDir + fileName);
 	}
@@ -219,43 +219,43 @@ namespace basecross
 	void Scene::UpdateUI(std::unique_ptr<UILayer>& uiLayer)
 	{
 		auto device = BaseDevice::GetBaseDevice();
-		//1•bŠÔ‚É‚P‰ñXV‚³‚ê‚éˆÀ’è‚µ‚½fps‚ğ“¾‚é
+		//1ç§’é–“ã«ï¼‘å›æ›´æ–°ã•ã‚Œã‚‹å®‰å®šã—ãŸfpsã‚’å¾—ã‚‹
 		auto fps = device->GetStableFps();
-		//1•bŠÔ‚É‚P‰ñXV‚³‚ê‚éˆÀ’è‚µ‚½elapsedTime‚ğ“¾‚é
+		//1ç§’é–“ã«ï¼‘å›æ›´æ–°ã•ã‚Œã‚‹å®‰å®šã—ãŸelapsedTimeã‚’å¾—ã‚‹
 		auto elapsedTime = device->GetStableElapsedTime();
 
-		// ”’l‚ğ¬‚º‚½•¶š—ñ‚ÍAwstringstream ‚É << ‚Å—¬‚µ‚ñ‚Å‘g‚İ—§‚Ä‚é
+		// æ•°å€¤ã‚’æ··ãœãŸæ–‡å­—åˆ—ã¯ã€wstringstream ã« << ã§æµã—è¾¼ã‚“ã§çµ„ã¿ç«‹ã¦ã‚‹
 		std::wstringstream uiText;
-		// ¬”‚ğAŒˆ‚Ü‚Á‚½Œ…”‚Å•\¦‚·‚é(fixed)
+		// å°æ•°ã‚’ã€æ±ºã¾ã£ãŸæ¡æ•°ã§è¡¨ç¤ºã™ã‚‹(fixed)
 		uiText << std::fixed;
 		uiText << L"FPS: " << std::setprecision(1) << fps << std::endl;
 		uiText << L"ElapsedTime: " << std::setprecision(6) << elapsedTime << std::endl;
 
-		// ƒXƒe[ƒW‚É‚¢‚éƒIƒuƒWƒFƒNƒg‚Ì”(ŒÂ)‚ÍA‚Ç‚ÌƒXƒe[ƒW‚Å‚ào‚·B
-		// ƒXƒe[ƒW‚ğ‰½“xØ‚è‘Ö‚¦‚Ä‚àA‚±‚Ì”‚ªƒXƒe[ƒW‚²‚Æ‚ÌŒˆ‚Ü‚Á‚½”‚É–ß‚é(‘‚¦‘±‚¯‚È‚¢)‚±‚Æ‚ğŠm‚©‚ß‚é‚½‚ß‚Ì•\¦B
-		// ’e‚ğ–ˆ‰ñì‚éŒ`‚Å‚ÍŒ‚‚Â‚½‚Ñ‚É‘‚¦‚½‚èŒ¸‚Á‚½‚è‚µAƒv[ƒ‹‚Å‚Í•Ï‚í‚ç‚È‚¢‚±‚Æ‚ğŠm‚©‚ß‚é‚½‚ß‚Ì•\¦‚Å‚à‚ ‚é
+		// ã‚¹ãƒ†ãƒ¼ã‚¸ã«ã„ã‚‹ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®æ•°(å€‹)ã¯ã€ã©ã®ã‚¹ãƒ†ãƒ¼ã‚¸ã§ã‚‚å‡ºã™ã€‚
+		// ã‚¹ãƒ†ãƒ¼ã‚¸ã‚’ä½•åº¦åˆ‡ã‚Šæ›¿ãˆã¦ã‚‚ã€ã“ã®æ•°ãŒã‚¹ãƒ†ãƒ¼ã‚¸ã”ã¨ã®æ±ºã¾ã£ãŸæ•°ã«æˆ»ã‚‹(å¢—ãˆç¶šã‘ãªã„)ã“ã¨ã‚’ç¢ºã‹ã‚ã‚‹ãŸã‚ã®è¡¨ç¤ºã€‚
+		// å¼¾ã‚’æ¯å›ä½œã‚‹å½¢ã§ã¯æ’ƒã¤ãŸã³ã«å¢—ãˆãŸã‚Šæ¸›ã£ãŸã‚Šã—ã€ãƒ—ãƒ¼ãƒ«ã§ã¯å¤‰ã‚ã‚‰ãªã„ã“ã¨ã‚’ç¢ºã‹ã‚ã‚‹ãŸã‚ã®è¡¨ç¤ºã§ã‚‚ã‚ã‚‹
 		if (m_activeStage)
 		{
 			uiText << L"Objects: " << m_activeStage->GetGameObjectVec().size() << std::endl;
 		}
 
-		// ƒQ[ƒ€ƒXƒe[ƒW‚Ì‚Æ‚«‚¾‚¯AW‚ß‚½ƒRƒCƒ“‚Ì”‚ğo‚·B
-		// m_activeStage ‚Í Stage Œ^‚È‚Ì‚ÅAGameStage ‚¾‚¯‚ª‚ÂŠÖ”‚ğŒÄ‚Ô‚É‚ÍAdynamic_pointer_cast ‚Å GameStage Œ^‚É’¼‚·B
-		// •Ê‚ÌƒXƒe[ƒW‚Ì‚Æ‚«‚Í nullptr ‚É‚È‚é
+		// ã‚²ãƒ¼ãƒ ã‚¹ãƒ†ãƒ¼ã‚¸ã®ã¨ãã ã‘ã€é›†ã‚ãŸã‚³ã‚¤ãƒ³ã®æ•°ã‚’å‡ºã™ã€‚
+		// m_activeStage ã¯ Stage å‹ãªã®ã§ã€GameStage ã ã‘ãŒæŒã¤é–¢æ•°ã‚’å‘¼ã¶ã«ã¯ã€dynamic_pointer_cast ã§ GameStage å‹ã«ç›´ã™ã€‚
+		// åˆ¥ã®ã‚¹ãƒ†ãƒ¼ã‚¸ã®ã¨ãã¯ nullptr ã«ãªã‚‹
 		const std::shared_ptr<GameStage> gameStage = std::dynamic_pointer_cast<GameStage>(m_activeStage);
 		if (gameStage)
 		{
 			uiText << gameStage->GetCoinText() << std::endl;
-			// g—p’†‚Ì’e‚Ì” / —pˆÓ‚µ‚Ä‚ ‚é’e‚Ì”Bƒv[ƒ‹‚Å‚ÍAObjects ‚Ì”‚Í•Ï‚í‚ç‚¸A‚±‚¿‚ç‚ª‘‚¦‚½‚èŒ¸‚Á‚½‚è‚·‚é
+			// ä½¿ç”¨ä¸­ã®å¼¾ã®æ•° / ç”¨æ„ã—ã¦ã‚ã‚‹å¼¾ã®æ•°ã€‚ãƒ—ãƒ¼ãƒ«ã§ã¯ã€Objects ã®æ•°ã¯å¤‰ã‚ã‚‰ãšã€ã“ã¡ã‚‰ãŒå¢—ãˆãŸã‚Šæ¸›ã£ãŸã‚Šã™ã‚‹
 			uiText << gameStage->GetBulletText() << std::endl;
-			// “G6‘Ì‚Ì¡‚Ìó‘ÔBó‘Ô‚ªØ‚è‘Ö‚í‚é‚Ì‚ğA•¶š‚ÅŠm‚©‚ß‚ç‚ê‚é
+			// æ•µ6ä½“ã®ä»Šã®çŠ¶æ…‹ã€‚çŠ¶æ…‹ãŒåˆ‡ã‚Šæ›¿ã‚ã‚‹ã®ã‚’ã€æ–‡å­—ã§ç¢ºã‹ã‚ã‚‰ã‚Œã‚‹
 			uiText << gameStage->GetEnemyStateText() << std::endl;
-			// g—p’†‚Ì‰Î‰Ô‚Ì—±‚Ì” / —pˆÓ‚µ‚Ä‚ ‚é—±‚Ì”B’e‚ª‰½‚©‚É“–‚½‚é‚Æ‘‚¦Aõ–½‚ÅŒ¸‚é
+			// ä½¿ç”¨ä¸­ã®ç«èŠ±ã®ç²’ã®æ•° / ç”¨æ„ã—ã¦ã‚ã‚‹ç²’ã®æ•°ã€‚å¼¾ãŒä½•ã‹ã«å½“ãŸã‚‹ã¨å¢—ãˆã€å¯¿å‘½ã§æ¸›ã‚‹
 			uiText << gameStage->GetSparkText() << std::endl;
 		}
-		// –Â‚Á‚Ä‚¢‚é‰¹‚Ì” / —pˆÓ‚³‚ê‚Ä‚¢‚é‰¹‚Ì“ü‚ê•¨‚Ì”B
-		// SoundItem ‚ÍA–Â‚ç‚·‚½‚Ñ‚É 1 ‚Âg‚í‚ê‚éB–Â‚èI‚í‚Á‚½‰¹‚ÍAƒ‰ƒCƒuƒ‰ƒŠ‚ª–ˆƒtƒŒ[ƒ€•Ğ•t‚¯‚Ä(m_SourceVoice ‚ğ nullptr ‚É‚µ‚Ä)Ä—˜—p‚·‚é‚Ì‚ÅA
-		// ¶‚Ì”‚ÍA–Â‚èI‚í‚é‚ÆŒ¸‚éB‰E‚Ì”‚ÍA“¯‚É–Â‚Á‚½Å‘å‚Ì”‚Ü‚Å‚µ‚©‘‚¦‚È‚¢
+		// é³´ã£ã¦ã„ã‚‹éŸ³ã®æ•° / ç”¨æ„ã•ã‚Œã¦ã„ã‚‹éŸ³ã®å…¥ã‚Œç‰©ã®æ•°ã€‚
+		// SoundItem ã¯ã€é³´ã‚‰ã™ãŸã³ã« 1 ã¤ä½¿ã‚ã‚Œã‚‹ã€‚é³´ã‚Šçµ‚ã‚ã£ãŸéŸ³ã¯ã€ãƒ©ã‚¤ãƒ–ãƒ©ãƒªãŒæ¯ãƒ•ãƒ¬ãƒ¼ãƒ ç‰‡ä»˜ã‘ã¦(m_SourceVoice ã‚’ nullptr ã«ã—ã¦)å†åˆ©ç”¨ã™ã‚‹ã®ã§ã€
+		// å·¦ã®æ•°ã¯ã€é³´ã‚Šçµ‚ã‚ã‚‹ã¨æ¸›ã‚‹ã€‚å³ã®æ•°ã¯ã€åŒæ™‚ã«é³´ã£ãŸæœ€å¤§ã®æ•°ã¾ã§ã—ã‹å¢—ãˆãªã„
 		const std::vector<std::shared_ptr<SoundItem>>& soundItems = GetXAudio2Manager()->GetSoundItemVec();
 		const auto playingCount = std::count_if(soundItems.begin(), soundItems.end(), [](const std::shared_ptr<SoundItem>& item)
 		{
@@ -267,7 +267,7 @@ namespace basecross
 
 	void Scene::Update(double elapsedTime)
 	{
-		//eƒNƒ‰ƒX‚Ìstatic•Ï”‚ÉelapsedTime‚ğƒRƒs[
+		//è¦ªã‚¯ãƒ©ã‚¹ã®staticå¤‰æ•°ã«elapsedTimeã‚’ã‚³ãƒ”ãƒ¼
 		s_elapsedTime = elapsedTime;
 		if (m_activeStage)
 		{

@@ -1,19 +1,19 @@
 /*!
 @file Box.cpp
-@brief ���̃I�u�W�F�N�g ����
+@brief 箱のオブジェクト 実体
 */
 
 #include "stdafx.h"
 #include "Box.h"
-// �e�N�X�`���ƃ��b�V���̃L�[
+// テクスチャとメッシュのキー
 #include "ResourceKeys.h"
-// �p�x�̐܂�Ԃ��� std::fmod ���g��
+// 角度の折り返しに std::fmod を使う
 #include <cmath>
 
 namespace basecross
 {
-	// �R���X�g���N�^
-	// �󂯎�����l���A�������q���X�g�Ń����o�ϐ��ɓ����(�������̏��Ԃ́A�w�b�_�ł̐錾�̏��Ԃɂ��낦��)
+	// コンストラクタ
+	// 受け取った値を、初期化子リストでメンバ変数に入れる(初期化の順番は、ヘッダでの宣言の順番にそろえる)
 	Box::Box(const std::shared_ptr<Stage>& stage, const std::wstring& textureKey, const Vec3& position, const Vec3& scale, float rotationYDegrees, float spinSpeedDegrees) :
 		GameObject(stage),
 		m_textureKey(textureKey),
@@ -24,7 +24,7 @@ namespace basecross
 	{
 	}
 
-	// ����������
+	// 初期化処理
 	void Box::OnCreate()
 	{
 		SetupShadow();
@@ -33,73 +33,73 @@ namespace basecross
 		SetupCollision();
 	}
 
-	// �X�V����
+	// 更新処理
 	void Box::OnUpdate(double delta)
 	{
-		// ���Ȃ����́A���t���[��������ݒ肵�����Ă������ς��Ȃ��̂ŉ������Ȃ�
-		// (0 �����������̂� 0 �Ɣ�ׂ�̂́A�v�Z�덷��������Ȃ��̂Ŗ��Ȃ�)
+		// 回らない箱は、毎フレーム向きを設定し直しても何も変わらないので何もしない
+		// (0 を代入したものを 0 と比べるのは、計算誤差が混ざらないので問題ない)
 		if (m_spinSpeedDegrees == 0.0f)
 		{
 			return;
 		}
 
-		// delta �͑O�̃t���[������̌o�ߎ���(�P�ʂ͕b)�Bfloat �ɍ��킹�Č^�ϊ�����
+		// delta は前のフレームからの経過時間(単位は秒)。float に合わせて型変換する
 		const float deltaSeconds = static_cast<float>(delta);
-		// 1�b������̉�]�� �~ �o�ߎ��ԁBFPS ������Ă��A1�b�Ԃɉ��p�x�͓����ɂȂ�
+		// 1秒あたりの回転量 × 経過時間。FPS が違っても、1秒間に回る角度は同じになる
 		m_rotationYDegrees += m_spinSpeedDegrees * deltaSeconds;
 
-		// �p�x�����������Ȃ��悤�A1��(360�x)���Ƃɐ܂�Ԃ��Bfmod �͕��̒l(�t��])�ł��g����
+		// 角度が増え続けないよう、1周(360度)ごとに折り返す。fmod は負の値(逆回転)でも使える
 		constexpr float FullTurnDegrees = 360.0f;
 		m_rotationYDegrees = std::fmod(m_rotationYDegrees, FullTurnDegrees);
 
 		ApplyRotation();
 	}
 
-	// �e(�V���h�E�}�b�v)��p�ӂ���
+	// 影(シャドウマップ)を用意する
 	void Box::SetupShadow()
 	{
-		// ���̔��̉e�����B�e�̌`�Ɏg�����b�V���́A�����ڂƓ��������̂ɂ���
+		// この箱の影を作る。影の形に使うメッシュは、見た目と同じ立方体にする
 		auto shadow = AddComponent<Shadowmap>();
 		shadow->SetBaseMesh(MeshKey::Cube);
 	}
 
-	// ������(�`��R���|�[�l���g)��p�ӂ���
+	// 見た目(描画コンポーネント)を用意する
 	void Box::SetupDraw()
 	{
-		// �`��R���|�[�l���g��t���āA�����̂̃��b�V�����w�肷��
+		// 描画コンポーネントを付けて、立方体のメッシュを指定する
 		auto draw = AddComponent<PNTStaticDraw>();
 		draw->SetBaseMesh(MeshKey::Cube);
-		// �͗l(�e�N�X�`��)��\��B�L�[�́A�������Ɏ󂯎���Ċo���Ă���������
+		// 模様(テクスチャ)を貼る。キーは、生成時に受け取って覚えておいたもの
 		draw->SetBaseTexture(m_textureKey);
-		// ���̔��⋅�����Ƃ����e���A���̔��̕\�ʂɂ��f��悤�ɂ���
+		// 他の箱や球が落とした影が、この箱の表面にも映るようにする
 		draw->SetOwnShadowActive(true);
 	}
 
-	// �ʒu�E�傫���E������ݒ肷��
+	// 位置・大きさ・向きを設定する
 	void Box::SetupTransform()
 	{
-		// STEP4: Transform �͍ŏ�����t���Ă���̂ŁAGetComponent �Ŏ��o���ă����o�ϐ��Ɋo����BApplyRotation ���g���̂ŁA�ĂԂ��O�Ɋo����
+		// STEP4: Transform は最初から付いているので、GetComponent で取り出してメンバ変数に覚える。ApplyRotation が使うので、呼ぶより前に覚える
 		m_transform = GetComponent<Transform>();
 		m_transform->SetPosition(m_startPosition);
-		// �傫���ƌ������ݒ肷��
+		// 大きさと向きも設定する
 		m_transform->SetScale(m_startScale);
 		ApplyRotation();
 	}
 
-	// �Փ˔����p�ӂ���
+	// 衝突判定を用意する
 	void Box::SetupCollision()
 	{
-		// ���̌`�̏Փ˔����t����B�`�̑傫���ƌ����́ATransform �̑傫���ƌ��������̂܂܎g����
+		// 箱の形の衝突判定を付ける。形の大きさと向きは、Transform の大きさと向きがそのまま使われる
 		auto collision = AddComponent<CollisionObb>();
-		// ���͓����Ȃ����Ȃ̂� Fixed(�Œ�)�ɂ���BFixed �̔��͉����ꂸ�A�Ԃ��������肾���������߂����
+		// 箱は動かない側なので Fixed(固定)にする。Fixed の箱は押されず、ぶつかった相手だけが押し戻される
 		collision->SetFixed(true);
 	}
 
-	// ���̌����� Transform �ɐݒ肷��
+	// 今の向きを Transform に設定する
 	void Box::ApplyRotation()
 	{
-		// STEP4: ��锠�͖��t���[���Ă΂��̂ŁAGetComponent �ŒT�����A�o���Ă������R���|�[�l���g���g��
-		// SetRotation �͊p�x�����W�A���Ŏ󂯎��̂ŁA�x����ϊ�����
+		// STEP4: 回る箱は毎フレーム呼ばれるので、GetComponent で探さず、覚えておいたコンポーネントを使う
+		// SetRotation は角度をラジアンで受け取るので、度から変換する
 		m_transform->SetRotation(Vec3(0.0f, XMConvertToRadians(m_rotationYDegrees), 0.0f));
 	}
 

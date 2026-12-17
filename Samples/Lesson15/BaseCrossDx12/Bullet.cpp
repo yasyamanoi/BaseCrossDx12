@@ -1,30 +1,30 @@
 /*!
 @file Bullet.cpp
-@brief �e�̃I�u�W�F�N�g ����
+@brief 弾のオブジェクト 実体
 */
 
 #include "stdafx.h"
 #include "Bullet.h"
-// STEP4: ������������� Barrel �^�Ƃ��Ĉ����̂œǂݍ���
+// STEP4: 当たった相手を Barrel 型として扱うので読み込む
 #include "Barrel.h"
-// �e�N�X�`���E���b�V���E�^�O�̃L�[
+// テクスチャ・メッシュ・タグのキー
 #include "ResourceKeys.h"
 
 namespace basecross
 {
-	// STEP1: �e�̒��a(m)
+	// STEP1: 弾の直径(m)
 	constexpr float BulletDiameter = 0.3f;
-	// STEP1: �e�̑���(m/�b)�B��������ƁA1�t���[���Ői�ދ����������Ȃ�A���������щz���ē�����Ȃ��Ȃ�
-	// (�Փ˔���́A���̏u�Ԃɏd�Ȃ��Ă��邩�����𒲂ׂ邽�߁BSTEP3 �ŏՓ˔����t����ƋN����)�B
-	// 10m/�b�Ȃ�A60fps ��1�t���[���ɖ� 0.17m �i�݁A�e�̒��a(0.3m)���Z���B
-	// ����: ���� 0.5m �̖�̒��� 60fps ��17�������ƁA10m/�b�� 25m/�b�͑S�e�����A50m/�b��16���A100m/�b��4������������Ȃ�����
+	// STEP1: 弾の速さ(m/秒)。速すぎると、1フレームで進む距離が長くなり、薄い物を飛び越えて当たらなくなる
+	// (衝突判定は、その瞬間に重なっているかだけを調べるため。STEP3 で衝突判定を付けると起きる)。
+	// 10m/秒なら、60fps で1フレームに約 0.17m 進み、弾の直径(0.3m)より短い。
+	// 実測: 厚さ 0.5m の門の柱に 60fps で17発ずつ撃つと、10m/秒と 25m/秒は全弾命中、50m/秒は16発、100m/秒は4発しか当たらなかった
 	constexpr float BulletSpeed = 10.0f;
-	// STEP2: �e�����ł����鎞��(�b)�B���̎��Ԃ����ƁA���ɂ�������Ȃ��Ă�������B
-	// 1.5�b �~ 10m/�b = 15m ���(���̕��� 20m)
+	// STEP2: 弾が飛んでいられる時間(秒)。この時間がたつと、何にも当たらなくても消える。
+	// 1.5秒 × 10m/秒 = 15m 飛ぶ(床の幅は 20m)
 	constexpr float BulletLifeSeconds = 1.5f;
 
-	// �R���X�g���N�^
-	// �󂯎�����l���A�������q���X�g�Ń����o�ϐ��ɓ����(�������̏��Ԃ́A�w�b�_�ł̐錾�̏��Ԃɂ��낦��)
+	// コンストラクタ
+	// 受け取った値を、初期化子リストでメンバ変数に入れる(初期化の順番は、ヘッダでの宣言の順番にそろえる)
 	Bullet::Bullet(const std::shared_ptr<Stage>& stage, const Vec3& position, const Vec3& direction, const std::shared_ptr<GameObject>& owner) :
 		GameObject(stage),
 		m_startPosition(position),
@@ -34,7 +34,7 @@ namespace basecross
 	{
 	}
 
-	// ����������
+	// 初期化処理
 	void Bullet::OnCreate()
 	{
 		SetupShadow();
@@ -43,16 +43,16 @@ namespace basecross
 		SetupCollision();
 	}
 
-	// �X�V����
+	// 更新処理
 	void Bullet::OnUpdate(double delta)
 	{
 		const float deltaSeconds = static_cast<float>(delta);
 		auto transform = GetComponent<Transform>();
 
-		// ����(����1) �~ ����(m/�b) �~ �o�ߎ���(�b) = ���̃t���[���Ői�ދ���(m)
+		// 向き(長さ1) × 速さ(m/秒) × 経過時間(秒) = このフレームで進む距離(m)
 		transform->SetPosition(transform->GetPosition() + m_direction * (BulletSpeed * deltaSeconds));
 
-		// STEP2: �c��̎��Ԃ����炵�āA�Ȃ��Ȃ����������
+		// STEP2: 残りの時間を減らして、なくなったら消える
 		m_remainingSeconds -= deltaSeconds;
 		if (m_remainingSeconds <= 0.0f)
 		{
@@ -60,10 +60,10 @@ namespace basecross
 		}
 	}
 
-	// STEP3: ���̕��ɂԂ������ŏ��̃t���[���ɌĂ΂��B���ɓ������Ă��e�͏�����
+	// STEP3: 他の物にぶつかった最初のフレームに呼ばれる。何に当たっても弾は消える
 	void Bullet::OnCollisionEnter(const CollisionPair& pair)
 	{
-		// STEP4: ���肪�M�Ȃ�A�󂵂Ă��炤
+		// STEP4: 相手が樽なら、壊してもらう
 		const std::shared_ptr<Barrel> barrel = GetBarrel(pair);
 		if (barrel)
 		{
@@ -73,77 +73,77 @@ namespace basecross
 		Vanish();
 	}
 
-	// �e(�V���h�E�}�b�v)��p�ӂ���
+	// 影(シャドウマップ)を用意する
 	void Bullet::SetupShadow()
 	{
-		// ���̒e�̉e�����B�e�̌`�Ɏg�����b�V���́A�����ڂƓ������ɂ���
+		// この弾の影を作る。影の形に使うメッシュは、見た目と同じ球にする
 		auto shadow = AddComponent<Shadowmap>();
 		shadow->SetBaseMesh(MeshKey::Sphere);
 	}
 
-	// ������(�`��R���|�[�l���g)��p�ӂ���
+	// 見た目(描画コンポーネント)を用意する
 	void Bullet::SetupDraw()
 	{
-		// �`��R���|�[�l���g��t���āA���̃��b�V���ƁA���Ɠ����͗l���w�肷��
+		// 描画コンポーネントを付けて、球のメッシュと、球と同じ模様を指定する
 		auto draw = AddComponent<PNTStaticDraw>();
 		draw->SetBaseMesh(MeshKey::Sphere);
 		draw->SetBaseTexture(TextureKey::Ball);
-		// ���Ɠ����͗l�ɂ͔������̕���������̂ŁA�����Č�����
+		// 球と同じ模様には半透明の部分があるので、透けて見せる
 		SetAlphaActive(true);
 	}
 
-	// �ŏ��̈ʒu�Ƒ傫����ݒ肷��
+	// 最初の位置と大きさを設定する
 	void Bullet::SetupTransform()
 	{
 		auto transform = GetComponent<Transform>();
 		transform->SetPosition(m_startPosition);
-		// ���̃��b�V���͒��a 1m �Ȃ̂ŁA���a�����̂܂ܑ傫��(�{��)�ɂ���΁A���̒��a�̋��ɂȂ�
+		// 球のメッシュは直径 1m なので、直径をそのまま大きさ(倍率)にすれば、その直径の球になる
 		transform->SetScale(Vec3(BulletDiameter, BulletDiameter, BulletDiameter));
 	}
 
-	// STEP3: �Փ˔����p�ӂ���
+	// STEP3: 衝突判定を用意する
 	void Bullet::SetupCollision()
 	{
-		// ���̌`�̏Փ˔����t����B�傫���� Transform �̑傫��(���a 0.3m)�����̂܂܎g����
+		// 球の形の衝突判定を付ける。大きさは Transform の大きさ(直径 0.3m)がそのまま使われる
 		auto collision = AddComponent<CollisionSphere>();
-		// �e�� Fixed �ɂ��Ȃ��B�Ԃ������Ƃ��̃R�[���o�b�N�� Fixed �łȂ����ɂ�������̂ŁA
-		// �e�� OnCollisionEnter ���󂯎��ɂ� Fixed �łȂ��K�v������
+		// 弾は Fixed にしない。ぶつかったときのコールバックは Fixed でない側にだけ来るので、
+		// 弾が OnCollisionEnter を受け取るには Fixed でない必要がある
 		collision->SetFixed(false);
-		// STEP3: �������҂Ƃ͓�����Ȃ��悤�ɂ���B�e�͌������҂̑̂Əd�Ȃ�ʒu���琶�܂��̂ŁA���O���Ȃ��ƁA���܂�Ă���(�ŏ��̏Փ˔����)�������҂ɓ������ď�����(60fps �ł̎����B�t���[�����[�g���Ⴂ�ƁA1�t���[���ő̂̊O�܂Ői��œ�����Ȃ����Ƃ�����)�B
-		// �������҂����ɂ��Ȃ��Ƃ�(lock ����)�́A���O���鑊�肪���Ȃ��̂Ŕ�΂�
+		// STEP3: 撃った者とは当たらないようにする。弾は撃った者の体と重なる位置から生まれるので、除外しないと、生まれてすぐ(最初の衝突判定で)撃った者に当たって消える(60fps での実測。フレームレートが低いと、1フレームで体の外まで進んで当たらないこともある)。
+		// 撃った者が既にいないとき(lock が空)は、除外する相手がいないので飛ばす
 		const std::shared_ptr<GameObject> owner = m_owner.lock();
 		if (owner)
 		{
 			collision->AddExcludeCollisionGameObject(owner);
 		}
-		// STEP3: �R�C���͒ʂ蔲����B�^�O�ŏ��O����΁A�R�C�������������Ă��A��������������Ȃ��Ȃ�
-		// (OnCollisionEnter �̒��Ō������� return �����14��̂����Ƃ͈Ⴂ�A�Փ˔��肻�̂��̂��N���Ȃ�)
+		// STEP3: コインは通り抜ける。タグで除外すれば、コインが何枚あっても、そもそも当たらなくなる
+		// (OnCollisionEnter の中で見分けて return する第14回のやり方とは違い、衝突判定そのものが起きない)
 		collision->AddExcludeCollisionTag(TagKey::Coin);
 	}
 
-	// STEP4: �����������肪�M�Ȃ炻�̒M��Ԃ��B�M�łȂ���� nullptr ��Ԃ�
+	// STEP4: 当たった相手が樽ならその樽を返す。樽でなければ nullptr を返す
 	std::shared_ptr<Barrel> Bullet::GetBarrel(const CollisionPair& pair) const
 	{
-		// ����̏Փ˔���R���|�[�l���g�� weak_ptr �Ŏ����Ă���Block() �� shared_ptr �����o�����A
-		// ���肪����������΋�(nullptr)�ɂȂ�̂ŁA�g���O�ɕK���m���߂�
+		// 相手の衝突判定コンポーネントは weak_ptr で持っている。lock() で shared_ptr を取り出すが、
+		// 相手がもう無ければ空(nullptr)になるので、使う前に必ず確かめる
 		const std::shared_ptr<Collision> otherCollision = pair.m_Dest.lock();
 		if (!otherCollision)
 		{
 			return nullptr;
 		}
 
-		// �{���ɒM�Ȃ� dynamic_pointer_cast ���������Ē��g������A�ǂ┠�ȂǕʂ̕��Ȃ� nullptr �ɂȂ�
+		// 本当に樽なら dynamic_pointer_cast が成功して中身が入り、壁や箱など別の物なら nullptr になる
 		return std::dynamic_pointer_cast<Barrel>(otherCollision->GetGameObject());
 	}
 
-	// STEP2: �����������Ăق����ƁA�X�e�[�W�ɗ���
+	// STEP2: 自分を消してほしいと、ステージに頼む
 	void Bullet::Vanish()
 	{
-		// ���������Ă���̂̓X�e�[�W(�X�e�[�W�̈ꗗ�� shared_ptr �Ŏ����Ă���)�Ȃ̂ŁA�����d�����X�e�[�W�ɗ��ށB
-		// �X�e�[�W�ɂ́A�������w�� shared_ptr ��n���BGetThis �́A���� shared_ptr ������Ă����B
-		// this(�ӂ��̃|�C���^)��n�����Ƃ͂ł��Ȃ��B
-		// ���񂾂����ŁA�����ɂ͏����Ȃ��B���ۂɈꗗ����O���͎̂��̃t���[���̍ŏ��ŁA
-		// ����܂ł́A���̃t���[���̎c��̍X�V�E�Փ˔���E�`��͑���
+		// 物を持っているのはステージ(ステージの一覧が shared_ptr で持っている)なので、消す仕事もステージに頼む。
+		// ステージには、自分を指す shared_ptr を渡す。GetThis は、その shared_ptr を作ってくれる。
+		// this(ふつうのポインタ)を渡すことはできない。
+		// 頼んだだけで、すぐには消えない。実際に一覧から外れるのは次のフレームの最初で、
+		// それまでは、このフレームの残りの更新・衝突判定・描画は続く
 		GetStage()->RemoveGameObject(GetThis<Bullet>());
 	}
 

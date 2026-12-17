@@ -1,45 +1,45 @@
 /*!
 @file Enemy.cpp
-@brief �G(�X�P���g��)�B��Ԃɉ����ē���(�҂E�ǂ��E�߂�E������) ����
+@brief 敵(スケルトン)。状態に応じて動く(待つ・追う・戻る・逃げる) 実体
 */
 
 #include "stdafx.h"
 #include "Enemy.h"
-// ���f���E�e�N�X�`���E�A�j���[�V�����̃L�[
+// モデル・テクスチャ・アニメーションのキー
 #include "ResourceKeys.h"
-// �p�x��ڕW�֋߂Â��銄���� 1 �܂łɎ��߂� std::min ���g���B�ʒu�����͈̔͂Ɏ��߂� std::clamp ���g��
+// 角度を目標へ近づける割合を 1 までに収める std::min を使う。位置を床の範囲に収める std::clamp も使う
 #include <algorithm>
-// �i�ތ����Ɨ͂̌v�Z(���R�֐�)
+// 進む向きと力の計算(自由関数)
 #include "Steering.h"
-// ���̑傫��(FloorSetting)�B������G�����̊O�֏o�Ȃ��悤�ɁA�ʒu�����߂�͈͂����߂�̂Ɏg��
+// 床の大きさ(FloorSetting)。逃げる敵が床の外へ出ないように、位置を収める範囲を求めるのに使う
 #include "StageSettings.h"
 
 namespace basecross
 {
-	// �X�P���g���̃��f���̃}�e���A��(�͗l��\��P��)�̔ԍ��B�}�e���A����2����B0 �Ԃ� skeleton(�̑S��)�A1 �Ԃ� Glow(�ڂ̕����B��̑O�́A���� 1.58m ���� 1.70m �̂��������Ȕ͈�)�B
-	// GetMaterials() �̖��O�ƁA�}�e���A�����Ƃ̒��_�͈̔͂𒲂ׂČ��߂��B�͗l(skeleton_texture.png)��\��̂͑̂� 0 �ԁBGlow �ɂ͓\��Ȃ�(�͗l�Ȃ��̊D�F�̂܂�)
+	// スケルトンのモデルのマテリアル(模様を貼る単位)の番号。マテリアルは2つある。0 番が skeleton(体全体)、1 番が Glow(目の部分。顔の前の、高さ 1.58m から 1.70m のごく小さな範囲)。
+	// GetMaterials() の名前と、マテリアルごとの頂点の範囲を調べて決めた。模様(skeleton_texture.png)を貼るのは体の 0 番。Glow には貼らない(模様なしの灰色のまま)
 	constexpr size_t SkeletonMaterialIndex = 0;
 
-	// ���̑���(m/�b)���x���Ƃ��́A�~�܂��Ă���Ƃ݂Ȃ��B������ς����A�ҋ@�̓����ɂ���B
-	// ���x�� 0 �ɋ߂��ƁA���������߂��Ȃ�(���� 0 �̃x�N�g���Ɍ����͖���)����
+	// この速さ(m/秒)より遅いときは、止まっているとみなす。向きを変えず、待機の動きにする。
+	// 速度が 0 に近いと、向きを決められない(長さ 0 のベクトルに向きは無い)ため
 	constexpr float WalkSpeedThreshold = 0.1f;
 
-	// �A�j���[�V������؂�ւ���Ƃ��A�O�̓����ƍ������킹��b��(0�Ȃ瑦���ɐ؂�ւ��)
+	// アニメーションを切り替えるとき、前の動きと混ぜ合わせる秒数(0なら即座に切り替わる)
 	constexpr float AnimationFadeSeconds = 0.2f;
-	// �̂̏Փ˔���(�J�v�Z��)�̑傫���B�J�v�Z���́A�~���̏㉺�ɔ�����t�����`�B
-	// �X�P���g���̐g���� 2.17m(���f���̒��_�̍����͈̔͂𑪂����B�R�m�� 2.54m)�ŁA�R�m�̖� 0.85 �{�B
-	// ����(���a)���A�R�m�� 0.8m �� 0.85 ���|���� 0.68m ���ۂ߂� 0.7m �ɂ���(���̕��͖� 0.74m �Ȃ̂ŁA���Ɏ��܂�)
+	// 体の衝突判定(カプセル)の大きさ。カプセルは、円柱の上下に半球を付けた形。
+	// スケルトンの身長は 2.17m(モデルの頂点の高さの範囲を測った。騎士は 2.54m)で、騎士の約 0.85 倍。
+	// 太さ(直径)も、騎士の 0.8m に 0.85 を掛けた 0.68m を丸めて 0.7m にした(胴の幅は約 0.74m なので、胴に収まる)
 	constexpr float BodyDiameter = 0.7f;
-	// �~���̕����̍���(m)�B�㉺�̔����̒��S�ǂ����̋����ŁA�����͊܂܂Ȃ��B�S�� 2.17m ���璼�a 0.7m ���������l
+	// 円柱の部分の高さ(m)。上下の半球の中心どうしの距離で、半球は含まない。全高 2.17m から直径 0.7m を引いた値
 	constexpr float BodyCylinderHeight = 1.47f;
-	// ����(Transform �̈ʒu)����A�J�v�Z���̒��S�܂ł̍���(m)�B�S�� 2.17m �̔���
+	// 足元(Transform の位置)から、カプセルの中心までの高さ(m)。全高 2.17m の半分
 	constexpr float BodyCenterHeight = 1.085f;
 
-	// �̂̌����̕ς��₷��(1/�b)�B�R�m�Ɠ����l�B1�t���[���ŁA�ڕW�܂ł̊p�x�̍��̂����A�u���̒l �~ �o�ߎ���(�b)�v�̊��������߂Â��B
-	// 60fps(1�t���[�� 1/60�b)�Ȃ�A15 �~ 1/60 = 0.25 �ŁA����4����1���߂Â�
+	// 体の向きの変わりやすさ(1/秒)。騎士と同じ値。1フレームで、目標までの角度の差のうち、「この値 × 経過時間(秒)」の割合だけ近づく。
+	// 60fps(1フレーム 1/60秒)なら、15 × 1/60 = 0.25 で、差の4分の1ずつ近づく
 	constexpr float TurnSharpness = 15.0f;
 
-	// STEP2: ��Ԃ̖��O��Ԃ��B��Ԃ��Ƃ� switch �ŏ���(��17��̔��Ɠ���)
+	// STEP2: 状態の名前を返す。状態ごとに switch で書く(第17回の扉と同じ)
 	std::wstring GetEnemyStateName(EnemyState state)
 	{
 		switch (state)
@@ -54,15 +54,15 @@ namespace basecross
 			return L"Flee";
 		}
 
-		// switch �̂��Ƃɂ� return �������B�����֗���̂́AEnemyState �ɖ����l�̂Ƃ��B
-		// ����: ���� return �������Ȃ��ƁA�x�� C4715�u�l��Ԃ��Ȃ��R���g���[�� �p�X������܂��v�� 1 ���o��(�S���� case �� return ���Ă��Ă��o��)�B
-		// �܂��Acase �������Y�ꂽ��Ԃ́A�����܂ŗ��āuUnknown�v�Əo��(�x���͏o�Ȃ�)
+		// switch のあとにも return を書く。ここへ来るのは、EnemyState に無い値のとき。
+		// 実測: この return を書かないと、警告 C4715「値を返さないコントロール パスがあります」が 1 件出た(全部の case が return していても出た)。
+		// また、case を書き忘れた状態は、ここまで来て「Unknown」と出た(警告は出ない)
 		return L"Unknown";
 	}
 
-	// �R���X�g���N�^
-	// �󂯎�����l���A�������q���X�g�Ń����o�ϐ��ɓ����
-	// �����̐ݒ�(settings)���󂯎���āA�����o�ϐ��ɃR�s�[���Ď��B�󂯎�鑤�� const �Q�ƂȂ̂ŁA�R�s�[��1�񂾂�
+	// コンストラクタ
+	// 受け取った値を、初期化子リストでメンバ変数に入れる
+	// 動きの設定(settings)も受け取って、メンバ変数にコピーして持つ。受け取る側は const 参照なので、コピーは1回だけ
 	Enemy::Enemy(const std::shared_ptr<Stage>& stage, const Vec3& position, const EnemyMovementSettings& settings) :
 		GameObject(stage),
 		m_startPosition(position),
@@ -70,7 +70,7 @@ namespace basecross
 	{
 	}
 
-	// ����������
+	// 初期化処理
 	void Enemy::OnCreate()
 	{
 		SetupShadow();
@@ -80,78 +80,78 @@ namespace basecross
 		SetupCollision();
 	}
 
-	// �X�V�����B�� �� ���x �� �ʒu�̏��ɁA���t���[���X�V����
+	// 更新処理。力 → 速度 → 位置の順に、毎フレーム更新する
 	void Enemy::OnUpdate(double delta)
 	{
 		const float deltaSeconds = static_cast<float>(delta);
 
-		// STEP4: ���̏�Ԃɓ����Ă���̎��Ԃ�i�߂�
+		// STEP4: 今の状態に入ってからの時間を進める
 		m_stateSeconds += deltaSeconds;
 
-		// ��Ԃ����߂�B���̂��Ƃ̓����́A���܂�����Ԃɏ]��
+		// 状態を決める。そのあとの動きは、決まった状態に従う
 		UpdateState();
 
-		// �͂����߂āA���x�ɉ����A���x�ňʒu�𓮂���
+		// 力を求めて、速度に加え、速度で位置を動かす
 		const Vec3 force = CalculateForce();
 		UpdateVelocity(force, deltaSeconds);
 		Move(deltaSeconds);
-		// ���x�̌����ցA�̂�������
+		// 速度の向きへ、体を向ける
 		FaceVelocity(deltaSeconds);
 
-		// �����Ă���Ε����A�~�܂��Ă���Αҋ@�̓����ɂ���
+		// 動いていれば歩き、止まっていれば待機の動きにする
 		ChangeAnimation(SelectAnimation());
 	}
 
-	// �e(�V���h�E�}�b�v)��p�ӂ���
+	// 影(シャドウマップ)を用意する
 	void Enemy::SetupShadow()
 	{
-		// �R�m�Ɠ����B�A�j���[�V�����̎p���ɍ��킹�ĉe�������悤�AShadowmapBone ���g���B�e�̌`�Ɏg�����b�V���́A���f���������Ă���
+		// 騎士と同じ。アニメーションの姿勢に合わせて影も動くよう、ShadowmapBone を使う。影の形に使うメッシュは、モデルが持っている
 		const std::shared_ptr<BaseModel> model = BaseScene::Get()->GetModel(ModelKey::Enemy);
 		auto shadow = AddComponent<ShadowmapBone>();
 		shadow->SetBaseMesh(model->GetMesh());
 	}
 
-	// ������(�`��R���|�[�l���g)��p�ӂ���
+	// 見た目(描画コンポーネント)を用意する
 	void Enemy::SetupDraw()
 	{
-		// �`��R���|�[�l���g��t���āAScene �ɓo�^�������f�����w�肷��
+		// 描画コンポーネントを付けて、Scene に登録したモデルを指定する
 		auto draw = AddComponent<PNTModelDraw>();
 		draw->SetModel(ModelKey::Enemy);
-		// ���f����ǂނƂ��ɖ͗l�͓ǂ܂Ȃ������̂ŁAScene �ɓo�^�����͗l�������œ\��
+		// モデルを読むときに模様は読まなかったので、Scene に登録した模様をここで貼る
 		draw->SetMaterialTexture(SkeletonMaterialIndex, BaseScene::Get()->GetTexture(TextureKey::Skeleton));
 	}
 
-	// �A�j���[�V�������Đ�����R���|�[�l���g��p�ӂ��A�ŏ��͑ҋ@�̓����ɂ���
+	// アニメーションを再生するコンポーネントを用意し、最初は待機の動きにする
 	void Enemy::SetupAnimator()
 	{
-		// �t�����R���|�[�l���g�́A�����o�ϐ��Ɋo����
+		// 付けたコンポーネントは、メンバ変数に覚える
 		m_animator = AddComponent<Animator>();
 		m_animator->SetModel(ModelKey::Enemy);
 		m_animator->Play(AnimationKey::Idle);
 	}
 
-	// �ŏ��̈ʒu��ݒ肷��
+	// 最初の位置を設定する
 	void Enemy::SetupTransform()
 	{
-		// Transform �͍ŏ�����t���Ă���̂ŁAGetComponent �Ŏ��o���ă����o�ϐ��Ɋo����
+		// Transform は最初から付いているので、GetComponent で取り出してメンバ変数に覚える
 		m_transform = GetComponent<Transform>();
 		m_transform->SetPosition(m_startPosition);
 	}
 
-	// �Փ˔���(�̂̌`)��p�ӂ���
+	// 衝突判定(体の形)を用意する
 	void Enemy::SetupCollision()
 	{
-		// �R�m�Ɠ����A�J�v�Z���̏Փ˔���B�ǂ┠��ʂ蔲���Ȃ��悤�ɂ���
+		// 騎士と同じ、カプセルの衝突判定。壁や箱を通り抜けないようにする
 		auto collision = AddComponent<CollisionCapsule>();
 		collision->SetBaseDiameter(BodyDiameter);
 		collision->SetBaseHeight(BodyCylinderHeight);
-		// �`�̒��S�́A�ӂ� Transform �̈ʒu(����)�ɒu�����B���̂܂܂��ƁA�`�̉�������������艺�ɂ͂ݏo���̂ŁA�̂̐^�񒆂̍����ւ��炷
+		// 形の中心は、ふつう Transform の位置(足元)に置かれる。そのままだと、形の下半分が足元より下にはみ出すので、体の真ん中の高さへずらす
 		collision->SetCenterOffset(Vec3(0.0f, BodyCenterHeight, 0.0f));
-		// �G�͕ǂ┠�ɂԂ������牟���߂���鑤�Ȃ̂ŁAFixed �ɂ��Ȃ�
+		// 敵は壁や箱にぶつかったら押し戻される側なので、Fixed にしない
 		collision->SetFixed(false);
 	}
 
-	// �]�ޑ��x(���������Bm/�b)��Ԃ�
+	// 望む速度(水平だけ。m/秒)を返す
 	Vec3 Enemy::CalculateDesiredVelocity() const
 	{
 		const std::shared_ptr<GameObject> player = FindPlayer();
@@ -163,57 +163,57 @@ namespace basecross
 		const Vec3 myPosition = m_transform->GetPosition();
 		const Vec3 playerPosition = player->GetComponent<Transform>()->GetPosition();
 
-		// ��Ԃ��ƂɁA�]�ޑ��x�����߂�
+		// 状態ごとに、望む速度を決める
 		switch (m_state)
 		{
 		case EnemyState::Wait:
-			// �҂�: �~�܂��Ă�����
+			// 待つ: 止まっていたい
 			return Vec3(0.0f, 0.0f, 0.0f);
 		case EnemyState::Chase:
-			// �ǂ�: �R�m�֌������B�߂Â��ƒx���Ȃ�A�R�m�̈ʒu�Ŏ~�܂肽��(��25��� STEP1 �́A�߂��Ă��ō����x�̂܂܂�����)
+			// 追う: 騎士へ向かう。近づくと遅くなり、騎士の位置で止まりたい(第25回の STEP1 は、近くても最高速度のままだった)
 			return Steering::GetArrivalVelocity(myPosition, playerPosition, m_settings.maxSpeed, m_settings.slowRadius);
 		case EnemyState::Return:
-			// STEP3: �߂�: �o���_�֌������B�R�m�֌������Ƃ��Ɠ����֐��ŁA�s���悾�����Ⴄ
+			// STEP3: 戻る: 出発点へ向かう。騎士へ向かうときと同じ関数で、行き先だけが違う
 			return Steering::GetArrivalVelocity(myPosition, m_startPosition, m_settings.maxSpeed, m_settings.slowRadius);
 		case EnemyState::Flee:
-			// STEP4: ������: �R�m���痣�������ɁA�ō����x�œ��������B�R�m�̈ʒu���玩���֌������������A���������B
-			// �����̌v�Z�́A�ǂ�������Ƃ��Ɠ����֐�(from �� to �����ւ��邾��)
+			// STEP4: 逃げる: 騎士から離れる向きに、最高速度で逃げたい。騎士の位置から自分へ向かう向きが、離れる向き。
+			// 向きの計算は、追いかけるときと同じ関数(from と to を入れ替えるだけ)
 			return Steering::GetSeekVelocity(playerPosition, myPosition, m_settings.maxSpeed);
 		}
 
-		// switch �̂��Ƃɂ� return �������B�����֗���̂́AEnemyState �ɖ����l�̂Ƃ��B
-		// ����: ���� return �������Ȃ��ƁA�x�� C4715�u�l��Ԃ��Ȃ��R���g���[�� �p�X������܂��v�� 1 ���o��(�S���� case �� return ���Ă��Ă��o��)
+		// switch のあとにも return を書く。ここへ来るのは、EnemyState に無い値のとき。
+		// 実測: この return を書かないと、警告 C4715「値を返さないコントロール パスがあります」が 1 件出た(全部の case が return していても出た)
 		return Vec3(0.0f, 0.0f, 0.0f);
 	}
 
-	// STEP1: �R�m��T���ĕԂ�
+	// STEP1: 騎士を探して返す
 	std::shared_ptr<GameObject> Enemy::FindPlayer() const
 	{
-		// �R�m���A���L�I�u�W�F�N�g�Ƃ��ĒT���BGameStage ���ASharedKey::Player �̖��O�œo�^���Ă���B
-		// ��2������ false �́u������Ȃ��Ă���O�ɂ��Ȃ��v�Ƃ����Ӗ�(������Ȃ���� nullptr ���Ԃ�)�B
-		// �T���̂� OnCreate �ł͂Ȃ��A���t���[���� OnUpdate �ɂ���BOnCreate �ŒT���ƁA�R�m���O�ɓG��������Ƃ��A�܂��o�^����Ă��Ȃ��ė�O�ɂȂ�
+		// 騎士を、共有オブジェクトとして探す。GameStage が、SharedKey::Player の名前で登録してある。
+		// 第2引数の false は「見つからなくても例外にしない」という意味(見つからなければ nullptr が返る)。
+		// 探すのは OnCreate ではなく、毎フレームの OnUpdate にする。OnCreate で探すと、騎士より前に敵を作ったとき、まだ登録されていなくて例外になる
 		return GetStage()->GetSharedGameObject(SharedKey::Player, false);
 	}
 
-	// STEP1: ��Ԃ�؂�ւ���
+	// STEP1: 状態を切り替える
 	void Enemy::ChangeState(EnemyState newState)
 	{
 		m_state = newState;
-		// STEP4: �V������Ԃɓ����Ă���̎��Ԃ��A0 ���琔�������B�����ɏ����΁A�ǂ�����؂�ւ��Ă��A�����������R��Ȃ��B
-		// ����: ���̍s�������ƁA�ŏ��̓����鎞�Ԃ� 3.0 �b�łȂ��� 2.1 �b�ɂȂ�(�G�����܂�Ă���̎��Ԃ�������)�A2 ��ڂ̓������ 1 �t���[���ŏI�����
+		// STEP4: 新しい状態に入ってからの時間を、0 から数え直す。ここに書けば、どこから切り替えても、数え直しが漏れない。
+		// 実測: この行が無いと、最初の逃げる時間が 3.0 秒でなく約 2.1 秒になり(敵が生まれてからの時間が混ざる)、2 回目の逃げるは 1 フレームで終わった
 		m_stateSeconds = 0.0f;
 	}
 
-	// STEP5: �R�m�������鋗���ȓ�����Ԃ�
+	// STEP5: 騎士が見つける距離以内かを返す
 	bool Enemy::IsPlayerDetected(float playerDistance) const
 	{
 		return playerDistance <= m_settings.detectDistance;
 	}
 
-	// ���̏�Ԃ���A�؂�ւ������𒲂ׂ�
+	// 今の状態から、切り替わる条件を調べる
 	void Enemy::UpdateState()
 	{
-		// �R�m�����Ȃ���΁A���������܂�Ȃ��̂ŁA��Ԃ͕ς��Ȃ�
+		// 騎士がいなければ、距離が決まらないので、状態は変えない
 		const std::shared_ptr<GameObject> player = FindPlayer();
 		if (!player)
 		{
@@ -222,26 +222,26 @@ namespace basecross
 		const Vec3 playerPosition = player->GetComponent<Transform>()->GetPosition();
 		const float playerDistance = Steering::GetHorizontalDistance(m_transform->GetPosition(), playerPosition);
 
-		// ���̏�Ԃ��ƂɁA���̏�Ԃֈڂ�����������B
-		// STEP3: �e case �̍Ō�� break ��Y���ƁA���� case �̒��g�������ē����B����: �҂� break ��Y���ƁA������������艓���G���A�҂� �� �߂� �𖈃t���[���s��������(�x���͏o�Ȃ�)
+		// 今の状態ごとに、次の状態へ移る条件を書く。
+		// STEP3: 各 case の最後の break を忘れると、次の case の中身も続けて動く。実測: 待つの break を忘れると、見失う距離より遠い敵が、待つ ⇔ 戻る を毎フレーム行き来した(警告は出ない)
 		switch (m_state)
 		{
 		case EnemyState::Wait:
-			// �҂�: �R�m�������鋗���ȓ��ɓ�������A�ǂ�
+			// 待つ: 騎士が見つける距離以内に入ったら、追う
 			if (IsPlayerDetected(playerDistance))
 			{
 				ChangeState(EnemyState::Chase);
 			}
 			break;
 		case EnemyState::Chase:
-			// STEP3: �ǂ�: �R�m��������������艓���Ȃ�����A�߂�
+			// STEP3: 追う: 騎士が見失う距離より遠くなったら、戻る
 			if (playerDistance > m_settings.loseDistance)
 			{
 				ChangeState(EnemyState::Return);
 			}
 			break;
 		case EnemyState::Return:
-			// STEP3: �߂�: �R�m�������鋗���ȓ��ɓ�������A�܂��ǂ��B�����łȂ��āA�o���_�ɒ�������A�҂�
+			// STEP3: 戻る: 騎士が見つける距離以内に入ったら、また追う。そうでなくて、出発点に着いたら、待つ
 			if (IsPlayerDetected(playerDistance))
 			{
 				ChangeState(EnemyState::Chase);
@@ -252,7 +252,7 @@ namespace basecross
 			}
 			break;
 		case EnemyState::Flee:
-			// STEP4: ������: �����鎞�Ԃ��߂�����A�R�m�������鋗���ȓ��Ȃ�ǂ��B�����łȂ���Ζ߂�
+			// STEP4: 逃げる: 逃げる時間が過ぎたら、騎士が見つける距離以内なら追う。そうでなければ戻る
 			if (m_stateSeconds >= m_settings.fleeSeconds)
 			{
 				ChangeState(IsPlayerDetected(playerDistance) ? EnemyState::Chase : EnemyState::Return);
@@ -261,20 +261,20 @@ namespace basecross
 		}
 	}
 
-	// ���Ԃ��痣����(m/�b^2)��Ԃ�
+	// 仲間から離れる力(m/秒^2)を返す
 	Vec3 Enemy::CalculateSeparationForce() const
 	{
-		// ���Ԃ̈ꗗ�́AGameStage �� SharedKey::Enemies �̖��O�ō�����O���[�v�B
-		// �R�m��T���Ƃ�(GetSharedGameObject)�Ɠ������A�X�e�[�W�ɖ��O�ŕ����B���O���Ⴄ�ƁA�����ŗ�O�ɂȂ�
+		// 仲間の一覧は、GameStage が SharedKey::Enemies の名前で作ったグループ。
+		// 騎士を探すとき(GetSharedGameObject)と同じく、ステージに名前で聞く。名前が違うと、ここで例外になる
 		const std::shared_ptr<GameObjectGroup> group = GetStage()->GetSharedObjectGroup(SharedKey::Enemies);
 		const Vec3 myPosition = m_transform->GetPosition();
 
 		Vec3 totalForce(0.0f, 0.0f, 0.0f);
-		// �O���[�v�� weak_ptr �̈ꗗ�B�͈� for �ŏ��Ɏ��o���Alock() �� shared_ptr �ɂ���(���肪�����Ă����� nullptr)
+		// グループは weak_ptr の一覧。範囲 for で順に取り出し、lock() で shared_ptr にする(相手が消えていたら nullptr)
 		for (const std::weak_ptr<GameObject>& weakOther : group->GetGroupVector())
 		{
 			const std::shared_ptr<GameObject> other = weakOther.lock();
-			// �������O���[�v�̈���Ȃ̂ŁA��΂��B��΂��Ȃ��ƁA�����Ƃ̋����� 0 �ɂȂ�(���� 0 �� GetSeparationForce ���e���̂ŁA��΂��Ȃ��Ă������͕ς��Ȃ������B����)
+			// 自分もグループの一員なので、飛ばす。飛ばさないと、自分との距離は 0 になる(距離 0 は GetSeparationForce が弾くので、飛ばさなくても動きは変わらなかった。実測)
 			if (!other || other.get() == this)
 			{
 				continue;
@@ -285,41 +285,41 @@ namespace basecross
 		return totalForce;
 	}
 
-	// ���x�ɉ������(m/�b^2)��Ԃ��B���Ԃ��痣���͂�����
+	// 速度に加える力(m/秒^2)を返す。仲間から離れる力も足す
 	Vec3 Enemy::CalculateForce() const
 	{
-		// �]�ޑ��x�ɁA���̑��x���߂Â���́B�]�ޑ��x�Ƃ̍����傫���قǁA�����͂ɂȂ�
+		// 望む速度に、今の速度を近づける力。望む速度との差が大きいほど、強い力になる
 		const Vec3 steeringForce = Steering::GetSteeringForce(CalculateDesiredVelocity(), m_velocity, m_settings.reactionSeconds);
-		// ���Ԃ��痣���́B�͂͑������킹����(�����Z�ŁA2�̌�����������)
+		// 仲間から離れる力。力は足し合わせられる(足し算で、2つの向きが混ざる)
 		const Vec3 separationForce = CalculateSeparationForce();
 
-		// �͂̏���Ő؂�B���v�ɑ΂��Đ؂�̂ŁA�͂��������Ă��A1�t���[���ɕς����鑬�x�̗ʂ͏���𒴂��Ȃ�
+		// 力の上限で切る。合計に対して切るので、力を何個足しても、1フレームに変えられる速度の量は上限を超えない
 		return Steering::ClampLength(steeringForce + separationForce, m_settings.maxForce);
 	}
 
-	// �͂𑬓x�ɉ�����
+	// 力を速度に加える
 	void Enemy::UpdateVelocity(const Vec3& force, float deltaSeconds)
 	{
-		// ���x += �� �~ �o�ߎ��ԁB��(m/�b^2) �~ �b = ���x�̕ω�(m/�b)
+		// 速度 += 力 × 経過時間。力(m/秒^2) × 秒 = 速度の変化(m/秒)
 		m_velocity += force * deltaSeconds;
-		// �����̏���Ő؂�B�͖͂��t���[���������̂ŁA�؂�Ȃ��ƁA���x�͑傫���Ȃ肤��B
-		// ����: ��25��� STEP1 �̗͂����Ȃ�A�؂�Ȃ��Ă� 1.5 m/�b�𒴂��Ȃ�����(�]�ޑ��x�Ɉ�����邽��)���A���Ԃ��痣���͂𑫂��ƁA�؂�Ȃ��`�ł� 2.75 m/�b�܂ŐL�т���ʂ�������
+		// 速さの上限で切る。力は毎フレーム足されるので、切らないと、速度は大きくなりうる。
+		// 実測: 第25回の STEP1 の力だけなら、切らなくても 1.5 m/秒を超えなかった(望む速度に引かれるため)が、仲間から離れる力を足すと、切らない形では 2.75 m/秒まで伸びた場面があった
 		m_velocity = Steering::ClampLength(m_velocity, m_settings.maxSpeed);
 	}
 
-	// ���x�ňʒu�𓮂���
+	// 速度で位置を動かす
 	void Enemy::Move(float deltaSeconds)
 	{
-		// ���x(m/�b) �~ �o�ߎ���(�b) = ���̃t���[���̈ړ���(m)
+		// 速度(m/秒) × 経過時間(秒) = このフレームの移動量(m)
 		Vec3 position = m_transform->GetPosition() + m_velocity * deltaSeconds;
 
-		// �d�͖͂����̂ŁA�����͍ŏ��̈ʒu(���̏��)�̂܂܂ɂ���B
-		// ���̍s���O���đ������Ƃ���(�ւ�ǂ։����t�����Ƃ��A�G�ǂ��������������Ƃ��A�R�m�����ɏ�����Ƃ�)�A������ 0.0000 �̂܂܂ŁA����͋N���Ȃ������B
-		// ����ł��c���̂́A�d�͂������̂ŁA��������Ă����֖߂�͂��������A���ꂽ�܂܂ɂȂ邽��(�ی��B���ꂽ��ʂ͌������Ă��Ȃ�)
+		// 重力は無いので、高さは最初の位置(床の上面)のままにする。
+		// この行を外して測ったところ(輪や壁へ押し付けたとき、敵どうしが押し合うとき、騎士が頭に乗ったとき)、高さは 0.0000 のままで、ずれは起きなかった。
+		// それでも残すのは、重力が無いので、もしずれても元へ戻る力が働かず、ずれたままになるため(保険。ずれた場面は見つかっていない)
 		position.y = m_startPosition.y;
 
-		// ������Ə��̒[�ɓ͂��B���̊O�ɂ͕ǂ������鏈���������AY ���Œ肵�Ă���̂ŁA���߂Ȃ��ƒ��ɕ����ĕ���������(����: X �� -10.6 �܂ŏo��)�B
-		// �͈͂͏��̐ݒ�(FloorSetting)���狁�߂�B���̒��S�� (0, 0)�B�̂̔��a(���a�̔���)���������ɂ��āA�̂�������͂ݏo���Ȃ��悤�ɂ���
+		// 逃げると床の端に届く。床の外には壁も落ちる処理も無く、Y を固定しているので、収めないと宙に浮いて歩き続ける(実測: X が -10.6 まで出た)。
+		// 範囲は床の設定(FloorSetting)から求める。床の中心は (0, 0)。体の半径(直径の半分)だけ内側にして、体が床からはみ出さないようにする
 		const float limitX = FloorSetting::Width / 2.0f - BodyDiameter / 2.0f;
 		const float limitZ = FloorSetting::Depth / 2.0f - BodyDiameter / 2.0f;
 		position.x = std::clamp(position.x, -limitX, limitX);
@@ -327,57 +327,57 @@ namespace basecross
 		m_transform->SetPosition(position);
 	}
 
-	// �ŏ��̈ʒu�ƌ����ɖ߂�
+	// 最初の位置と向きに戻す
 	void Enemy::ResetPosition()
 	{
-		// Player::ResetPosition �Ɠ����BSetPosition ���ƁA�O�̃t���[���̈ʒu�����C�ɓ����Ă��������ɂȂ�A
-		// �Փ˔��肪�Ԉ���������ɉ����߂����Ƃ�����BTransform::ResetPosition �́A���̈ʒu�ƑO�̈ʒu�̗�����ݒ肷��
+		// Player::ResetPosition と同じ。SetPosition だと、前のフレームの位置から一気に動いてきた扱いになり、
+		// 衝突判定が間違った向きに押し戻すことがある。Transform::ResetPosition は、今の位置と前の位置の両方を設定する
 		m_transform->ResetPosition(m_startPosition);
-		// �������ŏ��ɖ߂�(�o���Ă���p�x�ƁATransform �̉�]�̗���)
+		// 向きも最初に戻す(覚えている角度と、Transform の回転の両方)
 		m_yawRadians = 0.0f;
 		m_transform->SetRotation(0.0f, m_yawRadians, 0.0f);
-		// ��Ԃ��ŏ��ɖ߂�(�ŏ��͑҂�)�B�����Ă���r����������A�������߂�B���Ԃ� 0 �ɖ߂�
+		// 状態も最初に戻す(最初は待つ)。逃げている途中だったら、それもやめる。時間も 0 に戻る
 		ChangeState(EnemyState::Wait);
-		// ���x�� 0 �ɖ߂�(�߂��Ȃ��ƁA�ŏ��̈ʒu����A�O�̑��x�̂܂ܓ����o��)
+		// 速度も 0 に戻す(戻さないと、最初の位置から、前の速度のまま動き出す)
 		m_velocity = Vec3(0.0f, 0.0f, 0.0f);
 	}
 
-	// �e�����������Ƃ��B�ǂ̏�Ԃ���ł��A�������Ԃɂ���
+	// 弾が当たったとき。どの状態からでも、逃げる状態にする
 	void Enemy::Scare()
 	{
-		// �����Ă���Ԃɂ�����x����������AChangeState �����Ԃ� 0 �ɖ߂��̂ŁA�܂��ŏ����琔����
+		// 逃げている間にもう一度当たったら、ChangeState が時間を 0 に戻すので、また最初から数える
 		ChangeState(EnemyState::Flee);
 	}
 
-	// STEP2: ���̏�Ԃ�Ԃ�
+	// STEP2: 今の状態を返す
 	EnemyState Enemy::GetState() const
 	{
 		return m_state;
 	}
 
-	// ���x�̌����ɁA�Ȃ߂炩�ɑ̂�������
+	// 速度の向きに、なめらかに体を向ける
 	void Enemy::FaceVelocity(float deltaSeconds)
 	{
-		// �قƂ�ǎ~�܂��Ă���Ƃ��́A���x�̌��������܂�Ȃ��̂ŁA���̌����̂܂܂ɂ���
+		// ほとんど止まっているときは、速度の向きが決まらないので、今の向きのままにする
 		if (m_velocity.length() <= WalkSpeedThreshold)
 		{
 			return;
 		}
 
-		// �ڕW�̌����ƁA�����֋߂Â��v�Z�́ASteering �ɂ܂Ƃ߂Ă���BPlayer::FaceDirection �Ɠ����֐����g���B
-		// �������o���Ă��� m_yawRadians ������������̂́A���̃N���X�̎d���Ȃ̂ŁA�����o�֐��Ɏc���B
-		// ��24��́A�R�m�֌������������������B����́A���ۂɓ����Ă������(���x�̌���)������
+		// 目標の向きと、そこへ近づく計算は、Steering にまとめてある。Player::FaceDirection と同じ関数を使う。
+		// 向きを覚えている m_yawRadians を書き換えるのは、このクラスの仕事なので、メンバ関数に残す。
+		// 第24回は、騎士へ向かう向きを向いた。今回は、実際に動いている向き(速度の向き)を向く
 		const float targetYawRadians = Steering::GetYawRadians(m_velocity);
-		// 1�t���[���ō��̂ǂꂾ�����l�߂邩(0 ���� 1)�B�o�ߎ��Ԃ������t���[���قǑ傫���B1 �𒴂���ƖڕW���s���߂���̂ŁA1 �܂łɎ��߂�
+		// 1フレームで差のどれだけを詰めるか(0 から 1)。経過時間が長いフレームほど大きい。1 を超えると目標を行き過ぎるので、1 までに収める
 		const float turnRatio = std::min(1.0f, TurnSharpness * deltaSeconds);
 		m_yawRadians = Steering::TurnTowards(m_yawRadians, targetYawRadians, turnRatio);
 		m_transform->SetRotation(0.0f, m_yawRadians, 0.0f);
 	}
 
-	// ���̏󋵂���A�Đ����ׂ��A�j���[�V�����̃L�[��1�Ԃ�
+	// 今の状況から、再生すべきアニメーションのキーを1つ返す
 	std::wstring Enemy::SelectAnimation() const
 	{
-		// ������ WalkSpeedThreshold �ȉ��Ȃ�ҋ@�A�����葬����Ε���
+		// 速さが WalkSpeedThreshold 以下なら待機、それより速ければ歩き
 		if (m_velocity.length() <= WalkSpeedThreshold)
 		{
 			return AnimationKey::Idle;
@@ -385,10 +385,10 @@ namespace basecross
 		return AnimationKey::Walk;
 	}
 
-	// ���Đ����Ă�����̂ƈႤ�Ƃ������A�A�j���[�V������؂�ւ���
+	// 今再生しているものと違うときだけ、アニメーションを切り替える
 	void Enemy::ChangeAnimation(const std::wstring& animationKey)
 	{
-		// Play �͌ĂԂ��тɍŏ�����Đ��������̂ŁA���t���[���ĂԂƍŏ��̎p���Ŏ~�܂��Č�����(Player �Ɠ���)
+		// Play は呼ぶたびに最初から再生し直すので、毎フレーム呼ぶと最初の姿勢で止まって見える(Player と同じ)
 		if (m_animator->GetCurrentClipName() != animationKey)
 		{
 			m_animator->Play(animationKey, AnimationFadeSeconds);

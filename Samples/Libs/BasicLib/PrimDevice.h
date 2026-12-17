@@ -11,7 +11,7 @@
 
 /*!
 @file PrimDevice.h
-@brief �f�o�C�X�e�N���X
+@brief デバイス親クラス
 @copyright WiZ Tamura Hiroki,Yamanoi Yasushi MIT License (MIT).
  MIT License URL: https://opensource.org/license/mit
 */
@@ -77,7 +77,7 @@ namespace basecross {
 		UINT m_height;
 		float m_aspectRatio;
 
-		//ESC�L�[�ŏI�������邩�ǂ���
+		//ESCキーで終了させるかどうか
 		bool m_quiteEscapeKey;
 
 
@@ -100,5 +100,11 @@ namespace basecross {
 		// Window title.
 		std::wstring m_title;
 	};
+
+	//--------------------------------------------------------------------------------------
+	///	デバッグレイヤーにたまっている文のうち、最後のERROR・CORRUPTIONを3件まで文にして返す(実体はPrimDevice.cpp)。
+	///	App::RunのcatchとPrimDevice::OnUpdateDrawのcatchの両方から呼ぶ。Releaseでは空の文を返す。
+	//--------------------------------------------------------------------------------------
+	std::string GetD3D12ErrorText(ID3D12Device* pDevice);
 }
 // end namespace basecross

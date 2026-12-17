@@ -1,18 +1,18 @@
 /*!
 @file VSShadowUV.hlsl
-@brief �e�̒��_�V�F�[�_�[�B�ʒu�������猩���ʒu�֕ϊ����AUV ���s�N�Z���V�F�[�_�[�֓n��(�ʒu�� UV ��n������)�B
-�s�N�Z���V�F�[�_�[�ŉ摜��ǂ�� clip ��������(PSDissolveShadow �Ȃ�)�Ƒg�ށB�ǂ̕��ɂ��g����B
-VSShadowBasic �Ƃ̈Ⴂ�́AUV ��n�����ǂ�������
+@brief 影の頂点シェーダー。位置を光から見た位置へ変換し、UV をピクセルシェーダーへ渡す(位置と UV を渡すだけ)。
+ピクセルシェーダーで画像を読んで clip したい物(PSDissolveShadow など)と組む。どの物にも使える。
+VSShadowBasic との違いは、UV を渡すかどうかだけ
 */
 
-// ���R�ȗ����g��Ȃ��̂ŁA���g�̖��� UserData ��u���Ă��炤(�s�N�Z���V�F�[�_�[���ŁA���R�ȗ���ǂނ͎̂��R)
+// 自由な欄を使わないので、中身の無い UserData を置いてもらう(ピクセルシェーダー側で、自由な欄を読むのは自由)
 #define PNT_NO_USER_DATA
 #include "INCPNTShaderCommon.hlsli"
 
 ShadowPSInput main(VSInput input)
 {
 	ShadowPSInput result;
-	// VSShadowBasic �Ɠ����ϊ�(���̐i�ތ����֏������炵�āA�����猩���r���[�~�ˉe��)
+	// VSShadowBasic と同じ変換(光の進む向きへ少しずらして、光から見たビュー×射影へ)
 	float3 worldPosition = mul(float4(input.position, 1.0), World).xyz;
 	worldPosition += normalize(LightDirection) * ShadowCaster.x;
 	result.position = mul(float4(worldPosition, 1.0), LightViewProjection);

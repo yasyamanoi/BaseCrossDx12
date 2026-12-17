@@ -1,6 +1,6 @@
 /*!
 @file Transform.cpp
-@brief À•W•ÏŠ·ƒRƒ“ƒ|[ƒlƒ“ƒg
+@brief åº§æ¨™å¤‰æ›ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
 */
 
 #include "stdafx.h"
@@ -253,7 +253,7 @@ namespace basecross {
 
 		}
 		else {
-			//nullptr‚ª“n‚³‚ê‚½
+			//nullptrãŒæ¸¡ã•ã‚ŒãŸ
 			ClearParent();
 		}
 	}
@@ -268,7 +268,7 @@ namespace basecross {
 	}
 
 	Vec3 Transform::GetVelocity() const {
-		//‘O‰ñ‚Ìƒ^[ƒ“‚©‚ç‚ÌŠÔ
+		//å‰å›ã®ã‚¿ãƒ¼ãƒ³ã‹ã‚‰ã®æ™‚é–“
 		auto ElapsedTime = (float)Scene::GetElapsedTime();
 		Vec3 Velocity = m_param.position - m_beforeParam.position;
 		Velocity /= ElapsedTime;

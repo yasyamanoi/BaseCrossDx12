@@ -1,6 +1,6 @@
 /*!
 @file StaticDrawCommon.cpp
-@brief ƒXƒ^ƒeƒBƒbƒN•`‰æ‚Ì‹¤’Ê•”•ª@À‘Ì
+@brief ã‚¹ã‚¿ãƒ†ã‚£ãƒƒã‚¯æç”»ã®å…±é€šéƒ¨åˆ†ã€€å®Ÿä½“
 */
 
 #include "stdafx.h"
@@ -8,13 +8,13 @@
 namespace basecross {
 
 	//--------------------------------------------------------------------------------------
-	///	ƒXƒ^ƒeƒBƒbƒN•`‰æ‚Ì“¹‹ï
+	///	ã‚¹ã‚¿ãƒ†ã‚£ãƒƒã‚¯æç”»ã®é“å…·
 	//--------------------------------------------------------------------------------------
 	ComPtr<ID3D12PipelineState> StaticDrawUtil::GetPipelineState(const std::wstring& keyPrefix,
 		const D3D12_INPUT_LAYOUT_DESC& inputLayout,
 		const D3D12_SHADER_BYTECODE& vs, const D3D12_SHADER_BYTECODE& ps,
 		StaticBlendKind kind, bool depthTest) {
-		//–¼‘O: ‘O”¼_•`‚«•û_[“xƒeƒXƒg‚Ì—L–³
+		//åå‰: å‰åŠ_æãæ–¹_æ·±åº¦ãƒ†ã‚¹ãƒˆã®æœ‰ç„¡
 		std::wstring key = keyPrefix;
 		switch (kind) {
 		case StaticBlendKind::Alpha:
@@ -31,7 +31,7 @@ namespace basecross {
 			break;
 		}
 		key += depthTest ? L"_Depth" : L"_NoDepth";
-		//ƒv[ƒ‹‚ğ“¯‚ÉG‚ç‚È‚¢‚æ‚¤ç‚é
+		//ãƒ—ãƒ¼ãƒ«ã‚’åŒæ™‚ã«è§¦ã‚‰ãªã„ã‚ˆã†å®ˆã‚‹
 		static std::mutex s_mutex;
 		std::lock_guard<std::mutex> lock(s_mutex);
 		ComPtr<ID3D12PipelineState> pipelineState = PipelineStatePool::GetPipelineState(key);
@@ -39,20 +39,20 @@ namespace basecross {
 			return pipelineState;
 		}
 		CD3DX12_RASTERIZER_DESC rasterizerStateDesc(D3D12_DEFAULT);
-		//ƒJƒŠƒ“ƒO‚È‚µ
+		//ã‚«ãƒªãƒ³ã‚°ãªã—
 		rasterizerStateDesc.CullMode = D3D12_CULL_MODE_NONE;
-		//[“x
+		//æ·±åº¦
 		CD3DX12_DEPTH_STENCIL_DESC depthStencilDesc(D3D12_DEFAULT);
 		if (!depthTest) {
-			//Œ©‚È‚¢E‘‚«‚Ü‚È‚¢
+			//è¦‹ãªã„ãƒ»æ›¸ãè¾¼ã¾ãªã„
 			depthStencilDesc.DepthEnable = FALSE;
 			depthStencilDesc.DepthWriteMask = D3D12_DEPTH_WRITE_MASK_ZERO;
 		}
 		else if (kind != StaticBlendKind::Opaque) {
-			//Œ©‚é‚ª‘‚«‚Ü‚È‚¢
+			//è¦‹ã‚‹ãŒæ›¸ãè¾¼ã¾ãªã„
 			depthStencilDesc.DepthWriteMask = D3D12_DEPTH_WRITE_MASK_ZERO;
 		}
-		//ƒuƒŒƒ“ƒh
+		//ãƒ–ãƒ¬ãƒ³ãƒ‰
 		D3D12_BLEND_DESC blendDesc;
 		switch (kind) {
 		case StaticBlendKind::Alpha:
@@ -97,7 +97,7 @@ namespace basecross {
 		}
 		auto camera = gameObject->GetCamera();
 		auto ptrTrans = gameObject->GetComponent<Transform>();
-		//“]’u‚µ‚Ä‘‚­
+		//è»¢ç½®ã—ã¦æ›¸ã
 		world = ptrTrans->GetWorldMatrix();
 		world.transpose();
 		view = camera->GetViewMatrix();
@@ -111,10 +111,10 @@ namespace basecross {
 		D3D12_GPU_VIRTUAL_ADDRESS constantBufferAddress,
 		const std::shared_ptr<BaseTexture>& texture, bool wrap, bool shadowMap) {
 		auto pBaseScene = BaseScene::Get();
-		//ƒq[ƒv‚Ìæ“ª‚Ì null SRVB‰e‚ğó‚¯‚È‚¢‚Æ‚«‚Ì t0 ‚ÆA‰æ‘œ‚ª–³‚¢‚Æ‚«‚Ì t1 ‚Ég‚¤
+		//ãƒ’ãƒ¼ãƒ—ã®å…ˆé ­ã® null SRVã€‚å½±ã‚’å—ã‘ãªã„ã¨ãã® t0 ã¨ã€ç”»åƒãŒç„¡ã„ã¨ãã® t1 ã«ä½¿ã†
 		CD3DX12_GPU_DESCRIPTOR_HANDLE cbvSrvGpuNullHandle(
 			pBaseScene->GetCbvSrvUavDescriptorHeap()->GetGPUDescriptorHandleForHeapStart());
-		//t0(‰e‚Ì’n}A‚Ü‚½‚Í‹ó)
+		//t0(å½±ã®åœ°å›³ã€ã¾ãŸã¯ç©º)
 		if (shadowMap) {
 			auto depthGPUDsvs = pBaseScene->GetDepthSrvGpuHandles();
 			pCommandList->SetGraphicsRootDescriptorTable(pBaseScene->GetGpuSlotID(L"t0"),
@@ -128,7 +128,7 @@ namespace basecross {
 		UINT index = pBaseScene->GetSamplerIndex(samplerName);
 		if (index == UINT_MAX) {
 			throw BaseException(
-				samplerName + L"ƒTƒ“ƒvƒ‰[‚ªŒ©‚Â‚©‚è‚Ü‚¹‚ñB",
+				samplerName + L"ã‚µãƒ³ãƒ—ãƒ©ãƒ¼ãŒè¦‹ã¤ã‹ã‚Šã¾ã›ã‚“ã€‚",
 				L"if (index == UINT_MAX)",
 				L"StaticDrawUtil::SetDrawResources()"
 			);
@@ -139,11 +139,11 @@ namespace basecross {
 			pBaseScene->GetSamplerDescriptorHandleIncrementSize()
 		);
 		pCommandList->SetGraphicsRootDescriptorTable(pBaseScene->GetGpuSlotID(L"s0"), samplerHandle);
-		//Sampler s1(”äŠr—pBŠù‘¶‚Ì•”•i‚Æ“¯‚¶‚­İ’è‚·‚é)
+		//Sampler s1(æ¯”è¼ƒç”¨ã€‚æ—¢å­˜ã®éƒ¨å“ã¨åŒã˜ãè¨­å®šã™ã‚‹)
 		index = pBaseScene->GetSamplerIndex(L"ComparisonLinear");
 		if (index == UINT_MAX) {
 			throw BaseException(
-				L"ComparisonLinearƒTƒ“ƒvƒ‰[‚ªŒ©‚Â‚©‚è‚Ü‚¹‚ñB",
+				L"ComparisonLinearã‚µãƒ³ãƒ—ãƒ©ãƒ¼ãŒè¦‹ã¤ã‹ã‚Šã¾ã›ã‚“ã€‚",
 				L"if (index == UINT_MAX)",
 				L"StaticDrawUtil::SetDrawResources()"
 			);
@@ -154,7 +154,7 @@ namespace basecross {
 			pBaseScene->GetSamplerDescriptorHandleIncrementSize()
 		);
 		pCommandList->SetGraphicsRootDescriptorTable(pBaseScene->GetGpuSlotID(L"s1"), samplerHandle2);
-		//t1(‰æ‘œ)B–³‚¢‚Æ‚«‚Í null SRV(ƒVƒF[ƒ_[‚Í“Ç‚Ü‚È‚¢)
+		//t1(ç”»åƒ)ã€‚ç„¡ã„ã¨ãã¯ null SRV(ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã¯èª­ã¾ãªã„)
 		if (texture) {
 			CD3DX12_GPU_DESCRIPTOR_HANDLE srvHandle(
 				pBaseScene->GetCbvSrvUavDescriptorHeap()->GetGPUDescriptorHandleForHeapStart(),
@@ -171,11 +171,11 @@ namespace basecross {
 	}
 
 	//--------------------------------------------------------------------------------------
-	///	Œõ‚Ì‚ ‚é•`‰æ‚Ì’è”
+	///	å…‰ã®ã‚ã‚‹æç”»ã®å®šæ•°
 	//--------------------------------------------------------------------------------------
 	namespace {
-		//‰e‚Ì‚¸‚ê(ƒVƒƒƒhƒEƒAƒNƒl)‚ğ–h‚®’lB’PˆÊ‚Íu‰e‚Ì’n}‚Ì1‰æ‘f‚ª¢ŠE‚Å‰½ƒ[ƒgƒ‹‚©v‚Ì”{”
-		//ŒX‚¢‚½–Ê‚Ù‚ÇA[“x‚Ì”ä‚×•û‚ğŠÃ‚­‚·‚é(ŒX‚«)BŒõ‚ÉÎ‚ß‚Ì–Ê‚ÍA–@ü‚ÌŒü‚«‚É­‚µ‚¸‚ç‚µ‚Ä”ä‚×‚é
+		//å½±ã®ãšã‚Œ(ã‚·ãƒ£ãƒ‰ã‚¦ã‚¢ã‚¯ãƒ)ã‚’é˜²ãå€¤ã€‚å˜ä½ã¯ã€Œå½±ã®åœ°å›³ã®1ç”»ç´ ãŒä¸–ç•Œã§ä½•ãƒ¡ãƒ¼ãƒˆãƒ«ã‹ã€ã®å€æ•°
+		//å‚¾ã„ãŸé¢ã»ã©ã€æ·±åº¦ã®æ¯”ã¹æ–¹ã‚’ç”˜ãã™ã‚‹(å‚¾ã)ã€‚å…‰ã«æ–œã‚ã®é¢ã¯ã€æ³•ç·šã®å‘ãã«å°‘ã—ãšã‚‰ã—ã¦æ¯”ã¹ã‚‹
 		constexpr float ShadowConstantBiasTexels = 0.5f;
 		constexpr float ShadowSlopeBiasTexels = 0.75f;
 		constexpr float ShadowNormalOffsetTexels = 1.5f;
@@ -183,10 +183,10 @@ namespace basecross {
 
 	//--------------------------------------------------------------------------------------
 	/*!
-	@brief	–@ü‚ğƒ[ƒ‹ƒh‚É‰ñ‚·s—ñ‚ğì‚éB<br />
-	ƒ[ƒ‹ƒhs—ñ‚Ì3x3‚Ì—]ˆöqs—ñ(‹t“]’u‚És—ñ®‚ğŠ|‚¯‚½‚à‚Ì)‚ğAƒVƒF[ƒ_[‚Å mul(–@ü, (float3x3)s—ñ) ‚Æ
-	g‚¦‚éŒü‚«(“]’u)‚Å•Ô‚·BŒü‚«‚Í‹t“]’u‚Æ“¯‚¶‚ÅAkÚ‚ªc‰¡‚Åˆá‚Á‚Ä‚¢‚Ä‚à³‚µ‚¢B
-	kÚ‚ª 0 ‚Ì²‚ª‚ ‚é•½‚ç‚È”Â‚Å‚à‰ó‚ê‚¸A”½“]‚µ‚½(kÚ‚ª•‰‚Ì)•¨‚Å‚à–@ü‚ÍŠOŒü‚«‚Ì‚Ü‚Ü
+	@brief	æ³•ç·šã‚’ãƒ¯ãƒ¼ãƒ«ãƒ‰ã«å›ã™è¡Œåˆ—ã‚’ä½œã‚‹ã€‚<br />
+	ãƒ¯ãƒ¼ãƒ«ãƒ‰è¡Œåˆ—ã®3x3ã®ä½™å› å­è¡Œåˆ—(é€†è»¢ç½®ã«è¡Œåˆ—å¼ã‚’æ›ã‘ãŸã‚‚ã®)ã‚’ã€ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã§ mul(æ³•ç·š, (float3x3)è¡Œåˆ—) ã¨
+	ä½¿ãˆã‚‹å‘ã(è»¢ç½®)ã§è¿”ã™ã€‚å‘ãã¯é€†è»¢ç½®ã¨åŒã˜ã§ã€ç¸®å°ºãŒç¸¦æ¨ªã§é•ã£ã¦ã„ã¦ã‚‚æ­£ã—ã„ã€‚
+	ç¸®å°ºãŒ 0 ã®è»¸ãŒã‚ã‚‹å¹³ã‚‰ãªæ¿ã§ã‚‚å£Šã‚Œãšã€åè»¢ã—ãŸ(ç¸®å°ºãŒè² ã®)ç‰©ã§ã‚‚æ³•ç·šã¯å¤–å‘ãã®ã¾ã¾
 	*/
 	//--------------------------------------------------------------------------------------
 	static Mat4x4 MakeNormalMatrix(const Mat4x4& world) {
@@ -194,7 +194,7 @@ namespace basecross {
 		const XMVECTOR cofactor0 = XMVector3Cross(m.r[1], m.r[2]);
 		const XMVECTOR cofactor1 = XMVector3Cross(m.r[2], m.r[0]);
 		const XMVECTOR cofactor2 = XMVector3Cross(m.r[0], m.r[1]);
-		//s—ñ®‚ª•‰(”½“]‚µ‚Ä‚¢‚é)‚Æ‚«‚ÍAŒü‚«‚ğ–ß‚·
+		//è¡Œåˆ—å¼ãŒè² (åè»¢ã—ã¦ã„ã‚‹)ã¨ãã¯ã€å‘ãã‚’æˆ»ã™
 		const float determinant = XMVectorGetX(XMVector3Dot(cofactor0, m.r[0]));
 		const float sign = determinant < 0.0f ? -1.0f : 1.0f;
 		const XMMATRIX cofactor(cofactor0 * sign, cofactor1 * sign, cofactor2 * sign, XMVectorSet(0.0f, 0.0f, 0.0f, 1.0f));
@@ -213,15 +213,15 @@ namespace basecross {
 			return false;
 		}
 		auto ptrTrans = gameObject->GetComponent<Transform>();
-		//–@ü—p‚Ìs—ñ(‹t“]’u‚Æ“¯‚¶Œü‚«‚É‰ñ‚·)
+		//æ³•ç·šç”¨ã®è¡Œåˆ—(é€†è»¢ç½®ã¨åŒã˜å‘ãã«å›ã™)
 		constant.worldInverseTranspose = MakeNormalMatrix(ptrTrans->GetWorldMatrix());
-		//Ş¿
+		//æè³ª
 		constant.diffuse = drawState.m_diffuse;
 		constant.emissive = litState.m_emissive;
 		constant.specular = Vec4(litState.m_specular.x, litState.m_specular.y, litState.m_specular.z,
 			(std::max)(litState.m_specularPower, 1.0f));
 		constant.uvTransform = drawState.GetUVTransform();
-		//Œõ‚Íå‚ÌŒõ1‚ÂB‰e‚à‚±‚ÌŒõ‚ÌŒü‚«‚Å”»’è‚·‚é
+		//å…‰ã¯ä¸»ã®å…‰1ã¤ã€‚å½±ã‚‚ã“ã®å…‰ã®å‘ãã§åˆ¤å®šã™ã‚‹
 		const Light mainLight = lightSet->GetMainBaseLight();
 		Vec3 lightDir = mainLight.m_directional;
 		if (lightDir.lengthSqr() < 0.0001f) {
@@ -231,29 +231,29 @@ namespace basecross {
 		constant.lightDirection = Vec4(lightDir.x, lightDir.y, lightDir.z, 0.0f);
 		constant.lightDiffuse = Col4(mainLight.m_diffuseColor.x, mainLight.m_diffuseColor.y, mainLight.m_diffuseColor.z, 1.0f);
 		constant.lightSpecular = Col4(mainLight.m_specularColor.x, mainLight.m_specularColor.y, mainLight.m_specularColor.z, 1.0f);
-		//ŠÂ‹«Œõ‚Í‹ó‚Æ’n–Ê‚Ì2F
+		//ç’°å¢ƒå…‰ã¯ç©ºã¨åœ°é¢ã®2è‰²
 		constant.ambientSky = lightSet->GetHemisphereSkyColor();
 		constant.ambientGround = lightSet->GetHemisphereGroundColor();
-		//–¶(ƒJƒƒ‰‚©‚ç‚Ì‹——£)
+		//éœ§(ã‚«ãƒ¡ãƒ©ã‹ã‚‰ã®è·é›¢)
 		constant.fogColor = litState.m_fogColor;
 		constant.fogParams = Vec4(litState.m_fogStart, litState.m_fogEnd, litState.m_fogEnabled ? 1.0f : 0.0f, 0.0f);
 		const Vec3 eye = camera->GetEye();
 		constant.eyePosition = Vec4(eye.x, eye.y, eye.z, 1.0f);
-		//‰eBŒõ‚Ìs—ñ‚Í Shadowmap ‚Ì static ‚Ì’l‚©‚çì‚é(Shadowmap::OnUpdateConstantBuffers ‚Æ“¯‚¶ì‚è•û)
+		//å½±ã€‚å…‰ã®è¡Œåˆ—ã¯ Shadowmap ã® static ã®å€¤ã‹ã‚‰ä½œã‚‹(Shadowmap::OnUpdateConstantBuffers ã¨åŒã˜ä½œã‚Šæ–¹)
 		const Vec3 lightAt = camera->GetAt();
 		const Vec3 lightEye = lightAt + (-lightDir) * Shadowmap::GetLightHeight();
 		const XMMATRIX lightView = XMMatrixLookAtLH(lightEye, lightAt, Vec3(0.0f, 1.0f, 0.0f));
 		const XMMATRIX lightProj = XMMatrixOrthographicLH(Shadowmap::GetViewWidth(), Shadowmap::GetViewHeight(),
 			Shadowmap::GetLightNear(), Shadowmap::GetLightFar());
 		constant.lightViewProjection = Mat4x4(XMMatrixTranspose(XMMatrixMultiply(lightView, lightProj)));
-		//‰e‚Ì’n}‚Í‰æ–Ê‚Æ“¯‚¶‘å‚«‚³B1‰æ‘f‚ª¢ŠE‚Å‰½ƒ[ƒgƒ‹‚©
+		//å½±ã®åœ°å›³ã¯ç”»é¢ã¨åŒã˜å¤§ãã•ã€‚1ç”»ç´ ãŒä¸–ç•Œã§ä½•ãƒ¡ãƒ¼ãƒˆãƒ«ã‹
 		const auto& viewport = BaseScene::Get()->GetViewport();
 		const float texelMeters = (std::max)(Shadowmap::GetViewWidth() / viewport.Width,
 			Shadowmap::GetViewHeight() / viewport.Height);
 		const float lightRange = Shadowmap::GetLightFar() - Shadowmap::GetLightNear();
 		constant.shadowParams = Vec4(texelMeters * ShadowConstantBiasTexels, texelMeters * ShadowSlopeBiasTexels,
 			texelMeters * ShadowNormalOffsetTexels, 1.0f / (std::max)(lightRange, 0.001f));
-		//ƒtƒ‰ƒO
+		//ãƒ•ãƒ©ã‚°
 		constant.flags.x = hasTexture ? 1 : 0;
 		constant.flags.y = litState.m_ownShadowActive ? 1 : 0;
 		constant.flags.z = drawState.m_blendAdditive ? 1 : 0;

@@ -1,319 +1,319 @@
 /*!
 @file GameStage.cpp
-@brief �Q�[���X�e�[�W�N���X�@����
+@brief ゲームステージクラス　実体
 */
 
 #include "stdafx.h"
 #include "GameStage.h"
-// �g���N���X�̃w�b�_��ǂݍ���
+// 使うクラスのヘッダを読み込む
 #include "Box.h"
 #include "Ball.h"
-// ��
+// 扉
 #include "Door.h"
-// ������
+// 動く床
 #include "MovingFloor.h"
-// �R�C��
+// コイン
 #include "Coin.h"
-// �M
+// 樽
 #include "Barrel.h"
-// �v���C���[
+// プレイヤー
 #include "Player.h"
-// �G
+// 敵
 #include "Enemy.h"
-// ����̃J����
+// 自作のカメラ
 #include "FollowCamera.h"
-// �w�b�_�őO���錾�ɂ������ꕨ�́A�ڂ������g
+// ヘッダで前方宣言にした入れ物の、詳しい中身
 #include "NumberDisplay.h"
 #include "SparkSystem.h"
-// �؂�ւ����̃X�e�[�W(�Q�[�����I������Ƃ��́A���ʂ̉��)
+// 切り替える先のステージ(ゲームが終わったときの、結果の画面)
 #include "ResultStage.h"
-// ���ʂ̉�ʂ֓n���l(GameResult �� GameEnding)
+// 結果の画面へ渡す値(GameResult と GameEnding)
 #include "GameResult.h"
-// �c�莞�Ԃ́uTIME�v�̕����̔�
+// 残り時間の「TIME」の文字の板
 #include "ImageSprite.h"
-// �����̕��ƍ����̔�(DigitWidthPerHeight)���g��
+// 数字の幅と高さの比(DigitWidthPerHeight)を使う
 #include "DigitSprite.h"
-// �e�N�X�`���ƃ^�O�̃L�[
+// テクスチャとタグのキー
 #include "ResourceKeys.h"
-// ���̑傫��(GameStage �������ǂ�)
+// 床の大きさ(GameStage だけが読む)
 #include "StageSettings.h"
-// ���̉���
+// 音の音量
 #include "SoundSettings.h"
-// �_���̌��ߕ�(1������̓_)
+// 点数の決め方(1つあたりの点)
 #include "ScoreSettings.h"
-// cos, sin, ceil ���g��
+// cos, sin, ceil を使う
 #include <cmath>
-// �͈͂Ɏ��߂� std::clamp ���g��
+// 範囲に収める std::clamp を使う
 #include <algorithm>
-// std::vector ���g��
+// std::vector を使う
 #include <vector>
-// ������̑g�ݗ��Ă� std::wstringstream ���g��
+// 文字列の組み立てに std::wstringstream を使う
 #include <sstream>
 
 namespace basecross
 {
-	// �ǂ̐ݒ�B���͈�� 1m �ŁA�����ԂȂ����ׂ�
-	constexpr int WallColumns = 7;				// ���ɕ��ׂ��(��)
-	constexpr int WallRows = 3;					// �c�ɐςޒi��(�i)
-	constexpr float WallBoxSize = 1.0f;			// ���̈��(m)
-	constexpr float WallBoxSpacing = 1.0f;		// ���̒��S�ǂ����̊Ԋu(m)
-	constexpr float WallPositionZ = 5.0f;		// �ǂ̉��s�������̈ʒu(m)
+	// 壁の設定。箱は一辺 1m で、すき間なく並べる
+	constexpr int WallColumns = 7;				// 横に並べる個数(個)
+	constexpr int WallRows = 3;					// 縦に積む段数(段)
+	constexpr float WallBoxSize = 1.0f;			// 箱の一辺(m)
+	constexpr float WallBoxSpacing = 1.0f;		// 箱の中心どうしの間隔(m)
+	constexpr float WallPositionZ = 5.0f;		// 壁の奥行き方向の位置(m)
 
-	// �K�i�̐ݒ�
-	constexpr int StairsStepCount = 5;			// �i��(�i)
-	constexpr float StairsStartX = -9.0f;		// ��ԒႢ�i�� X �ʒu(m)
-	constexpr float StairsPositionZ = 2.0f;		// �K�i�̉��s�������̈ʒu(m)
-	constexpr float StairsStepWidth = 1.0f;		// 1�i�̕�(X�����Bm)�ŁA�ׂ̒i�Ƃ̊Ԋu�ł�����
-	constexpr float StairsStepHeight = 0.5f;	// 1�i�Ԃ�̍���(m)
-	constexpr float StairsStepDepth = 2.0f;		// 1�i�̉��s��(Z�����Bm)
+	// 階段の設定
+	constexpr int StairsStepCount = 5;			// 段数(段)
+	constexpr float StairsStartX = -9.0f;		// 一番低い段の X 位置(m)
+	constexpr float StairsPositionZ = 2.0f;		// 階段の奥行き方向の位置(m)
+	constexpr float StairsStepWidth = 1.0f;		// 1段の幅(X方向。m)で、隣の段との間隔でもある
+	constexpr float StairsStepHeight = 0.5f;	// 1段ぶんの高さ(m)
+	constexpr float StairsStepDepth = 2.0f;		// 1段の奥行き(Z方向。m)
 
-	// �ւ̐ݒ�
-	constexpr int RingBoxCount = 12;			// �ւ���锠�̌�(��)
-	constexpr float RingRadius = 2.5f;			// �ւ̔��a(m)
-	constexpr float RingCenterZ = -1.0f;		// �ւ̒��S�� Z �ʒu(m)
-	constexpr float RingBoxThickness = 0.3f;	// ���̌���(���a�����Bm)
-	constexpr float RingBoxHeight = 0.5f;		// ���̍���(m)
-	constexpr float RingBoxLength = 0.8f;		// ���̒���(�~�������Bm)
+	// 輪の設定
+	constexpr int RingBoxCount = 12;			// 輪を作る箱の個数(個)
+	constexpr float RingRadius = 2.5f;			// 輪の半径(m)
+	constexpr float RingCenterZ = -1.0f;		// 輪の中心の Z 位置(m)
+	constexpr float RingBoxThickness = 0.3f;	// 箱の厚み(半径方向。m)
+	constexpr float RingBoxHeight = 0.5f;		// 箱の高さ(m)
+	constexpr float RingBoxLength = 0.8f;		// 箱の長さ(円周方向。m)
 
-	// ��̐ݒ�B2�{�̒��ƁA���̏�ɓn�������؂łł���B���͕����Ă�����邪�A���ŃW�����v����Ɖ��؂ɓ���������
-	constexpr float GatePositionX = 7.0f;		// ��� X �ʒu(m)
-	constexpr float GatePositionZ = -1.0f;		// ��̒��S�� Z �ʒu(m)�B�v���C���[�̍ŏ��̈ʒu�Ɠ��� Z
-	constexpr float GatePostSpacing = 3.0f;		// 2�{�̒��̒��S�ǂ����̊Ԋu(Z�����Bm)
-	constexpr float GatePostSize = 0.5f;		// ���̑���(X������Z�����Bm)
-	// ���؂̉��ʂ̍���(m)�B���̍����ł�����B
-	// �g�� 2.54m ��荂����Ε����Ă�����A�W�����v�̍ō��_ 2.54 + 1.0 = 3.54m ���Ⴏ��΁A�W�����v�œ���������
+	// 門の設定。2本の柱と、その上に渡した横木でできる。下は歩いてくぐれるが、下でジャンプすると横木に頭が当たる
+	constexpr float GatePositionX = 7.0f;		// 門の X 位置(m)
+	constexpr float GatePositionZ = -1.0f;		// 門の中心の Z 位置(m)。プレイヤーの最初の位置と同じ Z
+	constexpr float GatePostSpacing = 3.0f;		// 2本の柱の中心どうしの間隔(Z方向。m)
+	constexpr float GatePostSize = 0.5f;		// 柱の太さ(X方向とZ方向。m)
+	// 横木の下面の高さ(m)。柱の高さでもある。
+	// 身長 2.54m より高ければ歩いてくぐれ、ジャンプの最高点 2.54 + 1.0 = 3.54m より低ければ、ジャンプで頭が当たる
 	constexpr float GateBeamBottomY = 3.0f;
-	constexpr float GateBeamHeight = 0.5f;		// ���؂̌���(Y�����Bm)
+	constexpr float GateBeamHeight = 0.5f;		// 横木の厚み(Y方向。m)
 
-	// �ǂ̏�ʂ̍���(m)�B�i�� �~ ���̊Ԋu(���̈�ӂƓ���)
+	// 壁の上面の高さ(m)。段数 × 箱の間隔(箱の一辺と同じ)
 	constexpr float WallTopY = static_cast<float>(WallRows) * WallBoxSpacing;
 
-	// �������̐ݒ�B�ǂ̏�ʂƓ��������̔��A���E�ɉ�������
-	// ��ʂ̍���(m)�B��������R�m�̐g��(2.54m)��荂���A���������Ȃ������ɂ���
+	// 動く床の設定。壁の上面と同じ高さの板が、左右に往復する
+	// 上面の高さ(m)。下を歩く騎士の身長(2.54m)より高く、頭がつかえない高さにした
 	constexpr float MovingFloorTopY = 3.0f;
-	constexpr float MovingFloorThickness = 0.3f;	// ����(m)
-	constexpr float MovingFloorWidthX = 3.0f;		// X�����̒���(m)
-	constexpr float MovingFloorDepthZ = 3.3f;		// Z�����̒���(m)
-	// ���S�� Z �ʒu(m)�B�K�i�̍ŏ�i(Z 1 ���� 3)�� Z ���d�Ȃ�A��(Z 4.5 ���� 5.5)�̎�O�Ɏ��܂�
+	constexpr float MovingFloorThickness = 0.3f;	// 厚さ(m)
+	constexpr float MovingFloorWidthX = 3.0f;		// X方向の長さ(m)
+	constexpr float MovingFloorDepthZ = 3.3f;		// Z方向の長さ(m)
+	// 中心の Z 位置(m)。階段の最上段(Z 1 から 3)に Z が重なり、壁(Z 4.5 から 5.5)の手前に収まる
 	constexpr float MovingFloorCenterZ = 2.65f;
-	// ���[�ɂ���Ƃ��̒��S�� X �ʒu(m)�B�K�i�̍ŏ�i(X -5.5 ���� -4.5)���� 0.2m ����āA�W�����v�ŏ��ڂ��
+	// 左端にいるときの中心の X 位置(m)。階段の最上段(X -5.5 から -4.5)から 0.2m 離れて、ジャンプで乗り移れる
 	constexpr float MovingFloorLeftX = -2.8f;
-	// �E�[�ɂ���Ƃ��̒��S�� X �ʒu(m)�B�E�[�ł́A�W�����v���Ȃ��Ǝ��Ȃ��R�C��(3.5, 3.4, 3.0)������ʒu�ɗ���
+	// 右端にいるときの中心の X 位置(m)。右端では、ジャンプしないと取れないコイン(3.5, 3.4, 3.0)が取れる位置に来る
 	constexpr float MovingFloorRightX = 3.2f;
 
-	// �R�C���̐ݒ�
-	// ���̏�̃R�C���̒��S�̍���(m)�B�����Ă����v���C���[�̑�(���� 0 ���� 2.54m)�ɐG��鍂���ɂ���
+	// コインの設定
+	// 床の上のコインの中心の高さ(m)。歩いてきたプレイヤーの体(高さ 0 から 2.54m)に触れる高さにする
 	constexpr float CoinGroundY = 1.0f;
-	// �W�����v���Ȃ��Ǝ��Ȃ��R�C���̒��S�̍���(m)�B�������܂܂̓��̍��� 2.54m �ɃR�C���̐G��锼�a 0.4m �𑫂��� 2.94m ��荂���A
-	// �W�����v�̍ō��_(�� 0.95m �オ��)�œ͂� 2.54 + 0.95 + 0.4 = 3.89m ���Ⴂ�l�ɂ���
+	// ジャンプしないと取れないコインの中心の高さ(m)。立ったままの頭の高さ 2.54m にコインの触れる半径 0.4m を足した 2.94m より高く、
+	// ジャンプの最高点(約 0.95m 上がる)で届く 2.54 + 0.95 + 0.4 = 3.89m より低い値にする
 	constexpr float CoinJumpY = 3.4f;
-	// �K�i�̏�̃R�C���́A�i�̏�ʂ���̍���(m)
+	// 階段の上のコインの、段の上面からの高さ(m)
 	constexpr float CoinAboveStepY = 0.6f;
-	// �ǂ̏�̃R�C���́A�ǂ̏�ʂ���̍���(m)
+	// 壁の上のコインの、壁の上面からの高さ(m)
 	constexpr float CoinAboveWallY = 0.6f;
-	// �ǂ̏�̃R�C���́A�ǂ̒��S���牜(+Z)�ւ̂��炵(m)�B�������̒[(Z 4.3)�ɗ��ƁA�R�C���Ƃ̐����̋������A
-	// �R�m�ƃR�C���̔��a�̍��v(0.8m)��艓���Ȃ�̂ŁA���̏ォ��͎�ꂸ�A�ǂ̏�֓n��K�v������
+	// 壁の上のコインの、壁の中心から奥(+Z)へのずらし(m)。動く床の端(Z 4.3)に立つと、コインとの水平の距離が、
+	// 騎士とコインの半径の合計(0.8m)より遠くなるので、床の上からは取れず、壁の上へ渡る必要がある
 	constexpr float WallCoinOffsetZ = 0.3f;
 
-	// �v���C���[�̍ŏ��̍���(m)�B����荂��������n�߂āA�N���̂��тɗ����Ē��n����l�q��������悤�ɂ���B
-	// ��������ƒ��n�܂ő҂������̂ŁA3m �ɂ���
+	// プレイヤーの最初の高さ(m)。床より高い所から始めて、起動のたびに落ちて着地する様子が見えるようにする。
+	// 高すぎると着地まで待たされるので、3m にした
 	constexpr float PlayerStartY = 3.0f;
 
-	// ��ʂɏo�������̐ݒ�B�P�ʂ̓s�N�Z���ŁA��ʂ̒��S�� (0, 0)�Ax �͉E�����Ay �͏オ��
-	// �E�B���h�E�̑傫��(�s�N�Z��)�BWinMain �� BaseDevice(1280, 720, ...) �Ɠ����l�ɂ���B
-	// ����̊p�̈ʒu (-ScreenWidth / 2, ScreenHeight / 2) �����߂�̂Ɏg���B�E�B���h�E�̑傫����ς���Ƃ��́A����������
+	// 画面に出す数字の設定。単位はピクセルで、画面の中心が (0, 0)、x は右が正、y は上が正
+	// ウィンドウの大きさ(ピクセル)。WinMain の BaseDevice(1280, 720, ...) と同じ値にする。
+	// 左上の角の位置 (-ScreenWidth / 2, ScreenHeight / 2) を求めるのに使う。ウィンドウの大きさを変えるときは、ここも直す
 	constexpr float ScreenWidth = 1280.0f;
 	constexpr float ScreenHeight = 720.0f;
-	// �����̍��[�́A��ʂ̍��[����̗]��(�s�N�Z��)
+	// 数字の左端の、画面の左端からの余白(ピクセル)
 	constexpr float CoinDisplayMarginLeft = 24.0f;
-	// �����̏�[�́A��ʂ̏�[����̗]��(�s�N�Z��)�B��ʂ̍���ɂ́AScene ������(FPS �� Coins �Ȃ�)���o���Ă���B
-	// �d�Ȃ�Ȃ��悤�A���̕����̉�����n�߂�B
-	// ������6�s����7�s(Sounds �̍s��������)�ɂȂ����B1�s�͖� 24 �s�N�Z��(�t�H���g�̑傫���� 20)�Ȃ̂ŁA7�s�Ŗ� 168 �s�N�Z���B170 �̂܂܂��Əd�Ȃ�̂� 195 �ɂ���(�v�Z�Ō��߂��B��ʂł̌������͖��m�F)
+	// 数字の上端の、画面の上端からの余白(ピクセル)。画面の左上には、Scene が文字(FPS や Coins など)を出している。
+	// 重ならないよう、その文字の下から始める。
+	// 文字が6行から7行(Sounds の行が増えた)になった。1行は約 24 ピクセル(フォントの大きさが 20)なので、7行で約 168 ピクセル。170 のままだと重なるので 195 にした(計算で決めた。画面での見え方は未確認)
 	constexpr float CoinDisplayMarginTop = 195.0f;
-	// ����1�����̍���(�s�N�Z��)�B���͍����̔���
+	// 数字1文字の高さ(ピクセル)。幅は高さの半分
 	constexpr float CoinDigitHeight = 48.0f;
-	// �����̌����B�W�߂������S���̐����A2��(99 �܂�)
+	// 数字の桁数。集めた数も全部の数も、2桁(99 まで)
 	constexpr int CoinDigitCount = 2;
 
-	// �W�߂����ƑS���̐��̂������̊Ԋu(�s�N�Z��)�B�u/�v�̉摜�͖����̂ŁA�������Ԋu�ŋ�؂�
+	// 集めた数と全部の数のあいだの間隔(ピクセル)。「/」の画像は無いので、あけた間隔で区切る
 	constexpr float CoinDisplayGap = 36.0f;
 
-	// �p�ӂ��Ă����ΉԂ̗��̐�(��)�B���͎g���񂷂̂ŁA�����ɔ�ׂ鐔�̏���ɂȂ�B
-	// ����Ȃ��Ȃ�ƁA����Ȃ����͏o�Ȃ�(SparkSystem::Emit)�B����: �M�Ɍ������Č��������A�M���󂵂Ă��A�����Ɏg��ꂽ�͍̂ő� 76 ���� 77 ���������B�]�T������ 128 �ɂ���
+	// 用意しておく火花の粒の数(個)。粒は使い回すので、同時に飛べる数の上限になる。
+	// 足りなくなると、足りない分は出ない(SparkSystem::Emit)。実測: 樽に向かって撃ち続け、樽を壊しても、同時に使われたのは最大 76 粒か 77 粒だった。余裕を見て 128 にした
 	constexpr int SparkPoolSize = 128;
 
-	// ��������(�b)�B�o�ߎ��Ԃ�����ɓ͂�����A���Ԑ؂�
+	// 制限時間(秒)。経過時間がこれに届いたら、時間切れ
 	constexpr float TimeLimitSeconds = 60.0f;
 
-	// �c�莞�Ԃ̕\���̐ݒ�B�P�ʂ̓s�N�Z���ŁA���W�͐����̕\���Ɠ���(��ʂ̒��S�� (0, 0)�Ax �͉E�����Ay �͏オ��)
-	// �����̉E�[�́A��ʂ̉E�[����̗]��(�s�N�Z��)
+	// 残り時間の表示の設定。単位はピクセルで、座標は数字の表示と同じ(画面の中心が (0, 0)、x は右が正、y は上が正)
+	// 数字の右端の、画面の右端からの余白(ピクセル)
 	constexpr float TimeDisplayMarginRight = 24.0f;
-	// �����̏�[�́A��ʂ̏�[����̗]��(�s�N�Z��)�B�E��ɂ� Scene �̕��������Ȃ��̂ŁA�������Ă悢
+	// 数字の上端の、画面の上端からの余白(ピクセル)。右上には Scene の文字が来ないので、小さくてよい
 	constexpr float TimeDisplayMarginTop = 24.0f;
-	// ����1�����̍���(�s�N�Z��)
+	// 数字1文字の高さ(ピクセル)
 	constexpr float TimeDigitHeight = 48.0f;
-	// �����̌����B�������Ԃ� 60 �b�Ȃ̂ŁA2��(99 �܂�)
+	// 数字の桁数。制限時間が 60 秒なので、2桁(99 まで)
 	constexpr int TimeDigitCount = 2;
-	// �uTIME�v�̕����̔̑傫���̔{��(�A�g���X��1�}�X�ɑ΂���{��)�B�摜(256 x 64)���A3/4 �ɏk�߂ďo��
+	// 「TIME」の文字の板の大きさの倍率(アトラスの1マスに対する倍率)。画像(256 x 64)を、3/4 に縮めて出す
 	constexpr float TimeLabelScale = 0.75f;
-	// �uTIME�v�̉摜���̂��̂̕�(�s�N�Z��)�B�A�g���X�̃}�X�̒��́A�摜����߂镝(�́A�}�X�S�̂̑傫���Ȃ̂ŁA�摜�̕��Ƃ͈Ⴄ)
+	// 「TIME」の画像そのものの幅(ピクセル)。アトラスのマスの中の、画像が占める幅(板は、マス全体の大きさなので、画像の幅とは違う)
 	constexpr float TimeLabelImageWidth = 256.0f;
-	// �uTIME�v�̕����Ɛ����̂������̊Ԋu(�s�N�Z��)
+	// 「TIME」の文字と数字のあいだの間隔(ピクセル)
 	constexpr float TimeLabelGap = 12.0f;
-	// �c�莞�Ԃ����̕b���ȉ��ɂȂ�����A������Ԃ����Ēm�点��(�b)
+	// 残り時間がこの秒数以下になったら、数字を赤くして知らせる(秒)
 	constexpr int TimeWarningSeconds = 10;
-	// �c�莞�Ԃ̐����̐F�B�摜�̐F�Ɋ|������B���ʂ͔�(�摜�̂܂�)�ŁA�m�点��Ƃ��͗΂Ɛ���߂āA���F��������Ԃ�����
+	// 残り時間の数字の色。画像の色に掛けられる。普通は白(画像のまま)で、知らせるときは緑と青を弱めて、黄色い数字を赤くする
 	const Col4 TimeNormalColor(1.0f, 1.0f, 1.0f, 1.0f);
 	const Col4 TimeWarningColor(1.0f, 0.2f, 0.2f, 1.0f);
 
-	// ��1�Ԃ�̐ݒ�(�ʒu�Ƒ��x)
+	// 球1個ぶんの設定(位置と速度)
 	struct BallParam
 	{
-		Vec3 position;	// �ŏ��̈ʒu(m)
-		Vec3 velocity;	// ���x(m/�b)
+		Vec3 position;	// 最初の位置(m)
+		Vec3 velocity;	// 速度(m/秒)
 	};
 
-	// STEP5: �G1�̂Ԃ�̐ݒ�(�ŏ��̈ʒu�ƁA�����̐ݒ�)�BBallParam �Ɠ����`
+	// STEP5: 敵1体ぶんの設定(最初の位置と、動きの設定)。BallParam と同じ形
 	struct EnemyParam
 	{
-		Vec3 position;						// �ŏ��̈ʒu(m)
-		EnemyMovementSettings settings;		// �����̐ݒ�
+		Vec3 position;						// 最初の位置(m)
+		EnemyMovementSettings settings;		// 動きの設定
 	};
 
-	// �񂳂Ȃ����Ɏw�肷���]���x(�x/�b)
+	// 回さない箱に指定する回転速度(度/秒)
 	constexpr float NoSpin = 0.0f;
 
-	// �R���X�g���N�^�B�f�o�C�X�́A�e�N���X(�X�e�[�W)�֓n��
+	// コンストラクタ。デバイスは、親クラス(ステージ)へ渡す
 	GameStage::GameStage(ID3D12Device* pDevice) :
 		Stage(pDevice)
 	{
 	}
 
-	// �f�X�g���N�^�B�����Ȃ�ANumberDisplay �� SparkSystem �̒��g��������̂ŁAunique_ptr ��������
+	// デストラクタ。ここなら、NumberDisplay と SparkSystem の中身が見えるので、unique_ptr が消せる
 	GameStage::~GameStage()
 	{
 	}
 
-	// �Q�[���X�e�[�W�̏���������
+	// ゲームステージの初期化処理
 	void GameStage::OnCreate()
 	{
-		//�J�����ƃ��C�g�̐ݒ�
-		// PerspecCamera �̑���ɁA������p������ FollowCamera �����B
-		// FollowCamera �� Camera �̈��Ȃ̂ŁACamera �^�� m_camera �ɓ���Ă悢�B
-		// �ǂ������鑊��̓v���C���[�Ȃ̂ŁA�v���C���[����������Ƃŋ�����
+		//カメラとライトの設定
+		// PerspecCamera の代わりに、それを継承した FollowCamera を作る。
+		// FollowCamera は Camera の一種なので、Camera 型の m_camera に入れてよい。
+		// 追いかける相手はプレイヤーなので、プレイヤーを作ったあとで教える
 		const std::shared_ptr<FollowCamera> camera = ObjectFactory::Create<FollowCamera>();
 		m_camera = camera;
 		m_lightSet = ObjectFactory::Create<LightSet>();
 
-		// �X�e�[�W�̒��g���A�������Ƃ̊֐��ŏ��ɍ��
+		// ステージの中身を、役割ごとの関数で順に作る
 		CreateFloor();
 		CreateWall();
 		CreateStairs();
 		CreateRing();
 		CreateGate();
-		// ��̒��̂������ɁA����u��
+		// 門の柱のあいだに、扉を置く
 		const std::shared_ptr<Door> door = CreateDoor();
 		CreateBalls();
 		CreateCoins();
 		CreateBarrels();
-		// �����������B�v���C���[���O�ɍ�邱��(���R�� CreateMovingFloor �ɏ�����)
+		// 動く床を作る。プレイヤーより前に作ること(理由は CreateMovingFloor に書いた)
 		CreateMovingFloor();
-		// �v���C���[��u��
+		// プレイヤーを置く
 		const std::shared_ptr<GameObject> player = CreatePlayer();
-		// �v���C���[���A���L�I�u�W�F�N�g�Ƃ��ēo�^����B�G���A���̖��O(SharedKey::Player)�ŒT����悤�ɂȂ�B
-		// �������O��2��o�^����Ɨ�O�ɂȂ�B�J��������̂悤�Ɂu���Ƃ��ɑ����n���v(SetTarget)�`�ƈႢ�A
-		// �n�������m��Ȃ���(�G)���A�X�e�[�W�ɕ����Ό�������
+		// プレイヤーを、共有オブジェクトとして登録する。敵が、この名前(SharedKey::Player)で探せるようになる。
+		// 同じ名前を2回登録すると例外になる。カメラや扉のように「作るときに相手を渡す」(SetTarget)形と違い、
+		// 渡す相手を知らない物(敵)も、ステージに聞けば見つけられる
 		SetSharedGameObject(SharedKey::Player, player);
-		// �J�����ɁA�v���C���[��ǂ�����������
+		// カメラに、プレイヤーを追いかけさせる
 		camera->SetTarget(player);
-		// ���ɁA�߂Â������ǂ����𒲂ׂ鑊���������B�J�����Ɠ������A�v���C���[����������Ƃŋ�����
+		// 扉に、近づいたかどうかを調べる相手を教える。カメラと同じく、プレイヤーを作ったあとで教える
 		door->SetTarget(player);
-		// �G��u��
+		// 敵を置く
 		CreateEnemies();
-		// ��ʂ̍���ɁA�R�C���̐����摜�̐����ŏo��(�R�C����u�������Ƃɍ��B�S���̐����g������)
+		// 画面の左上に、コインの数を画像の数字で出す(コインを置いたあとに作る。全部の数を使うため)
 		CreateCoinDisplay();
-		// ��ʂ̉E��ɁA�c�莞�Ԃ��o��
+		// 画面の右上に、残り時間を出す
 		CreateTimeDisplay();
-		// �ΉԂ̗��ƌ��̔�p�ӂ���B�́A���̕��̕`������Ɋւ��Ȃ��̂ŁA�Ō�ɍ���Ă悢
+		// 火花の粒と光の板を用意する。板は、他の物の描かれ方に関わらないので、最後に作ってよい
 		CreateSparks();
-		// BGM ��炵�n�߂�B��2�����͂���Ԃ��񐔂ŁAXAUDIO2_LOOP_INFINITE �Ȃ�A�~�߂�܂ŉ��x�ł�����Ԃ��B
-		// �߂�l(�炵�Ă��鉹)�́AOnDestroy �Ŏ~�߂邽�߂� m_bgm �Ɋo���Ă���
+		// BGM を鳴らし始める。第2引数はくり返す回数で、XAUDIO2_LOOP_INFINITE なら、止めるまで何度でもくり返す。
+		// 戻り値(鳴らしている音)は、OnDestroy で止めるために m_bgm に覚えておく
 		m_bgm = BaseScene::Get()->GetXAudio2Manager()->Start(SoundKey::Bgm, XAUDIO2_LOOP_INFINITE, SoundSetting::BgmVolume);
 	}
 
-	// �X�e�[�W��������Ƃ��̌�Еt��
+	// ステージが消えるときの後片付け
 	void GameStage::OnDestroy()
 	{
-		// �������Еt����BStart �Ŗ炵�n�߂� BGM �́AStop �Ŏ~�߂Ȃ��ƁA�X�e�[�W�����������Ƃ��葱����
+		// 作ったら片付ける。Start で鳴らし始めた BGM は、Stop で止めないと、ステージが消えたあとも鳴り続ける
 		BaseScene::Get()->GetXAudio2Manager()->Stop(m_bgm);
 		m_bgm.reset();
-		// �e�N���X�� OnDestroy ���ĂԁB�㏑������Ɛe�N���X�� OnDestroy �͌Ă΂�Ȃ��Ȃ�B
-		// �X�e�[�W�̒��̕������� OnDestroy ���Ă�ŉ��A�X�e�[�W���u�������v��Ԃɂ���̂͐e�N���X�̎d���Ȃ̂ŁA�Ă΂Ȃ��Ƃ���炪��΂����
+		// 親クラスの OnDestroy も呼ぶ。上書きすると親クラスの OnDestroy は呼ばれなくなる。
+		// ステージの中の物たちの OnDestroy を呼んで回り、ステージを「消えた」状態にするのは親クラスの仕事なので、呼ばないとそれらが飛ばされる
 		Stage::OnDestroy();
 	}
 
-	// �������(���� Box �N���X�ŁA�����đ傫�Ȕ���u��)
+	// 床を作る(同じ Box クラスで、薄くて大きな箱を置く)
 	void GameStage::CreateFloor()
 	{
-		// ��1�����͔��ɓ\��e�N�X�`���̃L�[�B���ɂ͏��p�̖͗l��\��B
-		// �傫���� StageSettings.h �̒l�B��ʂ� FloorSetting::TopY �ɂȂ�悤�A���S�� Y �͌����̔�������������
+		// 第1引数は箱に貼るテクスチャのキー。床には床用の模様を貼る。
+		// 大きさは StageSettings.h の値。上面が FloorSetting::TopY になるよう、中心の Y は厚さの半分だけ下げる
 		const float centerY = FloorSetting::TopY - FloorSetting::Thickness / 2.0f;
 		AddGameObject<Box>(TextureKey::Floor, Vec3(0.0f, centerY, 0.0f), Vec3(FloorSetting::Width, FloorSetting::Thickness, FloorSetting::Depth), 0.0f, NoSpin);
 	}
 
-	// �����c���ɕ��ׂĕǂ����(��d���[�v)
+	// 箱を縦横に並べて壁を作る(二重ループ)
 	void GameStage::CreateWall()
 	{
-		// ����̐^�񒆂� X=0 �ɂȂ�悤�A��ԍ��̔��� X �����߂�
+		// 横列の真ん中が X=0 になるよう、一番左の箱の X を求める
 		const float startX = -static_cast<float>(WallColumns - 1) * WallBoxSpacing / 2.0f;
 
 		for (int row = 0; row < WallRows; ++row)
 		{
 			for (int column = 0; column < WallColumns; ++column)
 			{
-				// int �̂܂܂��Ɛ����̌v�Z�ɂȂ�̂ŁAfloat �ɕϊ����Ă���|����
+				// int のままだと整数の計算になるので、float に変換してから掛ける
 				const float x = startX + static_cast<float>(column) * WallBoxSpacing;
-				// ��ԉ��̒i�̔�����(Y=0)�ɏ��悤�A���̍����̔����𑫂�
+				// 一番下の段の箱が床(Y=0)に乗るよう、箱の高さの半分を足す
 				const float y = WallBoxSize / 2.0f + static_cast<float>(row) * WallBoxSpacing;
 				AddGameObject<Box>(TextureKey::Wall, Vec3(x, y, WallPositionZ), Vec3(WallBoxSize, WallBoxSize, WallBoxSize), 0.0f, NoSpin);
 			}
 		}
 	}
 
-	// �i���Ƃɍ���������ׂāA�K�i�����
+	// 段ごとに高い箱を並べて、階段を作る
 	void GameStage::CreateStairs()
 	{
 		for (int step = 0; step < StairsStepCount; ++step)
 		{
-			// ���i�ڂ��ɔ�Ⴕ�č�������(0�i�ڂł�����0�ɂȂ�Ȃ��悤 +1 ����)
+			// 何段目かに比例して高くする(0段目でも高さ0にならないよう +1 する)
 			const float height = static_cast<float>(step + 1) * StairsStepHeight;
 			const float x = StairsStartX + static_cast<float>(step) * StairsStepWidth;
-			// ���̒��S�͍����̔����Ȃ̂ŁA�ǂ̒i�����̖ʂ���(Y=0)�ɒ���
+			// 箱の中心は高さの半分なので、どの段も下の面が床(Y=0)に着く
 			AddGameObject<Box>(TextureKey::Wall, Vec3(x, height / 2.0f, StairsPositionZ), Vec3(StairsStepWidth, height, StairsStepDepth), 0.0f, NoSpin);
 		}
 	}
 
-	// �~����ɔ�����ׂāA�ւ����
+	// 円周上に箱を並べて、輪を作る
 	void GameStage::CreateRing()
 	{
 		for (int index = 0; index < RingBoxCount; ++index)
 		{
-			// 1��(2�� ���W�A��)�����Ŋ������p�x���i�߂�
+			// 1周(2π ラジアン)を個数で割った角度ずつ進める
 			const float angleRadians = XM_2PI * static_cast<float>(index) / static_cast<float>(RingBoxCount);
-			// �~����̓_: ���S + ���a �~ (cos, sin)�BXZ ���ʂɕ��ׂ�̂� sin �� Z �Ɏg��
+			// 円周上の点: 中心 + 半径 × (cos, sin)。XZ 平面に並べるので sin は Z に使う
 			const float x = RingRadius * std::cos(angleRadians);
 			const float z = RingCenterZ + RingRadius * std::sin(angleRadians);
-			// ���� X ��(����)���~�̒��S�֌�����BY���܂��̉�]�� X ���� Z �̃}�C�i�X���։񂷂̂ŁA�������t�ɂ���
-			// Box �̃R���X�g���N�^�͓x�Ŏ󂯎��̂ŁA���W�A������x�ɕϊ�����
+			// 箱の X 軸(厚み)を円の中心へ向ける。Y軸まわりの回転は X 軸を Z のマイナス側へ回すので、符号を逆にする
+			// Box のコンストラクタは度で受け取るので、ラジアンから度に変換する
 			const float rotationYDegrees = -XMConvertToDegrees(angleRadians);
 			AddGameObject<Box>(TextureKey::Wall, Vec3(x, RingBoxHeight / 2.0f, z), Vec3(RingBoxThickness, RingBoxHeight, RingBoxLength), rotationYDegrees, NoSpin);
 		}
 	}
 
-	// 2�{�̒��Ɖ��؂ŁA������
+	// 2本の柱と横木で、門を作る
 	void GameStage::CreateGate()
 	{
-		// 2�{�̒����A��̒��S����O��(Z����)�ɁA�Ԋu�̔����������Ēu���B���̍����͉��؂̉��ʂ܂�(���S�͍����̔���)
+		// 2本の柱を、門の中心から前後(Z方向)に、間隔の半分ずつ離して置く。柱の高さは横木の下面まで(中心は高さの半分)
 		const float postCenterY = GateBeamBottomY / 2.0f;
 		for (const float direction : { -1.0f, 1.0f })
 		{
@@ -321,28 +321,28 @@ namespace basecross
 			AddGameObject<Box>(TextureKey::Wall, Vec3(GatePositionX, postCenterY, postZ), Vec3(GatePostSize, GateBeamBottomY, GatePostSize), 0.0f, NoSpin);
 		}
 
-		// ���؂́A2�{�̒��̊O���̒[����[�܂œn���B���ʂ� GateBeamBottomY �ɂȂ�悤�A���S�͌��݂̔��������グ��
+		// 横木は、2本の柱の外側の端から端まで渡す。下面が GateBeamBottomY になるよう、中心は厚みの半分だけ上げる
 		const float beamCenterY = GateBeamBottomY + GateBeamHeight / 2.0f;
 		const float beamLength = GatePostSpacing + GatePostSize;
 		AddGameObject<Box>(TextureKey::Wall, Vec3(GatePositionX, beamCenterY, GatePositionZ), Vec3(GatePostSize, GateBeamHeight, beamLength), 0.0f, NoSpin);
 	}
 
-	// ��̒��̂������ɁA����u��
+	// 門の柱のあいだに、扉を置く
 	std::shared_ptr<Door> GameStage::CreateDoor()
 	{
-		// ���̑傫���BX(����)�͒��Ɠ����BY(����)�͒��Ɠ����ŁA���؂̉��ʂ܂ŁB
-		// Z(��)�́A���̒��S�ǂ����̊Ԋu����A���̑���������������=���ƒ��̂������̂����Ԃɂ��傤�Ǔ��钷��
+		// 扉の大きさ。X(厚み)は柱と同じ。Y(高さ)は柱と同じで、横木の下面まで。
+		// Z(幅)は、柱の中心どうしの間隔から、柱の太さを引いた長さ=柱と柱のあいだのすき間にちょうど入る長さ
 		const float gapLength = GatePostSpacing - GatePostSize;
 		const Vec3 size(GatePostSize, GateBeamBottomY, gapLength);
-		// ���Ă���Ƃ��̒��S�B���ɗ��̂ŁA���S�̍����͍����̔����B��̒��S�̈ʒu�ɒu��
+		// 閉じているときの中心。床に立つので、中心の高さは高さの半分。門の中心の位置に置く
 		const Vec3 closedPosition(GatePositionX, GateBeamBottomY / 2.0f, GatePositionZ);
 		return AddGameObject<Door>(closedPosition, size);
 	}
 
-	// ����u���B�ʒu�Ƒ��x�̑g�� vector �ɓ���Ă����A�͈� for �ŏ��Ɏ��o���č��
+	// 球を置く。位置と速度の組を vector に入れておき、範囲 for で順に取り出して作る
 	void GameStage::CreateBalls()
 	{
-		// ���̒��a��1�Ȃ̂ŁA���ɏ悹��ɂ͒��S�� Y ��0.5�ɂ���
+		// 球の直径は1なので、床に乗せるには中心の Y を0.5にする
 		const std::vector<BallParam> ballParams =
 		{
 			{ Vec3(0.0f, 0.5f, -4.5f), Vec3(2.0f, 0.0f, 0.0f) },
@@ -350,67 +350,67 @@ namespace basecross
 			{ Vec3(2.0f, 0.5f, -6.5f), Vec3(1.0f, 0.0f, 0.0f) },
 		};
 
-		// const �Q�ƂŎ󂯂�ƁA�R�s�[�����ɓǂݎ���p�Ŏg����
+		// const 参照で受けると、コピーせずに読み取り専用で使える
 		for (const BallParam& param : ballParams)
 		{
 			AddGameObject<Ball>(param.position, param.velocity);
 		}
 	}
 
-	// �K�i�� stepNumber �i��(1 ���琔����)�̏�ɒu���R�C���̈ʒu(m)��Ԃ�
+	// 階段の stepNumber 段目(1 から数える)の上に置くコインの位置(m)を返す
 	Vec3 GameStage::CalculateStairsCoinPosition(int stepNumber) const
 	{
-		// X �́A1�i�ڂ� StairsStartX �ŁA1�i���Ƃ� StairsStepWidth ���i�ށB
-		// Y �́A�i�̏��(���i�ڂ� �~ 1�i�̍���)���� CoinAboveStepY �����グ��
+		// X は、1段目が StairsStartX で、1段ごとに StairsStepWidth ずつ進む。
+		// Y は、段の上面(何段目か × 1段の高さ)から CoinAboveStepY だけ上げる
 		const float x = StairsStartX + static_cast<float>(stepNumber - 1) * StairsStepWidth;
 		const float y = static_cast<float>(stepNumber) * StairsStepHeight + CoinAboveStepY;
 		return Vec3(x, y, StairsPositionZ);
 	}
 
-	// �R�C����u���B�ʒu�� vector �ɓ���Ă����A�͈� for �ŏ��Ɏ��o���č��
+	// コインを置く。位置を vector に入れておき、範囲 for で順に取り出して作る
 	void GameStage::CreateCoins()
 	{
 		const std::vector<Vec3> coinPositions =
 		{
-			// ���̏�
-			Vec3(4.0f, CoinGroundY, -1.0f),		// �ւ̊O(��)
-			Vec3(-4.0f, CoinGroundY, -1.0f),	// �ւ̊O(��)
-			Vec3(0.0f, CoinGroundY, 3.2f),		// �ւƕǂ̂�����
-			Vec3(0.0f, CoinGroundY, 6.2f),		// �ǂ̗���(�܂�肱��)
-			// ��̌��������B�����J���܂ł́A���ɑj�܂�āA��̎�O����͎��Ȃ�(��̉��ɂ���ƁA�������z���Ɏ��Ă��܂���)
+			// 床の上
+			Vec3(4.0f, CoinGroundY, -1.0f),		// 輪の外(東)
+			Vec3(-4.0f, CoinGroundY, -1.0f),	// 輪の外(西)
+			Vec3(0.0f, CoinGroundY, 3.2f),		// 輪と壁のあいだ
+			Vec3(0.0f, CoinGroundY, 6.2f),		// 壁の裏側(まわりこむ)
+			// 門の向こう側。扉が開くまでは、扉に阻まれて、門の手前からは取れない(門の下にあると、閉じた扉越しに取れてしまった)
 			Vec3(8.0f, CoinGroundY, -1.0f),
-			// �K�i��1�i�ځE3�i�ځE5�i�ڂ̏�
+			// 階段の1段目・3段目・5段目の上
 			CalculateStairsCoinPosition(1),
 			CalculateStairsCoinPosition(3),
 			CalculateStairsCoinPosition(5),
-			// �W�����v���Ȃ��Ǝ��Ȃ�����
-			Vec3(3.5f, CoinJumpY, 3.0f),		// �������̉E�[�ɏ��Ǝ���
+			// ジャンプしないと取れない高さ
+			Vec3(3.5f, CoinJumpY, 3.0f),		// 動く床の右端に乗ると取れる
 			Vec3(-5.0f, CoinJumpY, -3.0f),
-			// �ǂ̏�B�ǂ̉����ɒu���āA�������̒[����͎肪�͂��Ȃ��悤�ɂ����B����������ǂ̏�֕����ēn��Ǝ���
+			// 壁の上。壁の奥寄りに置いて、動く床の端からは手が届かないようにした。動く床から壁の上へ歩いて渡ると取れる
 			Vec3(0.0f, WallTopY + CoinAboveWallY, WallPositionZ + WallCoinOffsetZ),
 		};
 
-		// const �Q�ƂŎ󂯂�ƁA�R�s�[�����ɓǂݎ���p�Ŏg����
+		// const 参照で受けると、コピーせずに読み取り専用で使える
 		for (const Vec3& position : coinPositions)
 		{
 			AddGameObject<Coin>(position);
 		}
 
-		// �u���������́A�^�O(�R�C���̈�)�𗊂�ɁA�X�e�[�W�ɒT���Ă�����Đ�����B
-		// ��� vector �̒����Ő�����ƁA�ʂ̏ꏊ�ő������R�C�������ɓ���Ȃ��B�^�O�Ő�����΁A���͂������ۂ̖����ƍ���
+		// 置いた枚数は、タグ(コインの印)を頼りに、ステージに探してもらって数える。
+		// 上の vector の長さで数えると、別の場所で足したコインが数に入らない。タグで数えれば、数はいつも実際の枚数と合う
 		std::vector<std::shared_ptr<GameObject>> coins;
 		GetUsedTagObjectVec(TagKey::Coin, coins);
 		m_coinTotal = static_cast<int>(coins.size());
 	}
 
-	// ���E�ɉ������铮���������
+	// 左右に往復する動く床を作る
 	void GameStage::CreateMovingFloor()
 	{
-		// ���́A�v���C���[���O�ɍ��(OnCreate �� CreatePlayer ���O�ɌĂ�)�B
-		// 1�t���[���̒��ł́A�X�e�[�W�̈ꗗ�̑O�ɂ��镨���� OnUpdate ���Ă΂��B
-		// ������ɓ����΁A�v���C���[�́A���̃t���[���̏��̓����������ǂ�ňꏏ�ɓ�����B
-		// �����ゾ�ƁA1�t���[���O�̓�����ǂނ��ƂɂȂ�A�^�Ԃ̂�1�t���[���x���(�x��́A1�t���[���ɏ���������=�ő�ł��� 0.04m�B�����ł́A�ǂ���̏��ł������Ȃ�����)�B
-		// ���Ԃɗ�����́A���Ƃŕ��𑫂����Ƃ��ɉ��₷���B��ɍ��̂́A�x����ŏ��ɂ��邽��
+		// 床は、プレイヤーより前に作る(OnCreate で CreatePlayer より前に呼ぶ)。
+		// 1フレームの中では、ステージの一覧の前にある物から OnUpdate が呼ばれる。
+		// 床が先に動けば、プレイヤーは、そのフレームの床の動きをすぐ読んで一緒に動ける。
+		// 床が後だと、1フレーム前の動きを読むことになり、運ぶのが1フレーム遅れる(遅れは、1フレームに床が動く量=最大でも約 0.04m。実測では、どちらの順でも落ちなかった)。
+		// 順番に頼る作りは、あとで物を足したときに壊れやすい。先に作るのは、遅れを最小にするため
 		const float centerY = MovingFloorTopY - MovingFloorThickness / 2.0f;
 		const Vec3 leftPosition(MovingFloorLeftX, centerY, MovingFloorCenterZ);
 		const Vec3 rightPosition(MovingFloorRightX, centerY, MovingFloorCenterZ);
@@ -418,33 +418,33 @@ namespace basecross
 		AddGameObject<MovingFloor>(leftPosition, rightPosition, size);
 	}
 
-	// �M��u���B�ʒu(��̒��S�Bm)�� vector �ɓ���Ă����A�͈� for �ŏ��Ɏ��o���č��
+	// 樽を置く。位置(底の中心。m)を vector に入れておき、範囲 for で順に取り出して作る
 	void GameStage::CreateBarrels()
 	{
-		// �M�̌��_�͒�Ȃ̂ŁAY �͏��̏�ʂ̍����ɂ���
+		// 樽の原点は底なので、Y は床の上面の高さにする
 		const std::vector<Vec3> barrelPositions =
 		{
-			Vec3(0.0f, FloorSetting::TopY, -2.6f),		// �ւ̒��B�v���C���[�̍ŏ��̌���(-Z)�̐���
-			Vec3(2.0f, FloorSetting::TopY, 3.8f),		// �ǂ̎�O
-			Vec3(-8.0f, FloorSetting::TopY, -1.5f),		// �K�i�̋߂�
-			Vec3(9.0f, FloorSetting::TopY, -1.0f),		// ��̌������B�������Ă���ƒe�����Ɏ~�߂��A�J���Ă���ƒe���ʂ��ĉ󂹂�
+			Vec3(0.0f, FloorSetting::TopY, -2.6f),		// 輪の中。プレイヤーの最初の向き(-Z)の正面
+			Vec3(2.0f, FloorSetting::TopY, 3.8f),		// 壁の手前
+			Vec3(-8.0f, FloorSetting::TopY, -1.5f),		// 階段の近く
+			Vec3(9.0f, FloorSetting::TopY, -1.0f),		// 門の向こう。扉が閉じていると弾が扉に止められ、開いていると弾が通って壊せる
 		};
 
-		// const �Q�ƂŎ󂯂�ƁA�R�s�[�����ɓǂݎ���p�Ŏg����
+		// const 参照で受けると、コピーせずに読み取り専用で使える
 		for (const Vec3& position : barrelPositions)
 		{
 			AddGameObject<Barrel>(position);
 		}
 
-		// �u���������o���Ă����B�󂵂����́A��������u�܂����Ă��Ȃ����v�������ċ��߂�(CountBrokenBarrels)
+		// 置いた個数を覚えておく。壊した数は、ここから「まだ壊れていない数」を引いて求める(CountBrokenBarrels)
 		m_barrelTotal = static_cast<int>(barrelPositions.size());
 	}
 
-	// �W�߂��R�C���̐����A��ʂɏo��������ɂ��ĕԂ�
+	// 集めたコインの数を、画面に出す文字列にして返す
 	std::wstring GameStage::GetCoinText() const
 	{
-		// �v���C���[��u���O��A���������Ƃ́A�������肪���Ȃ�(�������^�[��)�B
-		// weak_ptr �́A���̂܂܂ł͎g���Ȃ��Block() �� shared_ptr �����o���A���肪���Ȃ���΋�ɂȂ�
+		// プレイヤーを置く前や、消えたあとは、聞く相手がいない(早期リターン)。
+		// weak_ptr は、そのままでは使えない。lock() で shared_ptr を取り出し、相手がいなければ空になる
 		const std::shared_ptr<Player> player = m_player.lock();
 		if (!player)
 		{
@@ -454,7 +454,7 @@ namespace basecross
 		const int coinCount = player->GetCoinCount();
 		std::wstringstream text;
 		text << L"Coins: " << coinCount << L" / " << m_coinTotal;
-		// �S���W�߂���A�����𑫂��Ēm�点��
+		// 全部集めたら、文字を足して知らせる
 		if (coinCount == m_coinTotal)
 		{
 			text << L"  ALL CLEAR!";
@@ -462,10 +462,10 @@ namespace basecross
 		return text.str();
 	}
 
-	// �g�p���̒e�̐����A��ʂɏo��������ɂ��ĕԂ�
+	// 使用中の弾の数を、画面に出す文字列にして返す
 	std::wstring GameStage::GetBulletText() const
 	{
-		// GetCoinText �Ɠ����B�v���C���[��u���O��A���������Ƃ́A�������肪���Ȃ�(�������^�[��)
+		// GetCoinText と同じ。プレイヤーを置く前や、消えたあとは、聞く相手がいない(早期リターン)
 		const std::shared_ptr<Player> player = m_player.lock();
 		if (!player)
 		{
@@ -477,14 +477,14 @@ namespace basecross
 		return text.str();
 	}
 
-	// �ʒu����A�ΉԂ��юU�点��
+	// 位置から、火花を飛び散らせる
 	void GameStage::EmitSparks(const Vec3& position, const SparkBurst& burst)
 	{
-		// ��΂����� SparkSystem ���m���Ă���BGameStage �́ABullet �� Barrel �̗��݂���莟������
+		// 飛ばし方は SparkSystem が知っている。GameStage は、Bullet や Barrel の頼みを取り次ぐだけ
 		m_sparkSystem->Emit(position, burst);
 	}
 
-	// �g�p���̉ΉԂ̗��̐����A��ʂɏo��������ɂ��ĕԂ�
+	// 使用中の火花の粒の数を、画面に出す文字列にして返す
 	std::wstring GameStage::GetSparkText() const
 	{
 		std::wstringstream text;
@@ -492,48 +492,48 @@ namespace basecross
 		return text.str();
 	}
 
-	// ���t���[���A�ΉԂ̗���i�߂�
+	// 毎フレーム、火花の粒を進める
 	void GameStage::OnUpdate(double elapsedTime)
 	{
-		// �ΉԂ�i�߂�̂́A�� OnUpdate2(�J�����̂ق��֌�����)���O�łȂ���΂Ȃ�Ȃ��B
-		// 1�t���[���̏��Ԃ́A�S�I�u�W�F�N�g�� OnUpdate �� �X�e�[�W�� OnUpdate(����) �� �Փ˔��� �� �S�I�u�W�F�N�g�� OnUpdate2 �� �X�e�[�W�� OnUpdate2�B
-		// �X�e�[�W�� OnUpdate2 �Ői�߂�ƁA�͐i�߂�O�̈ʒu����Ɍ��������߂Ă��܂��A������1�t���[���x���(������ �J�����𓮂������ɕǂ֌��ƁA�̌����ƃJ�����̂���͍ő� 0.03 �x�� 0.4 �x�ɂȂ���)
+		// 火花を進めるのは、板の OnUpdate2(カメラのほうへ向ける)より前でなければならない。
+		// 1フレームの順番は、全オブジェクトの OnUpdate → ステージの OnUpdate(ここ) → 衝突判定 → 全オブジェクトの OnUpdate2 → ステージの OnUpdate2。
+		// ステージの OnUpdate2 で進めると、板は進める前の位置を基準に向きを決めてしまい、向きが1フレーム遅れる(実測は カメラを動かさずに壁へ撃つと、板の向きとカメラのずれは最大 0.03 度が 0.4 度になった)
 		m_sparkSystem->Update(static_cast<float>(elapsedTime));
-		// ���Ԃ�i�߂āA�Q�[�����I��������𒲂ׂ�
+		// 時間を進めて、ゲームが終わったかを調べる
 		UpdateProgress(static_cast<float>(elapsedTime));
 	}
 
-	// ���t���[���A�W�߂��R�C���̐����A��ʂ̐����ɓn��
+	// 毎フレーム、集めたコインの数を、画面の数字に渡す
 	void GameStage::OnUpdate2(double elapsedTime)
 	{
-		// ��(�f�[�^)�� Player �������Ă��āAGameStage �͂���� NumberDisplay �ɓn�������BNumberDisplay �́A�R�C���̂��Ƃ�m��Ȃ��B
-		// �\���̂�������ς��Ă�(�����A�摜�A�ق��̌�����)�A���̎�����(Player::GetCoinCount)�͕ς��Ȃ��Ă悢�B
-		// OnUpdate2 �œn�����R�́A1�t���[���̏��Ԃɂ���B
-		// �S�I�u�W�F�N�g�� OnUpdate �� �X�e�[�W�� OnUpdate �� �Փ˔���(�R�C�����E���̂͂���) �� �S�I�u�W�F�N�g�� OnUpdate2 �� �X�e�[�W�� OnUpdate2�B
-		// OnUpdate �œn���ƁA�R�C�����E���O�̐���n�����ƂɂȂ�A�\����1�t���[���x���
+		// 数(データ)は Player が持っていて、GameStage はそれを NumberDisplay に渡すだけ。NumberDisplay は、コインのことを知らない。
+		// 表示のしかたを変えても(文字、画像、ほかの見た目)、数の持ち方(Player::GetCoinCount)は変えなくてよい。
+		// OnUpdate2 で渡す理由は、1フレームの順番にある。
+		// 全オブジェクトの OnUpdate → ステージの OnUpdate → 衝突判定(コインを拾うのはここ) → 全オブジェクトの OnUpdate2 → ステージの OnUpdate2。
+		// OnUpdate で渡すと、コインを拾う前の数を渡すことになり、表示が1フレーム遅れる
 		const std::shared_ptr<Player> player = m_player.lock();
 		if (!player)
 		{
 			return;
 		}
-		// �G�ɕ߂܂��Ă�����A�R�m���G���ŏ��̈ʒu�ɖ߂��B
-		// �߂܂������ǂ����́A�Փ˔���(�R�C�����E���̂Ɠ���)�Ō��܂�̂ŁA���̂��Ƃ̂����Ŋm���߂�ƁA���̃t���[���̂����ɖ߂���
+		// 敵に捕まっていたら、騎士も敵も最初の位置に戻す。
+		// 捕まったかどうかは、衝突判定(コインを拾うのと同じ)で決まるので、そのあとのここで確かめると、そのフレームのうちに戻せる
 		if (player->IsCaught())
 		{
 			ResetCharacters(player);
 		}
 		m_coinCountDisplay->SetValue(player->GetCoinCount());
-		// �c�莞�Ԃ��n��(�F���A�c��ɍ��킹�ĕς���)
+		// 残り時間も渡す(色も、残りに合わせて変える)
 		UpdateTimeDisplay();
 	}
 
-	// �R�m�ƁA�S���̓G���A�ŏ��̈ʒu�ɖ߂�
+	// 騎士と、全部の敵を、最初の位置に戻す
 	void GameStage::ResetCharacters(const std::shared_ptr<Player>& player)
 	{
 		player->ResetPosition();
 
-		// STEP4: �G�́A�O���[�v�ɓ����Ă���B�O���[�v�� GameObject �� weak_ptr �̈ꗗ�Ȃ̂ŁAlock() �Ŏ��o���A
-		// ����������Δ�΂��BEnemy �Ƃ��Ĉ������߂� dynamic_pointer_cast ����(Enemy �łȂ���� nullptr)
+		// STEP4: 敵は、グループに入っている。グループは GameObject の weak_ptr の一覧なので、lock() で取り出し、
+		// もう無ければ飛ばす。Enemy として扱うために dynamic_pointer_cast する(Enemy でなければ nullptr)
 		const std::shared_ptr<GameObjectGroup> enemyGroup = GetSharedObjectGroup(SharedKey::Enemies);
 		for (const std::weak_ptr<GameObject>& weakObject : enemyGroup->GetGroupVector())
 		{
@@ -545,111 +545,111 @@ namespace basecross
 		}
 	}
 
-	// �c�莞�Ԃ̐������X�V����B�c�肪���Ȃ��Ȃ�����A�����̐F���ς���
+	// 残り時間の数字を更新する。残りが少なくなったら、数字の色も変える
 	void GameStage::UpdateTimeDisplay()
 	{
-		// �؂�グ�ēn���̂ŁA0.5 �b�c���Ă���΁u1�v�Əo��(0 �ɂȂ�O�ɁA���Ԑ؂�Ō��ʂֈڂ�)
+		// 切り上げて渡すので、0.5 秒残っていれば「1」と出る(0 になる前に、時間切れで結果へ移る)
 		const int remainingSeconds = static_cast<int>(std::ceil(TimeLimitSeconds - m_elapsedSeconds));
 		m_timeDisplay->SetValue(remainingSeconds);
-		// �c�肪 TimeWarningSeconds �ȉ��Ȃ�ԁA�����łȂ���Δ�
+		// 残りが TimeWarningSeconds 以下なら赤、そうでなければ白
 		m_timeDisplay->SetColor(remainingSeconds <= TimeWarningSeconds ? TimeWarningColor : TimeNormalColor);
 	}
 
-	// ��ʂ̍���ɁA�R�C���̐����摜�̐����ŏo���B�W�߂����ƁA�S���̐�����ׂ�
+	// 画面の左上に、コインの数を画像の数字で出す。集めた数と、全部の数を並べる
 	void GameStage::CreateCoinDisplay()
 	{
-		// ����̊p (-ScreenWidth / 2, ScreenHeight / 2) ����A�]�����������ɓ������ʒu���A�W�߂����̍���B
-		// y �͏オ���Ȃ̂ŁA��[���牺�֗����Ƃ��͈����Z�ɂȂ�
+		// 左上の角 (-ScreenWidth / 2, ScreenHeight / 2) から、余白だけ内側に入った位置が、集めた数の左上。
+		// y は上が正なので、上端から下へ離すときは引き算になる
 		const float left = -ScreenWidth / 2.0f + CoinDisplayMarginLeft;
 		const float top = ScreenHeight / 2.0f - CoinDisplayMarginTop;
 		m_coinCountDisplay = std::make_unique<NumberDisplay>(GetThis<Stage>(), Vec2(left, top), CoinDigitCount, CoinDigitHeight);
 
-		// �S���̐��́A�W�߂����̉E�ǂȂ�ɁA�Ԋu�������Ēu��
+		// 全部の数は、集めた数の右どなりに、間隔をあけて置く
 		const float totalLeft = left + m_coinCountDisplay->GetWidth() + CoinDisplayGap;
 		m_coinTotalDisplay = std::make_unique<NumberDisplay>(GetThis<Stage>(), Vec2(totalLeft, top), CoinDigitCount, CoinDigitHeight);
-		// �S���̐��́A�R�C����u�������ƂŌ��܂�A�Q�[�����͕ς��Ȃ��B������1�񂾂��n��
+		// 全部の数は、コインを置いたあとで決まり、ゲーム中は変わらない。ここで1回だけ渡す
 		m_coinTotalDisplay->SetValue(m_coinTotal);
 	}
 
-	// �ΉԂ̗��ƌ��̔��A�܂Ƃ߂ėp�ӂ���
+	// 火花の粒と光の板を、まとめて用意する
 	void GameStage::CreateSparks()
 	{
-		// ���X�e�[�W�ɍ���Ă��炤�̂ŁA�X�e�[�W(����)��n���BOnCreate �̒��Ȃ̂ŁAGetThis ���g����
+		// 板をステージに作ってもらうので、ステージ(自分)を渡す。OnCreate の中なので、GetThis が使える
 		m_sparkSystem = std::make_unique<SparkSystem>();
 		m_sparkSystem->Create(GetThis<Stage>(), SparkPoolSize);
 	}
 
-	// �v���C���[��u���āA�u�����v���C���[��Ԃ�
+	// プレイヤーを置いて、置いたプレイヤーを返す
 	std::shared_ptr<GameObject> GameStage::CreatePlayer()
 	{
-		// ���f���̌��_�͑����Ȃ̂ŁA���ɗ�������Ƃ��� Y ��0�ɂ���B
-		// ����͏���荂�������痎�Ƃ��̂ŁAPlayerStartY �̍����ɒu���B
-		// �ւ̒��S(X=0�AZ=-1)�ɒu���ƁA�ւ̔��⓮�����Əd�Ȃ�Ȃ�
+		// モデルの原点は足元なので、床に立たせるときは Y を0にする。
+		// 今回は床より高い所から落とすので、PlayerStartY の高さに置く。
+		// 輪の中心(X=0、Z=-1)に置くと、輪の箱や動く球と重ならない
 		const std::shared_ptr<Player> player = AddGameObject<Player>(Vec3(0.0f, PlayerStartY, RingCenterZ));
 		m_player = player;
 		return player;
 	}
 
-	// �G��u���B�ʒu�Ɛݒ�� vector �ɓ���Ă����A�͈� for �ŏ��Ɏ��o���č��B6�̂ɑ��₵�āA�O���[�v�ɓ����
+	// 敵を置く。位置と設定を vector に入れておき、範囲 for で順に取り出して作る。6体に増やして、グループに入れる
 	void GameStage::CreateEnemies()
 	{
-		// �G�̃O���[�v�����B�X�e�[�W�ɁASharedKey::Enemies �̖��O�œo�^�����(�������O��2����Ɨ�O)�B
-		// �G�����O�ɍ���Ă����B�����悪�����ƁAIntoGroup �ł��Ȃ�
+		// 敵のグループを作る。ステージに、SharedKey::Enemies の名前で登録される(同じ名前を2回作ると例外)。
+		// 敵を作る前に作っておく。入れる先が無いと、IntoGroup できない
 		const std::shared_ptr<GameObjectGroup> enemyGroup = CreateSharedObjectGroup(SharedKey::Enemies);
 
-		// STEP5: �G�̓����̐ݒ�B�����o�̊���l���u�ӂ��̓G�v�Ȃ̂ŁA�������������Ȃ���΁A���ꂪ���̂܂ܓ���B
-		// �����G�ƒx���G�́A�ӂ��̓G�̐ݒ���R�s�[���āA�ς������l��������������
+		// STEP5: 敵の動きの設定。メンバの既定値が「ふつうの敵」なので、何も書き換えなければ、それがそのまま入る。
+		// 速い敵と遅い敵は、ふつうの敵の設定をコピーして、変えたい値だけ書き換える
 		const EnemyMovementSettings normalSettings;
 		EnemyMovementSettings fastSettings = normalSettings;
 		fastSettings.maxSpeed = 1.8f;
 		EnemyMovementSettings slowSettings = normalSettings;
 		slowSettings.maxSpeed = 1.0f;
 
-		// �G�̌��_�͑����Ȃ̂ŁAY �͏��̏�ʂ̍����ɂ���B
-		// �R�m�̏o���_(�ւ̒��S X=0, Z=-1)���� 7m �ȏ㗣�����B�ǁE�K�i�E��E�M�E�������Ƃ��d�Ȃ�Ȃ��ꏊ�ɂ���
+		// 敵の原点は足元なので、Y は床の上面の高さにする。
+		// 騎士の出発点(輪の中心 X=0, Z=-1)から 7m 以上離した。壁・階段・門・樽・動く球とも重ならない場所にした
 		const std::vector<EnemyParam> enemyParams =
 		{
-			{ Vec3(-7.5f, FloorSetting::TopY, -3.0f), normalSettings },		// �K�i�̎�O(��)
-			{ Vec3(5.5f, FloorSetting::TopY, 4.0f), normalSettings },		// �ǂ̓��̊O��
-			{ Vec3(-6.0f, FloorSetting::TopY, 5.5f), normalSettings },		// �ǂ̐��̊O��
-			{ Vec3(8.5f, FloorSetting::TopY, 3.0f), normalSettings },		// ��̌�����(��)�̉�
-			{ Vec3(5.0f, FloorSetting::TopY, 6.0f), fastSettings },		// �ǂ̓��̊O���́A����ɉ�(�����G)
-			{ Vec3(8.5f, FloorSetting::TopY, -3.8f), slowSettings },		// ��̌�����(��)�̎�O(�x���G)
+			{ Vec3(-7.5f, FloorSetting::TopY, -3.0f), normalSettings },		// 階段の手前(西)
+			{ Vec3(5.5f, FloorSetting::TopY, 4.0f), normalSettings },		// 壁の東の外側
+			{ Vec3(-6.0f, FloorSetting::TopY, 5.5f), normalSettings },		// 壁の西の外側
+			{ Vec3(8.5f, FloorSetting::TopY, 3.0f), normalSettings },		// 門の向こう(東)の奥
+			{ Vec3(5.0f, FloorSetting::TopY, 6.0f), fastSettings },		// 壁の東の外側の、さらに奥(速い敵)
+			{ Vec3(8.5f, FloorSetting::TopY, -3.8f), slowSettings },		// 門の向こう(東)の手前(遅い敵)
 		};
 
-		// const �Q�ƂŎ󂯂�ƁA�R�s�[�����ɓǂݎ���p�Ŏg����
+		// const 参照で受けると、コピーせずに読み取り専用で使える
 		for (const EnemyParam& param : enemyParams)
 		{
-			// STEP5: �ʒu�ƈꏏ�ɁA���̓G�̐ݒ���n��(�����������Ă��A�\���� 1 �ōς�)�B
-			// ������G���A�O���[�v�ɓ����(�O���[�v�̎������� weak_ptr �Ȃ̂ŁA�G�̎�����̓X�e�[�W�̈ꗗ�̂܂�)�B
-			// �߂܂����Ƃ��ɑS����߂����߂ɂ��A���Ԃ�����邽�߂ɂ��A���̃O���[�v���g��
+			// STEP5: 位置と一緒に、その敵の設定も渡す(引数が増えても、構造体 1 つで済む)。
+			// 作った敵を、グループに入れる(グループの持ち物は weak_ptr なので、敵の持ち主はステージの一覧のまま)。
+			// 捕まったときに全員を戻すためにも、仲間を避けるためにも、このグループを使う
 			enemyGroup->IntoGroup(AddGameObject<Enemy>(param.position, param.settings));
 		}
 	}
 
-	// ��ʂ̉E��ɁA�c�莞�Ԃ��uTIME 60�v�̂悤�ɏo��
+	// 画面の右上に、残り時間を「TIME 60」のように出す
 	void GameStage::CreateTimeDisplay()
 	{
-		// �����̕��͍����̔����B�E�[����]���Ɛ����̕����������ɓ����������A�����̍��[
+		// 数字の幅は高さの半分。右端から余白と数字の幅だけ内側に入った所が、数字の左端
 		const float digitsWidth = static_cast<float>(TimeDigitCount) * TimeDigitHeight * DigitWidthPerHeight;
 		const float digitsLeft = ScreenWidth / 2.0f - TimeDisplayMarginRight - digitsWidth;
 		const float top = ScreenHeight / 2.0f - TimeDisplayMarginTop;
 		m_timeDisplay = std::make_unique<NumberDisplay>(GetThis<Stage>(), Vec2(digitsLeft, top), TimeDigitCount, TimeDigitHeight);
 
-		// �uTIME�v�̕����́A�����̍��ǂȂ�ɒu���B�̒��S�́A�����̍��[����Ԋu�ƕ��̔����������ŁA�����̒��S�Ɠ�������
+		// 「TIME」の文字は、数字の左どなりに置く。板の中心は、数字の左端から間隔と幅の半分だけ左で、数字の中心と同じ高さ
 		const float labelWidth = TimeLabelImageWidth * TimeLabelScale;
 		const float labelCenterX = digitsLeft - TimeLabelGap - labelWidth / 2.0f;
 		const float labelCenterY = top - TimeDigitHeight / 2.0f;
 		AddGameObject<ImageSprite>(UiCell::TimeLabel, Vec2(labelCenterX, labelCenterY), TimeLabelScale);
 
-		// �ŏ��̕\���́A�������Ԃ����ς�
+		// 最初の表示は、制限時間いっぱい
 		m_timeDisplay->SetValue(static_cast<int>(TimeLimitSeconds));
 	}
 
-	// �o�ߎ��Ԃ�i�߂āA�Q�[�����I��������𒲂ׂ�
+	// 経過時間を進めて、ゲームが終わったかを調べる
 	void GameStage::UpdateProgress(float deltaSeconds)
 	{
-		// �I��������Ƃ́A�������Ȃ�(�������^�[��)�B���ʂ̃X�e�[�W�֐؂�ւ���̂́A1�񂾂��ɂ���
+		// 終わったあとは、何もしない(早期リターン)。結果のステージへ切り替えるのは、1回だけにする
 		if (m_phase != GamePhase::Playing)
 		{
 			return;
@@ -657,14 +657,14 @@ namespace basecross
 
 		m_elapsedSeconds += deltaSeconds;
 
-		// �v���C���[�����Ȃ���΁A�W�߂�����������Ȃ�(GetCoinText �Ɠ����������^�[��)
+		// プレイヤーがいなければ、集めた数が分からない(GetCoinText と同じ早期リターン)
 		const std::shared_ptr<Player> player = m_player.lock();
 		if (!player)
 		{
 			return;
 		}
 
-		// �S���W�߂���N���A�A�����łȂ��Ď��Ԃ��s�����玞�Ԑ؂�B�����t���[���ɗ������N������A�N���A�ɂ���(��ɒ��ׂ�̂�)
+		// 全部集めたらクリア、そうでなくて時間が尽きたら時間切れ。同じフレームに両方が起きたら、クリアにする(先に調べるので)
 		const int coinCount = player->GetCoinCount();
 		if (coinCount >= m_coinTotal)
 		{
@@ -676,16 +676,16 @@ namespace basecross
 		}
 	}
 
-	// �󂵂��M�̐�(��)�𐔂���
+	// 壊した樽の数(個)を数える
 	int GameStage::CountBrokenBarrels() const
 	{
-		// ��ꂽ�M�́A���̃t���[���̍ŏ��ɃX�e�[�W�̈ꗗ���������(RemoveGameObject)�B
-		// �ꗗ�̒��́u���Ă���M�v�𐔂���ƁA���������������������Ȃ��B
-		// �����ŁA�ꗗ�Ɏc���Ă���u�܂����Ă��Ȃ��M�v�𐔂��A�u�������������
+		// 壊れた樽は、次のフレームの最初にステージの一覧から消える(RemoveGameObject)。
+		// 一覧の中の「壊れている樽」を数えると、もう消えた分が数えられない。
+		// そこで、一覧に残っている「まだ壊れていない樽」を数え、置いた個数から引く
 		int aliveCount = 0;
 		for (const std::shared_ptr<GameObject>& object : GetGameObjectVec())
 		{
-			// �{���ɒM�Ȃ� dynamic_pointer_cast ���������A����R�C���Ȃ� nullptr �ɂȂ�
+			// 本当に樽なら dynamic_pointer_cast が成功し、箱やコインなら nullptr になる
 			const std::shared_ptr<Barrel> barrel = std::dynamic_pointer_cast<Barrel>(object);
 			if (barrel && !barrel->IsBroken())
 			{
@@ -695,36 +695,36 @@ namespace basecross
 		return m_barrelTotal - aliveCount;
 	}
 
-	// �_�����v�Z����B�R�C���Ɖ󂵂��M�̓_�ɁA�N���A�����Ƃ������A�c�莞�Ԃ̓_�𑫂��B1������̓_�� ScoreSettings.h
+	// 点数を計算する。コインと壊した樽の点に、クリアしたときだけ、残り時間の点を足す。1つあたりの点は ScoreSettings.h
 	static int CalculateScore(GameEnding ending, int coinCount, int barrelCount, float remainingSeconds)
 	{
 		int score = coinCount * ScoreSetting::CoinPoints + barrelCount * ScoreSetting::BarrelPoints;
 		if (ending == GameEnding::Cleared)
 		{
-			// �c�莞�Ԃ͏����Ȃ̂ŁA�؂�̂ĂĐ����̕b�ɂ��Ă���|����
+			// 残り時間は小数なので、切り捨てて整数の秒にしてから掛ける
 			score += static_cast<int>(remainingSeconds) * ScoreSetting::TimeBonusPerSecond;
 		}
 		return score;
 	}
 
-	// �Q�[�����I���āA���ʂ̃X�e�[�W�֐؂�ւ���
+	// ゲームを終えて、結果のステージへ切り替える
 	void GameStage::FinishGame(GameEnding ending, int coinCount)
 	{
-		// ��Ɂu�I������v��Ԃɂ��Ă���؂�ւ���
+		// 先に「終わった」状態にしてから切り替える
 		m_phase = GamePhase::Finished;
 
-		// ���ʂ̃X�e�[�W�֓n���l���܂Ƃ߂�B�����������Ԃ́A�������Ԃ𒴂�����(�Ō�̃t���[���̒[��)��؂�̂Ă�
+		// 結果のステージへ渡す値をまとめる。かかった時間は、制限時間を超えた分(最後のフレームの端数)を切り捨てる
 		GameResult result;
 		result.ending = ending;
 		result.coinCount = coinCount;
 		result.coinTotal = m_coinTotal;
 		result.elapsedSeconds = std::clamp(m_elapsedSeconds, 0.0f, TimeLimitSeconds);
-		// �󂵂��M�̐��ƁA�_�����n���B�c�莞�Ԃ́A�������Ԃ��炩���������Ԃ������ċ��߂�
+		// 壊した樽の数と、点数も渡す。残り時間は、制限時間からかかった時間を引いて求める
 		result.barrelCount = CountBrokenBarrels();
 		result.score = CalculateScore(ending, coinCount, result.barrelCount, TimeLimitSeconds - result.elapsedSeconds);
 
-		// �^�C�g������Q�[���֐؂�ւ����Ƃ��Ɠ����B�Â��X�e�[�W(���̃Q�[��)�� OnDestroy ���Ă΂�A���ʂ̃X�e�[�W�������B
-		// �ǉ��̈���(result)�́A���ʂ̃X�e�[�W�̃R���X�g���N�^�ɓn��B�O���[�o���ϐ��ɒu�����ɁA���̃X�e�[�W�֒l��n����
+		// タイトルからゲームへ切り替えたときと同じ。古いステージ(このゲーム)の OnDestroy が呼ばれ、結果のステージが作られる。
+		// 追加の引数(result)は、結果のステージのコンストラクタに渡る。グローバル変数に置かずに、次のステージへ値を渡せる
 		BaseScene::Get()->ResetActiveStage<ResultStage>(m_pDevice, result);
 	}
 

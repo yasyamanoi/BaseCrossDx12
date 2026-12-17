@@ -1,45 +1,45 @@
 /*!
 @file NumberDisplay.h
-@brief ���܂��������̐����A�����̉摜����ׂĉ�ʂɏo�����ꕨ
+@brief 決まった桁数の数を、数字の画像を並べて画面に出す入れ物
 */
 
 
 #pragma once
 #include "stdafx.h"
-// �����Ƃ̐����̔���ׂĎ��̂ŁAvector ���g��
+// 桁ごとの数字の板を並べて持つので、vector を使う
 #include <vector>
 
 namespace basecross
 {
-	// ����1�����̔̌^�B�ڂ������g�� NumberDisplay.cpp �œǂݍ���
+	// 数字1文字の板の型。詳しい中身は NumberDisplay.cpp で読み込む
 	class DigitSprite;
 
-	// STEP3: �������ɕ����āA���̐��������ׂ� DigitSprite ��1�����n�����ꕨ�B
-	// GameObject �ł͂Ȃ����ʂ̃N���X�ŁAGameStage ������(BulletPool �� Player ���������̂Ɠ�������)�B
-	// ���̐����͒m��Ȃ�(�R�C���̐��ł��A�e�̐��ł��悢)�B�����󂯎���ďo�������ŁA��������(������)�͕̂ʂ̎d��
+	// STEP3: 数を桁に分けて、桁の数だけ並べた DigitSprite に1桁ずつ渡す入れ物。
+	// GameObject ではない普通のクラスで、GameStage が持つ(BulletPool を Player が持ったのと同じ立場)。
+	// 何の数かは知らない(コインの数でも、弾の数でもよい)。数を受け取って出すだけで、数を持つ(数える)のは別の仕事
 	class NumberDisplay
 	{
 	public :
-		// ����̊p�̈ʒu(�s�N�Z���B��ʂ̒��S�� (0, 0)�Ax �͉E�����Ay �͏オ��)����E�ցAdigitCount ���Ԃ�̔����B
-		// digitHeight ��1���̍���(�s�N�Z��)�BdigitCount �� 1 ���� 9 �܂�(int �Ɏ��܂錅��)
+		// 左上の角の位置(ピクセル。画面の中心が (0, 0)、x は右が正、y は上が正)から右へ、digitCount 桁ぶんの板を作る。
+		// digitHeight は1桁の高さ(ピクセル)。digitCount は 1 から 9 まで(int に収まる桁数)
 		NumberDisplay(const std::shared_ptr<Stage>& stage, const Vec2& topLeftPosition, int digitCount, float digitHeight);
 
-		// �\�����鐔�����߂�B���Ɏ��܂�Ȃ����́A�͈�(0 ����S���̌��� 9 �̐�)�Ɏ��߂�
+		// 表示する数を決める。桁に収まらない数は、範囲(0 から全部の桁が 9 の数)に収める
 		void SetValue(int value);
 
-		// �S�̂̕�(�s�N�Z��)��Ԃ��B���̕\�����E�ǂȂ�ɕ��ׂ�Ƃ��Ɏg��
+		// 全体の幅(ピクセル)を返す。次の表示を右どなりに並べるときに使う
 		float GetWidth() const;
 
 	private:
-		// �����Ƃ̐����̔B��̈ʂ��擪�ŁA�����オ��قǌ��B
-		// �̎�����̓X�e�[�W�̈ꗗ�ŁA�����͐��������������邽�߂Ɍ��Ă��邾���Ȃ̂� weak_ptr �ɂ���
-		// (�e���g���񂷎������1�l������ BulletPool �� shared_ptr �Ƃ͈Ⴄ)
+		// 桁ごとの数字の板。一の位が先頭で、桁が上がるほど後ろ。
+		// 板の持ち主はステージの一覧で、ここは数字を書き換えるために見ているだけなので weak_ptr にする
+		// (弾を使い回す持ち主の1人だった BulletPool の shared_ptr とは違う)
 		std::vector<std::weak_ptr<DigitSprite>> m_digits;
 
-		// �\���ł����ԑ傫����(������ 2 �Ȃ� 99)
+		// 表示できる一番大きい数(桁数が 2 なら 99)
 		int m_maxValue;
 
-		// �S�̂̕�(�s�N�Z��)
+		// 全体の幅(ピクセル)
 		float m_width;
 	};
 }

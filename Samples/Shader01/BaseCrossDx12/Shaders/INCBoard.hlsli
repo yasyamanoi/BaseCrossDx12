@@ -1,52 +1,52 @@
 /*!
 @file INCBoard.hlsli
-@brief ”Â‚ÌƒVƒF[ƒ_[‚Ì‹¤’Ê•”•ª(’è”ƒoƒbƒtƒ@‚ÆAƒVƒF[ƒ_[‚ÌŠÔ‚Å‚â‚è‚Æ‚è‚·‚é\‘¢‘Ì)
-VSBoard.hlsl ‚Æ PSBoard.hlsl ‚ª #include ‚·‚éB.hlsli ‚Í’P‘Ì‚Å‚ÍƒRƒ“ƒpƒCƒ‹‚µ‚È‚¢ƒtƒ@ƒCƒ‹‚È‚Ì‚ÅAƒrƒ‹ƒh‚Ì‘ÎÛ‚É‚µ‚È‚¢
+@brief æ¿ã®ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®å…±é€šéƒ¨åˆ†(å®šæ•°ãƒãƒƒãƒ•ã‚¡ã¨ã€ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®é–“ã§ã‚„ã‚Šã¨ã‚Šã™ã‚‹æ§‹é€ ä½“)
+VSBoard.hlsl ã¨ PSBoard.hlsl ãŒ #include ã™ã‚‹ã€‚.hlsli ã¯å˜ä½“ã§ã¯ã‚³ãƒ³ãƒ‘ã‚¤ãƒ«ã—ãªã„ãƒ•ã‚¡ã‚¤ãƒ«ãªã®ã§ã€ãƒ“ãƒ«ãƒ‰ã®å¯¾è±¡ã«ã—ãªã„
 */
 
 //--------------------------------------------------------------------------------------
-// STEP1: ’è”ƒoƒbƒtƒ@(C++ ‘¤‚Ì BoardConstant(BoardDraw.h)‚Æ“¯‚¶•À‚Ñ‚É‚·‚é)
-// register(b0) ‚ÍAƒ‹[ƒgƒVƒOƒlƒ`ƒƒ "BaseCrossDefault" ‚Ì b0B
-// HLSL ‚Ì’è”ƒoƒbƒtƒ@‚ÍA16 ƒoƒCƒg(float 4‚Â‚Ô‚ñ)‚ğ1‚Â‚Ì‹æØ‚è(ƒŒƒWƒXƒ^)‚Æ‚µ‚Ä‹l‚ß‚éB
-// 1‚Â‚Ì•Ï”‚ÍAƒŒƒWƒXƒ^‚Ì‹æØ‚è‚ğ‚Ü‚½‚°‚È‚¢B•À‚×•û‚É‚æ‚Á‚Ä‚ÍAC++ ‚Ì•À‚Ñ‚Æ‚¸‚ê‚éB
-// ‚¸‚ê‚È‚¢‚æ‚¤Apackoffset ‚ÅƒŒƒWƒXƒ^‚Ì”Ô†‚ğ‘‚¢‚Ä‚¨‚­(”Ô†‚Í 0 ‚©‚ç”‚¦‚éBc12 ‚Íæ“ª‚©‚ç 13 ”Ô–Ú‚ÌƒŒƒWƒXƒ^)
+// STEP1: å®šæ•°ãƒãƒƒãƒ•ã‚¡(C++ å´ã® BoardConstant(BoardDraw.h)ã¨åŒã˜ä¸¦ã³ã«ã™ã‚‹)
+// register(b0) ã¯ã€ãƒ«ãƒ¼ãƒˆã‚·ã‚°ãƒãƒãƒ£ "BaseCrossDefault" ã® b0ã€‚
+// HLSL ã®å®šæ•°ãƒãƒƒãƒ•ã‚¡ã¯ã€16 ãƒã‚¤ãƒˆ(float 4ã¤ã¶ã‚“)ã‚’1ã¤ã®åŒºåˆ‡ã‚Š(ãƒ¬ã‚¸ã‚¹ã‚¿)ã¨ã—ã¦è©°ã‚ã‚‹ã€‚
+// 1ã¤ã®å¤‰æ•°ã¯ã€ãƒ¬ã‚¸ã‚¹ã‚¿ã®åŒºåˆ‡ã‚Šã‚’ã¾ãŸã’ãªã„ã€‚ä¸¦ã¹æ–¹ã«ã‚ˆã£ã¦ã¯ã€C++ ã®ä¸¦ã³ã¨ãšã‚Œã‚‹ã€‚
+// ãšã‚Œãªã„ã‚ˆã†ã€packoffset ã§ãƒ¬ã‚¸ã‚¹ã‚¿ã®ç•ªå·ã‚’æ›¸ã„ã¦ãŠã(ç•ªå·ã¯ 0 ã‹ã‚‰æ•°ãˆã‚‹ã€‚c12 ã¯å…ˆé ­ã‹ã‚‰ 13 ç•ªç›®ã®ãƒ¬ã‚¸ã‚¹ã‚¿)
 //--------------------------------------------------------------------------------------
 cbuffer BoardBuffer : register(b0)
 {
-	float4x4 World : packoffset(c0);		// ƒ[ƒ‹ƒhs—ñ(c0 ‚©‚ç c3)
-	float4x4 View : packoffset(c4);			// ƒrƒ…[s—ñ(c4 ‚©‚ç c7)
-	float4x4 Projection : packoffset(c8);	// Ë‰es—ñ(c8 ‚©‚ç c11)
-	float4 BaseColor : packoffset(c12);		// ”Â‚ÌF
-	float Time : packoffset(c13.x);			// STEP2: ŠÔ(•b)
-	float ColorSpeed : packoffset(c13.y);	// STEP2: F‚ª—h‚ê‚é‘¬‚³(ƒ‰ƒWƒAƒ“/•b)
-	float StripeCount : packoffset(c13.z);	// STEP3: ‚µ‚Ü‚Ì”(”Â‚Ì•‚ÉA2F1‘g‚ª‚¢‚­‚Â“ü‚é‚©)
-	float StripeSpeed : packoffset(c13.w);	// STEP3: ‚µ‚Ü‚ª—¬‚ê‚é‘¬‚³(‘g/•b)
-	float4 AccentColor : packoffset(c14);	// STEP3: ‚µ‚Ü‚Ì‚à‚¤1F
-	float3 LightDirection : packoffset(c15);	// STEP4: Œõ‚ªi‚ŞŒü‚«(ƒ[ƒ‹ƒh)
-	float Ambient : packoffset(c15.w);		// STEP4: ŠÂ‹«Œõ‚Ì‹­‚³Bfloat3 ‚Ì‚ ‚Æ‚Ì‹ó‚«‚É“ü‚é
-	float4 LightColor : packoffset(c16);	// STEP4: Œõ‚ÌF
-	float WaveAmplitude : packoffset(c17.x);	// STEP5: ”g‚Ì‚‚³(”Â‚Ìˆê•Ó‚ğ 1 ‚Æ‚µ‚½Š„‡)
-	float WaveNumberX : packoffset(c17.y);	// STEP5: ”g‚Ì×‚©‚³(‰¡)
-	float WaveNumberY : packoffset(c17.z);	// STEP5: ”g‚Ì×‚©‚³(c)
-	float WaveSpeed : packoffset(c17.w);	// STEP5: ”g‚ªi‚Ş‘¬‚³(ƒ‰ƒWƒAƒ“/•b)
+	float4x4 World : packoffset(c0);		// ãƒ¯ãƒ¼ãƒ«ãƒ‰è¡Œåˆ—(c0 ã‹ã‚‰ c3)
+	float4x4 View : packoffset(c4);			// ãƒ“ãƒ¥ãƒ¼è¡Œåˆ—(c4 ã‹ã‚‰ c7)
+	float4x4 Projection : packoffset(c8);	// å°„å½±è¡Œåˆ—(c8 ã‹ã‚‰ c11)
+	float4 BaseColor : packoffset(c12);		// æ¿ã®è‰²
+	float Time : packoffset(c13.x);			// STEP2: æ™‚é–“(ç§’)
+	float ColorSpeed : packoffset(c13.y);	// STEP2: è‰²ãŒæºã‚Œã‚‹é€Ÿã•(ãƒ©ã‚¸ã‚¢ãƒ³/ç§’)
+	float StripeCount : packoffset(c13.z);	// STEP3: ã—ã¾ã®æ•°(æ¿ã®å¹…ã«ã€2è‰²1çµ„ãŒã„ãã¤å…¥ã‚‹ã‹)
+	float StripeSpeed : packoffset(c13.w);	// STEP3: ã—ã¾ãŒæµã‚Œã‚‹é€Ÿã•(çµ„/ç§’)
+	float4 AccentColor : packoffset(c14);	// STEP3: ã—ã¾ã®ã‚‚ã†1è‰²
+	float3 LightDirection : packoffset(c15);	// STEP4: å…‰ãŒé€²ã‚€å‘ã(ãƒ¯ãƒ¼ãƒ«ãƒ‰)
+	float Ambient : packoffset(c15.w);		// STEP4: ç’°å¢ƒå…‰ã®å¼·ã•ã€‚float3 ã®ã‚ã¨ã®ç©ºãã«å…¥ã‚‹
+	float4 LightColor : packoffset(c16);	// STEP4: å…‰ã®è‰²
+	float WaveAmplitude : packoffset(c17.x);	// STEP5: æ³¢ã®é«˜ã•(æ¿ã®ä¸€è¾ºã‚’ 1 ã¨ã—ãŸå‰²åˆ)
+	float WaveNumberX : packoffset(c17.y);	// STEP5: æ³¢ã®ç´°ã‹ã•(æ¨ª)
+	float WaveNumberY : packoffset(c17.z);	// STEP5: æ³¢ã®ç´°ã‹ã•(ç¸¦)
+	float WaveSpeed : packoffset(c17.w);	// STEP5: æ³¢ãŒé€²ã‚€é€Ÿã•(ãƒ©ã‚¸ã‚¢ãƒ³/ç§’)
 };
 
 //--------------------------------------------------------------------------------------
-// ’¸“_ƒVƒF[ƒ_[‚Ö‚Ì“ü—Í(C++ ‚Ì VertexPositionNormalTexture ‚Æ“¯‚¶•À‚Ñ)
+// é ‚ç‚¹ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã¸ã®å…¥åŠ›(C++ ã® VertexPositionNormalTexture ã¨åŒã˜ä¸¦ã³)
 //--------------------------------------------------------------------------------------
 struct VSBoardInput
 {
-	float3 position : POSITION;	// ˆÊ’u(”Â‚Ì’†S‚ªŒ´“_)
-	float3 normal : NORMAL;		// –@ü(–Ê‚ÌŒü‚«)
-	float2 uv : TEXCOORD;		// ”Â‚Ìã‚ÌêŠ(¶ã‚ª (0, 0)A‰E‰º‚ª (1, 1))
+	float3 position : POSITION;	// ä½ç½®(æ¿ã®ä¸­å¿ƒãŒåŸç‚¹)
+	float3 normal : NORMAL;		// æ³•ç·š(é¢ã®å‘ã)
+	float2 uv : TEXCOORD;		// æ¿ã®ä¸Šã®å ´æ‰€(å·¦ä¸ŠãŒ (0, 0)ã€å³ä¸‹ãŒ (1, 1))
 };
 
 //--------------------------------------------------------------------------------------
-// ’¸“_ƒVƒF[ƒ_[‚©‚çAƒsƒNƒZƒ‹ƒVƒF[ƒ_[‚Ö“n‚·’l
+// é ‚ç‚¹ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã‹ã‚‰ã€ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã¸æ¸¡ã™å€¤
 //--------------------------------------------------------------------------------------
 struct PSBoardInput
 {
-	float4 position : SV_POSITION;	// ‰æ–Êã‚ÌˆÊ’u(Ë‰e•ÏŠ·‚Ì‚ ‚Æ)
-	float2 uv : TEXCOORD0;			// STEP3: ”Â‚Ìã‚ÌêŠ(’¸“_‚Ì UVBOŠpŒ`‚Ì’†‚Å‚ÍA‰æ‘f‚ÌˆÊ’u‚É‡‚í‚¹‚Ä¬‚º‚ç‚ê‚½’l‚É‚È‚é)
-	float3 worldNormal : TEXCOORD1;	// STEP4: –Ê‚ÌŒü‚«(–@ü)Bƒ[ƒ‹ƒh‚ÌŒü‚«‚É’¼‚µ‚½’l
+	float4 position : SV_POSITION;	// ç”»é¢ä¸Šã®ä½ç½®(å°„å½±å¤‰æ›ã®ã‚ã¨)
+	float2 uv : TEXCOORD0;			// STEP3: æ¿ã®ä¸Šã®å ´æ‰€(é ‚ç‚¹ã® UVã€‚ä¸‰è§’å½¢ã®ä¸­ã§ã¯ã€ç”»ç´ ã®ä½ç½®ã«åˆã‚ã›ã¦æ··ãœã‚‰ã‚ŒãŸå€¤ã«ãªã‚‹)
+	float3 worldNormal : TEXCOORD1;	// STEP4: é¢ã®å‘ã(æ³•ç·š)ã€‚ãƒ¯ãƒ¼ãƒ«ãƒ‰ã®å‘ãã«ç›´ã—ãŸå€¤
 };

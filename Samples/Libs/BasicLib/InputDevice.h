@@ -1,6 +1,6 @@
 /*!
 @file InputDevice.h
-@brief “ü—ÍƒfƒoƒCƒXƒNƒ‰ƒX
+@brief å…¥åŠ›ãƒ‡ãƒã‚¤ã‚¹ã‚¯ãƒ©ã‚¹
 @copyright WiZ Tamura Hiroki,Yamanoi Yasushi MIT License (MIT).
  MIT License URL: https://opensource.org/license/mit
 */
@@ -11,36 +11,36 @@
 namespace basecross {
 
 	//--------------------------------------------------------------------------------------
-	/// XBoxƒRƒ“ƒgƒ[ƒ‰[‚ÌƒXƒe[ƒ^ƒXBXINPUT_STATE”h¶
+	/// XBoxã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ãƒ¼ã®ã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹ã€‚XINPUT_STATEæ´¾ç”Ÿ
 	//--------------------------------------------------------------------------------------
 	struct CONTROLLER_STATE : public XINPUT_STATE
 	{
 
-		WORD wButtons;		///< ƒ{ƒ^ƒ“ó‘Ô
-		BYTE bLeftTrigger;	///< ¶ƒgƒŠƒK
-		BYTE bRightTrigger;	///< ‰EƒgƒŠƒK
+		WORD wButtons;		///< ãƒœã‚¿ãƒ³çŠ¶æ…‹
+		BYTE bLeftTrigger;	///< å·¦ãƒˆãƒªã‚¬
+		BYTE bRightTrigger;	///< å³ãƒˆãƒªã‚¬
 
-		float fThumbRX;	///< ‰EƒXƒeƒBƒbƒNX‚Ìfloat•ÏŠ·
-		float fThumbRY;	///< ‰EƒXƒeƒBƒbƒNY‚Ìfloat•ÏŠ·
-		float fThumbLX;	///< ¶ƒXƒeƒBƒbƒNX‚Ìfloat•ÏŠ·
-		float fThumbLY;	///< ¶ƒXƒeƒBƒbƒNY‚Ìfloat•ÏŠ·
-		WORD wNowUpdateButtons;	///< ó‘Ô‚ª•Ï‚í‚Á‚½‚Æ‚«‚Éƒtƒ‰ƒO‚ª—§‚Âƒ{ƒ^ƒ“
-		WORD wPressedButtons;	///< ‰Ÿ‚³‚ê‚½uŠÔ‚ğŠ‚·‚éƒ{ƒ^ƒ“
-		WORD wReleasedButtons;	///< —£‚³‚ê‚½uŠÔ‚ğŠ‚·‚éƒ{ƒ^ƒ“
-		WORD wLastButtons;	///< ˆê‚Â‘O‚Ìƒ{ƒ^ƒ“
-		bool bConnected;	///< Ú‘±‚µ‚Ä‚¢‚é‚©‚Ç‚¤‚©
+		float fThumbRX;	///< å³ã‚¹ãƒ†ã‚£ãƒƒã‚¯Xã®floatå¤‰æ›
+		float fThumbRY;	///< å³ã‚¹ãƒ†ã‚£ãƒƒã‚¯Yã®floatå¤‰æ›
+		float fThumbLX;	///< å·¦ã‚¹ãƒ†ã‚£ãƒƒã‚¯Xã®floatå¤‰æ›
+		float fThumbLY;	///< å·¦ã‚¹ãƒ†ã‚£ãƒƒã‚¯Yã®floatå¤‰æ›
+		WORD wNowUpdateButtons;	///< çŠ¶æ…‹ãŒå¤‰ã‚ã£ãŸã¨ãã«ãƒ•ãƒ©ã‚°ãŒç«‹ã¤ãƒœã‚¿ãƒ³
+		WORD wPressedButtons;	///< æŠ¼ã•ã‚ŒãŸç¬é–“ã‚’æ‰€æŒã™ã‚‹ãƒœã‚¿ãƒ³
+		WORD wReleasedButtons;	///< é›¢ã•ã‚ŒãŸç¬é–“ã‚’æ‰€æŒã™ã‚‹ãƒœã‚¿ãƒ³
+		WORD wLastButtons;	///< ä¸€ã¤å‰ã®ãƒœã‚¿ãƒ³
+		bool bConnected;	///< æ¥ç¶šã—ã¦ã„ã‚‹ã‹ã©ã†ã‹
 	};
 
 	//--------------------------------------------------------------------------------------
-	///	“ü—Í‹@Ší
+	///	å…¥åŠ›æ©Ÿå™¨
 	//--------------------------------------------------------------------------------------
 	class InputDevice {
-		const DWORD MAX_CONTROLLERS = 4; // ƒRƒ“ƒgƒ[ƒ‰”
-		std::vector<CONTROLLER_STATE> m_State; // ƒRƒ“ƒgƒ[ƒ‰ƒXƒe[ƒg‚Ì”z—ñ
+		const DWORD MAX_CONTROLLERS = 4; // ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©æ•°
+		std::vector<CONTROLLER_STATE> m_State; // ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ã‚¹ãƒ†ãƒ¼ãƒˆã®é…åˆ—
 	public:
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+		@brief ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 		*/
 		//--------------------------------------------------------------------------------------
 		InputDevice() :
@@ -52,43 +52,43 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief ƒfƒXƒgƒ‰ƒNƒ^
+		@brief ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 		*/
 		//--------------------------------------------------------------------------------------
 		~InputDevice() {}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief ƒRƒ“ƒgƒ[ƒ‰[‚Ìó‘Ô‚ğm_State‚Éæ“¾‚·‚é
+		@brief ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ãƒ¼ã®çŠ¶æ…‹ã‚’m_Stateã«å–å¾—ã™ã‚‹
 		*/
 		//--------------------------------------------------------------------------------------
 		void ResetControllerState() {
 			DWORD dwResult;
 			for (DWORD i = 0; i < MAX_CONTROLLERS; i++)
 			{
-				//ˆê‚Â‘O‚Ìó‘Ô‚ğ•Û‘¶
+				//ä¸€ã¤å‰ã®çŠ¶æ…‹ã‚’ä¿å­˜
 				m_State[i].wLastButtons = m_State[i].Gamepad.wButtons;
-				// XInput‚©‚çŒ»İ‚ÌƒXƒe[ƒ^ƒX‚ğ“¾‚é
+				// XInputã‹ã‚‰ç¾åœ¨ã®ã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹ã‚’å¾—ã‚‹
 				XINPUT_STATE State;
 				dwResult = XInputGetState(i, &State);
 				if (dwResult == ERROR_SUCCESS) {
 					m_State[i].dwPacketNumber = State.dwPacketNumber;
 					m_State[i].Gamepad = State.Gamepad;
 					m_State[i].bConnected = true;
-					//ƒ{ƒ^ƒ“‚Ìİ’è
-					//ƒRƒs[
+					//ãƒœã‚¿ãƒ³ã®è¨­å®š
+					//ã‚³ãƒ”ãƒ¼
 					m_State[i].wButtons = m_State[i].Gamepad.wButtons;
-					//XVƒ{ƒ^ƒ“
+					//æ›´æ–°ãƒœã‚¿ãƒ³
 					m_State[i].wNowUpdateButtons = m_State[i].Gamepad.wButtons;
 					m_State[i].bLeftTrigger = m_State[i].Gamepad.bLeftTrigger;
 					m_State[i].bRightTrigger = m_State[i].Gamepad.bRightTrigger;
-					//‘O‰ñ‚æ‚è•Ï‰»‚µ‚Ä‚¢‚éƒ{ƒ^ƒ“‚Ì‚İƒtƒ‰ƒO‚ğ—§‚Ä‚é
-					//XOR‰‰Z‚É‚æ‚èÀ‘•
+					//å‰å›ã‚ˆã‚Šå¤‰åŒ–ã—ã¦ã„ã‚‹ãƒœã‚¿ãƒ³ã®ã¿ãƒ•ãƒ©ã‚°ã‚’ç«‹ã¦ã‚‹
+					//XORæ¼”ç®—ã«ã‚ˆã‚Šå®Ÿè£…
 					m_State[i].wNowUpdateButtons ^= m_State[i].wLastButtons;
-					//‰Ÿ‚³‚ê‚½uŠÔ‚ğƒZƒbƒg
+					//æŠ¼ã•ã‚ŒãŸç¬é–“ã‚’ã‚»ãƒƒãƒˆ
 					m_State[i].wPressedButtons = m_State[i].wNowUpdateButtons & m_State[i].wButtons;
-					//—£‚³‚ê‚½uŠÔ‚ğƒZƒbƒg
+					//é›¢ã•ã‚ŒãŸç¬é–“ã‚’ã‚»ãƒƒãƒˆ
 					m_State[i].wReleasedButtons = m_State[i].wNowUpdateButtons & (m_State[i].wButtons ^ 0xffff);
-					//ƒŒƒo[‚Ìƒfƒbƒhƒ][ƒ“‚Ìİ’è
+					//ãƒ¬ãƒãƒ¼ã®ãƒ‡ãƒƒãƒ‰ã‚¾ãƒ¼ãƒ³ã®è¨­å®š
 					if ((m_State[i].Gamepad.sThumbLX < XINPUT_GAMEPAD_LEFT_THUMB_DEADZONE &&
 						m_State[i].Gamepad.sThumbLX > -XINPUT_GAMEPAD_LEFT_THUMB_DEADZONE) &&
 						(m_State[i].Gamepad.sThumbLY < XINPUT_GAMEPAD_LEFT_THUMB_DEADZONE &&
@@ -135,11 +135,11 @@ namespace basecross {
 				}
 			}
 		}
-		//	ƒAƒNƒZƒT
+		//	ã‚¢ã‚¯ã‚»ã‚µ
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief ƒRƒ“ƒgƒ[ƒ‰ƒXƒe[ƒg‚Ìæ“¾
-		@return	ƒRƒ“ƒgƒ[ƒ‰ƒXƒe[ƒg
+		@brief ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ã‚¹ãƒ†ãƒ¼ãƒˆã®å–å¾—
+		@return	ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ã‚¹ãƒ†ãƒ¼ãƒˆ
 		*/
 		//--------------------------------------------------------------------------------------
 		const std::vector<CONTROLLER_STATE>& GetControllerVec()const {

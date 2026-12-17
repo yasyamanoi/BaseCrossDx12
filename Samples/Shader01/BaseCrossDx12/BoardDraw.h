@@ -1,108 +1,108 @@
 /*!
 @file BoardDraw.h
-@brief ”Â‚ğ©ì‚ÌƒVƒF[ƒ_[‚Å•`‚­•`‰æƒRƒ“ƒ|[ƒlƒ“ƒg
+@brief æ¿ã‚’è‡ªä½œã®ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã§æãæç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
 */
 
 
 #pragma once
 #include "stdafx.h"
-// offsetof ‚ğg‚¤
+// offsetof ã‚’ä½¿ã†
 #include <cstddef>
 
 namespace basecross
 {
-	// ƒVƒF[ƒ_[(INCBoard.hlsli ‚Ì BoardBuffer)‚É“n‚·’è”ƒoƒbƒtƒ@‚Ì’†gB
-	// GPU ‚ÍAƒƒ‚ƒŠ‚É•À‚ñ‚¾ƒoƒCƒg‚Ì•À‚Ñ‚¾‚¯‚ğŒ©‚ÄAC++ ‚Ì•Ï”‚ÆƒVƒF[ƒ_[‚Ì•Ï”‚ğ‘Î‰‚³‚¹‚éB
-	// •Ï”‚Ì–¼‘O‚ÍŠÖŒW‚È‚¢‚Ì‚ÅA‡”ÔEŒ^EŒ„ŠÔ‚ğ INCBoard.hlsli ‚Æ•K‚¸‡‚í‚¹‚éB
-	// HLSL ‚ÍA16ƒoƒCƒg(float 4‚Â‚Ô‚ñ)‚ğ1‚Â‚Ì‹æØ‚è‚É‚µ‚Ä‹l‚ß‚éB‚±‚Ì‹æØ‚è‚ğuƒŒƒWƒXƒ^v‚ÆŒÄ‚ÑA
-	// ‰º‚Ì c12 ‚È‚Ç‚ÍA0 ‚©‚ç”‚¦‚½ƒŒƒWƒXƒ^‚Ì”Ô†(INCBoard.hlsli ‚Ì packoffset ‚Æ“¯‚¶”Ô†)
+	// ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼(INCBoard.hlsli ã® BoardBuffer)ã«æ¸¡ã™å®šæ•°ãƒãƒƒãƒ•ã‚¡ã®ä¸­èº«ã€‚
+	// GPU ã¯ã€ãƒ¡ãƒ¢ãƒªã«ä¸¦ã‚“ã ãƒã‚¤ãƒˆã®ä¸¦ã³ã ã‘ã‚’è¦‹ã¦ã€C++ ã®å¤‰æ•°ã¨ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®å¤‰æ•°ã‚’å¯¾å¿œã•ã›ã‚‹ã€‚
+	// å¤‰æ•°ã®åå‰ã¯é–¢ä¿‚ãªã„ã®ã§ã€é †ç•ªãƒ»å‹ãƒ»éš™é–“ã‚’ INCBoard.hlsli ã¨å¿…ãšåˆã‚ã›ã‚‹ã€‚
+	// HLSL ã¯ã€16ãƒã‚¤ãƒˆ(float 4ã¤ã¶ã‚“)ã‚’1ã¤ã®åŒºåˆ‡ã‚Šã«ã—ã¦è©°ã‚ã‚‹ã€‚ã“ã®åŒºåˆ‡ã‚Šã‚’ã€Œãƒ¬ã‚¸ã‚¹ã‚¿ã€ã¨å‘¼ã³ã€
+	// ä¸‹ã® c12 ãªã©ã¯ã€0 ã‹ã‚‰æ•°ãˆãŸãƒ¬ã‚¸ã‚¹ã‚¿ã®ç•ªå·(INCBoard.hlsli ã® packoffset ã¨åŒã˜ç•ªå·)
 	struct BoardConstant
 	{
-		// STEP1: ƒ[ƒ‹ƒhEƒrƒ…[EË‰e‚Ìs—ñ(1‚Â64ƒoƒCƒg)Bc0 ‚©‚ç c11
+		// STEP1: ãƒ¯ãƒ¼ãƒ«ãƒ‰ãƒ»ãƒ“ãƒ¥ãƒ¼ãƒ»å°„å½±ã®è¡Œåˆ—(1ã¤64ãƒã‚¤ãƒˆ)ã€‚c0 ã‹ã‚‰ c11
 		Mat4x4 world;
 		Mat4x4 view;
 		Mat4x4 projection;
-		// STEP1: ”Â‚ÌF(ÔE—ÎEÂE•s“§–¾“x)Bc12
+		// STEP1: æ¿ã®è‰²(èµ¤ãƒ»ç·‘ãƒ»é’ãƒ»ä¸é€æ˜åº¦)ã€‚c12
 		Col4 baseColor;
-		// STEP2: ŠÔ(•b)Bc13 ‚Ì x
+		// STEP2: æ™‚é–“(ç§’)ã€‚c13 ã® x
 		float time = 0.0f;
-		// STEP2: F‚ª—h‚ê‚é‘¬‚³(ƒ‰ƒWƒAƒ“/•b)Bc13 ‚Ì y
+		// STEP2: è‰²ãŒæºã‚Œã‚‹é€Ÿã•(ãƒ©ã‚¸ã‚¢ãƒ³/ç§’)ã€‚c13 ã® y
 		float colorSpeed = 0.0f;
-		// STEP3: ‚µ‚Ü‚Ì”(”Â‚Ì•‚ÉA2F1‘g‚Ì‚µ‚Ü‚ª‚¢‚­‚Â“ü‚é‚©)Bc13 ‚Ì zBSTEP2 ‚Å–„‚ß‚Ä‚¨‚¢‚½c‚è‚É“ü‚ê‚é
+		// STEP3: ã—ã¾ã®æ•°(æ¿ã®å¹…ã«ã€2è‰²1çµ„ã®ã—ã¾ãŒã„ãã¤å…¥ã‚‹ã‹)ã€‚c13 ã® zã€‚STEP2 ã§åŸ‹ã‚ã¦ãŠã„ãŸæ®‹ã‚Šã«å…¥ã‚Œã‚‹
 		float stripeCount = 0.0f;
-		// STEP3: ‚µ‚Ü‚ª—¬‚ê‚é‘¬‚³(‘g/•b)Bc13 ‚Ì w
+		// STEP3: ã—ã¾ãŒæµã‚Œã‚‹é€Ÿã•(çµ„/ç§’)ã€‚c13 ã® w
 		float stripeSpeed = 0.0f;
-		// STEP3: ‚µ‚Ü‚Ì‚à‚¤1F(ÔE—ÎEÂE•s“§–¾“x)Bc14
+		// STEP3: ã—ã¾ã®ã‚‚ã†1è‰²(èµ¤ãƒ»ç·‘ãƒ»é’ãƒ»ä¸é€æ˜åº¦)ã€‚c14
 		Col4 accentColor;
-		// STEP4: Œõ‚ªi‚ŞŒü‚«(ƒ[ƒ‹ƒh‚ÌŒü‚«)Bc15 ‚Ì xEyEz
+		// STEP4: å…‰ãŒé€²ã‚€å‘ã(ãƒ¯ãƒ¼ãƒ«ãƒ‰ã®å‘ã)ã€‚c15 ã® xãƒ»yãƒ»z
 		Vec3 lightDirection;
-		// STEP4: ŠÂ‹«Œõ‚Ì‹­‚³(0 ‚©‚ç 1)Bc15 ‚Ì wBVec3(12ƒoƒCƒg)‚ÌŸ‚Ì4ƒoƒCƒg‚ÅAc15 ‚Ìc‚è‚É‚¿‚å‚¤‚Ç“ü‚é
+		// STEP4: ç’°å¢ƒå…‰ã®å¼·ã•(0 ã‹ã‚‰ 1)ã€‚c15 ã® wã€‚Vec3(12ãƒã‚¤ãƒˆ)ã®æ¬¡ã®4ãƒã‚¤ãƒˆã§ã€c15 ã®æ®‹ã‚Šã«ã¡ã‚‡ã†ã©å…¥ã‚‹
 		float ambient = 0.0f;
-		// STEP4: Œõ‚ÌF(ÔE—ÎEÂ)Bc16
+		// STEP4: å…‰ã®è‰²(èµ¤ãƒ»ç·‘ãƒ»é’)ã€‚c16
 		Col4 lightColor;
-		// STEP5: ”g‚Ì‚‚³(”Â‚Ìˆê•Ó‚ğ 1 ‚Æ‚µ‚½Š„‡)Bc17 ‚Ì x
+		// STEP5: æ³¢ã®é«˜ã•(æ¿ã®ä¸€è¾ºã‚’ 1 ã¨ã—ãŸå‰²åˆ)ã€‚c17 ã® x
 		float waveAmplitude = 0.0f;
-		// STEP5: ”g‚Ì×‚©‚³B”Â‚Ì‰¡•ûŒü‚Æc•ûŒü(”Â‚Ìˆê•Ó‚ ‚½‚è‚Ìƒ‰ƒWƒAƒ“)Bc17 ‚Ì y ‚Æ z
+		// STEP5: æ³¢ã®ç´°ã‹ã•ã€‚æ¿ã®æ¨ªæ–¹å‘ã¨ç¸¦æ–¹å‘(æ¿ã®ä¸€è¾ºã‚ãŸã‚Šã®ãƒ©ã‚¸ã‚¢ãƒ³)ã€‚c17 ã® y ã¨ z
 		float waveNumberX = 0.0f;
 		float waveNumberY = 0.0f;
-		// STEP5: ”g‚ªi‚Ş‘¬‚³(ƒ‰ƒWƒAƒ“/•b)Bc17 ‚Ì w
+		// STEP5: æ³¢ãŒé€²ã‚€é€Ÿã•(ãƒ©ã‚¸ã‚¢ãƒ³/ç§’)ã€‚c17 ã® w
 		float waveSpeed = 0.0f;
 	};
 
-	// •À‚Ñ‚ª‚¸‚ê‚½‚Ü‚Üƒrƒ‹ƒh‚ª’Ê‚é‚ÆA‰æ–Ê‚ª‚¨‚©‚µ‚­‚È‚é——R‚ğ’T‚·‚Ì‚ª‘å•Ï‚È‚Ì‚ÅAƒrƒ‹ƒh‚Ì“_‚Å~‚ß‚éB
-	// ‘S‘Ì‚Ì‘å‚«‚³‚ÍA16ƒoƒCƒg‚Ì”{”‚Å‚È‚¯‚ê‚Î‚È‚ç‚È‚¢(’è”ƒoƒbƒtƒ@‚Ì‘å‚«‚³‚ÌŒˆ‚Ü‚è)
-	static_assert(sizeof(BoardConstant) % 16 == 0, "BoardConstant ‚Ì‘å‚«‚³‚Í16ƒoƒCƒg‚Ì”{”‚É‚·‚é");
-	// baseColor ‚ª c12(æ“ª‚©‚ç 12 ~ 16 ƒoƒCƒg‚ÌˆÊ’u)‚É‚ ‚é‚±‚Æ‚ğŠm‚©‚ß‚é
-	static_assert(offsetof(BoardConstant, baseColor) == 12 * 16, "baseColor ‚Í c12 ‚É’u‚­(INCBoard.hlsli ‚Æ‡‚í‚¹‚é)");
-	// time ‚Æ colorSpeed ‚ª c13 ‚Ìæ“ª‚©‚ç•À‚ñ‚Å‚¢‚é‚±‚Æ‚ğŠm‚©‚ß‚é
-	static_assert(offsetof(BoardConstant, time) == 13 * 16, "time ‚Í c13 ‚Ì x ‚É’u‚­(INCBoard.hlsli ‚Æ‡‚í‚¹‚é)");
-	static_assert(offsetof(BoardConstant, colorSpeed) == 13 * 16 + 4, "colorSpeed ‚Í c13 ‚Ì y ‚É’u‚­(INCBoard.hlsli ‚Æ‡‚í‚¹‚é)");
-	static_assert(offsetof(BoardConstant, stripeCount) == 13 * 16 + 8, "stripeCount ‚Í c13 ‚Ì z ‚É’u‚­(INCBoard.hlsli ‚Æ‡‚í‚¹‚é)");
-	static_assert(offsetof(BoardConstant, stripeSpeed) == 13 * 16 + 12, "stripeSpeed ‚Í c13 ‚Ì w ‚É’u‚­(INCBoard.hlsli ‚Æ‡‚í‚¹‚é)");
-	static_assert(offsetof(BoardConstant, accentColor) == 14 * 16, "accentColor ‚Í c14 ‚É’u‚­(INCBoard.hlsli ‚Æ‡‚í‚¹‚é)");
-	static_assert(offsetof(BoardConstant, lightDirection) == 15 * 16, "lightDirection ‚Í c15 ‚Ì xyz ‚É’u‚­(INCBoard.hlsli ‚Æ‡‚í‚¹‚é)");
-	static_assert(offsetof(BoardConstant, ambient) == 15 * 16 + 12, "ambient ‚Í c15 ‚Ì w ‚É’u‚­(INCBoard.hlsli ‚Æ‡‚í‚¹‚é)");
-	static_assert(offsetof(BoardConstant, lightColor) == 16 * 16, "lightColor ‚Í c16 ‚É’u‚­(INCBoard.hlsli ‚Æ‡‚í‚¹‚é)");
-	static_assert(offsetof(BoardConstant, waveAmplitude) == 17 * 16, "waveAmplitude ‚Í c17 ‚Ì x ‚É’u‚­(INCBoard.hlsli ‚Æ‡‚í‚¹‚é)");
-	static_assert(offsetof(BoardConstant, waveSpeed) == 17 * 16 + 12, "waveSpeed ‚Í c17 ‚Ì w ‚É’u‚­(INCBoard.hlsli ‚Æ‡‚í‚¹‚é)");
+	// ä¸¦ã³ãŒãšã‚ŒãŸã¾ã¾ãƒ“ãƒ«ãƒ‰ãŒé€šã‚‹ã¨ã€ç”»é¢ãŒãŠã‹ã—ããªã‚‹ç†ç”±ã‚’æ¢ã™ã®ãŒå¤§å¤‰ãªã®ã§ã€ãƒ“ãƒ«ãƒ‰ã®æ™‚ç‚¹ã§æ­¢ã‚ã‚‹ã€‚
+	// å…¨ä½“ã®å¤§ãã•ã¯ã€16ãƒã‚¤ãƒˆã®å€æ•°ã§ãªã‘ã‚Œã°ãªã‚‰ãªã„(å®šæ•°ãƒãƒƒãƒ•ã‚¡ã®å¤§ãã•ã®æ±ºã¾ã‚Š)
+	static_assert(sizeof(BoardConstant) % 16 == 0, "BoardConstant ã®å¤§ãã•ã¯16ãƒã‚¤ãƒˆã®å€æ•°ã«ã™ã‚‹");
+	// baseColor ãŒ c12(å…ˆé ­ã‹ã‚‰ 12 Ã— 16 ãƒã‚¤ãƒˆã®ä½ç½®)ã«ã‚ã‚‹ã“ã¨ã‚’ç¢ºã‹ã‚ã‚‹
+	static_assert(offsetof(BoardConstant, baseColor) == 12 * 16, "baseColor ã¯ c12 ã«ç½®ã(INCBoard.hlsli ã¨åˆã‚ã›ã‚‹)");
+	// time ã¨ colorSpeed ãŒ c13 ã®å…ˆé ­ã‹ã‚‰ä¸¦ã‚“ã§ã„ã‚‹ã“ã¨ã‚’ç¢ºã‹ã‚ã‚‹
+	static_assert(offsetof(BoardConstant, time) == 13 * 16, "time ã¯ c13 ã® x ã«ç½®ã(INCBoard.hlsli ã¨åˆã‚ã›ã‚‹)");
+	static_assert(offsetof(BoardConstant, colorSpeed) == 13 * 16 + 4, "colorSpeed ã¯ c13 ã® y ã«ç½®ã(INCBoard.hlsli ã¨åˆã‚ã›ã‚‹)");
+	static_assert(offsetof(BoardConstant, stripeCount) == 13 * 16 + 8, "stripeCount ã¯ c13 ã® z ã«ç½®ã(INCBoard.hlsli ã¨åˆã‚ã›ã‚‹)");
+	static_assert(offsetof(BoardConstant, stripeSpeed) == 13 * 16 + 12, "stripeSpeed ã¯ c13 ã® w ã«ç½®ã(INCBoard.hlsli ã¨åˆã‚ã›ã‚‹)");
+	static_assert(offsetof(BoardConstant, accentColor) == 14 * 16, "accentColor ã¯ c14 ã«ç½®ã(INCBoard.hlsli ã¨åˆã‚ã›ã‚‹)");
+	static_assert(offsetof(BoardConstant, lightDirection) == 15 * 16, "lightDirection ã¯ c15 ã® xyz ã«ç½®ã(INCBoard.hlsli ã¨åˆã‚ã›ã‚‹)");
+	static_assert(offsetof(BoardConstant, ambient) == 15 * 16 + 12, "ambient ã¯ c15 ã® w ã«ç½®ã(INCBoard.hlsli ã¨åˆã‚ã›ã‚‹)");
+	static_assert(offsetof(BoardConstant, lightColor) == 16 * 16, "lightColor ã¯ c16 ã«ç½®ã(INCBoard.hlsli ã¨åˆã‚ã›ã‚‹)");
+	static_assert(offsetof(BoardConstant, waveAmplitude) == 17 * 16, "waveAmplitude ã¯ c17 ã® x ã«ç½®ã(INCBoard.hlsli ã¨åˆã‚ã›ã‚‹)");
+	static_assert(offsetof(BoardConstant, waveSpeed) == 17 * 16 + 12, "waveSpeed ã¯ c17 ã® w ã«ç½®ã(INCBoard.hlsli ã¨åˆã‚ã›ã‚‹)");
 
-	// ”Â‚ğ©ì‚ÌƒVƒF[ƒ_[(VSBoardEPSBoard)‚Å•`‚­•`‰æƒRƒ“ƒ|[ƒlƒ“ƒgB
-	// Component ‚Ì”h¶ƒNƒ‰ƒX‚ÅAGameObject ‚É AddComponent ‚Å•t‚¯‚éB•`‚­ƒƒbƒVƒ…‚Í SetBaseMesh ‚Åw’è‚·‚éB
-	// ƒƒbƒVƒ…‚ÍA’¸“_‚ÉˆÊ’uE–@üEUV ‚ğ‚ÂŒ`(VertexPositionNormalTexture)‚É‚·‚é
+	// æ¿ã‚’è‡ªä½œã®ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼(VSBoardãƒ»PSBoard)ã§æãæç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã€‚
+	// Component ã®æ´¾ç”Ÿã‚¯ãƒ©ã‚¹ã§ã€GameObject ã« AddComponent ã§ä»˜ã‘ã‚‹ã€‚æããƒ¡ãƒƒã‚·ãƒ¥ã¯ SetBaseMesh ã§æŒ‡å®šã™ã‚‹ã€‚
+	// ãƒ¡ãƒƒã‚·ãƒ¥ã¯ã€é ‚ç‚¹ã«ä½ç½®ãƒ»æ³•ç·šãƒ»UV ã‚’æŒã¤å½¢(VertexPositionNormalTexture)ã«ã™ã‚‹
 	class BoardDraw : public Component
 	{
 	public :
-		// ƒRƒ“ƒXƒgƒ‰ƒNƒ^‚ÆƒfƒXƒgƒ‰ƒNƒ^
+		// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã¨ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 		explicit BoardDraw(const std::shared_ptr<GameObject>& gameObjectPtr);
 		~BoardDraw() override = default;
 
-		// ¶¬‚É1“x‚¾‚¯ŒÄ‚Î‚ê‚é‰Šú‰»—pŠÖ”B’è”ƒoƒbƒtƒ@‚ÆƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg‚ğ—pˆÓ‚·‚é
+		// ç”Ÿæˆæ™‚ã«1åº¦ã ã‘å‘¼ã°ã‚Œã‚‹åˆæœŸåŒ–ç”¨é–¢æ•°ã€‚å®šæ•°ãƒãƒƒãƒ•ã‚¡ã¨ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆã‚’ç”¨æ„ã™ã‚‹
 		void OnCreate() override;
 
-		// STEP2: –ˆƒtƒŒ[ƒ€ŒÄ‚Î‚ê‚éXV—pŠÖ”BŠÔ‚ği‚ß‚é
+		// STEP2: æ¯ãƒ•ãƒ¬ãƒ¼ãƒ å‘¼ã°ã‚Œã‚‹æ›´æ–°ç”¨é–¢æ•°ã€‚æ™‚é–“ã‚’é€²ã‚ã‚‹
 		void OnUpdate(double elapsedTime) override;
 
-		// –ˆƒtƒŒ[ƒ€AƒVƒF[ƒ_[‚É“n‚·’l‚ğì‚é
+		// æ¯ãƒ•ãƒ¬ãƒ¼ãƒ ã€ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã«æ¸¡ã™å€¤ã‚’ä½œã‚‹
 		void OnUpdateConstantBuffers() override;
 
-		// ì‚Á‚½’l‚ğAGPU ‚©‚ç“Ç‚ß‚é’è”ƒoƒbƒtƒ@‚Ö‘‚«‚Ş
+		// ä½œã£ãŸå€¤ã‚’ã€GPU ã‹ã‚‰èª­ã‚ã‚‹å®šæ•°ãƒãƒƒãƒ•ã‚¡ã¸æ›¸ãè¾¼ã‚€
 		void OnCommitConstantBuffers() override;
 
-		// •`‰æ‚·‚é
+		// æç”»ã™ã‚‹
 		void OnSceneDraw(ID3D12GraphicsCommandList* pCommandList) override;
 
 	private:
-		// ƒtƒŒ[ƒ€‚²‚Æ‚Ì’è”ƒoƒbƒtƒ@‚ğì‚é
+		// ãƒ•ãƒ¬ãƒ¼ãƒ ã”ã¨ã®å®šæ•°ãƒãƒƒãƒ•ã‚¡ã‚’ä½œã‚‹
 		void CreateConstantBuffers();
 
-		// ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg(‚Ç‚ÌƒVƒF[ƒ_[‚ÅA‚Ç‚ñ‚Èİ’è‚Å•`‚­‚©)‚ğ—pˆÓ‚·‚é
+		// ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆ(ã©ã®ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã§ã€ã©ã‚“ãªè¨­å®šã§æãã‹)ã‚’ç”¨æ„ã™ã‚‹
 		void CreatePipelineState();
 
-		// ‚±‚ÌƒtƒŒ[ƒ€‚Ì’è”ƒoƒbƒtƒ@‚Ì’†gBOnUpdateConstantBuffers ‚Åì‚èAOnCommitConstantBuffers ‚Å GPU ‘¤‚ÖÊ‚·
+		// ã“ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®å®šæ•°ãƒãƒƒãƒ•ã‚¡ã®ä¸­èº«ã€‚OnUpdateConstantBuffers ã§ä½œã‚Šã€OnCommitConstantBuffers ã§ GPU å´ã¸å†™ã™
 		BoardConstant m_constant{};
-		// ƒtƒŒ[ƒ€ƒŠƒ\[ƒX‚Ì’†‚ÌA‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚Ì’è”ƒoƒbƒtƒ@‚Ì”Ô†
+		// ãƒ•ãƒ¬ãƒ¼ãƒ ãƒªã‚½ãƒ¼ã‚¹ã®ä¸­ã®ã€ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã®å®šæ•°ãƒãƒƒãƒ•ã‚¡ã®ç•ªå·
 		size_t m_constantIndex = 0;
-		// STEP2: ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚ª‚Å‚«‚Ä‚©‚ç‚ÌŠÔ(•b)BƒVƒF[ƒ_[‚É“n‚µ‚ÄAF‚ğ•Ï‚¦‚éŒ³‚É‚·‚é
+		// STEP2: ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆãŒã§ãã¦ã‹ã‚‰ã®æ™‚é–“(ç§’)ã€‚ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã«æ¸¡ã—ã¦ã€è‰²ã‚’å¤‰ãˆã‚‹å…ƒã«ã™ã‚‹
 		float m_time = 0.0f;
 	};
 }

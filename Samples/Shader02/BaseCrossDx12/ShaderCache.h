@@ -1,6 +1,6 @@
 /*!
 @file ShaderCache.h
-@brief .cso �̃t�@�C�����ŃV�F�[�_�[��ǂݍ��݁A�o���Ă����d�g��
+@brief .cso のファイル名でシェーダーを読み込み、覚えておく仕組み
 */
 
 
@@ -10,26 +10,26 @@
 
 namespace basecross
 {
-	// STEP1: .cso �̃t�@�C������n���ƁA���̃t�@�C���̒��g(�o�C�g��)��Ԃ��B
-	// .cso �́A�r���h�� .hlsl ��������t�@�C���B�u���ꏊ�� media/Shaders �Ɍ��܂��Ă��āA������ App::GetShadersDir() ��O�ɕt���ēǂށB
-	// �����t�@�C�����́A2��ڂ���t�@�C����ǂ܂��A�o���Ă��钆�g��Ԃ�(�ǂݍ��݂̓t�@�C�����Ƃ�1��)�B
+	// STEP1: .cso のファイル名を渡すと、そのファイルの中身(バイト列)を返す。
+	// .cso は、ビルドで .hlsl から作られるファイル。置き場所は media/Shaders に決まっていて、ここで App::GetShadersDir() を前に付けて読む。
+	// 同じファイル名は、2回目からファイルを読まず、覚えている中身を返す(読み込みはファイルごとに1回)。
 	//
-	// ���C�u������ DECLARE_DX12SHADER �́A�V�F�[�_�[���ƂɃN���X�����`�Ȃ̂ŁA�t�@�C�����̕�����ł͑I�ׂȂ��B
-	// �����ŁAD3DReadFileToBlob(.cso ��ǂފ֐�)�𒼐ڌĂԁB�ǂ񂾒��g�́A�p�C�v���C���X�e�[�g�����Ƃ��Ɏg���B
-	// ���_�V�F�[�_�[�ƃs�N�Z���V�F�[�_�[�́A�ʁX�̃t�@�C���Ƃ���1���ǂ�(�g�ݍ��킹�́A�g���������߂�)
+	// ライブラリの DECLARE_DX12SHADER は、シェーダーごとにクラスを作る形なので、ファイル名の文字列では選べない。
+	// そこで、D3DReadFileToBlob(.cso を読む関数)を直接呼ぶ。読んだ中身は、パイプラインステートを作るときに使う。
+	// 頂点シェーダーとピクセルシェーダーは、別々のファイルとして1つずつ読む(組み合わせは、使う側が決める)
 	class ShaderCache
 	{
 	public:
-		// STEP1: �t�@�C���̒��g��Ԃ��B�܂��ǂ�ł��Ȃ���΁A�����œǂށB
-		// �t�@�C������ .cso �ŏI���Ȃ��Ƃ��ƁA�t�@�C���������Ƃ��́A�t�@�C��������ꂽ BaseException �𓊂���
+		// STEP1: ファイルの中身を返す。まだ読んでいなければ、ここで読む。
+		// ファイル名が .cso で終わらないときと、ファイルが無いときは、ファイル名を入れた BaseException を投げる
 		static const ComPtr<ID3DBlob>& Get(const std::wstring& fileName);
 
-		// STEP1: ���܂łɓǂݍ��񂾃t�@�C���̐�(�m�F�p)
+		// STEP1: 今までに読み込んだファイルの数(確認用)
 		static size_t GetCount();
 
 	private:
-		// STEP1: �t�@�C���� �� ���g�Bstd::map �́A���Ƃ��瑫���Ă��A���łɓ����Ă��钆�g�̏ꏊ���ς��Ȃ��̂ŁA
-		// Get ���Ԃ����Q�Ƃ́A�v���O�����̏I���܂ŗL��
+		// STEP1: ファイル名 → 中身。std::map は、あとから足しても、すでに入っている中身の場所が変わらないので、
+		// Get が返した参照は、プログラムの終わりまで有効
 		static std::map<std::wstring, ComPtr<ID3DBlob>> s_blobs;
 	};
 }

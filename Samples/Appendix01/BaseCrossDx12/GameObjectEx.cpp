@@ -1,6 +1,6 @@
 /*!
 @file GameObjectEx.cpp
-@brief ���ׂẴQ�[���I�u�W�F�N�g�̋��ʂ̓y��N���X ����
+@brief すべてのゲームオブジェクトの共通の土台クラス 実体
 */
 
 #include "stdafx.h"
@@ -8,90 +8,90 @@
 
 namespace basecross
 {
-	// STEP1: �R���X�g���N�^
+	// STEP1: コンストラクタ
 	GameObjectEx::GameObjectEx(const std::shared_ptr<Stage>& stage) :
 		GameObject(stage)
 	{
 	}
 
-	// STEP1: �����̒��O�̏���
+	// STEP1: 生成の直前の処理
 	void GameObjectEx::OnPreCreate()
 	{
-		// ��ɐe���ĂԁB�e�� OnPreCreate �� Transform �𑫂��̂ŁA�Ă΂Ȃ��ƁA������Ă��Ȃ� Transform ��T�����ƂɂȂ�
-		// (����: �u�R���|�[�l���g��������܂���v�̃G���[���o�āA�X�e�[�W�����Ȃ�)�B
-		// �o����̂� OnCreate �ł͂Ȃ��A�����BOnCreate �͔h���N���X���㏑������̂ŁA�y��� OnCreate �́A�h���N���X���Ă΂Ȃ��Ɠ����Ȃ�
-		// (����: �h���N���X�� OnCreate �̍Ō�ŌĂԂƁA�X�e�[�W�����r���ŗ�����)
+		// 先に親を呼ぶ。親の OnPreCreate が Transform を足すので、呼ばないと、足されていない Transform を探すことになる
+		// (実測: 「コンポーネントが見つかりません」のエラーが出て、ステージが作れない)。
+		// 覚えるのは OnCreate ではなく、ここ。OnCreate は派生クラスが上書きするので、土台の OnCreate は、派生クラスが呼ばないと動かない
+		// (実測: 派生クラスの OnCreate の最後で呼ぶと、ステージを作る途中で落ちた)
 		GameObject::OnPreCreate();
-		// �����ꂽ Transform ���o����
+		// 足された Transform を覚える
 		m_transform = GetComponent<Transform>();
 	}
 
-	// STEP2: �ʒu��Ԃ�
+	// STEP2: 位置を返す
 	Vec3 GameObjectEx::GetPosition() const
 	{
 		return m_transform->GetPosition();
 	}
 
-	// STEP2: �ʒu��ݒ肷��
+	// STEP2: 位置を設定する
 	void GameObjectEx::SetPosition(const Vec3& position)
 	{
 		m_transform->SetPosition(position);
 	}
 
-	// STEP2: �傫����Ԃ�
+	// STEP2: 大きさを返す
 	Vec3 GameObjectEx::GetScale() const
 	{
 		return m_transform->GetScale();
 	}
 
-	// STEP2: �傫����ݒ肷��
+	// STEP2: 大きさを設定する
 	void GameObjectEx::SetScale(const Vec3& scale)
 	{
 		m_transform->SetScale(scale);
 	}
 
-	// STEP2: 3���̌������A�x�ŕԂ�
+	// STEP2: 3軸の向きを、度で返す
 	Vec3 GameObjectEx::GetEulerDegrees() const
 	{
-		// Transform::GetRotation �́A��]��\���x�N�g���𒷂�1�ɂ��낦�ĕԂ��̂ŁA�p�x��������Ȃ��Ȃ�
-		// (����: Y���܂�� 30�x�� (0, 1, 0)�A90�x�� (0, 0.447, 0.894))�B�����̊p�x�ɂ͎g���Ȃ��B
-		// ��]�� Quat(�N�H�[�^�j�I��)�Ŏ����Ă���̂ŁAtoRotVec ��3���̊p�x(���W�A��)�ɂ��āA�x�ɂ���B
-		// ���������ł��A�n�����l�Ɠ����g���Ԃ�Ƃ͌���Ȃ�(����: (180, 0, 0) ��n���� (0, 180, 180) ���Ԃ�B(0, 450, 0) ��n���ƁA�ق� (0, 90, 0) ���Ԃ�)�B
-		// X���� 90�x�� -90�x�̂Ƃ��́AY����Z������ʂł��Ȃ��̂ŁAZ���� 0 �ŕԂ�(����: (90, 30, 40) ��n���� (90, -10, 0) ���Ԃ�)
+		// Transform::GetRotation は、回転を表すベクトルを長さ1にそろえて返すので、角度が分からなくなる
+		// (実測: Y軸まわり 30度で (0, 1, 0)、90度で (0, 0.447, 0.894))。向きの角度には使えない。
+		// 回転は Quat(クォータニオン)で持っているので、toRotVec で3軸の角度(ラジアン)にして、度にする。
+		// 同じ向きでも、渡した値と同じ組が返るとは限らない(実測: (180, 0, 0) を渡すと (0, 180, 180) が返る。(0, 450, 0) を渡すと、ほぼ (0, 90, 0) が返る)。
+		// X軸が 90度か -90度のときは、Y軸とZ軸を区別できないので、Z軸が 0 で返る(実測: (90, 30, 40) を渡すと (90, -10, 0) が返る)
 		const Vec3 radians = m_transform->GetQuaternion().toRotVec();
 		return Vec3(XMConvertToDegrees(radians.x), XMConvertToDegrees(radians.y), XMConvertToDegrees(radians.z));
 	}
 
-	// STEP2: 3���̌������A�x�Őݒ肷��
+	// STEP2: 3軸の向きを、度で設定する
 	void GameObjectEx::SetEulerDegrees(const Vec3& degrees)
 	{
-		// SetRotation �͊p�x�����W�A���Ŏ󂯎��̂ŁA�x����ϊ�����
+		// SetRotation は角度をラジアンで受け取るので、度から変換する
 		m_transform->SetRotation(Vec3(XMConvertToRadians(degrees.x), XMConvertToRadians(degrees.y), XMConvertToRadians(degrees.z)));
 	}
 
-	// STEP2: Y���܂��̌������A�x�ŕԂ�
+	// STEP2: Y軸まわりの向きを、度で返す
 	float GameObjectEx::GetYawDegrees() const
 	{
-		// X����Z���ɂ��񂵂Ă��镨�ł��AY���̊p�x�������Ԃ�
+		// X軸やZ軸にも回してある物でも、Y軸の角度だけが返る
 		return GetEulerDegrees().y;
 	}
 
-	// STEP2: Y���܂��̌������A�x�Őݒ肷��
+	// STEP2: Y軸まわりの向きを、度で設定する
 	void GameObjectEx::SetYawDegrees(float degrees)
 	{
-		// ���̌�����ǂ�ŁAY�����������ւ��āA�ݒ肵�����BX����Z���̌����͎c��
+		// 今の向きを読んで、Y軸だけを入れ替えて、設定し直す。X軸とZ軸の向きは残る
 		Vec3 euler = GetEulerDegrees();
 		euler.y = degrees;
 		SetEulerDegrees(euler);
 	}
 
-	// STEP3: �������X�e�[�W����O��
+	// STEP3: 自分をステージから外す
 	void GameObjectEx::Destroy()
 	{
 		GetStage()->RemoveGameObject(GetThis<GameObject>());
 	}
 
-	// STEP3: �o�ߎ��Ԃ� float �̕b�ɂ��ĕԂ�
+	// STEP3: 経過時間を float の秒にして返す
 	float GameObjectEx::ToSeconds(double delta)
 	{
 		return static_cast<float>(delta);

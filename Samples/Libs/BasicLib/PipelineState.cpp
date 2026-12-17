@@ -1,6 +1,6 @@
 /*!
 @file BasePipelineState.cpp
-@brief ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg‚Ü‚Æ‚ß@À‘Ì
+@brief ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆã¾ã¨ã‚ã€€å®Ÿä½“
 @copyright WiZ Tamura Hiroki,Yamanoi Yasushi MIT License (MIT).
  MIT License URL: https://opensource.org/license/mit
 */
@@ -21,7 +21,7 @@ namespace basecross {
 		}
 		if (ExceptionActive) {
 			throw BaseException(
-				L"w’è‚ÌƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg‚ªŒ©‚Â‚©‚è‚Ü‚¹‚ñ",
+				L"æŒ‡å®šã®ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆãŒè¦‹ã¤ã‹ã‚Šã¾ã›ã‚“",
 				key,
 				L"PipelineStatePool::GetPipelineState()"
 			);

@@ -1,6 +1,6 @@
 /*!
 @file BcStaticDraw.h
-@brief ƒxƒCƒVƒbƒNƒXƒ^ƒeƒBƒbƒN•`‰æƒRƒ“ƒ|[ƒlƒ“ƒg
+@brief ãƒ™ã‚¤ã‚·ãƒƒã‚¯ã‚¹ã‚¿ãƒ†ã‚£ãƒƒã‚¯æç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
 */
 
 
@@ -19,23 +19,23 @@ namespace basecross {
 
 
 	//--------------------------------------------------------------------------------------
-	///	BcPNTStaticDrawƒRƒ“ƒ|[ƒlƒ“ƒg
+	///	BcPNTStaticDrawã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
 	//--------------------------------------------------------------------------------------
 	class BcPNTStaticDraw : public Component {
 	protected:
 		BasicConstant m_constantBuffer;
 		size_t m_constantBufferIndex;
-		//©•ª©g‚É‰e‚ğ•`‰æ‚·‚é‚©‚Ç‚¤‚©
+		//è‡ªåˆ†è‡ªèº«ã«å½±ã‚’æç”»ã™ã‚‹ã‹ã©ã†ã‹
 		bool m_ownShadowActive;
-		//ƒtƒHƒO‚ª—LŒø‚©‚Ç‚¤‚©
+		//ãƒ•ã‚©ã‚°ãŒæœ‰åŠ¹ã‹ã©ã†ã‹
 		bool m_fogEnabled = true;
-		//ƒtƒHƒO‚ÌŠJnˆÊ’u
+		//ãƒ•ã‚©ã‚°ã®é–‹å§‹ä½ç½®
 		float m_fogStart = -10.0f;
-		//ƒtƒHƒO‚ÌI—¹ˆÊ’u
+		//ãƒ•ã‚©ã‚°ã®çµ‚äº†ä½ç½®
 		float m_fogEnd = -40.0f;
-		//ƒtƒHƒOF
+		//ãƒ•ã‚©ã‚°è‰²
 		XMFLOAT4 m_fogColor;
-		//ƒtƒHƒOƒxƒNƒgƒ‹
+		//ãƒ•ã‚©ã‚°ãƒ™ã‚¯ãƒˆãƒ«
 		XMFLOAT3 m_fogVector;
 
 	public:

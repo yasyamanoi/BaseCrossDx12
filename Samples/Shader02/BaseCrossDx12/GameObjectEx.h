@@ -1,6 +1,6 @@
 /*!
 @file GameObjectEx.h
-@brief ���ׂẴQ�[���I�u�W�F�N�g�̋��ʂ̓y��N���X
+@brief すべてのゲームオブジェクトの共通の土台クラス
 */
 
 
@@ -9,65 +9,65 @@
 
 namespace basecross
 {
-	// ���ׂẴQ�[���I�u�W�F�N�g�̓y��B�����̂́A�ǂ̃N���X�ł��g���������ɂ���B
-	// ���́E�A�j���[�V�����E�d�́E�Փ˂ȂǁA�ꕔ�̃N���X�����g��Ȃ����́A����Ȃ�(�����ƁA�g��Ȃ��N���X�ɂ��t���Ă���)�B
-	// ���r���[�̌��ʁB
-	// ���ꂽ��: �ǂ̃Q�[���I�u�W�F�N�g�ɂ����Ă͂܂镨�BTransform�E�ʒu�E�傫���E�����E�o�ߎ��Ԃ̕ϊ�(���� Player�EBox�EBall ���g��)�ƁA
-	// �X�e�[�W�̌^�EDestroy(Destroy �� Barrel::Break ���g���B�X�e�[�W�̌^�́A���� A2 �ł͎g���Ă��Ȃ��B�ǂ̃Q�[���I�u�W�F�N�g���A����X�e�[�W��m��A������������̂œ��ꂽ)�B
-	// ����Ȃ�������: �ꕔ�̃N���X�����g��Ȃ����B���́E�c�̑����E�ڒn(Player ����)�A��鑬��(Box ����)�A���x(Ball ����)
+	// すべてのゲームオブジェクトの土台。入れるのは、どのクラスでも使う物だけにする。
+	// 入力・アニメーション・重力・衝突など、一部のクラスしか使わない物は、入れない(入れると、使わないクラスにも付いてくる)。
+	// レビューの結果。
+	// 入れた物: どのゲームオブジェクトにも当てはまる物。Transform・位置・大きさ・向き・経過時間の変換(今の Player・Box・Ball が使う)と、
+	// ステージの型・Destroy(Destroy は Barrel::Break が使う。ステージの型は、今の A2 では使われていない。どのゲームオブジェクトも、いるステージを知り、自分を消せるので入れた)。
+	// 入れなかった物: 一部のクラスしか使わない物。入力・縦の速さ・接地(Player だけ)、回る速さ(Box だけ)、速度(Ball だけ)
 	class GameObjectEx : public GameObject
 	{
 	public :
-		// �f�X�g���N�^
+		// デストラクタ
 		~GameObjectEx() override = default;
 
-		// �����̒��O�ɁA1�x�����Ă΂�鏉�����p�֐��BOnCreate ����ɌĂ΂��
+		// 生成の直前に、1度だけ呼ばれる初期化用関数。OnCreate より先に呼ばれる
 		void OnPreCreate() override;
 
-		// �ʒu(�P�ʂ�m)
+		// 位置(単位はm)
 		Vec3 GetPosition() const;
 		void SetPosition(const Vec3& position);
 
-		// �傫��(�e���̔{���B1 �����̑傫��)
+		// 大きさ(各軸の倍率。1 が元の大きさ)
 		Vec3 GetScale() const;
 		void SetScale(const Vec3& scale);
 
-		// 3���̌���(�P�ʂ͓x�Bx �� X���Ay �� Y���Az �� Z���܂��)�B�񂷏��Ԃ� Z�AX�AY �̏��ŁAUnity �� eulerAngles �Ɠ����B
-		// ���W�A���Ƃ̕ϊ��́A���̒��ł���BX����Z���ɂ���镨(�����œ]���镨�Ȃ�)�́A����Ō�����ǂݏ�������
+		// 3軸の向き(単位は度。x が X軸、y が Y軸、z が Z軸まわり)。回す順番は Z、X、Y の順で、Unity の eulerAngles と同じ。
+		// ラジアンとの変換は、この中でする。X軸やZ軸にも回る物(物理で転がる物など)は、これで向きを読み書きする
 		Vec3 GetEulerDegrees() const;
 		void SetEulerDegrees(const Vec3& degrees);
 
-		// Y���܂��̌���(�P�ʂ͓x)�BSetYawDegrees �́AX����Z���̌��������̂܂܎c���āAY��������ς���B
-		// ���̔��E���E�v���C���[�́AY���܂��ɂ������Ȃ��̂ŁA����ő����
+		// Y軸まわりの向き(単位は度)。SetYawDegrees は、X軸とZ軸の向きを今のまま残して、Y軸だけを変える。
+		// 今の箱・球・プレイヤーは、Y軸まわりにしか回らないので、これで足りる
 		float GetYawDegrees() const;
 		void SetYawDegrees(float degrees);
 
-		// ���̃Q�[���I�u�W�F�N�g������X�e�[�W���AT �^�ŕԂ��BT �^�̃X�e�[�W�łȂ���� nullptr �ɂȂ�B
-		// nullptr �̂܂� -> �Ŏg���Ɨ�����(����: �I���R�[�h 3221226525)�̂ŁA�^���Ⴂ����Ƃ��́A�g���O�ɒ��ׂ�B
-		// ���� A2 �ɂ́A�X�e�[�W�̌^���g����ʂ�����(���́A�X�e�[�W�̌^��m��Ȃ��Ă��A�O���[�v����T����)�̂ŁA�g���Ȃ��B
-		// �g�����̗�Ƃ��Ēu���Ă���
+		// このゲームオブジェクトがいるステージを、T 型で返す。T 型のステージでなければ nullptr になる。
+		// nullptr のまま -> で使うと落ちる(実測: 終了コード 3221226525)ので、型が違いうるときは、使う前に調べる。
+		// 今の A2 には、ステージの型を使う場面が無い(剣は、ステージの型を知らなくても、グループから探せる)ので、使われない。
+		// 使い方の例として置いてある
 		template<typename T>
 		std::shared_ptr<T> GetTypedStage() const
 		{
 			return std::dynamic_pointer_cast<T>(GetStage());
 		}
 
-		// �������X�e�[�W����O���B�Ă񂾃t���[���̍X�V�́A�Ō�܂ő���(Destroy �̂��Ƃ� SetPosition ������)�B
-		// �X�e�[�W�̈ꗗ����O���͎̂��̃t���[���̏��߂ŁA���̂Ƃ� OnDestroy ���Ă΂��B
-		// Barrel::Break ���A�M�������̂Ɏg��
+		// 自分をステージから外す。呼んだフレームの更新は、最後まで続く(Destroy のあとの SetPosition も効く)。
+		// ステージの一覧から外れるのは次のフレームの初めで、そのとき OnDestroy が呼ばれる。
+		// Barrel::Break が、樽を消すのに使う
 		void Destroy();
 
-		// OnUpdate ���󂯎��o�ߎ���(double�B�P�ʂ͕b)���Afloat �ɂ��ĕԂ��B
-		// Scene::GetElapsedTime() ���A�X�V�̒��ł͓����l������(����: 300�t���[���ō�0)�B�������A�ŏ��̃X�e�[�W�����Ƃ��� OnCreate �ł� 0 �������B
-		// �����Ŏ󂯎���� delta ��ϊ����邾���ɂ��āA�ǂ̎��ԂȂ̂������Ȃ��悤�ɂ���
+		// OnUpdate が受け取る経過時間(double。単位は秒)を、float にして返す。
+		// Scene::GetElapsedTime() も、更新の中では同じ値だった(実測: 300フレームで差0)。ただし、最初のステージを作るときの OnCreate では 0 だった。
+		// 引数で受け取った delta を変換するだけにして、どの時間なのかを迷わないようにする
 		static float ToSeconds(double delta);
 
 	protected :
-		// �R���X�g���N�^�Bprotected �ɂ��āA�y�䂾���𒼐ڍ��Ȃ��悤�ɂ���(���̂� Player �� Box �Ȃǂ̔h���N���X)
+		// コンストラクタ。protected にして、土台だけを直接作れないようにする(作るのは Player や Box などの派生クラス)
 		GameObjectEx(const std::shared_ptr<Stage>& stage);
 
-		// OnPreCreate �Ŋo���Ă��� Transform�B���� GetComponent �ŒT���Ȃ��Ă悭�Ȃ�B
-		// �h���N���X�� Transform �����̊֐�(ResetPosition �Ȃ�)���Ăׂ�悤�Aprotected �ɂ��Ă���
+		// OnPreCreate で覚えておく Transform。毎回 GetComponent で探さなくてよくなる。
+		// 派生クラスが Transform だけの関数(ResetPosition など)を呼べるよう、protected にしている
 		std::shared_ptr<Transform> m_transform;
 	};
 }

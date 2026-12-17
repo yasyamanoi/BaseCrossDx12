@@ -1,6 +1,6 @@
 /*!
 @file GaugeBoard.h
-@brief �̗̓Q�[�W�̔�1��(�c�������J�����̎����̔��΂�������)
+@brief 体力ゲージの板1枚(縦軸だけカメラの視線の反対を向く板)
 */
 
 
@@ -9,61 +9,61 @@
 
 namespace basecross
 {
-	// STEP3: �̗̓Q�[�W������1���B�w�i�̔ƁA�c���\���̗����Ɏg���B
-	// �M�̏�̂悤�ɁA�����Ă��镨�̏�ɏo���̂ŁAY ���܂�肾���񂵂ăJ�����̎����̔��΂֌�����(�㉺�ɂ͓|���Ȃ�)
+	// STEP3: 体力ゲージを作る板1枚。背景の板と、残りを表す板の両方に使う。
+	// 樽の上のように、立っている物の上に出すので、Y 軸まわりだけ回してカメラの視線の反対へ向ける(上下には倒さない)
 	class GaugeBoard : public GameObject
 	{
 	public :
-		// �R���X�g���N�^�ƃf�X�g���N�^
-		// �Q�[�W�S�̂̒��S�̈ʒu(m)�A���^���̂Ƃ��̕�(m)�A����(m)�A�J�������֏o������(m)�A�F���󂯎��
+		// コンストラクタとデストラクタ
+		// ゲージ全体の中心の位置(m)、満タンのときの幅(m)、高さ(m)、カメラ側へ出す距離(m)、色を受け取る
 		GaugeBoard(const std::shared_ptr<Stage>& stage, const Vec3& gaugeCenter, float fullWidth, float height, float frontOffset, const Col4& color);
 		~GaugeBoard() override = default;
 
-		// ��������1�x�����Ă΂�鏉�����p�֐�
+		// 生成時に1度だけ呼ばれる初期化用関数
 		void OnCreate() override;
 
-		// ���t���[���Ă΂��X�V�p�֐��B�̌����ƈʒu�� OnUpdate2 �Ō��߂�̂ŁA�����ł��邱�Ƃ͖���(��)�B
-		// GameObject �Ō��܂��Ă���֐��Ȃ̂ŁA�����Ȃ��Ɣ����Ȃ�
+		// 毎フレーム呼ばれる更新用関数。板の向きと位置は OnUpdate2 で決めるので、ここですることは無い(空)。
+		// GameObject で決まっている関数なので、書かないと板を作れない
 		void OnUpdate(double delta) override;
 
-		// ���t���[���A�S���� OnUpdate �ƏՓ˔��肪�I��������ƂɌĂ΂��֐��B�����ŃJ�����̎����̔��΂֌�����
+		// 毎フレーム、全部の OnUpdate と衝突判定が終わったあとに呼ばれる関数。ここでカメラの視線の反対へ向ける
 		void OnUpdate2(double delta) override;
 
-		// ���^���̕��ɑ΂���A�̕��̊��������߂�(0 ���� 1�B�͈͂̊O�͎��߂�)
+		// 満タンの幅に対する、板の幅の割合を決める(0 から 1。範囲の外は収める)
 		void SetRatio(float ratio);
 
-		// �̐F�����߂�
+		// 板の色を決める
 		void SetColor(const Col4& color);
 
 	private:
-		// ������(�`��R���|�[�l���g)��p�ӂ���
+		// 見た目(描画コンポーネント)を用意する
 		void SetupDraw();
 
-		// �ŏ��̈ʒu�Ƒ傫����ݒ肷��
+		// 最初の位置と大きさを設定する
 		void SetupTransform();
 
-		// �J�����̎����̔��΂֌����A�����ɍ��킹���傫���ƈʒu�ɂ���
+		// カメラの視線の反対へ向け、割合に合わせた大きさと位置にする
 		void Place();
 
-		// �������Ɏ󂯎�����l���o���Ă��������o�ϐ�
-		// �Q�[�W�S�̂̒��S�̈ʒu(m)
+		// 生成時に受け取った値を覚えておくメンバ変数
+		// ゲージ全体の中心の位置(m)
 		Vec3 m_gaugeCenter;
-		// ���^���̂Ƃ��̕�(m)
+		// 満タンのときの幅(m)
 		float m_fullWidth;
-		// ����(m)
+		// 高さ(m)
 		float m_height;
-		// �J�������֏o������(m)
+		// カメラ側へ出す距離(m)
 		float m_frontOffset;
-		// �ŏ��̐F
+		// 最初の色
 		Col4 m_color;
 
-		// ���^���̕��ɑ΂���A�̕��̊���(0 ���� 1)
+		// 満タンの幅に対する、板の幅の割合(0 から 1)
 		float m_ratio = 1.0f;
 
-		// ���̌���(Y���܂��̊p�x�B���W�A��)�BTransform ����ǂݖ߂����Ƃ͂ł��Ȃ��̂ŁA�����Ŋo����(Player �� m_yawRadians �Ɠ������R)
+		// 今の向き(Y軸まわりの角度。ラジアン)。Transform から読み戻すことはできないので、自分で覚える(Player の m_yawRadians と同じ理由)
 		float m_yawRadians = 0.0f;
 
-		// Transform �ƕ`��̃R���|�[�l���g�B���t���[���g���̂ŁA������Ƃ���1�񂾂��o����
+		// Transform と描画のコンポーネント。毎フレーム使うので、作ったときに1回だけ覚える
 		std::shared_ptr<Transform> m_transform;
 		std::shared_ptr<PCTStaticDraw> m_draw;
 	};

@@ -1,6 +1,6 @@
 /*!
 @file PNTBoneDraw.h
-@brief ŒõE‰eE–¶‚ğŒvZ‚·‚éœ‚Å“®‚­•¨‚Ì•`‰æƒRƒ“ƒ|[ƒlƒ“ƒg(–@ü‚Â‚«Eœ‚Â‚«’¸“_—p)
+@brief å…‰ãƒ»å½±ãƒ»éœ§ã‚’è¨ˆç®—ã™ã‚‹éª¨ã§å‹•ãç‰©ã®æç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ(æ³•ç·šã¤ããƒ»éª¨ã¤ãé ‚ç‚¹ç”¨)
 */
 
 #pragma once
@@ -13,15 +13,15 @@ namespace basecross {
 
 	//--------------------------------------------------------------------------------------
 	/*!
-	@brief	œ—p‚Ì’è”ƒoƒbƒtƒ@Bæ“ª‚Í StaticLitConstant(ŒõE‰eE–¶EŞ¿Es—ñ)‚ÅA‚»‚Ì’¼Œã(c34)‚Éœ‚Ìs—ñ‚ª‘±‚­B<br />
-	ƒVƒF[ƒ_[‘¤‚Í INCPNTConstant.hlsli ‚Ì PNT_BONE ‚Æ•À‚Ñ‚ğ‡‚í‚¹‚é
+	@brief	éª¨ç”¨ã®å®šæ•°ãƒãƒƒãƒ•ã‚¡ã€‚å…ˆé ­ã¯ StaticLitConstant(å…‰ãƒ»å½±ãƒ»éœ§ãƒ»æè³ªãƒ»è¡Œåˆ—)ã§ã€ãã®ç›´å¾Œ(c34)ã«éª¨ã®è¡Œåˆ—ãŒç¶šãã€‚<br />
+	ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼å´ã¯ INCPNTConstant.hlsli ã® PNT_BONE ã¨ä¸¦ã³ã‚’åˆã‚ã›ã‚‹
 	*/
 	//--------------------------------------------------------------------------------------
 	struct PNTBoneConstant
 	{
-		/// ŒõE‰eE–¶EŞ¿Es—ñ(PNTStaticDraw ‚Æ‹¤’Ê)
+		/// å…‰ãƒ»å½±ãƒ»éœ§ãƒ»æè³ªãƒ»è¡Œåˆ—(PNTStaticDraw ã¨å…±é€š)
 		StaticLitConstant lit;
-		/// œ‚Ìs—ñ(1–{‚É‚Â‚«s—ñ‚Ìã3sBBcPNTBoneDraw ‚Æ“¯‚¶‹l‚ß•û)
+		/// éª¨ã®è¡Œåˆ—(1æœ¬ã«ã¤ãè¡Œåˆ—ã®ä¸Š3è¡Œã€‚BcPNTBoneDraw ã¨åŒã˜è©°ã‚æ–¹)
 		Vec4 bones[3 * MAX_BONES];
 		PNTBoneConstant() {
 			memset(bones, 0, sizeof(bones));
@@ -32,47 +32,47 @@ namespace basecross {
 
 	//--------------------------------------------------------------------------------------
 	/*!
-	@brief	œ‚Â‚«’¸“_(VertexPositionNormalTextureSkinning)‚ÌƒƒbƒVƒ…‚ğAŒõE‰eE–¶‚ğŒvZ‚µ‚Ä•`‚­ƒRƒ“ƒ|[ƒlƒ“ƒgB<br />
-	ŒõE‰eE–¶EŞ¿‚Ì®‚Æİ’è‚Ì–¼‘O‚Í PNTStaticDraw ‚Æ“¯‚¶(å‚ÌŒõ1‚ÂA”¼‹…‚ÌŠÂ‹«ŒõA‰e‚ÌŒW”‚Í’¼Ú‚ÌŒõ‚¾‚¯A–¶‚ÍÅŒã)B
-	œ‚Ìs—ñ‚Í SetBoneTransforms ‚Å“n‚·(Assimp ‚Ìs—ñ‚Ì‚Ü‚Ü)B“¯‚¶•¨‚É Animator ‚ª•t‚¢‚Ä‚¢‚ê‚ÎAAnimator ‚Ìs—ñ‚ğg‚¤B
-	œ‚ª1–{‚à‚È‚¢‚Æ‚«‚ÍA‘S•”‚Ìœ‚ğ’PˆÊs—ñ‚Æ‚µ‚Ä•`‚­(Œ³‚ÌŒ`‚Ì‚Ü‚Ü)Bœ‚ÍÅ‘å MAX_BONES(200)–{B<br />
-	‰e‚ğ—‚Æ‚·‚É‚ÍA•¨‚É ShadowmapBone ‚ğ•t‚¯‚é(PNTBoneDraw ‚¾‚¯EAnimator ‚È‚µ‚Å‚àASetBoneTransforms ‚Ìs—ñ‚Å‰e‚ª—‚¿‚é)B
-	‰e‚ğó‚¯‚é‚É‚Í SetOwnShadowActive(true)B<br />
-	•`‚«•û: ‰½‚à‚µ‚È‚¢‚Æ•s“§–¾B•¨(GameObject)‚Ì SetAlphaActive(true) ‚Å”¼“§–¾ASetBlendAdditive(true) ‚Å‰ÁZ([“x‚ÍŒ©‚é‚ª‘‚«‚Ü‚È‚¢)B
-	‰æ‘œ‚ª–³‚­‚Ä‚à•`‚¯‚éBƒƒbƒVƒ…‚Í SetBaseMeshA‰æ‘œ‚Í SetBaseTexture ‚Å“n‚·B–@ü‚ÍAƒ[ƒ‹ƒhs—ñ‚Ì‹t“]’u‚Å‰ñ‚·
+	@brief	éª¨ã¤ãé ‚ç‚¹(VertexPositionNormalTextureSkinning)ã®ãƒ¡ãƒƒã‚·ãƒ¥ã‚’ã€å…‰ãƒ»å½±ãƒ»éœ§ã‚’è¨ˆç®—ã—ã¦æãã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã€‚<br />
+	å…‰ãƒ»å½±ãƒ»éœ§ãƒ»æè³ªã®å¼ã¨è¨­å®šã®åå‰ã¯ PNTStaticDraw ã¨åŒã˜(ä¸»ã®å…‰1ã¤ã€åŠçƒã®ç’°å¢ƒå…‰ã€å½±ã®ä¿‚æ•°ã¯ç›´æ¥ã®å…‰ã ã‘ã€éœ§ã¯æœ€å¾Œ)ã€‚
+	éª¨ã®è¡Œåˆ—ã¯ SetBoneTransforms ã§æ¸¡ã™(Assimp ã®è¡Œåˆ—ã®ã¾ã¾)ã€‚åŒã˜ç‰©ã« Animator ãŒä»˜ã„ã¦ã„ã‚Œã°ã€Animator ã®è¡Œåˆ—ã‚’ä½¿ã†ã€‚
+	éª¨ãŒ1æœ¬ã‚‚ãªã„ã¨ãã¯ã€å…¨éƒ¨ã®éª¨ã‚’å˜ä½è¡Œåˆ—ã¨ã—ã¦æã(å…ƒã®å½¢ã®ã¾ã¾)ã€‚éª¨ã¯æœ€å¤§ MAX_BONES(200)æœ¬ã€‚<br />
+	å½±ã‚’è½ã¨ã™ã«ã¯ã€ç‰©ã« ShadowmapBone ã‚’ä»˜ã‘ã‚‹(PNTBoneDraw ã ã‘ãƒ»Animator ãªã—ã§ã‚‚ã€SetBoneTransforms ã®è¡Œåˆ—ã§å½±ãŒè½ã¡ã‚‹)ã€‚
+	å½±ã‚’å—ã‘ã‚‹ã«ã¯ SetOwnShadowActive(true)ã€‚<br />
+	æãæ–¹: ä½•ã‚‚ã—ãªã„ã¨ä¸é€æ˜ã€‚ç‰©(GameObject)ã® SetAlphaActive(true) ã§åŠé€æ˜ã€SetBlendAdditive(true) ã§åŠ ç®—(æ·±åº¦ã¯è¦‹ã‚‹ãŒæ›¸ãè¾¼ã¾ãªã„)ã€‚
+	ç”»åƒãŒç„¡ãã¦ã‚‚æã‘ã‚‹ã€‚ãƒ¡ãƒƒã‚·ãƒ¥ã¯ SetBaseMeshã€ç”»åƒã¯ SetBaseTexture ã§æ¸¡ã™ã€‚æ³•ç·šã¯ã€ãƒ¯ãƒ¼ãƒ«ãƒ‰è¡Œåˆ—ã®é€†è»¢ç½®ã§å›ã™
 	*/
 	//--------------------------------------------------------------------------------------
 	class PNTBoneDraw : public Component {
 	protected:
 		StaticDrawState m_state;
 		StaticLitState m_lit;
-		/// ‚±‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg1‚Â•ª‚Ì’è”(PNTModelDraw ‚Å‚ÍAŞ¿‚²‚Æ‚Ì’è”‚ÌŒ³‚É‚È‚é)
+		/// ã“ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ1ã¤åˆ†ã®å®šæ•°(PNTModelDraw ã§ã¯ã€æè³ªã”ã¨ã®å®šæ•°ã®å…ƒã«ãªã‚‹)
 		PNTBoneConstant m_constant;
 		size_t m_constantIndex;
-		/// SetBoneTransforms ‚Å“n‚³‚ê‚½œ‚Ìs—ñ
+		/// SetBoneTransforms ã§æ¸¡ã•ã‚ŒãŸéª¨ã®è¡Œåˆ—
 		std::vector<Mat4x4> m_boneTransforms;
 
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	‚±‚Ì•`‰æ‚Ìİ’è‚É‡‚Á‚½ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg‚ğ“¾‚é(ƒv[ƒ‹‚É–³‚¯‚ê‚Îì‚é)
-		@param[in]	alpha	”¼“§–¾‚Å•`‚­‚©(•¨‚Ì SetAlphaActive ‚âA”¼“§–¾‚ÌŞ¿)
-		@return	ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg
+		@brief	ã“ã®æç”»ã®è¨­å®šã«åˆã£ãŸãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆã‚’å¾—ã‚‹(ãƒ—ãƒ¼ãƒ«ã«ç„¡ã‘ã‚Œã°ä½œã‚‹)
+		@param[in]	alpha	åŠé€æ˜ã§æãã‹(ç‰©ã® SetAlphaActive ã‚„ã€åŠé€æ˜ã®æè³ª)
+		@return	ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆ
 		*/
 		//--------------------------------------------------------------------------------------
 		ComPtr<ID3D12PipelineState> GetCurrentPipelineState(bool alpha);
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	•`‚­‚Æ‚«‚Ég‚¤œ‚Ìs—ñ‚ğ“¾‚éB“¯‚¶•¨‚É Animator ‚ª‚ ‚ê‚Î‚»‚Ìs—ñA–³‚¯‚ê‚Î SetBoneTransforms ‚Ìs—ñ
-		@return	œ‚Ìs—ñ
+		@brief	æãã¨ãã«ä½¿ã†éª¨ã®è¡Œåˆ—ã‚’å¾—ã‚‹ã€‚åŒã˜ç‰©ã« Animator ãŒã‚ã‚Œã°ãã®è¡Œåˆ—ã€ç„¡ã‘ã‚Œã° SetBoneTransforms ã®è¡Œåˆ—
+		@return	éª¨ã®è¡Œåˆ—
 		*/
 		//--------------------------------------------------------------------------------------
 		const std::vector<Mat4x4>& GetEffectiveBoneTransforms() const;
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ŒõE‰eE–¶EŞ¿Es—ñ‚ÆAœ‚Ìs—ñ‚ğ’è”‚É‘‚­(Œõ‚È‚Ç‚Í StaticLitUtil::FillConstant ‚ğg‚¤)
-		@param[out]	constant	‘‚«‚İæ
-		@param[in]	hasTexture	‰æ‘œ‚ğ“Ç‚Ş‚©
-		@return	‘‚¯‚½‚ç true(ƒXƒe[ƒW‚ª–³‚¢‚Æ‚«‚È‚Ç‚Í false)
+		@brief	å…‰ãƒ»å½±ãƒ»éœ§ãƒ»æè³ªãƒ»è¡Œåˆ—ã¨ã€éª¨ã®è¡Œåˆ—ã‚’å®šæ•°ã«æ›¸ã(å…‰ãªã©ã¯ StaticLitUtil::FillConstant ã‚’ä½¿ã†)
+		@param[out]	constant	æ›¸ãè¾¼ã¿å…ˆ
+		@param[in]	hasTexture	ç”»åƒã‚’èª­ã‚€ã‹
+		@return	æ›¸ã‘ãŸã‚‰ true(ã‚¹ãƒ†ãƒ¼ã‚¸ãŒç„¡ã„ã¨ããªã©ã¯ false)
 		*/
 		//--------------------------------------------------------------------------------------
 		bool FillBoneConstant(PNTBoneConstant& constant, bool hasTexture);
@@ -82,106 +82,106 @@ namespace basecross {
 
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	œ‚Ìs—ñ‚ğAƒVƒF[ƒ_[‚Ì’è”‚Ì•À‚Ñ(1–{‚É‚Â‚«ã3s)‚É‹l‚ß‚éBœ‚ª1–{‚à‚È‚¢‚Æ‚«‚ÍA‘S•”‚ğ’PˆÊs—ñ‚É‚·‚éB<br />
-		ShadowmapBone ‚àA‰e‚Ì’n}‚É•`‚­‚Æ‚«‚É‚±‚ê‚ğg‚¢AŒ©‚½–Ú‚Ìœ‚Æ‚»‚ë‚¦‚é
-		@param[out]	rows	‘‚«‚İæ(3 * MAX_BONES ŒÂ)
-		@param[in]	bones	œ‚Ìs—ñ(MAX_BONES –{‚æ‚è‘½‚¢•ª‚Íg‚í‚È‚¢)
+		@brief	éª¨ã®è¡Œåˆ—ã‚’ã€ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®å®šæ•°ã®ä¸¦ã³(1æœ¬ã«ã¤ãä¸Š3è¡Œ)ã«è©°ã‚ã‚‹ã€‚éª¨ãŒ1æœ¬ã‚‚ãªã„ã¨ãã¯ã€å…¨éƒ¨ã‚’å˜ä½è¡Œåˆ—ã«ã™ã‚‹ã€‚<br />
+		ShadowmapBone ã‚‚ã€å½±ã®åœ°å›³ã«æãã¨ãã«ã“ã‚Œã‚’ä½¿ã„ã€è¦‹ãŸç›®ã®éª¨ã¨ãã‚ãˆã‚‹
+		@param[out]	rows	æ›¸ãè¾¼ã¿å…ˆ(3 * MAX_BONES å€‹)
+		@param[in]	bones	éª¨ã®è¡Œåˆ—(MAX_BONES æœ¬ã‚ˆã‚Šå¤šã„åˆ†ã¯ä½¿ã‚ãªã„)
 		*/
 		//--------------------------------------------------------------------------------------
 		static void FillBoneRows(Vec4* rows, const std::vector<Mat4x4>& bones);
-		//œ‚Ìs—ñ‚ğİ’è‚·‚é(Assimp ‚Ìs—ñ‚Ì‚Ü‚ÜBAnimator ‚ª•t‚¢‚Ä‚¢‚ê‚Î Animator ‚ª—Dæ‚³‚ê‚é)
+		//éª¨ã®è¡Œåˆ—ã‚’è¨­å®šã™ã‚‹(Assimp ã®è¡Œåˆ—ã®ã¾ã¾ã€‚Animator ãŒä»˜ã„ã¦ã„ã‚Œã° Animator ãŒå„ªå…ˆã•ã‚Œã‚‹)
 		void SetBoneTransforms(const std::vector<Mat4x4>& transforms) {
 			m_boneTransforms = transforms;
 		}
-		//SetBoneTransforms ‚Å“n‚µ‚½œ‚Ìs—ñ
+		//SetBoneTransforms ã§æ¸¡ã—ãŸéª¨ã®è¡Œåˆ—
 		const std::vector<Mat4x4>& GetBoneTransforms() const {
 			return m_boneTransforms;
 		}
-		//Ş¿‚ÌŠgU‚ÌF(Šù’è‚Í”’B“§–¾“x a ‚à‚±‚±)BPNTModelDraw ‚Å‚ÍAŞ¿‚²‚Æ‚ÌF‚ÉŠ|‚¯‚é
+		//æè³ªã®æ‹¡æ•£ã®è‰²(æ—¢å®šã¯ç™½ã€‚é€æ˜åº¦ a ã‚‚ã“ã“)ã€‚PNTModelDraw ã§ã¯ã€æè³ªã”ã¨ã®è‰²ã«æ›ã‘ã‚‹
 		Col4 GetDiffuse()const {
 			return m_state.m_diffuse;
 		}
 		void SetDiffuse(const Col4& col) {
 			m_state.m_diffuse = col;
 		}
-		//”­Œõ‚ÌF(Šù’è‚Í•)BPNTModelDraw ‚Å‚ÍAŞ¿‚Ì”­Œõ‚É‘«‚·
+		//ç™ºå…‰ã®è‰²(æ—¢å®šã¯é»’)ã€‚PNTModelDraw ã§ã¯ã€æè³ªã®ç™ºå…‰ã«è¶³ã™
 		Col4 GetEmissive()const {
 			return m_lit.m_emissive;
 		}
 		void SetEmissive(const Col4& col) {
 			m_lit.m_emissive = col;
 		}
-		//‹¾–Ê‚ÌF(Šù’è‚Íã‚¢ŠDF 0.1)B•”•i‚Å1‚Â
+		//é¡é¢ã®è‰²(æ—¢å®šã¯å¼±ã„ç°è‰² 0.1)ã€‚éƒ¨å“ã§1ã¤
 		Col4 GetSpecular()const {
 			return m_lit.m_specular;
 		}
 		void SetSpecular(const Col4& col) {
 			m_lit.m_specular = col;
 		}
-		//‹¾–Ê‚Ì‰s‚³(Šù’è‚Í 32B‘å‚«‚¢‚Ù‚Ç¬‚³‚­‰s‚¢)B•”•i‚Å1‚Â
+		//é¡é¢ã®é‹­ã•(æ—¢å®šã¯ 32ã€‚å¤§ãã„ã»ã©å°ã•ãé‹­ã„)ã€‚éƒ¨å“ã§1ã¤
 		float GetSpecularPower()const {
 			return m_lit.m_specularPower;
 		}
 		void SetSpecularPower(float f) {
 			m_lit.m_specularPower = f;
 		}
-		//‰e‚ğó‚¯‚é‚©(Šù’è false)B‰e‚ğ—‚Æ‚·‚Ì‚ÍA•¨‚É•t‚¯‚½ ShadowmapBone
+		//å½±ã‚’å—ã‘ã‚‹ã‹(æ—¢å®š false)ã€‚å½±ã‚’è½ã¨ã™ã®ã¯ã€ç‰©ã«ä»˜ã‘ãŸ ShadowmapBone
 		bool IsOwnShadowActive()const {
 			return m_lit.m_ownShadowActive;
 		}
 		void SetOwnShadowActive(bool b) {
 			m_lit.m_ownShadowActive = b;
 		}
-		//–¶(Šù’è‚Í—LŒø)BÅŒã‚ÉŠ|‚¯‚é‚Ì‚ÅA‰“‚­‚Í–¶‚ÌF‚É‚»‚ë‚¤
+		//éœ§(æ—¢å®šã¯æœ‰åŠ¹)ã€‚æœ€å¾Œã«æ›ã‘ã‚‹ã®ã§ã€é ãã¯éœ§ã®è‰²ã«ãã‚ã†
 		bool IsFogEnabled()const {
 			return m_lit.m_fogEnabled;
 		}
 		void SetFogEnabled(bool b) {
 			m_lit.m_fogEnabled = b;
 		}
-		//–¶‚ÌF(Šù’è‚ÍŠDF 0.8)
+		//éœ§ã®è‰²(æ—¢å®šã¯ç°è‰² 0.8)
 		Col4 GetFogColor()const {
 			return m_lit.m_fogColor;
 		}
 		void SetFogColor(const Col4& col) {
 			m_lit.m_fogColor = col;
 		}
-		//–¶‚ÌŠJn‹——£(ƒJƒƒ‰‚©‚ç‚Ì‹——£Aƒ[ƒgƒ‹AŠù’è 25)
+		//éœ§ã®é–‹å§‹è·é›¢(ã‚«ãƒ¡ãƒ©ã‹ã‚‰ã®è·é›¢ã€ãƒ¡ãƒ¼ãƒˆãƒ«ã€æ—¢å®š 25)
 		float GetFogStart()const {
 			return m_lit.m_fogStart;
 		}
 		void SetFogStart(float f) {
 			m_lit.m_fogStart = f;
 		}
-		//–¶‚ÌI—¹‹——£(ƒJƒƒ‰‚©‚ç‚Ì‹——£Aƒ[ƒgƒ‹AŠù’è 40)
+		//éœ§ã®çµ‚äº†è·é›¢(ã‚«ãƒ¡ãƒ©ã‹ã‚‰ã®è·é›¢ã€ãƒ¡ãƒ¼ãƒˆãƒ«ã€æ—¢å®š 40)
 		float GetFogEnd()const {
 			return m_lit.m_fogEnd;
 		}
 		void SetFogEnd(float f) {
 			m_lit.m_fogEnd = f;
 		}
-		//‰ÁZ‚Å•`‚­‚©(•¨‚Ì SetAlphaActive ‚ÉŠÖŒW‚È‚­‰ÁZ‚Ì•`‚«•û‚Å•`‚­)
+		//åŠ ç®—ã§æãã‹(ç‰©ã® SetAlphaActive ã«é–¢ä¿‚ãªãåŠ ç®—ã®æãæ–¹ã§æã)
 		bool IsBlendAdditive()const {
 			return m_state.m_blendAdditive;
 		}
 		void SetBlendAdditive(bool b) {
 			m_state.SetBlendAdditive(b);
 		}
-		//UV‚ğŒJ‚è•Ô‚·‚©(Šù’è false=LinearClampAtrue=LinearWrap)
+		//UVã‚’ç¹°ã‚Šè¿”ã™ã‹(æ—¢å®š false=LinearClampã€true=LinearWrap)
 		bool IsTextureWrapEnabled()const {
 			return m_state.m_textureWrapEnabled;
 		}
 		void SetTextureWrapEnabled(bool b) {
 			m_state.m_textureWrapEnabled = b;
 		}
-		//UV‚Ì‚¸‚ç‚µ(Šù’è (0,0))BƒVƒF[ƒ_[‚Å uv * scale + offset
+		//UVã®ãšã‚‰ã—(æ—¢å®š (0,0))ã€‚ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã§ uv * scale + offset
 		Vec2 GetUVOffset()const {
 			return m_state.m_uvOffset;
 		}
 		void SetUVOffset(const Vec2& offset) {
 			m_state.m_uvOffset = offset;
 		}
-		//UV‚ÌŠg‘å(Šù’è (1,1))
+		//UVã®æ‹¡å¤§(æ—¢å®š (1,1))
 		Vec2 GetUVScale()const {
 			return m_state.m_uvScale;
 		}
@@ -193,7 +193,7 @@ namespace basecross {
 		virtual void OnUpdate(double elapsedTime)override {}
 		virtual void OnUpdateConstantBuffers()override;
 		virtual void OnCommitConstantBuffers()override;
-		//‰e‚ğ—‚Æ‚·‚Ì‚Í ShadowmapBone ‚Ìd–‚È‚Ì‚ÅA‚±‚±‚Å‚Í‰½‚à‚µ‚È‚¢
+		//å½±ã‚’è½ã¨ã™ã®ã¯ ShadowmapBone ã®ä»•äº‹ãªã®ã§ã€ã“ã“ã§ã¯ä½•ã‚‚ã—ãªã„
 		virtual void OnShadowDraw(ID3D12GraphicsCommandList* pCommandList)override {}
 		virtual void OnSceneDraw(ID3D12GraphicsCommandList* pCommandList)override;
 		virtual void OnDestroy()override {}

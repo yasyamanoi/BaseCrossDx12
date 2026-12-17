@@ -1,73 +1,73 @@
 /*!
 @file GameStage.cpp
-@brief ƒQ[ƒ€ƒXƒe[ƒWƒNƒ‰ƒX@À‘Ì
+@brief ã‚²ãƒ¼ãƒ ã‚¹ãƒ†ãƒ¼ã‚¸ã‚¯ãƒ©ã‚¹ã€€å®Ÿä½“
 */
 
 #include "stdafx.h"
 #include "GameStage.h"
-// g‚¤ƒNƒ‰ƒX‚Ìƒwƒbƒ_‚ğ“Ç‚İ‚Ş
+// ä½¿ã†ã‚¯ãƒ©ã‚¹ã®ãƒ˜ãƒƒãƒ€ã‚’èª­ã¿è¾¼ã‚€
 #include "Box.h"
 #include "Ball.h"
-// STEP5: cos, sin ‚ğg‚¤
+// STEP5: cos, sin ã‚’ä½¿ã†
 #include <cmath>
-// STEP6: std::vector ‚ğg‚¤
+// STEP6: std::vector ã‚’ä½¿ã†
 #include <vector>
 
 namespace basecross
 {
-	// STEP2: ƒJƒƒ‰‚Ìİ’è(’PˆÊ‚Ím)B‘S‘Ì‚ªŒ©‚¦‚é‚æ‚¤‚É­‚µˆø‚¢‚½ˆÊ’u‚©‚çŒ©‚é
+	// STEP2: ã‚«ãƒ¡ãƒ©ã®è¨­å®š(å˜ä½ã¯m)ã€‚å…¨ä½“ãŒè¦‹ãˆã‚‹ã‚ˆã†ã«å°‘ã—å¼•ã„ãŸä½ç½®ã‹ã‚‰è¦‹ã‚‹
 	constexpr float CameraEyeY = 7.0f;
 	constexpr float CameraEyeZ = -14.0f;
 	constexpr float CameraAtY = 0.0f;
 
-	// STEP2: °‚Ìİ’è(’PˆÊ‚Ím)Bã–Ê‚ª Y=0 ‚É‚È‚é‚æ‚¤A’†S‚Ì Y ‚ÍŒú‚³‚Ì”¼•ª‚¾‚¯‰º‚°‚é
+	// STEP2: åºŠã®è¨­å®š(å˜ä½ã¯m)ã€‚ä¸Šé¢ãŒ Y=0 ã«ãªã‚‹ã‚ˆã†ã€ä¸­å¿ƒã® Y ã¯åšã•ã®åŠåˆ†ã ã‘ä¸‹ã’ã‚‹
 	constexpr float FloorWidth = 20.0f;
 	constexpr float FloorDepth = 14.0f;
 	constexpr float FloorThickness = 0.2f;
 
-	// STEP3: •Ç‚Ìİ’èB” ‚Íˆê•Ó 1m ‚ÅA‚·‚«ŠÔ‚È‚­•À‚×‚é
-	constexpr int WallColumns = 7;				// ‰¡‚É•À‚×‚éŒÂ”(ŒÂ)
-	constexpr int WallRows = 3;					// c‚ÉÏ‚Ş’i”(’i)
-	constexpr float WallBoxSize = 1.0f;			// ” ‚Ìˆê•Ó(m)
-	constexpr float WallBoxSpacing = 1.0f;		// ” ‚Ì’†S‚Ç‚¤‚µ‚ÌŠÔŠu(m)
-	constexpr float WallPositionZ = 5.0f;		// •Ç‚Ì‰œs‚«•ûŒü‚ÌˆÊ’u(m)
+	// STEP3: å£ã®è¨­å®šã€‚ç®±ã¯ä¸€è¾º 1m ã§ã€ã™ãé–“ãªãä¸¦ã¹ã‚‹
+	constexpr int WallColumns = 7;				// æ¨ªã«ä¸¦ã¹ã‚‹å€‹æ•°(å€‹)
+	constexpr int WallRows = 3;					// ç¸¦ã«ç©ã‚€æ®µæ•°(æ®µ)
+	constexpr float WallBoxSize = 1.0f;			// ç®±ã®ä¸€è¾º(m)
+	constexpr float WallBoxSpacing = 1.0f;		// ç®±ã®ä¸­å¿ƒã©ã†ã—ã®é–“éš”(m)
+	constexpr float WallPositionZ = 5.0f;		// å£ã®å¥¥è¡Œãæ–¹å‘ã®ä½ç½®(m)
 
-	// STEP4: ŠK’i‚Ìİ’è
-	constexpr int StairsStepCount = 5;			// ’i”(’i)
-	constexpr float StairsStartX = -9.0f;		// ˆê”Ô’á‚¢’i‚Ì X ˆÊ’u(m)
-	constexpr float StairsPositionZ = 2.0f;		// ŠK’i‚Ì‰œs‚«•ûŒü‚ÌˆÊ’u(m)
-	constexpr float StairsStepWidth = 1.0f;		// 1’i‚Ì•(X•ûŒüBm)‚ÅA—×‚Ì’i‚Æ‚ÌŠÔŠu‚Å‚à‚ ‚é
-	constexpr float StairsStepHeight = 0.5f;	// 1’i‚Ô‚ñ‚Ì‚‚³(m)
-	constexpr float StairsStepDepth = 2.0f;		// 1’i‚Ì‰œs‚«(Z•ûŒüBm)
+	// STEP4: éšæ®µã®è¨­å®š
+	constexpr int StairsStepCount = 5;			// æ®µæ•°(æ®µ)
+	constexpr float StairsStartX = -9.0f;		// ä¸€ç•ªä½ã„æ®µã® X ä½ç½®(m)
+	constexpr float StairsPositionZ = 2.0f;		// éšæ®µã®å¥¥è¡Œãæ–¹å‘ã®ä½ç½®(m)
+	constexpr float StairsStepWidth = 1.0f;		// 1æ®µã®å¹…(Xæ–¹å‘ã€‚m)ã§ã€éš£ã®æ®µã¨ã®é–“éš”ã§ã‚‚ã‚ã‚‹
+	constexpr float StairsStepHeight = 0.5f;	// 1æ®µã¶ã‚“ã®é«˜ã•(m)
+	constexpr float StairsStepDepth = 2.0f;		// 1æ®µã®å¥¥è¡Œã(Zæ–¹å‘ã€‚m)
 
-	// STEP5: —Ö‚Ìİ’è
-	constexpr int RingBoxCount = 12;			// —Ö‚ğì‚é” ‚ÌŒÂ”(ŒÂ)
-	constexpr float RingRadius = 2.5f;			// —Ö‚Ì”¼Œa(m)
-	constexpr float RingCenterZ = -1.0f;		// —Ö‚Ì’†S‚Ì Z ˆÊ’u(m)
-	constexpr float RingBoxThickness = 0.3f;	// ” ‚ÌŒú‚İ(”¼Œa•ûŒüBm)
-	constexpr float RingBoxHeight = 0.5f;		// ” ‚Ì‚‚³(m)
-	constexpr float RingBoxLength = 0.8f;		// ” ‚Ì’·‚³(‰~ü•ûŒüBm)
+	// STEP5: è¼ªã®è¨­å®š
+	constexpr int RingBoxCount = 12;			// è¼ªã‚’ä½œã‚‹ç®±ã®å€‹æ•°(å€‹)
+	constexpr float RingRadius = 2.5f;			// è¼ªã®åŠå¾„(m)
+	constexpr float RingCenterZ = -1.0f;		// è¼ªã®ä¸­å¿ƒã® Z ä½ç½®(m)
+	constexpr float RingBoxThickness = 0.3f;	// ç®±ã®åšã¿(åŠå¾„æ–¹å‘ã€‚m)
+	constexpr float RingBoxHeight = 0.5f;		// ç®±ã®é«˜ã•(m)
+	constexpr float RingBoxLength = 0.8f;		// ç®±ã®é•·ã•(å††å‘¨æ–¹å‘ã€‚m)
 
-	// STEP6: ‹…1ŒÂ‚Ô‚ñ‚Ìİ’è(ˆÊ’u‚Æ‘¬“x)
+	// STEP6: çƒ1å€‹ã¶ã‚“ã®è¨­å®š(ä½ç½®ã¨é€Ÿåº¦)
 	struct BallParam
 	{
-		Vec3 position;	// Å‰‚ÌˆÊ’u(m)
-		Vec3 velocity;	// ‘¬“x(m/•b)
+		Vec3 position;	// æœ€åˆã®ä½ç½®(m)
+		Vec3 velocity;	// é€Ÿåº¦(m/ç§’)
 	};
 
-	// ‰ñ‚³‚È‚¢” ‚Éw’è‚·‚é‰ñ“]‘¬“x(“x/•b)
+	// å›ã•ãªã„ç®±ã«æŒ‡å®šã™ã‚‹å›è»¢é€Ÿåº¦(åº¦/ç§’)
 	constexpr float NoSpin = 0.0f;
 
-	// ƒQ[ƒ€ƒXƒe[ƒW‚Ì‰Šú‰»ˆ—
+	// ã‚²ãƒ¼ãƒ ã‚¹ãƒ†ãƒ¼ã‚¸ã®åˆæœŸåŒ–å‡¦ç†
 	void GameStage::OnCreate()
 	{
-		//ƒJƒƒ‰‚Æƒ‰ƒCƒg‚Ìİ’è
+		//ã‚«ãƒ¡ãƒ©ã¨ãƒ©ã‚¤ãƒˆã®è¨­å®š
 		m_camera = ObjectFactory::Create<PerspecCamera>();
 		m_camera->SetEye(Vec3(0.0f, CameraEyeY, CameraEyeZ));
 		m_camera->SetAt(Vec3(0.0f, CameraAtY, 0.0f));
 		m_lightSet = ObjectFactory::Create<LightSet>();
 
-		// STEP2: ƒXƒe[ƒW‚Ì’†g‚ğA–ğŠ„‚²‚Æ‚ÌŠÖ”‚Å‡‚Éì‚é
+		// STEP2: ã‚¹ãƒ†ãƒ¼ã‚¸ã®ä¸­èº«ã‚’ã€å½¹å‰²ã”ã¨ã®é–¢æ•°ã§é †ã«ä½œã‚‹
 		CreateFloor();
 		CreateWall();
 		CreateStairs();
@@ -75,65 +75,65 @@ namespace basecross
 		CreateBalls();
 	}
 
-	// STEP2: °‚ğì‚é(“¯‚¶ Box ƒNƒ‰ƒX‚ÅA”–‚­‚Ä‘å‚«‚È” ‚ğ’u‚­)
+	// STEP2: åºŠã‚’ä½œã‚‹(åŒã˜ Box ã‚¯ãƒ©ã‚¹ã§ã€è–„ãã¦å¤§ããªç®±ã‚’ç½®ã)
 	void GameStage::CreateFloor()
 	{
 		AddGameObject<Box>(Vec3(0.0f, -FloorThickness / 2.0f, 0.0f), Vec3(FloorWidth, FloorThickness, FloorDepth), 0.0f, NoSpin);
 	}
 
-	// STEP3: ” ‚ğc‰¡‚É•À‚×‚Ä•Ç‚ğì‚é(“ñdƒ‹[ƒv)
+	// STEP3: ç®±ã‚’ç¸¦æ¨ªã«ä¸¦ã¹ã¦å£ã‚’ä½œã‚‹(äºŒé‡ãƒ«ãƒ¼ãƒ—)
 	void GameStage::CreateWall()
 	{
-		// ‰¡—ñ‚Ì^‚ñ’†‚ª X=0 ‚É‚È‚é‚æ‚¤Aˆê”Ô¶‚Ì” ‚Ì X ‚ğ‹‚ß‚é
+		// æ¨ªåˆ—ã®çœŸã‚“ä¸­ãŒ X=0 ã«ãªã‚‹ã‚ˆã†ã€ä¸€ç•ªå·¦ã®ç®±ã® X ã‚’æ±‚ã‚ã‚‹
 		const float startX = -static_cast<float>(WallColumns - 1) * WallBoxSpacing / 2.0f;
 
 		for (int row = 0; row < WallRows; ++row)
 		{
 			for (int column = 0; column < WallColumns; ++column)
 			{
-				// int ‚Ì‚Ü‚Ü‚¾‚Æ®”‚ÌŒvZ‚É‚È‚é‚Ì‚ÅAfloat ‚É•ÏŠ·‚µ‚Ä‚©‚çŠ|‚¯‚é
+				// int ã®ã¾ã¾ã ã¨æ•´æ•°ã®è¨ˆç®—ã«ãªã‚‹ã®ã§ã€float ã«å¤‰æ›ã—ã¦ã‹ã‚‰æ›ã‘ã‚‹
 				const float x = startX + static_cast<float>(column) * WallBoxSpacing;
-				// ˆê”Ô‰º‚Ì’i‚Ì” ‚ª°(Y=0)‚Éæ‚é‚æ‚¤A” ‚Ì‚‚³‚Ì”¼•ª‚ğ‘«‚·
+				// ä¸€ç•ªä¸‹ã®æ®µã®ç®±ãŒåºŠ(Y=0)ã«ä¹—ã‚‹ã‚ˆã†ã€ç®±ã®é«˜ã•ã®åŠåˆ†ã‚’è¶³ã™
 				const float y = WallBoxSize / 2.0f + static_cast<float>(row) * WallBoxSpacing;
 				AddGameObject<Box>(Vec3(x, y, WallPositionZ), Vec3(WallBoxSize, WallBoxSize, WallBoxSize), 0.0f, NoSpin);
 			}
 		}
 	}
 
-	// STEP4: ’i‚²‚Æ‚É‚‚¢” ‚ğ•À‚×‚ÄAŠK’i‚ğì‚é
+	// STEP4: æ®µã”ã¨ã«é«˜ã„ç®±ã‚’ä¸¦ã¹ã¦ã€éšæ®µã‚’ä½œã‚‹
 	void GameStage::CreateStairs()
 	{
 		for (int step = 0; step < StairsStepCount; ++step)
 		{
-			// ‰½’i–Ú‚©‚É”ä—á‚µ‚Ä‚‚­‚·‚é(0’i–Ú‚Å‚à‚‚³0‚É‚È‚ç‚È‚¢‚æ‚¤ +1 ‚·‚é)
+			// ä½•æ®µç›®ã‹ã«æ¯”ä¾‹ã—ã¦é«˜ãã™ã‚‹(0æ®µç›®ã§ã‚‚é«˜ã•0ã«ãªã‚‰ãªã„ã‚ˆã† +1 ã™ã‚‹)
 			const float height = static_cast<float>(step + 1) * StairsStepHeight;
 			const float x = StairsStartX + static_cast<float>(step) * StairsStepWidth;
-			// ” ‚Ì’†S‚Í‚‚³‚Ì”¼•ª‚È‚Ì‚ÅA‚Ç‚Ì’i‚à‰º‚Ì–Ê‚ª°(Y=0)‚É’…‚­
+			// ç®±ã®ä¸­å¿ƒã¯é«˜ã•ã®åŠåˆ†ãªã®ã§ã€ã©ã®æ®µã‚‚ä¸‹ã®é¢ãŒåºŠ(Y=0)ã«ç€ã
 			AddGameObject<Box>(Vec3(x, height / 2.0f, StairsPositionZ), Vec3(StairsStepWidth, height, StairsStepDepth), 0.0f, NoSpin);
 		}
 	}
 
-	// STEP5: ‰~üã‚É” ‚ğ•À‚×‚ÄA—Ö‚ğì‚é
+	// STEP5: å††å‘¨ä¸Šã«ç®±ã‚’ä¸¦ã¹ã¦ã€è¼ªã‚’ä½œã‚‹
 	void GameStage::CreateRing()
 	{
 		for (int index = 0; index < RingBoxCount; ++index)
 		{
-			// 1ü(2ƒÎ ƒ‰ƒWƒAƒ“)‚ğŒÂ”‚ÅŠ„‚Á‚½Šp“x‚¸‚Âi‚ß‚é
+			// 1å‘¨(2Ï€ ãƒ©ã‚¸ã‚¢ãƒ³)ã‚’å€‹æ•°ã§å‰²ã£ãŸè§’åº¦ãšã¤é€²ã‚ã‚‹
 			const float angleRadians = XM_2PI * static_cast<float>(index) / static_cast<float>(RingBoxCount);
-			// ‰~üã‚Ì“_: ’†S + ”¼Œa ~ (cos, sin)BXZ •½–Ê‚É•À‚×‚é‚Ì‚Å sin ‚Í Z ‚Ég‚¤
+			// å††å‘¨ä¸Šã®ç‚¹: ä¸­å¿ƒ + åŠå¾„ Ã— (cos, sin)ã€‚XZ å¹³é¢ã«ä¸¦ã¹ã‚‹ã®ã§ sin ã¯ Z ã«ä½¿ã†
 			const float x = RingRadius * std::cos(angleRadians);
 			const float z = RingCenterZ + RingRadius * std::sin(angleRadians);
-			// ” ‚Ì X ²(Œú‚İ)‚ğ‰~‚Ì’†S‚ÖŒü‚¯‚éBY²‚Ü‚í‚è‚Ì‰ñ“]‚Í X ²‚ğ Z ‚Ìƒ}ƒCƒiƒX‘¤‚Ö‰ñ‚·‚Ì‚ÅA•„†‚ğ‹t‚É‚·‚é
-			// Box ‚ÌƒRƒ“ƒXƒgƒ‰ƒNƒ^‚Í“x‚Åó‚¯æ‚é‚Ì‚ÅAƒ‰ƒWƒAƒ“‚©‚ç“x‚É•ÏŠ·‚·‚é
+			// ç®±ã® X è»¸(åšã¿)ã‚’å††ã®ä¸­å¿ƒã¸å‘ã‘ã‚‹ã€‚Yè»¸ã¾ã‚ã‚Šã®å›è»¢ã¯ X è»¸ã‚’ Z ã®ãƒã‚¤ãƒŠã‚¹å´ã¸å›ã™ã®ã§ã€ç¬¦å·ã‚’é€†ã«ã™ã‚‹
+			// Box ã®ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã¯åº¦ã§å—ã‘å–ã‚‹ã®ã§ã€ãƒ©ã‚¸ã‚¢ãƒ³ã‹ã‚‰åº¦ã«å¤‰æ›ã™ã‚‹
 			const float rotationYDegrees = -XMConvertToDegrees(angleRadians);
 			AddGameObject<Box>(Vec3(x, RingBoxHeight / 2.0f, z), Vec3(RingBoxThickness, RingBoxHeight, RingBoxLength), rotationYDegrees, NoSpin);
 		}
 	}
 
-	// STEP6: ‹…‚ğ’u‚­BˆÊ’u‚Æ‘¬“x‚Ì‘g‚ğ vector ‚É“ü‚ê‚Ä‚¨‚«A”ÍˆÍ for ‚Å‡‚Éæ‚èo‚µ‚Äì‚é
+	// STEP6: çƒã‚’ç½®ãã€‚ä½ç½®ã¨é€Ÿåº¦ã®çµ„ã‚’ vector ã«å…¥ã‚Œã¦ãŠãã€ç¯„å›² for ã§é †ã«å–ã‚Šå‡ºã—ã¦ä½œã‚‹
 	void GameStage::CreateBalls()
 	{
-		// ‹…‚Ì’¼Œa‚Í1‚È‚Ì‚ÅA°‚Éæ‚¹‚é‚É‚Í’†S‚Ì Y ‚ğ0.5‚É‚·‚é
+		// çƒã®ç›´å¾„ã¯1ãªã®ã§ã€åºŠã«ä¹—ã›ã‚‹ã«ã¯ä¸­å¿ƒã® Y ã‚’0.5ã«ã™ã‚‹
 		const std::vector<BallParam> ballParams =
 		{
 			{ Vec3(0.0f, 0.5f, -4.5f), Vec3(2.0f, 0.0f, 0.0f) },
@@ -141,7 +141,7 @@ namespace basecross
 			{ Vec3(2.0f, 0.5f, -6.5f), Vec3(1.0f, 0.0f, 0.0f) },
 		};
 
-		// const QÆ‚Åó‚¯‚é‚ÆAƒRƒs[‚¹‚¸‚É“Ç‚İæ‚èê—p‚Åg‚¦‚é
+		// const å‚ç…§ã§å—ã‘ã‚‹ã¨ã€ã‚³ãƒ”ãƒ¼ã›ãšã«èª­ã¿å–ã‚Šå°‚ç”¨ã§ä½¿ãˆã‚‹
 		for (const BallParam& param : ballParams)
 		{
 			AddGameObject<Ball>(param.position, param.velocity);

@@ -1,6 +1,6 @@
 /*!
 @file Ball.h
-@brief ���̃I�u�W�F�N�g
+@brief 球のオブジェクト
 */
 
 
@@ -12,27 +12,27 @@ namespace basecross
 	class Ball : public GameObject
 	{
 	public :
-		// �R���X�g���N�^�ƃf�X�g���N�^
-		// STEP5: �ʒu�Ƒ��x(�P�ʂ�m/�b)���󂯎��
+		// コンストラクタとデストラクタ
+		// STEP5: 位置と速度(単位はm/秒)を受け取る
 		Ball(const std::shared_ptr<Stage>& stage, const Vec3& position, const Vec3& velocity);
 		~Ball() override = default;
 
-		// ��������1�x�����Ă΂�鏉�����p�֐�
+		// 生成時に1度だけ呼ばれる初期化用関数
 		void OnCreate() override;
 
-		// ���t���[���Ă΂��X�V�p�֐�
+		// 毎フレーム呼ばれる更新用関数
 		void OnUpdate(double delta) override;
 
 	private:
-		// STEP5: ������(�`��R���|�[�l���g)��p�ӂ���
+		// STEP5: 見た目(描画コンポーネント)を用意する
 		void SetupDraw();
 
-		// STEP5: �ŏ��̈ʒu��ݒ肷��
+		// STEP5: 最初の位置を設定する
 		void SetupTransform();
 
-		// STEP5: �������Ɏ󂯎�����l���o���Ă��������o�ϐ�
+		// STEP5: 生成時に受け取った値を覚えておくメンバ変数
 		Vec3 m_startPosition;
-		// STEP6: ���x(�P�ʂ�m/�b)�B�[�Ő܂�Ԃ��Ƃ��Ɍ�����ς���̂ŁA���t���[���l���ς��
+		// STEP6: 速度(単位はm/秒)。端で折り返すときに向きを変えるので、毎フレーム値が変わる
 		Vec3 m_velocity;
 	};
 }

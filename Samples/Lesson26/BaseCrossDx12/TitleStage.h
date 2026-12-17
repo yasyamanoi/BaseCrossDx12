@@ -1,18 +1,18 @@
 /*!
 @file TitleStage.h
-@brief �^�C�g���X�e�[�W�N���X
+@brief タイトルステージクラス
 */
 
 
 #pragma once
 #include "stdafx.h"
-// �e�N���X�̃w�b�_�́A�w�b�_�œǂݍ���(�p������ɂ́A�e�N���X�̒��g���v��)
+// 親クラスのヘッダは、ヘッダで読み込む(継承するには、親クラスの中身が要る)
 #include "MenuStage.h"
 
 namespace basecross
 {
-	// �^�C�g����ʁB���S�̉摜���o���AA �{�^���������ꂽ��A�Q�[���̃X�e�[�W�֐؂�ւ���B
-	// �Q�[���̃X�e�[�W(GameStage)�̂��Ƃ́A����(�w�b�_)�ł͉����m��Ȃ��Ă悢�B�؂�ւ������� TitleStage.cpp �������m���Ă���
+	// タイトル画面。ロゴの画像を出し、A ボタンが押されたら、ゲームのステージへ切り替える。
+	// ゲームのステージ(GameStage)のことは、ここ(ヘッダ)では何も知らなくてよい。切り替えを書く TitleStage.cpp だけが知っている
 	class TitleStage : public MenuStage
 	{
 	public :
@@ -20,10 +20,10 @@ namespace basecross
 		~TitleStage() override = default;
 
 	protected :
-		// ���S�̉摜����ׂ�
+		// ロゴの画像を並べる
 		void CreateSprites() override;
 
-		// A �{�^���������ꂽ��A�Q�[���̃X�e�[�W�֐؂�ւ���
+		// A ボタンが押されたら、ゲームのステージへ切り替える
 		void OnConfirm() override;
 	};
 }

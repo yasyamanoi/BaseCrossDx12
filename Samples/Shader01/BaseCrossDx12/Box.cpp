@@ -1,26 +1,26 @@
 /*!
 @file Box.cpp
-@brief ���̃I�u�W�F�N�g ����
+@brief 箱のオブジェクト 実体
 */
 
 #include "stdafx.h"
 #include "Box.h"
-// �e�N�X�`���ƃ��b�V���̃L�[
+// テクスチャとメッシュのキー
 #include "ResourceKeys.h"
 
 namespace basecross
 {
-	// ���Œ@���ꂽ�Ƃ��A���ɔ�΂�����(m/�b)�B������(�@���������甠��)�ƁA������ɕ�����B
-	// �͐�(N*s)�́A���̑����ɔ��̏d�����|���Č��߂�B�͐ς��Œ�ɂ���ƁA���̏d����ς����Ƃ��ɁA��ѕ��܂ŕς���Ă��܂��B
-	// �M(Barrel)�́A�d�� 15kg �ɍ��킹�ė͐ς� 80�E45 �ƌ��߂��̂ŁA�����ɂ���ƁA������ 5.3�A�オ 3.0�B�������������ɂ��āA�����U��ŁA�M�Ɣ��������悤�ɔ�Ԃ悤�ɂ���(��͉��̖� 0.56 �{)�B
-	// ����(m_wallhit: �d�� 10kg �̔��� 14 �� �~ 6 �i�ɐς񂾕ǂ��A����1��U��B�U��n�߂��� 70 �t���[����ɁA���������̐� / ���� 1.9m �ȏ�ɂ��锠�̐�(�ŏ��� 28) / ������񂾍ł����� z(m�B���̒[�� 7)):
-	// �� 3�E�� 2 �ł� 36 / 25 / 6.4�A�� 5.3�E�� 3(����)�ł� 52 / 24 / 8.6�A�� 8�E�� 4 �ł� 50 / 19 / 10.8�A�� 12�E�� 5 �ł� 64 / 16 / 14.0�B
-	// �����قǕ���邪�A�����΂�΂�ɉ����܂Ŕ�ԁB�M�Ɠ��������ŁA�ǂ�����ď�̒i�̔����������̂ŁA����ɂ���
+	// 剣で叩かれたとき、箱に飛ばす速さ(m/秒)。横向き(叩いた側から箱へ)と、上向きに分ける。
+	// 力積(N*s)は、この速さに箱の重さを掛けて決める。力積を固定にすると、箱の重さを変えたときに、飛び方まで変わってしまう。
+	// 樽(Barrel)は、重さ 15kg に合わせて力積を 80・45 と決めたので、速さにすると、横が約 5.3、上が 3.0。箱も同じ速さにして、同じ振りで、樽と箱が同じように飛ぶようにした(上は横の約 0.56 倍)。
+	// 実測(m_wallhit: 重さ 10kg の箱を 14 列 × 6 段に積んだ壁を、剣で1回振る。振り始めから 70 フレーム後に、動いた箱の数 / 高さ 1.9m 以上にある箱の数(最初は 28) / 箱が飛んだ最も奥の z(m。床の端は 7)):
+	// 横 3・上 2 では 36 / 25 / 6.4、横 5.3・上 3(これ)では 52 / 24 / 8.6、横 8・上 4 では 50 / 19 / 10.8、横 12・上 5 では 64 / 16 / 14.0。
+	// 速いほど崩れるが、箱がばらばらに遠くまで飛ぶ。樽と同じ速さで、壁が崩れて上の段の箱が落ちたので、これにした
 	constexpr float LaunchSpeedHorizontal = 5.3f;
 	constexpr float LaunchSpeedUpward = 3.0f;
 
-	// �R���X�g���N�^
-	// �󂯎�����l���A�������q���X�g�Ń����o�ϐ��ɓ����(�������̏��Ԃ́A�w�b�_�ł̐錾�̏��Ԃɂ��낦��)
+	// コンストラクタ
+	// 受け取った値を、初期化子リストでメンバ変数に入れる(初期化の順番は、ヘッダでの宣言の順番にそろえる)
 	Box::Box(const std::shared_ptr<Stage>& stage, const std::wstring& textureKey, const Vec3& position, const Vec3& scale, float rotationYDegrees, PhysicsBodyType bodyType, float mass) :
 		GameObjectEx(stage),
 		m_textureKey(textureKey),
@@ -32,7 +32,7 @@ namespace basecross
 	{
 	}
 
-	// ����������
+	// 初期化処理
 	void Box::OnCreate()
 	{
 		SetupShadow();
@@ -41,26 +41,26 @@ namespace basecross
 		SetupCollision();
 	}
 
-	// �X�V����
+	// 更新処理
 	void Box::OnUpdate(double delta)
 	{
-		// ���́A�����ł͓����Ȃ��BStatic �̔��͓������ADynamic �̔��́A�������ʒu�ƌ����� Transform �ɏ����߂��B
-		// �������z�֐��Ȃ̂ŁA���g����ł������K�v������
+		// 箱は、自分では動かない。Static の箱は動かず、Dynamic の箱は、物理が位置と向きを Transform に書き戻す。
+		// 純粋仮想関数なので、中身が空でも書く必要がある
 	}
 
-	// �@����镨���ǂ�����Ԃ��B�����œ���(Dynamic ��)������
+	// 叩かれる物かどうかを返す。物理で動く(Dynamic の)箱だけ
 	bool Box::CanBeHit() const
 	{
 		return m_bodyType == PhysicsBodyType::Dynamic;
 	}
 
-	// ���̐^�񒆂̈ʒu��Ԃ��B���̌��_�͐^�񒆂ɂ���(�M�ƈႢ�A���炳�Ȃ��Ă悢)
+	// 箱の真ん中の位置を返す。箱の原点は真ん中にある(樽と違い、ずらさなくてよい)
 	Vec3 Box::GetHitCenter() const
 	{
 		return GetPosition();
 	}
 
-	// ���̑傫����\�����a��Ԃ��B�傫��(Transform �̑傫��)�́A�����΂񒷂��ӂ̔���
+	// 箱の大きさを表す半径を返す。大きさ(Transform の大きさ)の、いちばん長い辺の半分
 	float Box::GetHitRadius() const
 	{
 		const Vec3 scale = GetScale();
@@ -76,65 +76,65 @@ namespace basecross
 		return longest / 2.0f;
 	}
 
-	// �@���ꂽ�Ƃ��̏����B���͉󂳂��A�͐ς�1�x���������Ĕ�΂�
+	// 叩かれたときの処理。箱は壊さず、力積を1度だけ加えて飛ばす
 	void Box::TakeHit(const Vec3& direction)
 	{
-		// �@���������痣������(��)�ɁA����������𑫂��B�M(Barrel::TakeHit)�Ɠ��������̌��ߕ��ŁA
-		// �͐� = ���� �~ �d���B�d���́A���߂��Ƃ�(�R���X�g���N�^)�̒l�łȂ��A�{�f�B�ɕ���(�ȗ������Ƃ��́A�傫�����猈�܂����l�ɂȂ��Ă���)
+		// 叩いた側から離れる向き(横)に、少し上向きを足す。樽(Barrel::TakeHit)と同じ向きの決め方で、
+		// 力積 = 速さ × 重さ。重さは、決めたとき(コンストラクタ)の値でなく、ボディに聞く(省略したときは、大きさから決まった値になっている)
 		const auto body = GetComponent<PhysicsBody>();
 		const Vec3 speed = direction * LaunchSpeedHorizontal + Vec3(0.0f, LaunchSpeedUpward, 0.0f);
 		body->AddImpulse(speed * body->GetMass());
 	}
 
-	// �e(�V���h�E�}�b�v)��p�ӂ���
+	// 影(シャドウマップ)を用意する
 	void Box::SetupShadow()
 	{
-		// ���̔��̉e�����B�e�̌`�Ɏg�����b�V���́A�����ڂƓ��������̂ɂ���
+		// この箱の影を作る。影の形に使うメッシュは、見た目と同じ立方体にする
 		auto shadow = AddComponent<Shadowmap>();
 		shadow->SetBaseMesh(MeshKey::Cube);
 	}
 
-	// ������(�`��R���|�[�l���g)��p�ӂ���
+	// 見た目(描画コンポーネント)を用意する
 	void Box::SetupDraw()
 	{
-		// �`��R���|�[�l���g��t���āA�����̂̃��b�V�����w�肷��
+		// 描画コンポーネントを付けて、立方体のメッシュを指定する
 		auto draw = AddComponent<PNTStaticDraw>();
 		draw->SetBaseMesh(MeshKey::Cube);
-		// �͗l(�e�N�X�`��)��\��B�L�[�́A�������Ɏ󂯎���Ċo���Ă���������
+		// 模様(テクスチャ)を貼る。キーは、生成時に受け取って覚えておいたもの
 		draw->SetBaseTexture(m_textureKey);
-		// ���̔��⋅�����Ƃ����e���A���̔��̕\�ʂɂ��f��悤�ɂ���
+		// 他の箱や球が落とした影が、この箱の表面にも映るようにする
 		draw->SetOwnShadowActive(true);
 	}
 
-	// �ʒu�E�傫���E������ݒ肷��
+	// 位置・大きさ・向きを設定する
 	void Box::SetupTransform()
 	{
-		// �y��� SetPosition �� SetScale �Őݒ肷��
+		// 土台の SetPosition と SetScale で設定する
 		SetPosition(m_startPosition);
-		// �傫���ƌ������ݒ肷��B�x�̂܂ܓn����(���W�A���ւ̕ϊ��́A�y��� SetYawDegrees ������)
+		// 大きさと向きも設定する。度のまま渡せる(ラジアンへの変換は、土台の SetYawDegrees がする)
 		SetScale(m_startScale);
 		SetYawDegrees(m_startRotationYDegrees);
 	}
 
-	// �����̃{�f�B��p�ӂ���
+	// 物理のボディを用意する
 	void Box::SetupCollision()
 	{
-		// �{�f�B�̎�ނ́A��鑤(GameStage)�����߂ēn���B���̃V�F�C�v�́A�ǂ̎�ނł������uTransform �̑傫���̒����́v�Ȃ̂ŁA
-		// �������͎̂�ނ����ɂ��āAStatic �̔��� Dynamic �̔���ʂ̃N���X�ɕ����Ȃ�(�R���X�g���N�^�̈�����1���������ōς�)�B
-		// �V�F�C�v�͎w�肵�Ȃ��B�w�肵�Ȃ���΁ATransform �̑傫���ƌ��������̂܂ܔ��̃V�F�C�v�ɂȂ�B
-		// �V�F�C�v��{�f�B�̐ݒ�́A�������ŏ��ɐi�ޑO(����)�ōς܂���B���Ƃ���ς���ƁA�{�f�B����蒼����đ����� 0 �ɖ߂�B
-		// ��鑬���̈�������߂����R: Static �̃{�f�B�́A�u�������Ƃ� Transform �𓮂����Ă������̑����ǂ������Ȃ��B
-		// �񂷂Ȃ� Kinematic �ɂ���K�v������ADynamic �̔��͕��������������߂�̂ŁA�R�[�h�ŉ񂷂ƕ����ƌ��܂���B
-		// ���̔��͂ǂ����炸�A��锠�𑫂��\��������̂ŁA���R�[�h���ƊO����
+		// ボディの種類は、作る側(GameStage)が決めて渡す。箱のシェイプは、どの種類でも同じ「Transform の大きさの直方体」なので、
+		// 箱が持つのは種類だけにして、Static の箱と Dynamic の箱を別のクラスに分けない(コンストラクタの引数を1つ足すだけで済む)。
+		// シェイプは指定しない。指定しなければ、Transform の大きさと向きがそのまま箱のシェイプになる。
+		// シェイプやボディの設定は、物理が最初に進む前(ここ)で済ませる。あとから変えると、ボディが作り直されて速さが 0 に戻る。
+		// 回る速さの引数をやめた理由: Static のボディは、置いたあとに Transform を動かしても物理の側が追いかけない。
+		// 回すなら Kinematic にする必要があり、Dynamic の箱は物理が向きを決めるので、コードで回すと物理と喧嘩する。
+		// 今の箱はどれも回らず、回る箱を足す予定も無いので、回るコードごと外した
 		auto body = AddComponent<PhysicsBody>(m_bodyType);
-		// �d�������߂�(Dynamic �̂Ƃ������B0 �̂܂܂Ȃ�A�傫�����猈�܂�)
+		// 重さを決める(Dynamic のときだけ。0 のままなら、大きさから決まる)
 		if (m_bodyType == PhysicsBodyType::Dynamic && m_mass > 0.0f)
 		{
 			body->SetMass(m_mass);
 		}
 
-		// �����œ���(Dynamic ��)���ɂ́A��������Еt���镨�̈�(�^�O)��t����B
-		// �����Ȃ���(Static�B���E�K�i�Ȃ�)�́A�����邱�Ƃ������̂ŕt���Ȃ�
+		// 物理で動く(Dynamic の)箱には、落ちたら片付ける物の印(タグ)を付ける。
+		// 動かない箱(Static。床・階段など)は、落ちることが無いので付けない
 		if (m_bodyType == PhysicsBodyType::Dynamic)
 		{
 			AddTag(TagKey::RemoveOnFall);

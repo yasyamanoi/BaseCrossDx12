@@ -1,6 +1,6 @@
 /*!
 @file GameObject.cpp
-@brief ƒQ[ƒ€ƒIƒuƒWƒFƒNƒgƒNƒ‰ƒX@À‘Ì
+@brief ã‚²ãƒ¼ãƒ ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚¯ãƒ©ã‚¹ã€€å®Ÿä½“
 */
 
 #include "stdafx.h"
@@ -15,7 +15,7 @@ namespace basecross {
 		else {
 			if (exceptionActive) {
 				throw BaseException(
-					L"Š‘®ƒXƒe[ƒW‚ªnull‚Å‚·B",
+					L"æ‰€å±ã‚¹ãƒ†ãƒ¼ã‚¸ãŒnullã§ã™ã€‚",
 					L"if (!shptr)",
 					L"GameObject::GetStage()const"
 				);
@@ -36,7 +36,7 @@ namespace basecross {
 
 
 	void GameObject::OnPreCreate() {
-		//Transform•K{
+		//Transformå¿…é ˆ
 		AddComponent<Transform>(m_transParam);
 	}
 
@@ -48,13 +48,13 @@ namespace basecross {
 	void GameObject::ComponentUpdate() {
 		auto transPtr = GetComponent<Transform>();
 
-		//ƒ}ƒbƒv‚ğŒŸØ‚µ‚ÄUpdate
+		//ãƒãƒƒãƒ—ã‚’æ¤œè¨¼ã—ã¦Update
 		std::list<std::type_index>::iterator it = m_compOrder.begin();
 		while (it != m_compOrder.end()) {
 			std::map<std::type_index, std::shared_ptr<Component> >::const_iterator it2;
 			it2 = m_compMap.find(*it);
 			if (it2 != m_compMap.end()) {
-				//w’è‚ÌŒ^‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚ªŒ©‚Â‚©‚Á‚½
+				//æŒ‡å®šã®å‹ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆãŒè¦‹ã¤ã‹ã£ãŸ
 				if (it2->second->IsUpdateActive()
 					&& (it2->second != transPtr)
 					) {
@@ -63,7 +63,7 @@ namespace basecross {
 			}
 			it++;
 		}
-		//Transform‚ÌUpdate
+		//Transformã®Update
 		if (transPtr->IsUpdateActive()) {
 			transPtr->OnUpdate(Scene::GetElapsedTime());
 		}
@@ -76,13 +76,13 @@ namespace basecross {
 
 	void GameObject::ComponentDestroy() {
 		auto transptr = GetComponent<Transform>();
-		//ƒ}ƒbƒv‚ğŒŸØ‚µ‚ÄUpdate
+		//ãƒãƒƒãƒ—ã‚’æ¤œè¨¼ã—ã¦Update
 		std::list<std::type_index>::iterator it = m_compOrder.begin();
 		while (it != m_compOrder.end()) {
 			std::map<std::type_index, std::shared_ptr<Component> >::const_iterator it2;
 			it2 = m_compMap.find(*it);
 			if (it2 != m_compMap.end()) {
-				//w’è‚ÌŒ^‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚ªŒ©‚Â‚©‚Á‚½
+				//æŒ‡å®šã®å‹ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆãŒè¦‹ã¤ã‹ã£ãŸ
 				if (it2->second != transptr)
 				{
 					it2->second->OnDestroy();
@@ -90,7 +90,7 @@ namespace basecross {
 			}
 			it++;
 		}
-		//Transform‚ÌOnDestroy
+		//Transformã®OnDestroy
 		transptr->OnDestroy();
 	}
 
@@ -103,13 +103,13 @@ namespace basecross {
 
 
 	void GameObject::OnUpdateConstantBuffers() {
-		//ƒ}ƒbƒv‚ğŒŸØ‚µ‚ÄOnUpdateConstantBuffers
+		//ãƒãƒƒãƒ—ã‚’æ¤œè¨¼ã—ã¦OnUpdateConstantBuffers
 		std::list<std::type_index>::iterator it = m_compOrder.begin();
 		while (it != m_compOrder.end()) {
 			std::map<std::type_index, std::shared_ptr<Component> >::const_iterator it2;
 			it2 = m_compMap.find(*it);
 			if (it2 != m_compMap.end()) {
-				//w’è‚ÌŒ^‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚ªŒ©‚Â‚©‚Á‚½
+				//æŒ‡å®šã®å‹ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆãŒè¦‹ã¤ã‹ã£ãŸ
 				it2->second->OnUpdateConstantBuffers();
 			}
 			it++;
@@ -117,13 +117,13 @@ namespace basecross {
 	}
 
 	void GameObject::OnCommitConstantBuffers() {
-		//ƒ}ƒbƒv‚ğŒŸØ‚µ‚ÄOnCommitConstantBuffers
+		//ãƒãƒƒãƒ—ã‚’æ¤œè¨¼ã—ã¦OnCommitConstantBuffers
 		std::list<std::type_index>::iterator it = m_compOrder.begin();
 		while (it != m_compOrder.end()) {
 			std::map<std::type_index, std::shared_ptr<Component> >::const_iterator it2;
 			it2 = m_compMap.find(*it);
 			if (it2 != m_compMap.end()) {
-				//w’è‚ÌŒ^‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚ªŒ©‚Â‚©‚Á‚½
+				//æŒ‡å®šã®å‹ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆãŒè¦‹ã¤ã‹ã£ãŸ
 				it2->second->OnCommitConstantBuffers();
 			}
 			it++;
@@ -131,13 +131,13 @@ namespace basecross {
 	}
 
 	void GameObject::OnShadowDraw(ID3D12GraphicsCommandList* pCommandList) {
-		//ƒ}ƒbƒv‚ğŒŸØ‚µ‚ÄOnUpdateConstantBuffers
+		//ãƒãƒƒãƒ—ã‚’æ¤œè¨¼ã—ã¦OnUpdateConstantBuffers
 		std::list<std::type_index>::iterator it = m_compOrder.begin();
 		while (it != m_compOrder.end()) {
 			std::map<std::type_index, std::shared_ptr<Component> >::const_iterator it2;
 			it2 = m_compMap.find(*it);
 			if (it2 != m_compMap.end()) {
-				//w’è‚ÌŒ^‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚ªŒ©‚Â‚©‚Á‚½
+				//æŒ‡å®šã®å‹ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆãŒè¦‹ã¤ã‹ã£ãŸ
 				it2->second->OnShadowDraw(pCommandList);
 			}
 			it++;
@@ -145,13 +145,13 @@ namespace basecross {
 	}
 
 	void GameObject::OnSceneDraw(ID3D12GraphicsCommandList* pCommandList) {
-		//ƒ}ƒbƒv‚ğŒŸØ‚µ‚ÄOnUpdateConstantBuffers
+		//ãƒãƒƒãƒ—ã‚’æ¤œè¨¼ã—ã¦OnUpdateConstantBuffers
 		std::list<std::type_index>::iterator it = m_compOrder.begin();
 		while (it != m_compOrder.end()) {
 			std::map<std::type_index, std::shared_ptr<Component> >::const_iterator it2;
 			it2 = m_compMap.find(*it);
 			if (it2 != m_compMap.end()) {
-				//w’è‚ÌŒ^‚ÌƒRƒ“ƒ|[ƒlƒ“ƒg‚ªŒ©‚Â‚©‚Á‚½
+				//æŒ‡å®šã®å‹ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆãŒè¦‹ã¤ã‹ã£ãŸ
 				it2->second->OnSceneDraw(pCommandList);
 			}
 			it++;
@@ -168,7 +168,7 @@ namespace basecross {
 	{
 	}
 	GameObjectGroup::~GameObjectGroup() {}
-	//ƒAƒNƒZƒT
+	//ã‚¢ã‚¯ã‚»ã‚µ
 	const std::vector< std::weak_ptr<GameObject> >& GameObjectGroup::GetGroupVector() const {
 		return m_Group;
 	}
@@ -178,7 +178,7 @@ namespace basecross {
 			msg += L" >= ";
 			msg += Util::SizeTToWStr(m_Group.size());
 			throw BaseException(
-				L"ƒCƒ“ƒfƒbƒNƒX‚ª”ÍˆÍŠO‚Å‚·",
+				L"ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãŒç¯„å›²å¤–ã§ã™",
 				msg,
 				L"GameObjectGroup::at()"
 			);
@@ -186,7 +186,7 @@ namespace basecross {
 		if (m_Group.at(index).expired()) {
 			std::wstring msg = Util::SizeTToWStr(index);
 			throw BaseException(
-				L"‚»‚ÌƒCƒ“ƒfƒbƒNƒX‚ÌƒIƒuƒWƒFƒNƒg‚Í–³Œø‚Å‚·B",
+				L"ãã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã¯ç„¡åŠ¹ã§ã™ã€‚",
 				msg,
 				L"GameObjectGroup::at()"
 			);
@@ -196,7 +196,7 @@ namespace basecross {
 	size_t GameObjectGroup::size() const {
 		return m_Group.size();
 	}
-	//‘€ì
+	//æ“ä½œ
 	void GameObjectGroup::IntoGroup(const std::shared_ptr<GameObject>& Obj) {
 		m_Group.push_back(Obj);
 	}

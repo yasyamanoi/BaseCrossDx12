@@ -1,6 +1,6 @@
 /*!
 @file Box.h
-@brief ” ‚ÌƒIƒuƒWƒFƒNƒg
+@brief ç®±ã®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
 */
 
 
@@ -12,18 +12,18 @@ namespace basecross
 	class Box : public GameObject
 	{
 	public :
-		// ƒRƒ“ƒXƒgƒ‰ƒNƒ^‚ÆƒfƒXƒgƒ‰ƒNƒ^
+		// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã¨ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 		Box(const std::shared_ptr<Stage>& stage);
 		~Box() override = default;
 
-		// ¶¬‚É1“x‚¾‚¯ŒÄ‚Î‚ê‚é‰Šú‰»—pŠÖ”
+		// ç”Ÿæˆæ™‚ã«1åº¦ã ã‘å‘¼ã°ã‚Œã‚‹åˆæœŸåŒ–ç”¨é–¢æ•°
 		void OnCreate() override;
 
-		// –ˆƒtƒŒ[ƒ€ŒÄ‚Î‚ê‚éXV—pŠÖ”
+		// æ¯ãƒ•ãƒ¬ãƒ¼ãƒ å‘¼ã°ã‚Œã‚‹æ›´æ–°ç”¨é–¢æ•°
 		void OnUpdate(double delta) override;
 
 	private:
-		// STEP4: Œ©‚½–Ú(•`‰æƒRƒ“ƒ|[ƒlƒ“ƒg)‚ğ—pˆÓ‚·‚é
+		// STEP4: è¦‹ãŸç›®(æç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ)ã‚’ç”¨æ„ã™ã‚‹
 		void SetupDraw();
 	};
 }

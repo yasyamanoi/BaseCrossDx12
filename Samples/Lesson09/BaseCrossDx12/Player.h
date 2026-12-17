@@ -1,12 +1,12 @@
 /*!
 @file Player.h
-@brief �v���C���[(�R���g���[���œ�������)
+@brief プレイヤー(コントローラで動かす球)
 */
 
 
 #pragma once
 #include "stdafx.h"
-// STEP4: PlayerInput �������o�ϐ��̌^�Ɏg���̂ŁA�w�b�_�œǂݍ���
+// STEP4: PlayerInput をメンバ変数の型に使うので、ヘッダで読み込む
 #include "PlayerInput.h"
 
 namespace basecross
@@ -14,44 +14,44 @@ namespace basecross
 	class Player : public GameObject
 	{
 	public :
-		// �R���X�g���N�^�ƃf�X�g���N�^
-		// �ŏ��̈ʒu(�P�ʂ�m)���󂯎��
+		// コンストラクタとデストラクタ
+		// 最初の位置(単位はm)を受け取る
 		Player(const std::shared_ptr<Stage>& stage, const Vec3& position);
 		~Player() override = default;
 
-		// ��������1�x�����Ă΂�鏉�����p�֐�
+		// 生成時に1度だけ呼ばれる初期化用関数
 		void OnCreate() override;
 
-		// ���t���[���Ă΂��X�V�p�֐�
+		// 毎フレーム呼ばれる更新用関数
 		void OnUpdate(double delta) override;
 
 	private:
-		// �e(�V���h�E�}�b�v)��p�ӂ���
+		// 影(シャドウマップ)を用意する
 		void SetupShadow();
 
-		// ������(�`��R���|�[�l���g)��p�ӂ���
+		// 見た目(描画コンポーネント)を用意する
 		void SetupDraw();
 
-		// �ŏ��̈ʒu��ݒ肷��
+		// 最初の位置を設定する
 		void SetupTransform();
 
-		// �ړ������Ƒ�������A�o�ߎ���(�b)�Ԃ񂾂��ʒu�𓮂���
+		// 移動方向と速さから、経過時間(秒)ぶんだけ位置を動かす
 		void Move(float deltaSeconds);
 
-		// STEP4: �����ڂ��A�ʏ�Ƃ���1�̖͗l�Ō��݂ɐ؂�ւ���
+		// STEP4: 見た目を、通常ともう1つの模様で交互に切り替える
 		void ToggleLook();
 
-		// STEP4: �ŏ��̈ʒu�ɖ߂�
+		// STEP4: 最初の位置に戻す
 		void ResetPosition();
 
-		// �������Ɏ󂯎�����l���o���Ă��������o�ϐ�
+		// 生成時に受け取った値を覚えておくメンバ変数
 		Vec3 m_startPosition;
 
-		// �ʏ�ł͂Ȃ�������(����1�̃e�N�X�`��)�ɂ��Ă���Ƃ� true�B�ŏ��͒ʏ�̌�����
+		// 通常ではない見た目(もう1つのテクスチャ)にしているとき true。最初は通常の見た目
 		bool m_isAlternateLook = false;
 
-		// STEP4: �v���C���[��������������(�ړ��E�_�b�V���E�����ڂ̐؂�ւ��E���Z�b�g)�𓚂��Ă����N���X�B
-		// Player �������g���A������ Player �Ɠ����Ȃ̂ŁA�|�C���^�ł͂Ȃ��A���̂܂܎���
+		// STEP4: プレイヤーが何をしたいか(移動・ダッシュ・見た目の切り替え・リセット)を答えてくれるクラス。
+		// Player だけが使い、寿命も Player と同じなので、ポインタではなく、そのまま持つ
 		PlayerInput m_input;
 	};
 }

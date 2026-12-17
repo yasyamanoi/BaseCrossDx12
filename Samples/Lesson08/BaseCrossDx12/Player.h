@@ -1,67 +1,64 @@
 /*!
 @file Player.h
-@brief �v���C���[(�R���g���[���œ�������)
+@brief プレイヤー(コントローラで動かす球)
 */
 
 
 #pragma once
 #include "stdafx.h"
-// STEP5: InputHandler �������o�ϐ��̌^�Ɏg���̂ŁA�w�b�_�œǂݍ���
-#include "ProjectUtil.h"
 
 namespace basecross
 {
 	class Player : public GameObject
 	{
 	public :
-		// �R���X�g���N�^�ƃf�X�g���N�^
-		// �ŏ��̈ʒu(�P�ʂ�m)���󂯎��
+		// コンストラクタとデストラクタ
+		// 最初の位置(単位はm)を受け取る
 		Player(const std::shared_ptr<Stage>& stage, const Vec3& position);
 		~Player() override = default;
 
-		// ��������1�x�����Ă΂�鏉�����p�֐�
+		// 生成時に1度だけ呼ばれる初期化用関数
 		void OnCreate() override;
 
-		// ���t���[���Ă΂��X�V�p�֐�
+		// 毎フレーム呼ばれる更新用関数
 		void OnUpdate(double delta) override;
 
-		// STEP5: A �{�^�����������u�Ԃ� InputHandler ����Ă΂��B�����ڂ�ʏ�Ƃ���1�Ő؂�ւ���
-		// InputHandler �� Player �̊O���̃N���X�Ȃ̂ŁApublic �ɂ��Ȃ��ƌĂׂȂ�
-		void OnPushA();
-
-		// STEP5: B �{�^�����������u�Ԃ� InputHandler ����Ă΂��B�ŏ��̈ʒu�ɖ߂�
-		void OnPushB();
-
 	private:
-		// �e(�V���h�E�}�b�v)��p�ӂ���
+		// 影(シャドウマップ)を用意する
 		void SetupShadow();
 
-		// ������(�`��R���|�[�l���g)��p�ӂ���
+		// 見た目(描画コンポーネント)を用意する
 		void SetupDraw();
 
-		// �ŏ��̈ʒu��ݒ肷��
+		// 最初の位置を設定する
 		void SetupTransform();
 
-		// STEP4: �������R���g���[���̏�Ԃ�Ԃ��B�ڑ�����Ă��Ȃ��Ă��Ԃ��̂ŁA�g������ bConnected ���m���߂�
+		// STEP4: A ボタンを押した瞬間に見た目を切り替える
+		void UpdateLook();
+
+		// STEP4: B ボタンを押した瞬間に、最初の位置へ戻る
+		void UpdateReset();
+
+		// STEP4: 動かすコントローラの状態を返す。接続されていなくても返すので、使う側が bConnected を確かめる
 		const CONTROLLER_STATE& GetController() const;
 
-		// STEP4: �{�^���������Ă���� true ��Ԃ��B�R���g���[����������� false
+		// STEP4: ボタンを押している間 true を返す。コントローラが無ければ false
 		bool IsButtonDown(WORD button) const;
 
-		// ���X�e�B�b�N�̓��͂��AXZ���ʂ̈ړ�����(����0����1)�ɂ��ĕԂ��B�R���g���[����������Β���0
+		// STEP4: ボタンを押した瞬間(押した最初の1フレームだけ) true を返す。コントローラが無ければ false
+		bool IsButtonPressed(WORD button) const;
+
+		// 左スティックの入力を、XZ平面の移動方向(長さ0から1)にして返す。コントローラが無ければ長さ0
 		Vec3 GetMoveInput() const;
 
-		// �ړ������Ƒ�������A�o�ߎ���(�b)�Ԃ񂾂��ʒu�𓮂���
+		// 移動方向と速さから、経過時間(秒)ぶんだけ位置を動かす
 		void Move(float deltaSeconds);
 
-		// �������Ɏ󂯎�����l���o���Ă��������o�ϐ�
+		// 生成時に受け取った値を覚えておくメンバ変数
 		Vec3 m_startPosition;
 
-		// STEP3: �ʏ�ł͂Ȃ�������(����1�̃e�N�X�`��)�ɂ��Ă���Ƃ� true�B�ŏ��͒ʏ�̌�����
+		// STEP3: 通常ではない見た目(もう1つのテクスチャ)にしているとき true。最初は通常の見た目
 		bool m_isAlternateLook = false;
-
-		// STEP5: A �� B ���������u�Ԃ𒲂ׂāAOnPushA / OnPushB ���Ă�ł����N���X
-		InputHandler<Player> m_inputHandler;
 	};
 }
 // end namespace basecross

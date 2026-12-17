@@ -1,30 +1,30 @@
 /*!
 @file GameStage.cpp
-@brief ƒQ[ƒ€ƒXƒe[ƒWƒNƒ‰ƒX@À‘Ì
+@brief ã‚²ãƒ¼ãƒ ã‚¹ãƒ†ãƒ¼ã‚¸ã‚¯ãƒ©ã‚¹ã€€å®Ÿä½“
 */
 
 #include "stdafx.h"
 #include "GameStage.h"
-// g‚¤ƒNƒ‰ƒX‚Ìƒwƒbƒ_‚ğ“Ç‚İ‚Ş
+// ä½¿ã†ã‚¯ãƒ©ã‚¹ã®ãƒ˜ãƒƒãƒ€ã‚’èª­ã¿è¾¼ã‚€
 #include "Box.h"
 
 namespace basecross
 {
-	// ƒQ[ƒ€ƒXƒe[ƒW‚Ì‰Šú‰»ˆ—
+	// ã‚²ãƒ¼ãƒ ã‚¹ãƒ†ãƒ¼ã‚¸ã®åˆæœŸåŒ–å‡¦ç†
 	void GameStage::OnCreate()
 	{
-		//ƒJƒƒ‰‚Æƒ‰ƒCƒg‚Ìİ’è
+		//ã‚«ãƒ¡ãƒ©ã¨ãƒ©ã‚¤ãƒˆã®è¨­å®š
 		m_camera = ObjectFactory::Create<PerspecCamera>();
 		m_camera->SetEye(Vec3(0, 3.43f, -6.37f));
 		m_camera->SetAt(Vec3(0, 0.0f, 0));
 		m_lightSet = ObjectFactory::Create<LightSet>();
 
-		// STEP4: ” ‚ğ3‚Â’u‚­(ˆÊ’uA‘å‚«‚³AY²‚Ü‚í‚è‚ÌŠp“x)
+		// STEP4: ç®±ã‚’3ã¤ç½®ã(ä½ç½®ã€å¤§ãã•ã€Yè»¸ã¾ã‚ã‚Šã®è§’åº¦)
 		AddGameObject<Box>(Vec3(-2.0f, 0.5f, 0.0f), Vec3(1.0f, 1.0f, 1.0f), 0.0f);
 		AddGameObject<Box>(Vec3(0.0f, 1.0f, 0.0f), Vec3(1.0f, 2.0f, 1.0f), 45.0f);
 		AddGameObject<Box>(Vec3(2.0f, 0.25f, 0.0f), Vec3(0.5f, 0.5f, 0.5f), 20.0f);
 
-		// STEP5: “¯‚¶ Box ƒNƒ‰ƒX‚ÅA°‚à’u‚­(•½‚½‚­‘å‚«‚È” )
+		// STEP5: åŒã˜ Box ã‚¯ãƒ©ã‚¹ã§ã€åºŠã‚‚ç½®ã(å¹³ãŸãå¤§ããªç®±)
 		AddGameObject<Box>(Vec3(0.0f, -0.1f, 0.0f), Vec3(10.0f, 0.2f, 10.0f), 0.0f);
 	}
 

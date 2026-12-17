@@ -1,34 +1,34 @@
 /*!
 @file Door.cpp
-@brief �߂Â��ƊJ���A�����ƕ���� ����
+@brief 近づくと開き、離れると閉じる扉 実体
 */
 
 #include "stdafx.h"
 #include "Door.h"
-// �e�N�X�`���ƃ��b�V���̃L�[
+// テクスチャとメッシュのキー
 #include "ResourceKeys.h"
-// ��Ԃ̊֐�
+// 補間の関数
 #include "Interpolation.h"
-// ���̌���(�������̉��̂ǂ��܂Œ��߂邩�Ɏg��)
+// 床の厚さ(扉を床の下のどこまで沈めるかに使う)
 #include "StageSettings.h"
-// �J����� 0 ���� 1 �Ɏ��߂� std::clamp ���g��
+// 開き具合を 0 から 1 に収める std::clamp を使う
 #include <algorithm>
-// STEP4: ���̉���
+// STEP4: 音の音量
 #include "SoundSettings.h"
 
 namespace basecross
 {
-	// ��������������Ԃ���J������܂�(�J����������Ԃ��������܂�)�ɂ�����b��
+	// 扉が閉じきった状態から開ききるまで(開ききった状態から閉じきるまで)にかかる秒数
 	constexpr float OpenSeconds = 0.7f;
-	// �R�m�����̒��S���炱�̋���(m)���߂Â��ƁA�����J���B����(XZ����)�̋����ő���B
-	// �����܂œ���đ���ƁA�W�����v���������ŋ������ς���Ă��܂����߁B
-	// �R�m�̓_�b�V���� 4 m/�b�B�_�b�V���ő����Ă��Ă��A���ɒ����܂łɊJ�������āA�~�܂炸�ɒʂ�鋗���ɂ���(����: ���ɐG���O�ɊJ��������)
+	// 騎士が扉の中心からこの距離(m)より近づくと、扉が開く。水平(XZ平面)の距離で測る。
+	// 高さまで入れて測ると、ジャンプしただけで距離が変わってしまうため。
+	// 騎士はダッシュで 4 m/秒。ダッシュで走ってきても、扉に着くまでに開ききって、止まらずに通れる距離にした(実測: 扉に触れる前に開ききった)
 	constexpr float OpenDistance = 4.0f;
 
-	// �R���X�g���N�^
-	// �󂯎�����l���A�������q���X�g�Ń����o�ϐ��ɓ����(�������̏��Ԃ́A�w�b�_�ł̐錾�̏��Ԃɂ��낦��)�B
-	// �J�����Ƃ��̈ʒu�́A�����ʒu����u���̍��� + ���̌����v����������B��������ƁA���̏�ʂ����̔̉��ʂƓ��������܂Œ��ށB
-	// ��ʂ����̏�ʂƓ��������܂ł������߂Ȃ��ƁA�R�m�����̉��ɐG��ď����������Ƃ�������(�����Ŋm�F)
+	// コンストラクタ
+	// 受け取った値を、初期化子リストでメンバ変数に入れる(初期化の順番は、ヘッダでの宣言の順番にそろえる)。
+	// 開いたときの位置は、閉じた位置から「扉の高さ + 床の厚さ」だけ下げる。こうすると、扉の上面が床の板の下面と同じ高さまで沈む。
+	// 上面を床の上面と同じ高さまでしか沈めないと、騎士が扉の縁に触れて少し浮くことがあった(調査で確認)
 	Door::Door(const std::shared_ptr<Stage>& stage, const Vec3& closedPosition, const Vec3& size) :
 		GameObject(stage),
 		m_closedPosition(closedPosition),
@@ -37,7 +37,7 @@ namespace basecross
 	{
 	}
 
-	// ����������
+	// 初期化処理
 	void Door::OnCreate()
 	{
 		SetupShadow();
@@ -46,85 +46,85 @@ namespace basecross
 		SetupCollision();
 	}
 
-	// �X�V����
+	// 更新処理
 	void Door::OnUpdate(double delta)
 	{
-		// ��Ԃɍ��킹�ĊJ�����i�߁A���̊J����ňʒu�����߂�
+		// 状態に合わせて開き具合を進め、その開き具合で位置を決める
 		const float deltaSeconds = static_cast<float>(delta);
 		UpdateState(deltaSeconds);
 		ApplyPosition();
 	}
 
-	// �߂Â������ǂ����𒲂ׂ鑊����o����
+	// 近づいたかどうかを調べる相手を覚える
 	void Door::SetTarget(const std::shared_ptr<GameObject>& target)
 	{
 		m_target = target;
 	}
 
-	// �e(�V���h�E�}�b�v)��p�ӂ���
+	// 影(シャドウマップ)を用意する
 	void Door::SetupShadow()
 	{
-		// ���̔��̉e�����B�e�̌`�Ɏg�����b�V���́A�����ڂƓ��������̂ɂ���
+		// この扉の影を作る。影の形に使うメッシュは、見た目と同じ立方体にする
 		auto shadow = AddComponent<Shadowmap>();
 		shadow->SetBaseMesh(MeshKey::Cube);
 	}
 
-	// ������(�`��R���|�[�l���g)��p�ӂ���
+	// 見た目(描画コンポーネント)を用意する
 	void Door::SetupDraw()
 	{
-		// �`��R���|�[�l���g��t���āA�����̂̃��b�V���ƁA�ǂƓ����͗l���w�肷��
+		// 描画コンポーネントを付けて、立方体のメッシュと、壁と同じ模様を指定する
 		auto draw = AddComponent<PNTStaticDraw>();
 		draw->SetBaseMesh(MeshKey::Cube);
 		draw->SetBaseTexture(TextureKey::Wall);
-		// ���̔��⋅�����Ƃ����e���A���̔��̕\�ʂɂ��f��悤�ɂ���
+		// 他の箱や球が落とした影が、この扉の表面にも映るようにする
 		draw->SetOwnShadowActive(true);
 	}
 
-	// �ʒu�Ƒ傫����ݒ肷��
+	// 位置と大きさを設定する
 	void Door::SetupTransform()
 	{
-		// Transform �͍ŏ�����t���Ă���̂ŁAGetComponent �Ŏ��o���ă����o�ϐ��Ɋo����
+		// Transform は最初から付いているので、GetComponent で取り出してメンバ変数に覚える
 		m_transform = GetComponent<Transform>();
 		m_transform->SetPosition(m_closedPosition);
 		m_transform->SetScale(m_size);
 	}
 
-	// �Փ˔����p�ӂ���
+	// 衝突判定を用意する
 	void Door::SetupCollision()
 	{
-		// ���̌`�̏Փ˔����t����B���́A�R�m�ɉ�����ē������ł͂Ȃ��̂� Fixed(�Œ�)�ɂ���B
-		// �ʒu�͖��t���[�������ŕς��邪�A�����߂���鑤�ɂ͂Ȃ炸�A�Ԃ��������肾���������߂����(Box �����t���[�����̂Ɠ���)
+		// 箱の形の衝突判定を付ける。扉は、騎士に押されて動く物ではないので Fixed(固定)にする。
+		// 位置は毎フレーム自分で変えるが、押し戻される側にはならず、ぶつかった相手だけが押し戻される(Box が毎フレーム回るのと同じ)
 		auto collision = AddComponent<CollisionObb>();
 		collision->SetFixed(true);
 	}
 
-	// ���肪�A���̋߂��ɂ���� true ��Ԃ�
+	// 相手が、扉の近くにいれば true を返す
 	bool Door::IsTargetNear() const
 	{
-		// weak_ptr �� lock() �� shared_ptr �ɂ��Ďg���B���肪���������Ă������ɂȂ�̂ŁA�߂��ɂ��Ȃ������ɂ���
+		// weak_ptr は lock() で shared_ptr にして使う。相手がもう消えていたら空になるので、近くにいない扱いにする
 		const std::shared_ptr<GameObject> target = m_target.lock();
 		if (!target)
 		{
 			return false;
 		}
 
-		// ����(�R�m)�� Transform �́A�o�����ɁA�g�����т� lock() �������肩�� GetComponent �Ŏ��o���B
-		// ����̃R���|�[�l���g�� shared_ptr �Ŋo����ƁA���肪�����Ă��R���|�[�l���g���c�葱���āA���������ƂɋC�Â��Ȃ��B�����̃R���|�[�l���g�Ȃ�A�����Ǝ����������Ȃ̂Ŋo���Ă悢
-		// ���̒��S���瑊��܂ł̌����Ƌ����B����(Y)�͓��ꂸ�A�����̋��������ő���
+		// 相手(騎士)の Transform は、覚えずに、使うたびに lock() した相手から GetComponent で取り出す。
+		// 相手のコンポーネントを shared_ptr で覚えると、相手が消えてもコンポーネントが残り続けて、消えたことに気づけない。自分のコンポーネントなら、自分と寿命が同じなので覚えてよい
+		// 扉の中心から相手までの向きと距離。高さ(Y)は入れず、水平の距離だけで測る
 		Vec3 toTarget = target->GetComponent<Transform>()->GetPosition() - m_closedPosition;
 		toTarget.y = 0.0f;
 		return toTarget.length() < OpenDistance;
 	}
 
-	// ��Ԃ����āA�J�����i�߁A���̏�Ԃ����߂�B
-	// �������Ă���E�J�������Ă���Ƃ��́A�߂Â����E���ꂽ���ǂ�������������B
-	// �����Ă���r���̂Ƃ��́A�J�����i�߁A�[�ɒ��������A�������ς������������
+	// 状態を見て、開き具合を進め、次の状態を決める。
+	// 閉じきっている・開ききっているときは、近づいた・離れたかどうかだけを見る。
+	// 動いている途中のときは、開き具合を進め、端に着いたか、向きが変わったかを見る
 	void Door::UpdateState(float deltaSeconds)
 	{
-		// STEP3: ��Ԃ��ς�������ǂ����𒲂ׂ邽�߂ɁA�ς���O�̏�Ԃ��o���Ă���
+		// STEP3: 状態が変わったかどうかを調べるために、変える前の状態を覚えておく
 		const DoorState previousState = m_state;
 		const bool isTargetNear = IsTargetNear();
-		// 1�t���[���Ői�ފJ����B�J����� 0 ���� 1 �܂� OpenSeconds �����ĕς��̂ŁA�o�ߎ��Ԃ� OpenSeconds �Ŋ���
+		// 1フレームで進む開き具合。開き具合は 0 から 1 まで OpenSeconds かけて変わるので、経過時間を OpenSeconds で割る
 		const float ratioStep = deltaSeconds / OpenSeconds;
 
 		switch (m_state)
@@ -143,7 +143,7 @@ namespace basecross
 			}
 			else if (!isTargetNear)
 			{
-				// �J���Ă���r���ŗ��ꂽ�B���̊J����̂܂܁A���n�߂�
+				// 開いている途中で離れた。今の開き具合のまま、閉じ始める
 				m_state = DoorState::Closing;
 			}
 			break;
@@ -161,56 +161,56 @@ namespace basecross
 			}
 			else if (isTargetNear)
 			{
-				// ���Ă���r���ŋ߂Â����B���̊J����̂܂܁A�J���n�߂�
+				// 閉じている途中で近づいた。今の開き具合のまま、開き始める
 				m_state = DoorState::Opening;
 			}
 			break;
 		}
 
-		// �J����� 0 ���� 1 �Ɏ��߂�B�[�ɒ������t���[���ŁA�[�������z���������A�����Ő؂�̂Ă�B
-		// ���߂Ȃ��ƁA�������������ʒu�����A�J���������ʒu��艺�܂œ����Ă��܂�
+		// 開き具合を 0 から 1 に収める。端に着いたフレームで、端を少し越えた分を、ここで切り捨てる。
+		// 収めないと、扉が閉じきった位置より上や、開ききった位置より下まで動いてしまう
 		m_openRatio = std::clamp(m_openRatio, 0.0f, 1.0f);
 
-		// STEP3: ��Ԃ��ς���Ă�����A�����ς���
+		// STEP3: 状態が変わっていたら、音も変える
 		UpdateSound(previousState);
 	}
 
-	// STEP3: ��Ԃ��ς�����t���[�������A���̉����~�߂���炵���肷��
+	// STEP3: 状態が変わったフレームだけ、扉の音を止めたり鳴らしたりする
 	void Door::UpdateSound(DoorState previousState)
 	{
-		// ��Ԃ������Ȃ�A�炷���Ƃ��~�߂邱�Ƃ�����(���t���[���炵�����Ȃ�)
+		// 状態が同じなら、鳴らすことも止めることも無い(毎フレーム鳴らし直さない)
 		if (m_state == previousState)
 		{
 			return;
 		}
 
-		// ��Ԃ��ς�����̂ŁA�܂��A�炵�Ă��������~�߂�(�J���������A���������A�܂��́A�J���r���ŕ��n�߂��E����r���ŊJ���n�߂�)�B
-		// �~�߂Ă��玟��炷�̂ŁA�������ς���Ă��A�J�����ƕ܂鉹���d�Ȃ�Ȃ��B
-		// ���͓����� 1 �����炳�Ȃ��̂ŁA�o���Ă������ꕨ�� 1 �ő����(m_doorSound)�B
-		// �~�߂����́A�����g��Ȃ��̂ŖY���B�o�����܂܂ɂ���ƁA���C�u�������󂢂� SoundItem ��ʂ̉��Ɏg���񂷂̂ŁA
-		// ���Ƃ� Stop ���Ă񂾂Ƃ��ɁA�֌W�̂Ȃ��ʂ̉����~�߂Ă��܂����Ƃ�����B�炵�Ă��Ȃ��Ƃ��� nullptr �ŁAStop �͉������Ȃ�
+		// 状態が変わったので、まず、鳴らしていた音を止める(開ききった、閉じきった、または、開く途中で閉じ始めた・閉じる途中で開き始めた)。
+		// 止めてから次を鳴らすので、向きが変わっても、開く音と閉まる音が重ならない。
+		// 音は同時に 1 つしか鳴らさないので、覚えておく入れ物も 1 つで足りる(m_doorSound)。
+		// 止めた音は、もう使わないので忘れる。覚えたままにすると、ライブラリが空いた SoundItem を別の音に使い回すので、
+		// あとで Stop を呼んだときに、関係のない別の音を止めてしまうことがある。鳴らしていないときは nullptr で、Stop は何もしない
 		BaseScene::Get()->GetXAudio2Manager()->Stop(m_doorSound);
 		m_doorSound.reset();
 
-		// �����n�߂�(�J���n�߂��A�܂��́A�܂�n�߂�)�Ƃ������A����炷�B�J�����܂܂�����܂܂̂Ƃ��͖炳�Ȃ��B
-		// �܂�Ƃ����A�J���Ƃ��Ɠ��������g���Bopen.wav �� 2.0 �b�̉��ŁA���̓���(0.7 �b)��蒷���B
-		// �J���I���E���I���ŏ�Ԃ��ς��̂ŁA�����ŉ����~�߂�B�~�߂���悤�ɁA�炵�������o���Ă���
+		// 動き始めた(開き始めた、または、閉まり始めた)ときだけ、音を鳴らす。開いたままや閉じたままのときは鳴らさない。
+		// 閉まるときも、開くときと同じ音を使う。open.wav は 2.0 秒の音で、扉の動き(0.7 秒)より長い。
+		// 開き終わり・閉じ終わりで状態が変わるので、そこで音を止める。止められるように、鳴らした音を覚えておく
 		if (m_state == DoorState::Opening || m_state == DoorState::Closing)
 		{
 			m_doorSound = BaseScene::Get()->GetXAudio2Manager()->Start(SoundKey::Door, SoundSetting::PlayOnce, SoundSetting::DoorVolume);
 		}
 	}
 
-	// �J�������A���̈ʒu�����߂�
+	// 開き具合から、扉の位置を決める
 	void Door::ApplyPosition()
 	{
-		// �J���(���Ԃɔ��)�����̂܂ܕ�Ԃɓn�����AEaseInOut ��ʂ��Ă���n���B
-		// �����o���Ǝ~�܂�Ƃ����������ɂȂ�B�J��� m_openRatio ���̂́A���Ԃɔ�Ⴕ�đ����������܂܂ɂ��Ă����B
-		// ��������ƁA�J���Ă���r���ŗ���Ă��A���̏ꏊ���瓯���������ŕ��n�߂���(�ʒu���A�J������疈��v�Z�������Ă��邽��)
+		// 開き具合(時間に比例)をそのまま補間に渡さず、EaseInOut を通してから渡す。
+		// 動き出しと止まるときがゆっくりになる。開き具合 m_openRatio 自体は、時間に比例して増減させたままにしておく。
+		// こうすると、開いている途中で離れても、その場所から同じ道すじで閉じ始められる(位置を、開き具合から毎回計算し直しているため)
 		const float easedRatio = Interpolation::EaseInOut(m_openRatio);
-		// �����ʒu�ƊJ�����ʒu�̂��������A��Ԃ���
+		// 閉じた位置と開いた位置のあいだを、補間する
 		const Vec3 position = Interpolation::Lerp(m_closedPosition, m_openPosition, easedRatio);
-		// ���t���[���Ă΂��̂ŁAGetComponent �ŒT�����A�o���Ă������R���|�[�l���g���g��
+		// 毎フレーム呼ばれるので、GetComponent で探さず、覚えておいたコンポーネントを使う
 		m_transform->SetPosition(position);
 	}
 

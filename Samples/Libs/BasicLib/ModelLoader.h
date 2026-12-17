@@ -1,12 +1,12 @@
 /*!
 @file ModelLoader.h
-@brief ƒ‚ƒfƒ‹iƒƒbƒVƒ…Eƒ}ƒeƒŠƒAƒ‹Eƒ{[ƒ“j‚ÆƒAƒjƒ[ƒVƒ‡ƒ“‚Ì“Ç‚İ‚İAƒ|[ƒY‚ÌŒvZ
-@note Assimp‚ÆSTL‚¾‚¯‚ÉˆË‘¶‚µ‚Ü‚·iDirect3D‚É‚ÍˆË‘¶‚µ‚Ü‚¹‚ñjB
-ƒ‚ƒfƒ‹‚Ìglb‚È‚Ç‚©‚çAƒƒbƒVƒ…Eƒ}ƒeƒŠƒAƒ‹Eƒ{[ƒ“ŠK‘w‚ğ“Ç‚İ‚İ‚Ü‚·B
-ƒAƒjƒ[ƒVƒ‡ƒ“‚ÍAƒ‚ƒfƒ‹‚Æ‚Í•Ê‚Ìƒtƒ@ƒCƒ‹‚©‚ç“Ç‚İ‚ß‚Ü‚·Bƒm[ƒh–¼iƒ{[ƒ“–¼j‚Åˆê’v‚³‚¹‚Ä”½‰f‚µ‚Ü‚·B
-“Ç‚İ‚İ‚ÉDirectX‚Ì¶èÀ•WŒn‚É•ÏŠ·‚µ‚Ü‚·B
-ƒ{[ƒ“s—ñ‚ÍAAssimp‚Ìs—ñ‚Ì‚Ü‚Üi—ñƒxƒNƒgƒ‹‚ÉŠ|‚¯‚éŒ`j‚Åo—Í‚µ‚Ü‚·B
-‚±‚ê‚ÍƒVƒF[ƒ_[ifloat4x3‚ÌBonesj‚ÉAs‚²‚Æ‚É“n‚·Œü‚«‚Å‚·B
+@brief ãƒ¢ãƒ‡ãƒ«ï¼ˆãƒ¡ãƒƒã‚·ãƒ¥ãƒ»ãƒãƒ†ãƒªã‚¢ãƒ«ãƒ»ãƒœãƒ¼ãƒ³ï¼‰ã¨ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®èª­ã¿è¾¼ã¿ã€ãƒãƒ¼ã‚ºã®è¨ˆç®—
+@note Assimpã¨STLã ã‘ã«ä¾å­˜ã—ã¾ã™ï¼ˆDirect3Dã«ã¯ä¾å­˜ã—ã¾ã›ã‚“ï¼‰ã€‚
+ãƒ¢ãƒ‡ãƒ«ã®glbãªã©ã‹ã‚‰ã€ãƒ¡ãƒƒã‚·ãƒ¥ãƒ»ãƒãƒ†ãƒªã‚¢ãƒ«ãƒ»ãƒœãƒ¼ãƒ³éšå±¤ã‚’èª­ã¿è¾¼ã¿ã¾ã™ã€‚
+ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã¯ã€ãƒ¢ãƒ‡ãƒ«ã¨ã¯åˆ¥ã®ãƒ•ã‚¡ã‚¤ãƒ«ã‹ã‚‰èª­ã¿è¾¼ã‚ã¾ã™ã€‚ãƒãƒ¼ãƒ‰åï¼ˆãƒœãƒ¼ãƒ³åï¼‰ã§ä¸€è‡´ã•ã›ã¦åæ˜ ã—ã¾ã™ã€‚
+èª­ã¿è¾¼ã¿æ™‚ã«DirectXã®å·¦æ‰‹åº§æ¨™ç³»ã«å¤‰æ›ã—ã¾ã™ã€‚
+ãƒœãƒ¼ãƒ³è¡Œåˆ—ã¯ã€Assimpã®è¡Œåˆ—ã®ã¾ã¾ï¼ˆåˆ—ãƒ™ã‚¯ãƒˆãƒ«ã«æ›ã‘ã‚‹å½¢ï¼‰ã§å‡ºåŠ›ã—ã¾ã™ã€‚
+ã“ã‚Œã¯ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ï¼ˆfloat4x3ã®Bonesï¼‰ã«ã€è¡Œã”ã¨ã«æ¸¡ã™å‘ãã§ã™ã€‚
 @copyright WiZ Tamura Hiroki,Yamanoi Yasushi MIT License (MIT).
  MIT License URL: https://opensource.org/license/mit
 */
@@ -32,10 +32,10 @@
 namespace basecross {
 
 	//--------------------------------------------------------------------------------------
-	// •¶š—ñ•ÏŠ·iƒ‚ƒfƒ‹‚Ì–¼‘O‚Í“à•”‚Å‚ÍUTF-8AŒöŠJAPI‚Å‚Íwstringj
+	// æ–‡å­—åˆ—å¤‰æ›ï¼ˆãƒ¢ãƒ‡ãƒ«ã®åå‰ã¯å†…éƒ¨ã§ã¯UTF-8ã€å…¬é–‹APIã§ã¯wstringï¼‰
 	//--------------------------------------------------------------------------------------
 	namespace ModelUtil {
-		//UTF-8‚©‚çwstring
+		//UTF-8ã‹ã‚‰wstring
 		inline std::wstring ToWide(const std::string& src) {
 			if (src.empty()) {
 				return std::wstring();
@@ -45,7 +45,7 @@ namespace basecross {
 			::MultiByteToWideChar(CP_UTF8, 0, src.c_str(), static_cast<int>(src.size()), &dest[0], len);
 			return dest;
 		}
-		//wstring‚©‚çUTF-8
+		//wstringã‹ã‚‰UTF-8ï¼ˆAssimp ã«æ¸¡ã™ãƒ•ã‚¡ã‚¤ãƒ«ãƒ‘ã‚¹ã‚‚ã“ã‚Œã€‚Assimp ã¯ UTF-8 ã¨ã—ã¦é–‹ãï¼‰
 		inline std::string ToUtf8(const std::wstring& src) {
 			if (src.empty()) {
 				return std::string();
@@ -55,7 +55,7 @@ namespace basecross {
 			::WideCharToMultiByte(CP_UTF8, 0, src.c_str(), static_cast<int>(src.size()), &dest[0], len, nullptr, nullptr);
 			return dest;
 		}
-		//wstring‚©‚çƒVƒXƒeƒ€‚Ì•¶šƒR[ƒhiƒtƒ@ƒCƒ‹ƒpƒX—pBBaseAssimp‚Æ“¯‚¶ˆµ‚¢j
+		//wstringã‹ã‚‰ã‚·ã‚¹ãƒ†ãƒ ã®æ–‡å­—ã‚³ãƒ¼ãƒ‰
 		inline std::string ToAnsi(const std::wstring& src) {
 			if (src.empty()) {
 				return std::string();
@@ -65,24 +65,24 @@ namespace basecross {
 			::WideCharToMultiByte(CP_ACP, 0, src.c_str(), static_cast<int>(src.size()), &dest[0], len, nullptr, nullptr);
 			return dest;
 		}
-		//ƒfƒoƒbƒOo—Í
+		//ãƒ‡ãƒãƒƒã‚°å‡ºåŠ›
 		inline void Warn(const std::wstring& msg) {
 			::OutputDebugStringW((L"[ModelLoader] " + msg + L"\n").c_str());
 		}
 	}
 
 	//--------------------------------------------------------------------------------------
-	// “Ç‚İ‚İƒIƒvƒVƒ‡ƒ“
+	// èª­ã¿è¾¼ã¿ã‚ªãƒ—ã‚·ãƒ§ãƒ³
 	//--------------------------------------------------------------------------------------
 	struct ModelLoadOptions {
-		//DirectX‚Ì¶èÀ•WŒn‚É•ÏŠ·‚·‚éiZ²”½“]E–Ê‚ÌŒü‚«‚Ì”½“]EUV‚Ìˆµ‚¢‚ğŠÜ‚Şj
+		//DirectXã®å·¦æ‰‹åº§æ¨™ç³»ã«å¤‰æ›ã™ã‚‹ï¼ˆZè»¸åè»¢ãƒ»é¢ã®å‘ãã®åè»¢ãƒ»UVã®æ‰±ã„ã‚’å«ã‚€ï¼‰
 		bool convertToLeftHanded = true;
-		//ƒeƒNƒXƒ`ƒƒ‚Ìî•ñi–„‚ß‚İ‰æ‘œ‚Ìƒf[ƒ^‚È‚Çj‚ğ“Ç‚İ‚Ş
+		//ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®æƒ…å ±ï¼ˆåŸ‹ã‚è¾¼ã¿ç”»åƒã®ãƒ‡ãƒ¼ã‚¿ãªã©ï¼‰ã‚’èª­ã¿è¾¼ã‚€
 		bool loadTextures = true;
 	};
 
 	//--------------------------------------------------------------------------------------
-	// ƒXƒLƒjƒ“ƒO—p‚Ì’¸“_BˆÊ’u‚Æ–@ü‚ÍA‰Šúp¨iƒoƒCƒ“ƒhƒ|[ƒYj‚Ì‚à‚Ì
+	// ã‚¹ã‚­ãƒ‹ãƒ³ã‚°ç”¨ã®é ‚ç‚¹ã€‚ä½ç½®ã¨æ³•ç·šã¯ã€åˆæœŸå§¿å‹¢ï¼ˆãƒã‚¤ãƒ³ãƒ‰ãƒãƒ¼ã‚ºï¼‰ã®ã‚‚ã®
 	//--------------------------------------------------------------------------------------
 	struct ModelSkinVertex {
 		float position[3];
@@ -93,38 +93,38 @@ namespace basecross {
 	};
 
 	//--------------------------------------------------------------------------------------
-	// ƒeƒNƒXƒ`ƒƒ‚Ìo‚Ç‚±‚ëBaiScene‚ğ‰ğ•ú‚µ‚½Œã‚àg‚¦‚é‚æ‚¤‚ÉAƒf[ƒ^‚ğƒRƒs[‚µ‚Ä‚Â
+	// ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®å‡ºã©ã“ã‚ã€‚aiSceneã‚’è§£æ”¾ã—ãŸå¾Œã‚‚ä½¿ãˆã‚‹ã‚ˆã†ã«ã€ãƒ‡ãƒ¼ã‚¿ã‚’ã‚³ãƒ”ãƒ¼ã—ã¦æŒã¤
 	//--------------------------------------------------------------------------------------
 	struct ModelTextureSource {
 		enum class Type {
 			None,
-			EmbeddedCompressed,	///< –„‚ß‚İBPNG‚âJPG‚È‚Ç‚Ìƒtƒ@ƒCƒ‹‚Ì’†g
-			EmbeddedRaw,		///< –„‚ß‚İBB8G8R8A8‚Ì¶ƒsƒNƒZƒ‹
-			File				///< ŠO•”ƒtƒ@ƒCƒ‹
+			EmbeddedCompressed,	///< åŸ‹ã‚è¾¼ã¿ã€‚PNGã‚„JPGãªã©ã®ãƒ•ã‚¡ã‚¤ãƒ«ã®ä¸­èº«
+			EmbeddedRaw,		///< åŸ‹ã‚è¾¼ã¿ã€‚B8G8R8A8ã®ç”Ÿãƒ”ã‚¯ã‚»ãƒ«
+			File				///< å¤–éƒ¨ãƒ•ã‚¡ã‚¤ãƒ«
 		};
 		Type type = Type::None;
-		std::wstring name;				///< ƒ‚ƒfƒ‹‚Ì’†‚Å‚Ì–¼‘Oi"*0"‚âAƒtƒ@ƒCƒ‹–¼j
-		std::vector<uint8_t> bytes;		///< –„‚ß‚İ‚Ìƒf[ƒ^
-		std::string formatHint;			///< "png","jpg"‚È‚Ç
-		uint32_t width = 0;				///< EmbeddedRaw‚Ì•
-		uint32_t height = 0;			///< EmbeddedRaw‚Ì‚‚³
-		std::wstring filePath;			///< File‚ÌƒpƒXiƒ‚ƒfƒ‹‚Æ“¯‚¶ƒtƒHƒ‹ƒ_‚©‚ç‚Ì‘Š‘Î‚ğ‰ğŒˆÏ‚İj
+		std::wstring name;				///< ãƒ¢ãƒ‡ãƒ«ã®ä¸­ã§ã®åå‰ï¼ˆ"*0"ã‚„ã€ãƒ•ã‚¡ã‚¤ãƒ«åï¼‰
+		std::vector<uint8_t> bytes;		///< åŸ‹ã‚è¾¼ã¿ã®ãƒ‡ãƒ¼ã‚¿
+		std::string formatHint;			///< "png","jpg"ãªã©
+		uint32_t width = 0;				///< EmbeddedRawã®å¹…
+		uint32_t height = 0;			///< EmbeddedRawã®é«˜ã•
+		std::wstring filePath;			///< Fileã®ãƒ‘ã‚¹ï¼ˆãƒ¢ãƒ‡ãƒ«ã¨åŒã˜ãƒ•ã‚©ãƒ«ãƒ€ã‹ã‚‰ã®ç›¸å¯¾ã‚’è§£æ±ºæ¸ˆã¿ï¼‰
 	};
 
 	//--------------------------------------------------------------------------------------
-	// ƒ}ƒeƒŠƒAƒ‹
+	// ãƒãƒ†ãƒªã‚¢ãƒ«
 	//--------------------------------------------------------------------------------------
 	struct ModelMaterialData {
 		std::wstring name;
 		float diffuse[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
 		float emissive[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
-		bool alphaBlend = false;		///< glTF‚ÌalphaMode==BLENDi‚Ü‚½‚Í•s“§–¾“x<1j
-		bool alphaMask = false;			///< glTF‚ÌalphaMode==MASKi¡‚Í•s“§–¾‚Æ‚µ‚Ä•`‚­j
-		int textureIndex = -1;			///< ModelLoader::GetTextures()‚Ì”Ô†B-1‚ÍƒeƒNƒXƒ`ƒƒ‚È‚µ
+		bool alphaBlend = false;		///< glTFã®alphaMode==BLENDï¼ˆã¾ãŸã¯ä¸é€æ˜åº¦<1ï¼‰
+		bool alphaMask = false;			///< glTFã®alphaMode==MASKï¼ˆä»Šã¯ä¸é€æ˜ã¨ã—ã¦æãï¼‰
+		int textureIndex = -1;			///< ModelLoader::GetTextures()ã®ç•ªå·ã€‚-1ã¯ãƒ†ã‚¯ã‚¹ãƒãƒ£ãªã—
 	};
 
 	//--------------------------------------------------------------------------------------
-	// ƒTƒuƒZƒbƒgi“¯‚¶ƒ}ƒeƒŠƒAƒ‹‚ÌƒCƒ“ƒfƒbƒNƒX‚Ì˜A‘±”ÍˆÍj
+	// ã‚µãƒ–ã‚»ãƒƒãƒˆï¼ˆåŒã˜ãƒãƒ†ãƒªã‚¢ãƒ«ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã®é€£ç¶šç¯„å›²ï¼‰
 	//--------------------------------------------------------------------------------------
 	struct ModelSubset {
 		uint32_t startIndex = 0;
@@ -133,7 +133,7 @@ namespace basecross {
 	};
 
 	//--------------------------------------------------------------------------------------
-	// ƒ[ƒJƒ‹p¨iƒm[ƒh‚²‚Æ‚ÌˆÊ’uE‰ñ“]EƒXƒP[ƒ‹j
+	// ãƒ­ãƒ¼ã‚«ãƒ«å§¿å‹¢ï¼ˆãƒãƒ¼ãƒ‰ã”ã¨ã®ä½ç½®ãƒ»å›è»¢ãƒ»ã‚¹ã‚±ãƒ¼ãƒ«ï¼‰
 	//--------------------------------------------------------------------------------------
 	struct NodeTRS {
 		aiVector3D t;
@@ -145,7 +145,7 @@ namespace basecross {
 	};
 
 	//--------------------------------------------------------------------------------------
-	// ƒAƒjƒ[ƒVƒ‡ƒ“
+	// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³
 	//--------------------------------------------------------------------------------------
 	struct ModelVecKey { double time; aiVector3D value; };
 	struct ModelQuatKey { double time; aiQuaternion value; };
@@ -155,58 +155,58 @@ namespace basecross {
 		std::vector<ModelQuatKey> rotations;
 		std::vector<ModelVecKey> scalings;
 	};
-	//ƒAƒjƒ[ƒVƒ‡ƒ“ƒCƒxƒ“ƒgiglb‚É‚Í“ü‚Á‚Ä‚¢‚È‚¢‚Ì‚ÅAŠO•”‚Å’è‹`‚·‚éj
+	//ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚¤ãƒ™ãƒ³ãƒˆï¼ˆglbã«ã¯å…¥ã£ã¦ã„ãªã„ã®ã§ã€å¤–éƒ¨ã§å®šç¾©ã™ã‚‹ï¼‰
 	struct AnimationEvent {
-		double time = 0.0;			///< ƒNƒŠƒbƒv“à‚Ìi•bj
+		double time = 0.0;			///< ã‚¯ãƒªãƒƒãƒ—å†…ã®æ™‚åˆ»ï¼ˆç§’ï¼‰
 		std::wstring name;
 		std::wstring param;
 	};
 	struct AnimationClip {
 		std::wstring name;
-		double duration = 0.0;		///< •bB0‚Í1ƒL[‚¾‚¯‚ÌÃ~ƒ|[ƒYiT-Pose‚È‚Çj
+		double duration = 0.0;		///< ç§’ã€‚0ã¯1ã‚­ãƒ¼ã ã‘ã®é™æ­¢ãƒãƒ¼ã‚ºï¼ˆT-Poseãªã©ï¼‰
 		std::vector<ModelChannel> channels;
-		std::vector<AnimationEvent> events;	///< ‡
+		std::vector<AnimationEvent> events;	///< æ™‚åˆ»é †
 	};
 
 	//--------------------------------------------------------------------------------------
-	// ƒ‹[ƒgƒ‚[ƒVƒ‡ƒ“
+	// ãƒ«ãƒ¼ãƒˆãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³
 	//--------------------------------------------------------------------------------------
 	enum class RootMotionMode {
-		AsAuthored,	///< ƒf[ƒ^‚Ì‚Ü‚ÜÄ¶‚·‚éiˆÚ“®‚àp¨‚ÉŠÜ‚Ü‚ê‚½‚Ü‚Üj
-		InPlace,	///< ˆÚ“®ƒm[ƒh‚Ìw’è²‚ÌˆÚ“®‚ğp¨‚©‚çæ‚èœ‚¢‚ÄÌ‚Ä‚éi‚»‚ÌêÄ¶j
-		Extract		///< æ‚èœ‚¢‚½ˆÚ“®‚ğAˆÚ“®—Ê‚Æ‚µ‚Ä•Ô‚·iTransform‚Ö‚Ì”½‰f‚ÍŒÄ‚Ño‚µ‘¤j
+		AsAuthored,	///< ãƒ‡ãƒ¼ã‚¿ã®ã¾ã¾å†ç”Ÿã™ã‚‹ï¼ˆç§»å‹•ã‚‚å§¿å‹¢ã«å«ã¾ã‚ŒãŸã¾ã¾ï¼‰
+		InPlace,	///< ç§»å‹•ãƒãƒ¼ãƒ‰ã®æŒ‡å®šè»¸ã®ç§»å‹•ã‚’å§¿å‹¢ã‹ã‚‰å–ã‚Šé™¤ã„ã¦æ¨ã¦ã‚‹ï¼ˆãã®å ´å†ç”Ÿï¼‰
+		Extract		///< å–ã‚Šé™¤ã„ãŸç§»å‹•ã‚’ã€ç§»å‹•é‡ã¨ã—ã¦è¿”ã™ï¼ˆTransformã¸ã®åæ˜ ã¯å‘¼ã³å‡ºã—å´ï¼‰
 	};
 	struct RootMotionSettings {
 		RootMotionMode mode = RootMotionMode::AsAuthored;
-		std::wstring motionNode = L"root";		///< ˆÚ“®‚ğ“Ç‚İæ‚éƒm[ƒhiKayKit‚ÌDeath‚È‚Ç‚ÍL"hips"j
-		bool axisX = true;						///< ’Šo‚·‚é²iƒ‚ƒfƒ‹‹óŠÔj
+		std::wstring motionNode = L"root";		///< ç§»å‹•ã‚’èª­ã¿å–ã‚‹ãƒãƒ¼ãƒ‰ï¼ˆKayKitã®Deathãªã©ã¯L"hips"ï¼‰
+		bool axisX = true;						///< æŠ½å‡ºã™ã‚‹è»¸ï¼ˆãƒ¢ãƒ‡ãƒ«ç©ºé–“ï¼‰
 		bool axisY = false;
 		bool axisZ = true;
-		bool extractYaw = false;				///< Y²‚Ü‚í‚è‚Ì‰ñ“]‚à’Šo‚·‚é
+		bool extractYaw = false;				///< Yè»¸ã¾ã‚ã‚Šã®å›è»¢ã‚‚æŠ½å‡ºã™ã‚‹
 	};
 	struct RootMotionDelta {
-		aiVector3D translation;					///< ƒ‚ƒfƒ‹‹óŠÔ‚Å‚ÌˆÚ“®—Ê
-		float yaw = 0.0f;						///< Y²‚Ü‚í‚è‚Ì‰ñ“]—Êiƒ‰ƒWƒAƒ“j
+		aiVector3D translation;					///< ãƒ¢ãƒ‡ãƒ«ç©ºé–“ã§ã®ç§»å‹•é‡
+		float yaw = 0.0f;						///< Yè»¸ã¾ã‚ã‚Šã®å›è»¢é‡ï¼ˆãƒ©ã‚¸ã‚¢ãƒ³ï¼‰
 	};
 
 	class ModelLoader;
 
 	//--------------------------------------------------------------------------------------
-	// ƒ{[ƒ“ƒ}ƒXƒNiƒm[ƒh‚²‚Æ‚Ìd‚İ0..1j
+	// ãƒœãƒ¼ãƒ³ãƒã‚¹ã‚¯ï¼ˆãƒãƒ¼ãƒ‰ã”ã¨ã®é‡ã¿0..1ï¼‰
 	//--------------------------------------------------------------------------------------
 	class BoneMask {
 		std::vector<float> m_weights;
 	public:
 		BoneMask() {}
-		//‘Sƒm[ƒh‚ğ“¯‚¶d‚İ‚É‚·‚é
+		//å…¨ãƒãƒ¼ãƒ‰ã‚’åŒã˜é‡ã¿ã«ã™ã‚‹
 		static BoneMask All(const ModelLoader& model, float weight = 1.0f);
-		//w’èƒm[ƒh‚Æ‚»‚Ìq‘·‚¾‚¯‚ğd‚İ‚É‚·‚éi‚Ù‚©‚Í0j
+		//æŒ‡å®šãƒãƒ¼ãƒ‰ã¨ãã®å­å­«ã ã‘ã‚’é‡ã¿ã«ã™ã‚‹ï¼ˆã»ã‹ã¯0ï¼‰
 		static BoneMask Subtree(const ModelLoader& model, const std::wstring& nodeName, float weight = 1.0f);
-		//ƒm[ƒhi‚Æ‚»‚Ìq‘·j‚Ìd‚İ‚ğİ’è‚·‚é
+		//ãƒãƒ¼ãƒ‰ï¼ˆã¨ãã®å­å­«ï¼‰ã®é‡ã¿ã‚’è¨­å®šã™ã‚‹
 		BoneMask& Include(const ModelLoader& model, const std::wstring& nodeName, bool recursive = true, float weight = 1.0f);
-		//ƒm[ƒhi‚Æ‚»‚Ìq‘·j‚Ìd‚İ‚ğ0‚É‚·‚é
+		//ãƒãƒ¼ãƒ‰ï¼ˆã¨ãã®å­å­«ï¼‰ã®é‡ã¿ã‚’0ã«ã™ã‚‹
 		BoneMask& Exclude(const ModelLoader& model, const std::wstring& nodeName, bool recursive = true);
-		//ƒm[ƒh‚Ìd‚İi”ÍˆÍŠO‚Í1j
+		//ãƒãƒ¼ãƒ‰ã®é‡ã¿ï¼ˆç¯„å›²å¤–ã¯1ï¼‰
 		float Get(size_t nodeIndex) const {
 			return nodeIndex < m_weights.size() ? m_weights[nodeIndex] : 1.0f;
 		}
@@ -217,24 +217,24 @@ namespace basecross {
 	};
 
 	//--------------------------------------------------------------------------------------
-	// ƒ‚ƒfƒ‹ƒ[ƒ_[
+	// ãƒ¢ãƒ‡ãƒ«ãƒ­ãƒ¼ãƒ€ãƒ¼
 	//--------------------------------------------------------------------------------------
 	class ModelLoader {
 	public:
 		static const size_t kMaxBones = 200;
 	private:
-		//ƒm[ƒh
+		//ãƒãƒ¼ãƒ‰
 		struct Node {
 			std::string name;
 			int parent = -1;
-			NodeTRS rest;						//‰Šúp¨‚Ìƒ[ƒJƒ‹TRS
+			NodeTRS rest;						//åˆæœŸå§¿å‹¢ã®ãƒ­ãƒ¼ã‚«ãƒ«TRS
 			aiMatrix4x4 restLocal;
 			aiMatrix4x4 restGlobal;
 			aiMatrix4x4 invRestGlobal;
 		};
 		std::vector<Node> m_nodes;
 		std::map<std::string, int> m_nodeIndex;
-		std::vector<int> m_boneNode;			//ƒ{[ƒ“”Ô† ¨ ƒm[ƒh”Ô†
+		std::vector<int> m_boneNode;			//ãƒœãƒ¼ãƒ³ç•ªå· â†’ ãƒãƒ¼ãƒ‰ç•ªå·
 		std::vector<ModelSkinVertex> m_vertices;
 		std::vector<uint32_t> m_indices;
 		std::vector<ModelSubset> m_subsets;
@@ -255,7 +255,7 @@ namespace basecross {
 			if (t >= keys.back().time) {
 				return keys.back().value;
 			}
-			//t ‚ğŠÜ‚Ş‹æŠÔ‚ğ“ñ•ª’Tõ‚Å‹‚ß‚é
+			//t ã‚’å«ã‚€åŒºé–“ã‚’äºŒåˆ†æ¢ç´¢ã§æ±‚ã‚ã‚‹
 			auto it = std::upper_bound(keys.begin(), keys.end(), t,
 				[](double v, const ModelVecKey& k) { return v < k.time; });
 			size_t i = static_cast<size_t>(std::distance(keys.begin(), it)) - 1;
@@ -282,7 +282,7 @@ namespace basecross {
 			aiQuaternion::Interpolate(out, keys[i].value, keys[i + 1].value, f);
 			return out.Normalize();
 		}
-		//Y²‚Ü‚í‚è‚Ì‰ñ“]Špi‚Ë‚¶‚ê¬•ªBq = swing * twist ‚Ì twistj
+		//Yè»¸ã¾ã‚ã‚Šã®å›è»¢è§’ï¼ˆã­ã˜ã‚Œæˆåˆ†ã€‚q = swing * twist ã® twistï¼‰
 		static float YawOf(const aiQuaternion& q) {
 			return 2.0f * std::atan2(q.y, q.w);
 		}
@@ -296,7 +296,7 @@ namespace basecross {
 			t.y /= len;
 			return t;
 		}
-		//Šp“x‚ğ-ƒÎ..ƒÎ‚Éû‚ß‚é
+		//è§’åº¦ã‚’-Ï€..Ï€ã«åã‚ã‚‹
 		static float WrapAngle(float a) {
 			const float pi = 3.14159265358979f;
 			while (a > pi) {
@@ -307,7 +307,7 @@ namespace basecross {
 			}
 			return a;
 		}
-		//ƒm[ƒh‚ÌŠK‘w‚ğAe‚ªæ‚É‚È‚é‡‚ÅW‚ß‚é
+		//ãƒãƒ¼ãƒ‰ã®éšå±¤ã‚’ã€è¦ªãŒå…ˆã«ãªã‚‹é †ã§é›†ã‚ã‚‹
 		void CollectNodes(const aiNode* node, int parent, std::vector<int>& nodeOfMesh) {
 			const int index = static_cast<int>(m_nodes.size());
 			Node n;
@@ -337,7 +337,7 @@ namespace basecross {
 			m_boneNode.push_back(nodeIndex);
 			return static_cast<int>(m_boneNode.size() - 1);
 		}
-		//ƒ}ƒeƒŠƒAƒ‹‚ÌƒeƒNƒXƒ`ƒƒ‚ğ’T‚µ‚ÄAd•¡‚µ‚È‚¢‚æ‚¤‚É“o˜^‚·‚é
+		//ãƒãƒ†ãƒªã‚¢ãƒ«ã®ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’æ¢ã—ã¦ã€é‡è¤‡ã—ãªã„ã‚ˆã†ã«ç™»éŒ²ã™ã‚‹
 		int RegisterTexture(const aiScene* pScene, const aiMaterial* pMaterial) {
 			aiString texPath;
 			bool found = pMaterial->GetTexture(aiTextureType_BASE_COLOR, 0, &texPath) == AI_SUCCESS;
@@ -358,14 +358,14 @@ namespace basecross {
 			const aiTexture* pTexture = pScene->GetEmbeddedTexture(texPath.C_Str());
 			if (pTexture) {
 				if (pTexture->mHeight == 0) {
-					//PNG‚âJPG‚È‚Ç‚Ìƒtƒ@ƒCƒ‹‚Ì’†g‚ª‚»‚Ì‚Ü‚Ü“ü‚Á‚Ä‚¢‚é
+					//PNGã‚„JPGãªã©ã®ãƒ•ã‚¡ã‚¤ãƒ«ã®ä¸­èº«ãŒãã®ã¾ã¾å…¥ã£ã¦ã„ã‚‹
 					const uint8_t* p = reinterpret_cast<const uint8_t*>(pTexture->pcData);
 					src.type = ModelTextureSource::Type::EmbeddedCompressed;
 					src.bytes.assign(p, p + pTexture->mWidth);
 					src.formatHint = pTexture->achFormatHint;
 				}
 				else {
-					//¶‚ÌƒsƒNƒZƒ‹iaiTexel‚Í b,g,r,a ‚Ì‡j
+					//ç”Ÿã®ãƒ”ã‚¯ã‚»ãƒ«ï¼ˆaiTexelã¯ b,g,r,a ã®é †ï¼‰
 					const uint8_t* p = reinterpret_cast<const uint8_t*>(pTexture->pcData);
 					src.type = ModelTextureSource::Type::EmbeddedRaw;
 					src.width = pTexture->mWidth;
@@ -374,7 +374,7 @@ namespace basecross {
 				}
 			}
 			else {
-				//ŠO•”ƒtƒ@ƒCƒ‹iƒ‚ƒfƒ‹‚Æ“¯‚¶ƒtƒHƒ‹ƒ_‚©‚ç‚Ì‘Š‘Îj
+				//å¤–éƒ¨ãƒ•ã‚¡ã‚¤ãƒ«ï¼ˆãƒ¢ãƒ‡ãƒ«ã¨åŒã˜ãƒ•ã‚©ãƒ«ãƒ€ã‹ã‚‰ã®ç›¸å¯¾ï¼‰
 				src.type = ModelTextureSource::Type::File;
 				std::wstring rel = name;
 				for (auto& c : rel) {
@@ -388,7 +388,7 @@ namespace basecross {
 			m_textures.push_back(src);
 			return static_cast<int>(m_textures.size() - 1);
 		}
-		//ƒ}ƒeƒŠƒAƒ‹‚ğ“Ç‚İ‚Ş
+		//ãƒãƒ†ãƒªã‚¢ãƒ«ã‚’èª­ã¿è¾¼ã‚€
 		void LoadMaterial(const aiScene* pScene, const aiMaterial* pMaterial, bool loadTextures, ModelMaterialData& out) {
 			aiString name;
 			if (pMaterial->Get(AI_MATKEY_NAME, name) == AI_SUCCESS) {
@@ -408,7 +408,7 @@ namespace basecross {
 				out.emissive[1] = emissive.g;
 				out.emissive[2] = emissive.b;
 			}
-			//ƒAƒ‹ƒtƒ@‚Ìˆµ‚¢
+			//ã‚¢ãƒ«ãƒ•ã‚¡ã®æ‰±ã„
 			float opacity = 1.0f;
 			pMaterial->Get(AI_MATKEY_OPACITY, opacity);
 			aiString alphaMode;
@@ -421,19 +421,19 @@ namespace basecross {
 				out.alphaBlend = (opacity < 1.0f || out.diffuse[3] < 1.0f);
 			}
 			if (!out.alphaBlend) {
-				//BLEND‚Å‚È‚¯‚ê‚ÎA•s“§–¾‚Æ‚µ‚Äˆµ‚¤
+				//BLENDã§ãªã‘ã‚Œã°ã€ä¸é€æ˜ã¨ã—ã¦æ‰±ã†
 				out.diffuse[3] = 1.0f;
 			}
 			if (loadTextures) {
 				out.textureIndex = RegisterTexture(pScene, pMaterial);
 			}
 		}
-		//ƒCƒxƒ“ƒg‚ğ‡‚É®—ñ‚·‚é
+		//ã‚¤ãƒ™ãƒ³ãƒˆã‚’æ™‚åˆ»é †ã«æ•´åˆ—ã™ã‚‹
 		static void SortEvents(AnimationClip& clip) {
 			std::stable_sort(clip.events.begin(), clip.events.end(),
 				[](const AnimationEvent& a, const AnimationEvent& b) { return a.time < b.time; });
 		}
-		//w’èƒm[ƒh‚ÌƒNƒŠƒbƒv“à‚ÌˆÊ’ui‚»‚Ì‚ğƒ‰ƒbƒvÏ‚İ‚Æ‚µ‚Äj
+		//æŒ‡å®šãƒãƒ¼ãƒ‰ã®ã‚¯ãƒªãƒƒãƒ—å†…ã®ä½ç½®ï¼ˆãã®æ™‚åˆ»ã‚’ãƒ©ãƒƒãƒ—æ¸ˆã¿ã¨ã—ã¦ï¼‰
 		aiVector3D MotionLocalPos(const AnimationClip& clip, int node, double t) const {
 			for (auto& ch : clip.channels) {
 				if (ch.node == node) {
@@ -450,12 +450,12 @@ namespace basecross {
 			}
 			return m_nodes[node].rest.r;
 		}
-		//e‚ÌƒŒƒXƒgp¨‚Ì‰ñ“]EƒXƒP[ƒ‹•”•ªiƒ[ƒJƒ‹ˆÊ’u‚ğƒ‚ƒfƒ‹‹óŠÔ‚ÌŒü‚«‚É‚·‚éj
+		//è¦ªã®ãƒ¬ã‚¹ãƒˆå§¿å‹¢ã®å›è»¢ãƒ»ã‚¹ã‚±ãƒ¼ãƒ«éƒ¨åˆ†ï¼ˆãƒ­ãƒ¼ã‚«ãƒ«ä½ç½®ã‚’ãƒ¢ãƒ‡ãƒ«ç©ºé–“ã®å‘ãã«ã™ã‚‹ï¼‰
 		aiMatrix3x3 ParentLinear(int node) const {
 			const int p = m_nodes[node].parent;
 			return p >= 0 ? aiMatrix3x3(m_nodes[p].restGlobal) : aiMatrix3x3();
 		}
-		//ƒNƒŠƒbƒvæ“ª‚©‚ç‚Ì—İÏ‚ÌˆÚ“®—Êiƒ[ƒJƒ‹‹óŠÔjBŠÔ‚ÍŠª‚«–ß‚µ‚È‚µ‚Ì˜A‘±‚µ‚½’l
+		//ã‚¯ãƒªãƒƒãƒ—å…ˆé ­ã‹ã‚‰ã®ç´¯ç©ã®ç§»å‹•é‡ï¼ˆãƒ­ãƒ¼ã‚«ãƒ«ç©ºé–“ï¼‰ã€‚æ™‚é–“ã¯å·»ãæˆ»ã—ãªã—ã®é€£ç¶šã—ãŸå€¤
 		aiVector3D AccumLocalMove(const AnimationClip& clip, int node, double tU, bool loop) const {
 			const double d = clip.duration;
 			const aiVector3D p0 = MotionLocalPos(clip, node, 0.0);
@@ -490,11 +490,11 @@ namespace basecross {
 		ModelLoader() {}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ƒ‚ƒfƒ‹ƒtƒ@ƒCƒ‹‚©‚çƒƒbƒVƒ…Eƒ}ƒeƒŠƒAƒ‹Eƒ{[ƒ“ŠK‘w‚ğ“Ç‚İ‚Ş
-		@param[in]	modelFile	ƒ‚ƒfƒ‹ƒtƒ@ƒCƒ‹iglb‚È‚Çj
-		@param[in]	options	“Ç‚İ‚İƒIƒvƒVƒ‡ƒ“
-		@param[out]	errorText	¸”s‚µ‚½‚Æ‚«‚Ì——R
-		@return	¬Œ÷‚µ‚½‚çtrue
+		@brief	ãƒ¢ãƒ‡ãƒ«ãƒ•ã‚¡ã‚¤ãƒ«ã‹ã‚‰ãƒ¡ãƒƒã‚·ãƒ¥ãƒ»ãƒãƒ†ãƒªã‚¢ãƒ«ãƒ»ãƒœãƒ¼ãƒ³éšå±¤ã‚’èª­ã¿è¾¼ã‚€
+		@param[in]	modelFile	ãƒ¢ãƒ‡ãƒ«ãƒ•ã‚¡ã‚¤ãƒ«ï¼ˆglbãªã©ï¼‰
+		@param[in]	options	èª­ã¿è¾¼ã¿ã‚ªãƒ—ã‚·ãƒ§ãƒ³
+		@param[out]	errorText	å¤±æ•—ã—ãŸã¨ãã®ç†ç”±
+		@return	æˆåŠŸã—ãŸã‚‰true
 		*/
 		//--------------------------------------------------------------------------------------
 		bool LoadModel(const std::wstring& modelFile, const ModelLoadOptions& options, std::wstring& errorText) {
@@ -506,7 +506,7 @@ namespace basecross {
 			if (options.convertToLeftHanded) {
 				flags |= aiProcess_ConvertToLeftHanded;
 			}
-			const aiScene* pScene = importer.ReadFile(ModelUtil::ToAnsi(modelFile), flags);
+			const aiScene* pScene = importer.ReadFile(ModelUtil::ToUtf8(modelFile), flags);
 			if (!pScene || !pScene->mRootNode || pScene->mNumMeshes == 0) {
 				errorText = ModelUtil::ToWide(importer.GetErrorString());
 				if (errorText.empty()) {
@@ -537,12 +537,12 @@ namespace basecross {
 				m_nodes[i].invRestGlobal = inv.Inverse();
 				m_restPose.nodes[i] = m_nodes[i].rest;
 			}
-			//ƒ}ƒeƒŠƒAƒ‹
+			//ãƒãƒ†ãƒªã‚¢ãƒ«
 			m_materials.resize(pScene->mNumMaterials);
 			for (unsigned int i = 0; i < pScene->mNumMaterials; i++) {
 				LoadMaterial(pScene, pScene->mMaterials[i], options.loadTextures, m_materials[i]);
 			}
-			//ƒƒbƒVƒ…‚Ìƒ{[ƒ“‚É‚È‚Á‚Ä‚¢‚éƒm[ƒh
+			//ãƒ¡ãƒƒã‚·ãƒ¥ã®ãƒœãƒ¼ãƒ³ã«ãªã£ã¦ã„ã‚‹ãƒãƒ¼ãƒ‰
 			std::vector<bool> isBoneNode(m_nodes.size(), false);
 			for (unsigned int m = 0; m < pScene->mNumMeshes; m++) {
 				for (unsigned int b = 0; b < pScene->mMeshes[m]->mNumBones; b++) {
@@ -552,7 +552,7 @@ namespace basecross {
 					}
 				}
 			}
-			//ƒƒbƒVƒ…‚ğƒ}ƒeƒŠƒAƒ‹‡‚É•À‚×‚éiƒ}ƒeƒŠƒAƒ‹‚²‚Æ‚É˜A‘±‚µ‚½ƒCƒ“ƒfƒbƒNƒX”ÍˆÍ‚É‚·‚é‚½‚ßj
+			//ãƒ¡ãƒƒã‚·ãƒ¥ã‚’ãƒãƒ†ãƒªã‚¢ãƒ«é †ã«ä¸¦ã¹ã‚‹ï¼ˆãƒãƒ†ãƒªã‚¢ãƒ«ã”ã¨ã«é€£ç¶šã—ãŸã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ç¯„å›²ã«ã™ã‚‹ãŸã‚ï¼‰
 			std::vector<unsigned int> order(pScene->mNumMeshes);
 			for (unsigned int m = 0; m < pScene->mNumMeshes; m++) {
 				order[m] = m;
@@ -564,7 +564,7 @@ namespace basecross {
 				const aiMesh* pMesh = pScene->mMeshes[m];
 				const uint32_t baseVertex = static_cast<uint32_t>(m_vertices.size());
 				const uint32_t startIndex = static_cast<uint32_t>(m_indices.size());
-				//’¸“_‚²‚Æ‚Ì‰e‹¿ƒ{[ƒ“
+				//é ‚ç‚¹ã”ã¨ã®å½±éŸ¿ãƒœãƒ¼ãƒ³
 				struct Influence { int bone; float weight; aiMatrix4x4 skin; };
 				std::vector<std::vector<Influence>> influences(pMesh->mNumVertices);
 				for (unsigned int b = 0; b < pMesh->mNumBones; b++) {
@@ -574,14 +574,14 @@ namespace basecross {
 						continue;
 					}
 					const int boneIndex = GetBoneIndex(it->second);
-					//‰Šúp¨‚Å‚ÌAƒƒbƒVƒ…‹óŠÔ‚©‚çƒ‚ƒfƒ‹‹óŠÔ‚Ö‚Ì•ÏŠ·
+					//åˆæœŸå§¿å‹¢ã§ã®ã€ãƒ¡ãƒƒã‚·ãƒ¥ç©ºé–“ã‹ã‚‰ãƒ¢ãƒ‡ãƒ«ç©ºé–“ã¸ã®å¤‰æ›
 					const aiMatrix4x4 skin = m_nodes[it->second].restGlobal * pBone->mOffsetMatrix;
 					for (unsigned int w = 0; w < pBone->mNumWeights; w++) {
 						influences[pBone->mWeights[w].mVertexId].push_back({ boneIndex, pBone->mWeights[w].mWeight, skin });
 					}
 				}
-				//ƒ{[ƒ“‚Ì–³‚¢’¸“_‚ÍA‚»‚ÌƒƒbƒVƒ…‚ª‘®‚·‚éƒm[ƒh©g‚ği‹^—jƒ{[ƒ“‚É‚·‚éB
-				//ƒm[ƒh‚ÌŠK‘w‚ÌƒAƒjƒ[ƒVƒ‡ƒ“‚É’Ç]‚·‚é
+				//ãƒœãƒ¼ãƒ³ã®ç„¡ã„é ‚ç‚¹ã¯ã€ãã®ãƒ¡ãƒƒã‚·ãƒ¥ãŒå±ã™ã‚‹ãƒãƒ¼ãƒ‰è‡ªèº«ã‚’ï¼ˆç–‘ä¼¼ï¼‰ãƒœãƒ¼ãƒ³ã«ã™ã‚‹ã€‚
+				//ãƒãƒ¼ãƒ‰ã®éšå±¤ã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã«è¿½å¾“ã™ã‚‹
 				const int meshNode = nodeOfMesh[m] >= 0 ? nodeOfMesh[m] : 0;
 				const aiMatrix4x4 nodeGlobal = m_nodes[meshNode].restGlobal;
 				int attachBone = -1;
@@ -640,7 +640,7 @@ namespace basecross {
 					m_indices.push_back(baseVertex + face.mIndices[1]);
 					m_indices.push_back(baseVertex + face.mIndices[2]);
 				}
-				//“¯‚¶ƒ}ƒeƒŠƒAƒ‹‚ª‘±‚­‚Æ‚«‚ÍAƒTƒuƒZƒbƒg‚ğ‚Ü‚Æ‚ß‚é
+				//åŒã˜ãƒãƒ†ãƒªã‚¢ãƒ«ãŒç¶šãã¨ãã¯ã€ã‚µãƒ–ã‚»ãƒƒãƒˆã‚’ã¾ã¨ã‚ã‚‹
 				const uint32_t count = static_cast<uint32_t>(m_indices.size()) - startIndex;
 				if (count > 0) {
 					if (!m_subsets.empty() && m_subsets.back().materialIndex == pMesh->mMaterialIndex) {
@@ -660,20 +660,20 @@ namespace basecross {
 				return false;
 			}
 			if (m_boneNode.empty()) {
-				//ƒ{[ƒ“‚àƒm[ƒh‚ÌƒAƒjƒ‚à–³‚¢ƒ‚ƒfƒ‹‚ÍAƒ‹[ƒg‚ğ1‚Â‚Ìƒ{[ƒ“‚É‚µ‚Ä‚¨‚­
+				//ãƒœãƒ¼ãƒ³ã‚‚ãƒãƒ¼ãƒ‰ã®ã‚¢ãƒ‹ãƒ¡ã‚‚ç„¡ã„ãƒ¢ãƒ‡ãƒ«ã¯ã€ãƒ«ãƒ¼ãƒˆã‚’1ã¤ã®ãƒœãƒ¼ãƒ³ã«ã—ã¦ãŠã
 				GetBoneIndex(0);
 			}
 			return true;
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ƒAƒjƒ[ƒVƒ‡ƒ“ƒtƒ@ƒCƒ‹‚©‚çƒAƒjƒ[ƒVƒ‡ƒ“‚ğ’Ç‰Á‚·‚éB
-		ƒm[ƒh–¼‚ªƒ‚ƒfƒ‹‚Æˆê’v‚·‚éƒ`ƒƒƒ“ƒlƒ‹‚¾‚¯‚ª”½‰f‚³‚ê‚éB’·‚³‚Ì–³‚¢iƒ|[ƒY‚¾‚¯‚Ìj‚à‚Ì‚à“Ç‚ŞB
-		“¯‚¶–¼‘O‚ª‚·‚Å‚É‚ ‚ê‚ÎAæ‚É“Ç‚ñ‚¾‚à‚Ì‚ğc‚·
-		@param[in]	animFile	ƒAƒjƒ[ƒVƒ‡ƒ“ƒtƒ@ƒCƒ‹iglb‚È‚Çj
-		@param[in]	namePrefix	ƒNƒŠƒbƒv–¼‚Ì‘O‚É•t‚¯‚é•¶š—ñi–¼‘O‚ÌÕ“Ë‚ğ”ğ‚¯‚½‚¢‚Æ‚«j
-		@param[out]	errorText	¸”s‚µ‚½‚Æ‚«‚Ì——R
-		@return	’Ç‰Á‚Å‚«‚½ƒNƒŠƒbƒv‚Ì”
+		@brief	ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ãƒ•ã‚¡ã‚¤ãƒ«ã‹ã‚‰ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚’è¿½åŠ ã™ã‚‹ã€‚
+		ãƒãƒ¼ãƒ‰åãŒãƒ¢ãƒ‡ãƒ«ã¨ä¸€è‡´ã™ã‚‹ãƒãƒ£ãƒ³ãƒãƒ«ã ã‘ãŒåæ˜ ã•ã‚Œã‚‹ã€‚é•·ã•ã®ç„¡ã„ï¼ˆãƒãƒ¼ã‚ºã ã‘ã®ï¼‰ã‚‚ã®ã‚‚èª­ã‚€ã€‚
+		åŒã˜åå‰ãŒã™ã§ã«ã‚ã‚Œã°ã€å…ˆã«èª­ã‚“ã ã‚‚ã®ã‚’æ®‹ã™
+		@param[in]	animFile	ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ãƒ•ã‚¡ã‚¤ãƒ«ï¼ˆglbãªã©ï¼‰
+		@param[in]	namePrefix	ã‚¯ãƒªãƒƒãƒ—åã®å‰ã«ä»˜ã‘ã‚‹æ–‡å­—åˆ—ï¼ˆåå‰ã®è¡çªã‚’é¿ã‘ãŸã„ã¨ãï¼‰
+		@param[out]	errorText	å¤±æ•—ã—ãŸã¨ãã®ç†ç”±
+		@return	è¿½åŠ ã§ããŸã‚¯ãƒªãƒƒãƒ—ã®æ•°
 		*/
 		//--------------------------------------------------------------------------------------
 		size_t LoadAnimations(const std::wstring& animFile, const std::wstring& namePrefix, std::wstring& errorText) {
@@ -682,7 +682,7 @@ namespace basecross {
 			if (m_leftHanded) {
 				flags |= aiProcess_ConvertToLeftHanded;
 			}
-			const aiScene* pScene = importer.ReadFile(ModelUtil::ToAnsi(animFile), flags);
+			const aiScene* pScene = importer.ReadFile(ModelUtil::ToUtf8(animFile), flags);
 			if (!pScene || pScene->mNumAnimations == 0) {
 				errorText = ModelUtil::ToWide(importer.GetErrorString());
 				if (errorText.empty()) {
@@ -731,26 +731,26 @@ namespace basecross {
 			return added;
 		}
 		//--------------------------------------------------------------------------------------
-		// “Ç‚İ‚ñ‚¾ƒ‚ƒfƒ‹‚Ìæ“¾
+		// èª­ã¿è¾¼ã‚“ã ãƒ¢ãƒ‡ãƒ«ã®å–å¾—
 		//--------------------------------------------------------------------------------------
 		const std::vector<ModelSkinVertex>& GetVertices() const { return m_vertices; }
-		//ƒCƒ“ƒfƒbƒNƒXiƒ}ƒeƒŠƒAƒ‹‡Bƒx[ƒX’¸“_‚Í‰ÁZÏ‚İj
+		//ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ï¼ˆãƒãƒ†ãƒªã‚¢ãƒ«é †ã€‚ãƒ™ãƒ¼ã‚¹é ‚ç‚¹ã¯åŠ ç®—æ¸ˆã¿ï¼‰
 		const std::vector<uint32_t>& GetIndices() const { return m_indices; }
 		const std::vector<ModelSubset>& GetSubsets() const { return m_subsets; }
 		const std::vector<ModelMaterialData>& GetMaterials() const { return m_materials; }
 		const std::vector<ModelTextureSource>& GetTextures() const { return m_textures; }
 		size_t GetBoneCount() const { return m_boneNode.size(); }
-		//ƒ{[ƒ“”Ô†‚ªw‚·ƒm[ƒh”Ô†
+		//ãƒœãƒ¼ãƒ³ç•ªå·ãŒæŒ‡ã™ãƒãƒ¼ãƒ‰ç•ªå·
 		int GetBoneNode(size_t bone) const { return m_boneNode[bone]; }
 		size_t GetNodeCount() const { return m_nodes.size(); }
-		//ƒm[ƒh”Ô†i–³‚¯‚ê‚Î-1j
+		//ãƒãƒ¼ãƒ‰ç•ªå·ï¼ˆç„¡ã‘ã‚Œã°-1ï¼‰
 		int FindNode(const std::wstring& name) const {
 			auto it = m_nodeIndex.find(ModelUtil::ToUtf8(name));
 			return it == m_nodeIndex.end() ? -1 : it->second;
 		}
 		int GetNodeParent(int node) const { return m_nodes[node].parent; }
 		std::wstring GetNodeName(int node) const { return ModelUtil::ToWide(m_nodes[node].name); }
-		//ƒm[ƒh‚ªAancestor‚Æ“¯‚¶‚©A‚»‚Ìq‘·‚©
+		//ãƒãƒ¼ãƒ‰ãŒã€ancestorã¨åŒã˜ã‹ã€ãã®å­å­«ã‹
 		bool IsNodeInSubtree(int node, int ancestor) const {
 			while (node >= 0) {
 				if (node == ancestor) {
@@ -761,7 +761,7 @@ namespace basecross {
 			return false;
 		}
 		//--------------------------------------------------------------------------------------
-		// ƒAƒjƒ[ƒVƒ‡ƒ“‚Ìæ“¾
+		// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®å–å¾—
 		//--------------------------------------------------------------------------------------
 		const AnimationClip* FindClip(const std::wstring& name) const {
 			auto it = m_clips.find(name);
@@ -782,9 +782,9 @@ namespace basecross {
 			return names;
 		}
 		//--------------------------------------------------------------------------------------
-		// ƒCƒxƒ“ƒg‚Ì’è‹`
+		// ã‚¤ãƒ™ãƒ³ãƒˆã®å®šç¾©
 		//--------------------------------------------------------------------------------------
-		//ƒNƒŠƒbƒv‚ÉƒCƒxƒ“ƒg‚ğ’Ç‰Á‚·‚éi‚Í•bjBƒNƒŠƒbƒv‚ª–³‚¯‚ê‚Îfalse
+		//ã‚¯ãƒªãƒƒãƒ—ã«ã‚¤ãƒ™ãƒ³ãƒˆã‚’è¿½åŠ ã™ã‚‹ï¼ˆæ™‚åˆ»ã¯ç§’ï¼‰ã€‚ã‚¯ãƒªãƒƒãƒ—ãŒç„¡ã‘ã‚Œã°false
 		bool AddAnimationEvent(const std::wstring& clipName, double timeSec, const std::wstring& eventName, const std::wstring& param = L"") {
 			auto it = m_clips.find(clipName);
 			if (it == m_clips.end()) {
@@ -800,12 +800,12 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ƒeƒLƒXƒgƒtƒ@ƒCƒ‹‚©‚çƒCƒxƒ“ƒg‚ğ“Ç‚İ‚ŞB
-		1s‚ÉuƒNƒŠƒbƒv–¼<TAB><TAB>ƒCƒxƒ“ƒg–¼[<TAB>ƒpƒ‰ƒ[ƒ^]vB‚Í•bA––”ö‚É%‚ğ•t‚¯‚é‚ÆƒNƒŠƒbƒv‚Ì’·‚³‚É‘Î‚·‚éŠ„‡B
-		#‚Ån‚Ü‚és‚ÍƒRƒƒ“ƒgB•¶šƒR[ƒh‚ÍAUTF-8‚ÌBOM‚ª‚ ‚ê‚ÎUTF-8A‚È‚¯‚ê‚ÎƒVƒXƒeƒ€‚Ì•¶šƒR[ƒhiCP932j
-		@param[in]	textFile	ƒeƒLƒXƒgƒtƒ@ƒCƒ‹
-		@param[out]	errorText	¸”s‚µ‚½‚Æ‚«‚Ì——R
-		@return	’Ç‰Á‚Å‚«‚½ƒCƒxƒ“ƒg‚Ì”
+		@brief	ãƒ†ã‚­ã‚¹ãƒˆãƒ•ã‚¡ã‚¤ãƒ«ã‹ã‚‰ã‚¤ãƒ™ãƒ³ãƒˆã‚’èª­ã¿è¾¼ã‚€ã€‚
+		1è¡Œã«ã€Œã‚¯ãƒªãƒƒãƒ—å<TAB>æ™‚åˆ»<TAB>ã‚¤ãƒ™ãƒ³ãƒˆå[<TAB>ãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿]ã€ã€‚æ™‚åˆ»ã¯ç§’ã€æœ«å°¾ã«%ã‚’ä»˜ã‘ã‚‹ã¨ã‚¯ãƒªãƒƒãƒ—ã®é•·ã•ã«å¯¾ã™ã‚‹å‰²åˆã€‚
+		#ã§å§‹ã¾ã‚‹è¡Œã¯ã‚³ãƒ¡ãƒ³ãƒˆã€‚æ–‡å­—ã‚³ãƒ¼ãƒ‰ã¯ã€UTF-8ã®BOMãŒã‚ã‚Œã°UTF-8ã€ãªã‘ã‚Œã°ã‚·ã‚¹ãƒ†ãƒ ã®æ–‡å­—ã‚³ãƒ¼ãƒ‰ï¼ˆCP932ï¼‰
+		@param[in]	textFile	ãƒ†ã‚­ã‚¹ãƒˆãƒ•ã‚¡ã‚¤ãƒ«
+		@param[out]	errorText	å¤±æ•—ã—ãŸã¨ãã®ç†ç”±
+		@return	è¿½åŠ ã§ããŸã‚¤ãƒ™ãƒ³ãƒˆã®æ•°
 		*/
 		//--------------------------------------------------------------------------------------
 		size_t LoadAnimationEvents(const std::wstring& textFile, std::wstring& errorText) {
@@ -883,16 +883,16 @@ namespace basecross {
 			return added;
 		}
 		//--------------------------------------------------------------------------------------
-		// ƒ|[ƒY‚ÌŒvZi‚·‚×‚Äƒ[ƒJƒ‹‚ÌˆÊ’uE‰ñ“]EƒXƒP[ƒ‹‚Ì‹óŠÔ‚Ås‚¤j
+		// ãƒãƒ¼ã‚ºã®è¨ˆç®—ï¼ˆã™ã¹ã¦ãƒ­ãƒ¼ã‚«ãƒ«ã®ä½ç½®ãƒ»å›è»¢ãƒ»ã‚¹ã‚±ãƒ¼ãƒ«ã®ç©ºé–“ã§è¡Œã†ï¼‰
 		//--------------------------------------------------------------------------------------
-		//‰Šúp¨iƒoƒCƒ“ƒhƒ|[ƒYj
+		//åˆæœŸå§¿å‹¢ï¼ˆãƒã‚¤ãƒ³ãƒ‰ãƒãƒ¼ã‚ºï¼‰
 		const LocalPose& GetRestPose() const { return m_restPose; }
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ƒNƒŠƒbƒv‚Ìw’è‚Ìp¨‚ğ“¾‚éBƒAƒjƒ[ƒVƒ‡ƒ“‚Ì–³‚¢ƒm[ƒh‚Í‰Šúp¨
-		@param[in]	clip	ƒNƒŠƒbƒv
-		@param[in]	time	i•bjBƒNƒŠƒbƒv‚Ì’·‚³‚Ì”ÍˆÍ‚Éû‚ß‚Ä“n‚·‚±‚Æ
-		@param[out]	out	p¨
+		@brief	ã‚¯ãƒªãƒƒãƒ—ã®æŒ‡å®šæ™‚åˆ»ã®å§¿å‹¢ã‚’å¾—ã‚‹ã€‚ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®ç„¡ã„ãƒãƒ¼ãƒ‰ã¯åˆæœŸå§¿å‹¢
+		@param[in]	clip	ã‚¯ãƒªãƒƒãƒ—
+		@param[in]	time	æ™‚åˆ»ï¼ˆç§’ï¼‰ã€‚ã‚¯ãƒªãƒƒãƒ—ã®é•·ã•ã®ç¯„å›²ã«åã‚ã¦æ¸¡ã™ã“ã¨
+		@param[out]	out	å§¿å‹¢
 		*/
 		//--------------------------------------------------------------------------------------
 		void SampleClip(const AnimationClip& clip, double time, LocalPose& out) const {
@@ -906,13 +906,13 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	p¨‚Ìã‘‚«ƒuƒŒƒ“ƒhiƒNƒƒXƒtƒF[ƒhAƒ}ƒXƒN•t‚«‚Ìã‘‚«‘wjB
-		ˆÊ’u‚ÆƒXƒP[ƒ‹‚ÍüŒ`•âŠÔA‰ñ“]‚Í‹…–ÊüŒ`•âŠÔi”¼‹…•â³‚Â‚«jBd‚İ‚Í weight ~ ƒ}ƒXƒN
-		@param[in]	base	‰º‚Ìp¨
-		@param[in]	layer	ã‚Ìp¨
-		@param[in]	weight	d‚İ 0..1
-		@param[in]	mask	ƒ{[ƒ“ƒ}ƒXƒNinullptr‚È‚ç‘Sƒm[ƒh1j
-		@param[out]	out	Œ‹‰ÊibaseElayer‚Æ“¯‚¶ƒIƒuƒWƒFƒNƒg‚Å‚à‚æ‚¢j
+		@brief	å§¿å‹¢ã®ä¸Šæ›¸ããƒ–ãƒ¬ãƒ³ãƒ‰ï¼ˆã‚¯ãƒ­ã‚¹ãƒ•ã‚§ãƒ¼ãƒ‰ã€ãƒã‚¹ã‚¯ä»˜ãã®ä¸Šæ›¸ãå±¤ï¼‰ã€‚
+		ä½ç½®ã¨ã‚¹ã‚±ãƒ¼ãƒ«ã¯ç·šå½¢è£œé–“ã€å›è»¢ã¯çƒé¢ç·šå½¢è£œé–“ï¼ˆåŠçƒè£œæ­£ã¤ãï¼‰ã€‚é‡ã¿ã¯ weight Ã— ãƒã‚¹ã‚¯
+		@param[in]	base	ä¸‹ã®å§¿å‹¢
+		@param[in]	layer	ä¸Šã®å§¿å‹¢
+		@param[in]	weight	é‡ã¿ 0..1
+		@param[in]	mask	ãƒœãƒ¼ãƒ³ãƒã‚¹ã‚¯ï¼ˆnullptrãªã‚‰å…¨ãƒãƒ¼ãƒ‰1ï¼‰
+		@param[out]	out	çµæœï¼ˆbaseãƒ»layerã¨åŒã˜ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã§ã‚‚ã‚ˆã„ï¼‰
 		*/
 		//--------------------------------------------------------------------------------------
 		static void BlendOverride(const LocalPose& base, const LocalPose& layer, float weight, const BoneMask* mask, LocalPose& out) {
@@ -942,13 +942,13 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	‰ÁZƒuƒŒƒ“ƒhBadd ‚Æ reference ‚Ì·•ª‚ğAbase ‚É‘«‚·B
-		ˆÊ’u‚Í·‚Ì‰ÁZA‰ñ“]‚Í reference^-1 ~ add ‚ğd‚İ‚Ô‚ñi‹…–ÊüŒ`•âŠÔjŠ|‚¯‚éAƒXƒP[ƒ‹‚Í”ä
-		@param[in,out]	base	‰º‚Ìp¨iŒ‹‰Ê‚à‚±‚±‚É“ü‚éj
-		@param[in]	add	‰ÁZ‚·‚ép¨
-		@param[in]	reference	‰ÁZ‚ÌŠî€‚É‚È‚ép¨
-		@param[in]	weight	d‚İ 0..1
-		@param[in]	mask	ƒ{[ƒ“ƒ}ƒXƒNinullptr‚È‚ç‘Sƒm[ƒh1j
+		@brief	åŠ ç®—ãƒ–ãƒ¬ãƒ³ãƒ‰ã€‚add ã¨ reference ã®å·®åˆ†ã‚’ã€base ã«è¶³ã™ã€‚
+		ä½ç½®ã¯å·®ã®åŠ ç®—ã€å›è»¢ã¯ reference^-1 Ã— add ã‚’é‡ã¿ã¶ã‚“ï¼ˆçƒé¢ç·šå½¢è£œé–“ï¼‰æ›ã‘ã‚‹ã€ã‚¹ã‚±ãƒ¼ãƒ«ã¯æ¯”
+		@param[in,out]	base	ä¸‹ã®å§¿å‹¢ï¼ˆçµæœã‚‚ã“ã“ã«å…¥ã‚‹ï¼‰
+		@param[in]	add	åŠ ç®—ã™ã‚‹å§¿å‹¢
+		@param[in]	reference	åŠ ç®—ã®åŸºæº–ã«ãªã‚‹å§¿å‹¢
+		@param[in]	weight	é‡ã¿ 0..1
+		@param[in]	mask	ãƒœãƒ¼ãƒ³ãƒã‚¹ã‚¯ï¼ˆnullptrãªã‚‰å…¨ãƒãƒ¼ãƒ‰1ï¼‰
 		*/
 		//--------------------------------------------------------------------------------------
 		static void ApplyAdditive(LocalPose& base, const LocalPose& add, const LocalPose& reference, float weight, const BoneMask* mask) {
@@ -962,7 +962,7 @@ namespace basecross {
 				const NodeTRS& a = add.nodes[i];
 				const NodeTRS& r = reference.nodes[i];
 				b.t = b.t + (a.t - r.t) * w;
-				//‰ñ“]‚Ì·•ªiÅ’ZŒo˜H‚É‚·‚éj
+				//å›è»¢ã®å·®åˆ†ï¼ˆæœ€çŸ­çµŒè·¯ã«ã™ã‚‹ï¼‰
 				aiQuaternion refInv = r.r;
 				refInv.Conjugate();
 				aiQuaternion delta = refInv * a.r;
@@ -976,7 +976,7 @@ namespace basecross {
 				aiQuaternion::Interpolate(partial, aiQuaternion(), delta, w);
 				b.r = b.r * partial;
 				b.r.Normalize();
-				//ƒXƒP[ƒ‹‚Ì”äiŠî€‚ª0‚É‹ß‚¢¬•ª‚Í”ä‚ğ1‚Æ‚·‚éj
+				//ã‚¹ã‚±ãƒ¼ãƒ«ã®æ¯”ï¼ˆåŸºæº–ãŒ0ã«è¿‘ã„æˆåˆ†ã¯æ¯”ã‚’1ã¨ã™ã‚‹ï¼‰
 				aiVector3D ratio(1.0f, 1.0f, 1.0f);
 				if (std::fabs(r.s.x) > 1e-6f) { ratio.x = a.s.x / r.s.x; }
 				if (std::fabs(r.s.y) > 1e-6f) { ratio.y = a.s.y / r.s.y; }
@@ -988,15 +988,15 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ƒ‹[ƒgƒ‚[ƒVƒ‡ƒ“Bprev¨cur‚ÌŠÔ‚ÌˆÚ“®—Ê‚ğ‹‚ß‚ÄAp¨‚©‚çˆÚ“®•ª‚ğæ‚èœ‚­B
-		ŠÔ‚ÍAƒ‹[ƒv‚ÅŠª‚«–ß‚³‚È‚¢˜A‘±‚µ‚½’liunwrappedj‚Å“n‚·B‹tÄ¶E•¡”ü‚Å‚à³‚µ‚­ÏZ‚³‚ê‚é
-		@param[in]	clip	ƒNƒŠƒbƒv
-		@param[in]	rm	İ’è
-		@param[in]	prevU	‘O‰ñ‚Ìi˜A‘±‚µ‚½’lj
-		@param[in]	curU	¡‰ñ‚Ìi˜A‘±‚µ‚½’lj
-		@param[in]	loop	ƒ‹[ƒv‚·‚é‚©
-		@param[in,out]	pose	¡‰ñ‚ÌiŠª‚«–ß‚µÏ‚İj‚ÅƒTƒ“ƒvƒ‹‚µ‚½p¨BˆÚ“®•ª‚ğæ‚èœ‚­
-		@param[out]	delta	ƒ‚ƒfƒ‹‹óŠÔ‚Å‚ÌˆÚ“®—ÊiExtract‚Ì‚Æ‚«‚¾‚¯’l‚ª“ü‚éj
+		@brief	ãƒ«ãƒ¼ãƒˆãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã€‚prevâ†’curã®é–“ã®ç§»å‹•é‡ã‚’æ±‚ã‚ã¦ã€å§¿å‹¢ã‹ã‚‰ç§»å‹•åˆ†ã‚’å–ã‚Šé™¤ãã€‚
+		æ™‚é–“ã¯ã€ãƒ«ãƒ¼ãƒ—ã§å·»ãæˆ»ã•ãªã„é€£ç¶šã—ãŸå€¤ï¼ˆunwrappedï¼‰ã§æ¸¡ã™ã€‚é€†å†ç”Ÿãƒ»è¤‡æ•°å‘¨ã§ã‚‚æ­£ã—ãç©ç®—ã•ã‚Œã‚‹
+		@param[in]	clip	ã‚¯ãƒªãƒƒãƒ—
+		@param[in]	rm	è¨­å®š
+		@param[in]	prevU	å‰å›ã®æ™‚åˆ»ï¼ˆé€£ç¶šã—ãŸå€¤ï¼‰
+		@param[in]	curU	ä»Šå›ã®æ™‚åˆ»ï¼ˆé€£ç¶šã—ãŸå€¤ï¼‰
+		@param[in]	loop	ãƒ«ãƒ¼ãƒ—ã™ã‚‹ã‹
+		@param[in,out]	pose	ä»Šå›ã®æ™‚åˆ»ï¼ˆå·»ãæˆ»ã—æ¸ˆã¿ï¼‰ã§ã‚µãƒ³ãƒ—ãƒ«ã—ãŸå§¿å‹¢ã€‚ç§»å‹•åˆ†ã‚’å–ã‚Šé™¤ã
+		@param[out]	delta	ãƒ¢ãƒ‡ãƒ«ç©ºé–“ã§ã®ç§»å‹•é‡ï¼ˆExtractã®ã¨ãã ã‘å€¤ãŒå…¥ã‚‹ï¼‰
 		*/
 		//--------------------------------------------------------------------------------------
 		void ExtractRootMotion(const AnimationClip& clip, const RootMotionSettings& rm, double prevU, double curU, bool loop,
@@ -1026,7 +1026,7 @@ namespace basecross {
 					delta.yaw = AccumYaw(clip, node, curU, loop) - AccumYaw(clip, node, prevU, loop);
 				}
 			}
-			//p¨‚©‚çAˆÚ“®•ªiƒNƒŠƒbƒvæ“ª‚©‚ç‚Ì•ÏˆÊj‚ğæ‚èœ‚­Bæ“ª‚ÌˆÊ’u‚Íc‚é
+			//å§¿å‹¢ã‹ã‚‰ã€ç§»å‹•åˆ†ï¼ˆã‚¯ãƒªãƒƒãƒ—å…ˆé ­ã‹ã‚‰ã®å¤‰ä½ï¼‰ã‚’å–ã‚Šé™¤ãã€‚å…ˆé ­ã®ä½ç½®ã¯æ®‹ã‚‹
 			double tw = curU;
 			if (clip.duration > 0.0) {
 				tw = loop ? curU - std::floor(curU / clip.duration) * clip.duration : (std::max)(0.0, (std::min)(curU, clip.duration));
@@ -1048,15 +1048,15 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	prev¨cur‚ÌŠÔ‚É”­‰Î‚·‚éƒCƒxƒ“ƒg‚ğW‚ß‚éBŠÔ‚Í˜A‘±‚µ‚½’liunwrappedj‚Å“n‚·B
-		‡•ûŒü‚Í (prev, cur]A‹t•ûŒü‚Í [cur, prev)BincludeStart‚ğ^‚É‚·‚é‚Æ prev ‚àŠÜ‚ß‚éiÄ¶ŠJn’¼Œã—pjB
-		ƒ‹[ƒv‚Å‚Íü‰ñ‚²‚Æ‚É”­‰Î‚·‚éi1‰ñ‚ÌŒÄ‚Ño‚µ‚ÅÅ‘å4ü‚Ü‚ÅjBƒ‹[ƒv‚µ‚È‚¢ê‡‚ÍA0..’·‚³ ‚Ì”ÍˆÍ‚Éû‚ß‚é
-		@param[in]	clip	ƒNƒŠƒbƒv
-		@param[in]	prevU	‘O‰ñ‚Ìi˜A‘±‚µ‚½’lj
-		@param[in]	curU	¡‰ñ‚Ìi˜A‘±‚µ‚½’lj
-		@param[in]	loop	ƒ‹[ƒv‚·‚é‚©
-		@param[in]	includeStart	prev ‚ÌƒCƒxƒ“ƒg‚àŠÜ‚ß‚é‚©
-		@param[out]	out	”­‰Î‚·‚éƒCƒxƒ“ƒg‚ğA”­‰Î‡‚É’Ç‰Á‚·‚é
+		@brief	prevâ†’curã®é–“ã«ç™ºç«ã™ã‚‹ã‚¤ãƒ™ãƒ³ãƒˆã‚’é›†ã‚ã‚‹ã€‚æ™‚é–“ã¯é€£ç¶šã—ãŸå€¤ï¼ˆunwrappedï¼‰ã§æ¸¡ã™ã€‚
+		é †æ–¹å‘ã¯ (prev, cur]ã€é€†æ–¹å‘ã¯ [cur, prev)ã€‚includeStartã‚’çœŸã«ã™ã‚‹ã¨ prev ã‚‚å«ã‚ã‚‹ï¼ˆå†ç”Ÿé–‹å§‹ç›´å¾Œç”¨ï¼‰ã€‚
+		ãƒ«ãƒ¼ãƒ—ã§ã¯å‘¨å›ã”ã¨ã«ç™ºç«ã™ã‚‹ï¼ˆ1å›ã®å‘¼ã³å‡ºã—ã§æœ€å¤§4å‘¨ã¾ã§ï¼‰ã€‚ãƒ«ãƒ¼ãƒ—ã—ãªã„å ´åˆã¯ã€0..é•·ã• ã®ç¯„å›²ã«åã‚ã‚‹
+		@param[in]	clip	ã‚¯ãƒªãƒƒãƒ—
+		@param[in]	prevU	å‰å›ã®æ™‚åˆ»ï¼ˆé€£ç¶šã—ãŸå€¤ï¼‰
+		@param[in]	curU	ä»Šå›ã®æ™‚åˆ»ï¼ˆé€£ç¶šã—ãŸå€¤ï¼‰
+		@param[in]	loop	ãƒ«ãƒ¼ãƒ—ã™ã‚‹ã‹
+		@param[in]	includeStart	prev ã®ã‚¤ãƒ™ãƒ³ãƒˆã‚‚å«ã‚ã‚‹ã‹
+		@param[out]	out	ç™ºç«ã™ã‚‹ã‚¤ãƒ™ãƒ³ãƒˆã‚’ã€ç™ºç«é †ã«è¿½åŠ ã™ã‚‹
 		*/
 		//--------------------------------------------------------------------------------------
 		static void CollectEvents(const AnimationClip& clip, double prevU, double curU, bool loop, bool includeStart,
@@ -1084,7 +1084,7 @@ namespace basecross {
 			auto fireLap = [&](double offset) {
 				if (forward) {
 					for (auto& e : clip.events) {
-						//Ä¶ŠJn‚ÌuŠÔ‚ÉAiÄ¶‚µ‚Ä‚¢‚È‚¢j1ü‘O‚ÌI’[‚ÌƒCƒxƒ“ƒg‚Í”­‰Î‚³‚¹‚È‚¢
+						//å†ç”Ÿé–‹å§‹ã®ç¬é–“ã«ã€ï¼ˆå†ç”Ÿã—ã¦ã„ãªã„ï¼‰1å‘¨å‰ã®çµ‚ç«¯ã®ã‚¤ãƒ™ãƒ³ãƒˆã¯ç™ºç«ã•ã›ãªã„
 						if (loop && includeStart && e.time >= d - 1e-9 && offset + e.time <= lo + 1e-9) {
 							continue;
 						}
@@ -1105,8 +1105,8 @@ namespace basecross {
 				fireLap(0.0);
 				return;
 			}
-			//ƒ‹[ƒvBü‰ñ‚²‚Æ‚É’²‚×‚éiÅ‘å4ü‚É§ŒÀj
-			//iƒCƒxƒ“ƒg‚Ì‚ªüŠú‚ÌI’[‚Æˆê’v‚·‚é‚à‚Ì‚ğE‚¤‚½‚ßA1ü‘O‚©‚ç’²‚×‚éj
+			//ãƒ«ãƒ¼ãƒ—ã€‚å‘¨å›ã”ã¨ã«èª¿ã¹ã‚‹ï¼ˆæœ€å¤§4å‘¨ã«åˆ¶é™ï¼‰
+			//ï¼ˆã‚¤ãƒ™ãƒ³ãƒˆã®æ™‚åˆ»ãŒå‘¨æœŸã®çµ‚ç«¯ã¨ä¸€è‡´ã™ã‚‹ã‚‚ã®ã‚’æ‹¾ã†ãŸã‚ã€1å‘¨å‰ã‹ã‚‰èª¿ã¹ã‚‹ï¼‰
 			long long kLo = static_cast<long long>(std::floor(lo / d)) - 1;
 			long long kHi = static_cast<long long>(std::floor(hi / d));
 			if (kHi - kLo > 4) {
@@ -1125,7 +1125,7 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	p¨‚©‚çA‘Sƒm[ƒh‚Ìƒ‚ƒfƒ‹‹óŠÔ‚Ìs—ñ‚ğŒvZ‚·‚éiAssimp‚Ìs—ñj
+		@brief	å§¿å‹¢ã‹ã‚‰ã€å…¨ãƒãƒ¼ãƒ‰ã®ãƒ¢ãƒ‡ãƒ«ç©ºé–“ã®è¡Œåˆ—ã‚’è¨ˆç®—ã™ã‚‹ï¼ˆAssimpã®è¡Œåˆ—ï¼‰
 		*/
 		//--------------------------------------------------------------------------------------
 		void ComputeGlobals(const LocalPose& pose, std::vector<aiMatrix4x4>& outNodeGlobal) const {
@@ -1138,8 +1138,8 @@ namespace basecross {
 		}
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ƒm[ƒh‚Ìƒ‚ƒfƒ‹‹óŠÔ‚Ìs—ñ‚©‚çAƒ{[ƒ“‚²‚Æ‚ÌƒXƒLƒ“s—ñi‰Šúp¨‚Ì’¸“_‚ğA‚»‚Ìp¨‚ÌˆÊ’u‚ÖˆÚ‚·j‚ğŒvZ‚·‚éB
-		Assimp‚Ìs—ñ‚Ì‚Ü‚Üi—ñƒxƒNƒgƒ‹‚ÉŠ|‚¯‚éŒ`jBƒVƒF[ƒ_[‚É‚Ís‚²‚Æ‚É“n‚·
+		@brief	ãƒãƒ¼ãƒ‰ã®ãƒ¢ãƒ‡ãƒ«ç©ºé–“ã®è¡Œåˆ—ã‹ã‚‰ã€ãƒœãƒ¼ãƒ³ã”ã¨ã®ã‚¹ã‚­ãƒ³è¡Œåˆ—ï¼ˆåˆæœŸå§¿å‹¢ã®é ‚ç‚¹ã‚’ã€ãã®å§¿å‹¢ã®ä½ç½®ã¸ç§»ã™ï¼‰ã‚’è¨ˆç®—ã™ã‚‹ã€‚
+		Assimpã®è¡Œåˆ—ã®ã¾ã¾ï¼ˆåˆ—ãƒ™ã‚¯ãƒˆãƒ«ã«æ›ã‘ã‚‹å½¢ï¼‰ã€‚ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã«ã¯è¡Œã”ã¨ã«æ¸¡ã™
 		*/
 		//--------------------------------------------------------------------------------------
 		void ComputeSkinMatrices(const std::vector<aiMatrix4x4>& nodeGlobal, std::vector<aiMatrix4x4>& outBones) const {
@@ -1151,7 +1151,7 @@ namespace basecross {
 	};
 
 	//--------------------------------------------------------------------------------------
-	// BoneMask ‚ÌÀ‘•
+	// BoneMask ã®å®Ÿè£…
 	//--------------------------------------------------------------------------------------
 	inline BoneMask BoneMask::All(const ModelLoader& model, float weight) {
 		BoneMask mask;

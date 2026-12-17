@@ -1,6 +1,6 @@
 /*!
 @file StageSettings.h
-@brief �X�e�[�W�̐ݒ�(���̑傫���Ȃ�)���܂Ƃ߂��w�b�_
+@brief ステージの設定(床の大きさなど)をまとめたヘッダ
 */
 
 
@@ -8,20 +8,20 @@
 
 namespace basecross
 {
-	// ���̐ݒ�(�P�ʂ�m)�BGameStage ���������Ƃ��ƁAPlayer ���u���̏�ɂ��邩�v�𒲂ׂ�Ƃ��̗������ǂށB
-	// �������l��2�����ɏ����ƁA�Е����������Y��Ă���Ă��܂��̂ŁA���������ɒu���B
-	// �w�b�_�ɒu���萔�ɂ� inline constexpr ��t����(C++17)�B
-	// inline �������ƁA���̃w�b�_��ǂݍ��� .cpp ���ƂɕʁX�̒萔���ł���B
-	// inline ��t����΁A�v���O�����S�̂�1�̒萔�ɂ܂Ƃ܂�
+	// 床の設定(単位はm)。GameStage が床を作るときと、Player が「床の上にいるか」を調べるときの両方が読む。
+	// 同じ数値を2か所に書くと、片方だけ直し忘れてずれてしまうので、ここだけに置く。
+	// ヘッダに置く定数には inline constexpr を付ける(C++17)。
+	// inline が無いと、このヘッダを読み込んだ .cpp ごとに別々の定数ができる。
+	// inline を付ければ、プログラム全体で1つの定数にまとまる
 	namespace FloorSetting
 	{
-		// ���̉���(X�����B���S�� X=0)
+		// 床の横幅(X方向。中心は X=0)
 		inline constexpr float Width = 20.0f;
-		// ���̉��s��(Z�����B���S�� Z=0)
+		// 床の奥行き(Z方向。中心は Z=0)
 		inline constexpr float Depth = 14.0f;
-		// ���̌���
+		// 床の厚さ
 		inline constexpr float Thickness = 0.2f;
-		// ���̏�ʂ̍����B���̏�ɗ������̍����ł�����
+		// 床の上面の高さ。床の上に立つ足元の高さでもある
 		inline constexpr float TopY = 0.0f;
 	}
 }

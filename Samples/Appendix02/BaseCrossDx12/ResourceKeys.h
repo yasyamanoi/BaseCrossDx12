@@ -1,6 +1,6 @@
 /*!
 @file ResourceKeys.h
-@brief ���\�[�X(�e�N�X�`���E���b�V���E���f���E�A�j���[�V����)�̃L�[���܂Ƃ߂��w�b�_
+@brief リソース(テクスチャ・メッシュ・モデル・アニメーション)のキーをまとめたヘッダ
 */
 
 
@@ -9,78 +9,78 @@
 
 namespace basecross
 {
-	// �e�N�X�`���̃L�[(Scene �œo�^����Ƃ��ƁASetBaseTexture �Ŏg���Ƃ��̖��O)
-	// ������𒼐ڂ��������ɏ����ƁA�ł��ԈႦ�Ă����s����܂ŋC�Â��Ȃ��B
-	// ���O�t���萔�ɂ��Ă����΁A�ł��ԈႦ�̓R���p�C���G���[�ɂȂ�
-	// ������̒萔�� std::wstring �ɂ���B�w�b�_�ɒu���ϐ��ɂ� inline ��t����(C++17)�B
-	// inline �������ƁA���̃w�b�_��ǂݍ��� .cpp ���ƂɕʁX�̕ϐ����ł��Ă��܂��B
-	// inline ��t����΁A�v���O�����S�̂�1�̕ϐ��ɂ܂Ƃ܂�
+	// テクスチャのキー(Scene で登録するときと、SetBaseTexture で使うときの名前)
+	// 文字列を直接あちこちに書くと、打ち間違えても実行するまで気づけない。
+	// 名前付き定数にしておけば、打ち間違えはコンパイルエラーになる
+	// 文字列の定数は std::wstring にする。ヘッダに置く変数には inline を付ける(C++17)。
+	// inline が無いと、このヘッダを読み込んだ .cpp ごとに別々の変数ができてしまう。
+	// inline を付ければ、プログラム全体で1つの変数にまとまる
 	namespace TextureKey
 	{
 		inline const std::wstring Wall = L"WALL_TX";
 		inline const std::wstring Floor = L"FLOOR_TX";
 		inline const std::wstring Ball = L"BALL_TX";
-		// �v���C���[(�R�m�̃��f��)�ɓ\��͗l(knight_texture.png)
+		// プレイヤー(騎士のモデル)に貼る模様(knight_texture.png)
 		inline const std::wstring Player = L"PLAYER_TX";
-		// STEP1: ���ɓ\��͗l(weapons_bits_texture.png�BKayKit �̕���̑f�ނ����ʂŎg��1���̉摜)
+		// STEP1: 剣に貼る模様(weapons_bits_texture.png。KayKit の武器の素材が共通で使う1枚の画像)
 		inline const std::wstring Weapons = L"WEAPONS_TX";
-		// STEP3: �M�ɓ\��͗l(dungeon_texture.png�BKayKit �̃_���W�����̑f�ނ����ʂŎg��1���̉摜)
+		// STEP3: 樽に貼る模様(dungeon_texture.png。KayKit のダンジョンの素材が共通で使う1枚の画像)
 		inline const std::wstring Dungeon = L"DUNGEON_TX";
 	}
 
-	// ���b�V���̃L�[(���C�u�������ŏ�����o�^���Ă��闧���̂Ƌ�)
+	// メッシュのキー(ライブラリが最初から登録している立方体と球)
 	namespace MeshKey
 	{
 		inline const std::wstring Cube = L"DEFAULT_CUBE";
 		inline const std::wstring Sphere = L"DEFAULT_SPHERE";
 	}
 
-	// ���f���̃L�[(Scene �� RegisterModel ����Ƃ��ƁA���f�����g���Ƃ��̖��O)
+	// モデルのキー(Scene で RegisterModel するときと、モデルを使うときの名前)
 	namespace ModelKey
 	{
-		// �v���C���[�̋R�m(Knight.fbx)
+		// プレイヤーの騎士(Knight.fbx)
 		inline const std::wstring Player = L"PLAYER_MODEL";
-		// STEP1: ��(sword_B.fbx)
+		// STEP1: 剣(sword_B.fbx)
 		inline const std::wstring Sword = L"SWORD_MODEL";
-		// STEP3: �M(barrel_small.fbx)
+		// STEP3: 樽(barrel_small.fbx)
 		inline const std::wstring Barrel = L"BARREL_MODEL";
 	}
 
-	// STEP1: �X�e�[�W�ɖ��O��t���ēo�^���Ă������̖��O(��25��� SharedKey �Ɠ���������)�B
-	// Stage::CreateSharedObjectGroup �ō��Ƃ��ƁAStage::GetSharedObjectGroup �ŒT���Ƃ��̖��O�B
-	// �O���[�v�̖��O�́A���L�I�u�W�F�N�g�̖��O�Ƃ͕ʂ̓��ꕨ�Ȃ̂ŁA�������O�ł��d�Ȃ�Ȃ�
+	// STEP1: ステージに名前を付けて登録しておく物の名前(第25回の SharedKey と同じ書き方)。
+	// Stage::CreateSharedObjectGroup で作るときと、Stage::GetSharedObjectGroup で探すときの名前。
+	// グループの名前は、共有オブジェクトの名前とは別の入れ物なので、同じ名前でも重ならない
 	namespace SharedKey
 	{
-		// �E���镐��̏W�܂�(�O���[�v)�B���O�� Sword �ł͂Ȃ� Weapons �ɂ��Ă���̂́A��̏͂ŕ��킪�����Ă��A���̂܂܎g�����߁B
-		// ����́A�����ł��̃O���[�v�ɓ���(Sword::OnCreate)�B�T�����́A�O���[�v�̒�����I��
+		// 拾える武器の集まり(グループ)。名前を Sword ではなく Weapons にしているのは、後の章で武器が増えても、そのまま使うため。
+		// 武器は、自分でこのグループに入る(Sword::OnCreate)。探す側は、グループの中から選ぶ
 		inline const std::wstring Weapons = L"WEAPONS_GROUP";
 	}
 
-	// STEP1: �{�[���̖��O�B���f���̃t�@�C���̒��ɓ����Ă��閼�O���̂��́B
-	// �A�j���[�V�����̃L�[�Ɠ������A�����ԈႦ��Ǝ��s�����Ƃ��ɗ�O�ɂȂ�̂ŁA���O�������̂͂��������ɂ���
+	// STEP1: ボーンの名前。モデルのファイルの中に入っている名前そのもの。
+	// アニメーションのキーと同じく、書き間違えると実行したときに例外になるので、名前を書くのはここだけにする
 	namespace BoneKey
 	{
-		// �E��ɕ����������邽�߂́A��̈ʒu�ɂ���{�[��
+		// 右手に物を持たせるための、手の位置にあるボーン
 		inline const std::wstring RightHand = L"handslot.r";
-		// STEP2: �㔼�g�̍����Ƃ̃{�[���B���̃{�[���Ƃ��̐�(���E���r�E��)���㔼�g�ŁA���Ɨ��r�͊܂܂�Ȃ�
+		// STEP2: 上半身の根もとのボーン。このボーンとその先(胸・両腕・頭)が上半身で、腰と両脚は含まれない
 		inline const std::wstring UpperBody = L"spine";
 	}
 
-	// �A�j���[�V�����̃L�[�B�e�N�X�`���⃂�f���̃L�[�ƈႢ�AScene �ŕt�������O�ł͂Ȃ��A
-	// �A�j���[�V�����̃t�@�C���̒��ɓ����Ă��閼�O(�N���b�v��)���̂��́B
-	// �����ԈႦ��ƃR���p�C���͒ʂ�A���s�����Ƃ��ɗ�O�ɂȂ�B�����ŁA���O�������̂͂��������ɂ��āA
-	// �����������ւ������Ƃ����A������1�s�𒼂������ōςނ悤�ɂ���
+	// アニメーションのキー。テクスチャやモデルのキーと違い、Scene で付けた名前ではなく、
+	// アニメーションのファイルの中に入っている名前(クリップ名)そのもの。
+	// 書き間違えるとコンパイルは通り、実行したときに例外になる。そこで、名前を書くのはここだけにして、
+	// 動きを差し替えたいときも、ここの1行を直すだけで済むようにする
 	namespace AnimationKey
 	{
-		// �ҋ@
+		// 待機
 		inline const std::wstring Idle = L"Idle_A";
-		// ����
+		// 歩き
 		inline const std::wstring Walk = L"Walking_A";
-		// ����
+		// 走り
 		inline const std::wstring Run = L"Running_A";
-		// �󒆂ɂ���Ƃ��̎p��(����ł���Ƃ����A�����Ă���Ƃ����g���B�J��Ԃ��Đ�����)
+		// 空中にいるときの姿勢(跳んでいるときも、落ちているときも使う。繰り返し再生する)
 		inline const std::wstring Air = L"Jump_Idle";
-		// STEP2: ����Ў�Ŏ΂߂ɐU�艺�낷(Rig_Medium_CombatMelee.fbx�B���� 1.0 �b�B1�񂾂��Đ�����)
+		// STEP2: 剣を片手で斜めに振り下ろす(Rig_Medium_CombatMelee.fbx。長さ 1.0 秒。1回だけ再生する)
 		inline const std::wstring Attack = L"Melee_1H_Attack_Slice_Diagonal";
 	}
 }

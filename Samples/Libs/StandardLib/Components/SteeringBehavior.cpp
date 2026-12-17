@@ -1,13 +1,13 @@
 /*!
 @file SteeringBehavior.cpp
-@brief ƒXƒeƒAƒŠƒ“ƒOs“®ƒRƒ“ƒ|[ƒlƒ“ƒg@À‘Ì
+@brief ã‚¹ãƒ†ã‚¢ãƒªãƒ³ã‚°è¡Œå‹•ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã€€å®Ÿä½“
 */
 #include "stdafx.h"
 
 namespace basecross {
 
 	//--------------------------------------------------------------------------------------
-	///	 ƒXƒeƒAƒŠƒ“ƒOs“®ƒRƒ“ƒ|[ƒlƒ“ƒgiej
+	///	 ã‚¹ãƒ†ã‚¢ãƒªãƒ³ã‚°è¡Œå‹•ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆï¼ˆè¦ªï¼‰
 	//--------------------------------------------------------------------------------------
 	SteeringBehavior::SteeringBehavior(const std::shared_ptr<GameObject>& GameObjectPtr) :
 		Component(GameObjectPtr),

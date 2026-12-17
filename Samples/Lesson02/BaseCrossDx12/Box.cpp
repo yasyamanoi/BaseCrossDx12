@@ -1,6 +1,6 @@
 /*!
 @file Box.cpp
-@brief ” ‚ÌƒIƒuƒWƒFƒNƒg À‘Ì
+@brief ç®±ã®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ å®Ÿä½“
 */
 
 #include "stdafx.h"
@@ -8,28 +8,28 @@
 
 namespace basecross
 {
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	Box::Box(const std::shared_ptr<Stage>& stage) :
 		GameObject(stage)
 	{
 	}
 
-	// ‰Šú‰»ˆ—
+	// åˆæœŸåŒ–å‡¦ç†
 	void Box::OnCreate()
 	{
 		SetupDraw();
 	}
 
-	// XVˆ—
+	// æ›´æ–°å‡¦ç†
 	void Box::OnUpdate(double delta)
 	{
 
 	}
 
-	// STEP4: Œ©‚½–Ú(•`‰æƒRƒ“ƒ|[ƒlƒ“ƒg)‚ğ—pˆÓ‚·‚é
+	// STEP4: è¦‹ãŸç›®(æç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ)ã‚’ç”¨æ„ã™ã‚‹
 	void Box::SetupDraw()
 	{
-		// STEP3: •`‰æƒRƒ“ƒ|[ƒlƒ“ƒg‚ğ•t‚¯‚ÄA—§•û‘Ì‚ÌƒƒbƒVƒ…‚ğw’è‚·‚é
+		// STEP3: æç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’ä»˜ã‘ã¦ã€ç«‹æ–¹ä½“ã®ãƒ¡ãƒƒã‚·ãƒ¥ã‚’æŒ‡å®šã™ã‚‹
 		auto draw = AddComponent<PNTStaticDraw>();
 		draw->SetBaseMesh(L"DEFAULT_CUBE");
 	}

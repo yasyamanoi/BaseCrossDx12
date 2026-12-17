@@ -1,6 +1,6 @@
 /*!
 @file ImageSprite.h
-@brief UI �̉摜(�A�g���X��1�}�X)���A��ʂɂ��̂܂܏o����(�X�v���C�g)
+@brief UI の画像(アトラスの1マス)を、画面にそのまま出す板(スプライト)
 */
 
 
@@ -9,59 +9,59 @@
 
 namespace basecross
 {
-	// UI �̉摜��1���ɂ܂Ƃ߂��A�g���X(ui_atlas.png)�́A�ǂ̃}�X���B
-	// �A�g���X�� 2048 x 768 �s�N�Z���ŁA1 �}�X 1024 x 256 �s�N�Z��(�c���� 4:1)���A2 �� x 3 �s�ɕ��ׂĂ���B
-	// �}�X�̔ԍ��́A�����ɏ��������т̏�(0 ����B���ォ��E�ցA���̍s��)�B�摜�������ւ���Ƃ����A���̕��т����B
-	// number.png(������ 10 �����ŕ���)�Ɠ����l�����ŁADigitSprite ������1������؂�o�����悤�ɁAImageSprite ��1�}�X��؂�o��
+	// UI の画像を1枚にまとめたアトラス(ui_atlas.png)の、どのマスか。
+	// アトラスは 2048 x 768 ピクセルで、1 マス 1024 x 256 ピクセル(縦横比 4:1)を、2 列 x 3 行に並べてある。
+	// マスの番号は、ここに書いた並びの順(0 から。左上から右へ、次の行へ)。画像を差し替えるときも、この並びを守る。
+	// number.png(数字が 10 等分で並ぶ)と同じ考え方で、DigitSprite が数字1文字を切り出したように、ImageSprite は1マスを切り出す
 	enum class UiCell
 	{
-		Title,		// 0: �^�C�g���̃��S
-		PressA,		// 1: �uA �{�^���Ŏn�߂�v�̈ē�
-		Clear,		// 2: ���ʂ̌��o��(�N���A)
-		TimeUp,		// 3: ���ʂ̌��o��(���Ԑ؂�)
-		CoinLabel,	// 4: �uCOINS�v�̕���
-		TimeLabel,	// 5: �uTIME�v�̕���
+		Title,		// 0: タイトルのロゴ
+		PressA,		// 1: 「A ボタンで始める」の案内
+		Clear,		// 2: 結果の見出し(クリア)
+		TimeUp,		// 3: 結果の見出し(時間切れ)
+		CoinLabel,	// 4: 「COINS」の文字
+		TimeLabel,	// 5: 「TIME」の文字
 	};
 
-	// �A�g���X�̃}�X�̕���(��̐��ƍs�̐�)�BUV �����߂�Ƃ��Ɏg��
+	// アトラスのマスの並び(列の数と行の数)。UV を求めるときに使う
 	inline constexpr int UiAtlasColumns = 2;
 	inline constexpr int UiAtlasRows = 3;
-	// 1 �}�X�̑傫��(�s�N�Z��)�B��ʂ�1�{�ŏo�����Ƃ��̑傫���ł�����
+	// 1 マスの大きさ(ピクセル)。画面に1倍で出したときの大きさでもある
 	inline constexpr float UiCellWidth = 1024.0f;
 	inline constexpr float UiCellHeight = 256.0f;
 
-	// �A�g���X��1�}�X���A��ʂ̌��܂����ʒu�ɏo���B�^�C�g���̃��S��A���ʂ̌��o���ȂǂɎg���B
-	// ��ʂ̏�ɏd�˂ďo����(�X�v���C�g)�Ȃ̂ŁA3D �̕��̂悤�ȉ��s���͎g�킸�A�ʒu���傫�����s�N�Z���Ō��߂�
+	// アトラスの1マスを、画面の決まった位置に出す板。タイトルのロゴや、結果の見出しなどに使う。
+	// 画面の上に重ねて出す物(スプライト)なので、3D の物のような奥行きは使わず、位置も大きさもピクセルで決める
 	class ImageSprite : public GameObject
 	{
 	public :
-		// �R���X�g���N�^�ƃf�X�g���N�^
-		// �o���}�X(cell)�A�̒��S�̈ʒu(�s�N�Z��)�A�傫���̔{��(scale)���󂯎��B
-		// �̑傫���� 1 �}�X�̑傫��(UiCellWidth x UiCellHeight)�� scale �{�ŁA���� 4:1 �Ȃ̂ŁA�摜���䂪�܂Ȃ��B
-		// ��ʂ̒��S�� (0, 0) �ŁAx �͉E�����Ay �͏オ��
+		// コンストラクタとデストラクタ
+		// 出すマス(cell)、板の中心の位置(ピクセル)、大きさの倍率(scale)を受け取る。
+		// 板の大きさは 1 マスの大きさ(UiCellWidth x UiCellHeight)の scale 倍で、いつも 4:1 なので、画像がゆがまない。
+		// 画面の中心が (0, 0) で、x は右が正、y は上が正
 		ImageSprite(const std::shared_ptr<Stage>& stage, UiCell cell, const Vec2& position, float scale);
 		~ImageSprite() override = default;
 
-		// ��������1�x�����Ă΂�鏉�����p�֐�
+		// 生成時に1度だけ呼ばれる初期化用関数
 		void OnCreate() override;
 
-		// ���t���[���Ă΂��X�V�p�֐��B�摜�͓������Ȃ��̂ŁA���邱�Ƃ͖���(��)�B
-		// GameObject �Ō��܂��Ă���֐��Ȃ̂ŁA�����Ȃ��Ɣ����Ȃ�
+		// 毎フレーム呼ばれる更新用関数。画像は動かさないので、することは無い(空)。
+		// GameObject で決まっている関数なので、書かないと板を作れない
 		void OnUpdate(double delta) override;
 
 	private:
-		// ������(�`��R���|�[�l���g)��p�ӂ���
+		// 見た目(描画コンポーネント)を用意する
 		void SetupDraw();
 
-		// �ʒu�Ƒ傫����ݒ肷��
+		// 位置と大きさを設定する
 		void SetupTransform();
 
-		// �������Ɏ󂯎�����l���o���Ă��������o�ϐ�
-		// �o���}�X
+		// 生成時に受け取った値を覚えておくメンバ変数
+		// 出すマス
 		UiCell m_cell;
-		// �̒��S�̈ʒu(�s�N�Z��)
+		// 板の中心の位置(ピクセル)
 		Vec2 m_position;
-		// 1 �}�X�̑傫���ɑ΂���{��
+		// 1 マスの大きさに対する倍率
 		float m_scale;
 	};
 }

@@ -1,92 +1,92 @@
 /*!
 @file DissolveBox.h
-@brief �n���ď����锠�̃I�u�W�F�N�g
+@brief 溶けて消える箱のオブジェクト
 */
 
 
 #pragma once
 #include "stdafx.h"
-// �y��̃N���X���p������̂ŁA�w�b�_�œǂݍ���
+// 土台のクラスを継承するので、ヘッダで読み込む
 #include "GameObjectEx.h"
-// STEP7: ���Œ@����镨�̋��ʂ̑���
+// STEP7: 剣で叩かれる物の共通の窓口
 #include "Hittable.h"
-// STEP7: PlayerInput �������o�ϐ��̌^�Ɏg���̂ŁA�w�b�_�œǂݍ���
+// STEP7: PlayerInput をメンバ変数の型に使うので、ヘッダで読み込む
 #include "PlayerInput.h"
 
 namespace basecross
 {
-	// STEP7: ���Œ@����镨�Ȃ̂ŁAHittable ���p������(�e��2�ɂȂ�BHittable �͊֐������̑���)
+	// STEP7: 剣で叩かれる物なので、Hittable も継承する(親が2つになる。Hittable は関数だけの窓口)
 	class DissolveBox : public GameObjectEx, public Hittable
 	{
 	public :
-		// �R���X�g���N�^�ƃf�X�g���N�^
-		// �ʒu(���̒��S�B�P�ʂ�m)�ƁA�傫��(�c�E���E���s���B�P�ʂ�m)���󂯎��
+		// コンストラクタとデストラクタ
+		// 位置(箱の中心。単位はm)と、大きさ(縦・横・奥行き。単位はm)を受け取る
 		DissolveBox(const std::shared_ptr<Stage>& stage, const Vec3& position, const Vec3& scale);
 		~DissolveBox() override = default;
 
-		// ��������1�x�����Ă΂�鏉�����p�֐�
+		// 生成時に1度だけ呼ばれる初期化用関数
 		void OnCreate() override;
 
-		// ���t���[���Ă΂��X�V�p�֐�
+		// 毎フレーム呼ばれる更新用関数
 		void OnUpdate(double delta) override;
 
-		// STEP7: �@����镨���ǂ����B�ӂ��̔��̂Ƃ����� true(�n���Ă���r���E�����Ă���E�߂��Ă���r���́A�@����Ȃ�)
+		// STEP7: 叩かれる物かどうか。ふつうの箱のときだけ true(溶けている途中・消えている・戻っている途中は、叩かれない)
 		bool CanBeHit() const override;
 
-		// STEP7: ���̐^�񒆂̈ʒu(�P�ʂ�m)��Ԃ�
+		// STEP7: 箱の真ん中の位置(単位はm)を返す
 		Vec3 GetHitCenter() const override;
 
-		// STEP7: ���̑傫����\�����a(�P�ʂ�m)��Ԃ��B�����΂񒷂��ӂ̔���
+		// STEP7: 箱の大きさを表す半径(単位はm)を返す。いちばん長い辺の半分
 		float GetHitRadius() const override;
 
-		// STEP7: ���Œ@���ꂽ�Ƃ��ɌĂԁB�n���n�߂�Bdirection(�@���������甠�֌����������̌���)�́A���������Ȃ��̂Ŏg��Ȃ�
+		// STEP7: 剣で叩かれたときに呼ぶ。溶け始める。direction(叩いた側から箱へ向かう水平の向き)は、箱が動かないので使わない
 		void TakeHit(const Vec3& direction) override;
 
 	private:
-		// STEP8: �e�́A�`��R���|�[�l���g(PNTShaderDraw)�����Ƃ��̂ŁA���C�u������ Shadowmap ��t����֐�(SetupShadow)�͖�������
+		// STEP8: 影は、描画コンポーネント(PNTShaderDraw)が落とすので、ライブラリの Shadowmap を付ける関数(SetupShadow)は無くした
 
-		// ������(�`��R���|�[�l���g)��p�ӂ���
+		// 見た目(描画コンポーネント)を用意する
 		void SetupDraw();
 
-		// �ʒu�E�傫����ݒ肷��
+		// 位置・大きさを設定する
 		void SetupTransform();
 
-		// �����̃{�f�B��p�ӂ���
+		// 物理のボディを用意する
 		void SetupCollision();
 
-		// STEP6: ���̐i�݋����A�������l�����߂�(�����銄���̌��ɂȂ�l)
+		// STEP6: 今の進み具合から、しきい値を求める(消える割合の元になる値)
 		float CalculateThreshold() const;
 
-		// STEP6: �������l��`��R���|�[�l���g�֓n��(STEP7 ����́A��������~�߂邩�߂��������߂�)
+		// STEP6: しきい値を描画コンポーネントへ渡す(STEP7 からは、当たりを止めるか戻すかも決める)
 		void ApplyDissolve();
 
-		// STEP7: �t�̌����ɗn�����āA���̔��ɖ߂��B�n���؂��������߂�
+		// STEP7: 逆の向きに溶かして、元の箱に戻す。溶け切った箱も戻る
 		void Restore();
 
-		// STEP7: ��������~�߂�(false)���A�߂�(true)�B�n���Ă���r���̔��ɁA�R�m���Ԃ��炸�A�ʂ蔲������悤�ɂ���
+		// STEP7: 当たりを止める(false)か、戻す(true)。溶けている途中の箱に、騎士がぶつからず、通り抜けられるようにする
 		void SetCollisionActive(bool isActive);
 
-		// �������Ɏ󂯎�����l���o���Ă��������o�ϐ�
+		// 生成時に受け取った値を覚えておくメンバ変数
 		Vec3 m_startPosition;
 		Vec3 m_startScale;
 
-		// STEP7: �n�����̏�ԁB�͂��߂� Solid(�ӂ��̔�)
+		// STEP7: 溶け方の状態。はじめは Solid(ふつうの箱)
 		enum class DissolveState
 		{
-			Solid,		// �ӂ��̔�
-			Dissolving,	// �n���Ă���r��
-			Gone,		// �n���؂��āA�`���Ȃ��Ȃ���
-			Restoring,	// �߂��Ă���r��
+			Solid,		// ふつうの箱
+			Dissolving,	// 溶けている途中
+			Gone,		// 溶け切って、描かなくなった
+			Restoring,	// 戻っている途中
 		};
 
-		// STEP7: �n�����ԂƁA�i�݋(0 �̂Ƃ����̔��A1 �̂Ƃ��S��������)�B�O�̃t���[���̒l���o���Ă����̂Ń����o�ϐ��ɂ���
+		// STEP7: 溶ける状態と、進み具合(0 のとき元の箱、1 のとき全部消える)。前のフレームの値を覚えておくのでメンバ変数にする
 		DissolveState m_state = DissolveState::Solid;
 		float m_progress = 0.0f;
 
-		// STEP7: �����肪�L���ȂƂ� true�B�͂��߂͗L���B�~�߂���߂����肷��̂́A�l���ς�����Ƃ������ɂ���
+		// STEP7: 当たりが有効なとき true。はじめは有効。止めたり戻したりするのは、値が変わったときだけにする
 		bool m_isCollisionActive = true;
 
-		// STEP7: �߂��������Ƃ𓚂��Ă��炤�N���X(�{�^���̊��蓖�ẮAPlayerInput �������m���Ă���)
+		// STEP7: 戻したいことを答えてもらうクラス(ボタンの割り当ては、PlayerInput だけが知っている)
 		PlayerInput m_input;
 	};
 }

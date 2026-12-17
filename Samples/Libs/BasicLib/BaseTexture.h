@@ -1,6 +1,6 @@
 /*!
 @file BaseTexture.h
-@brief ƒeƒNƒXƒ`ƒƒƒNƒ‰ƒX
+@brief ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚¯ãƒ©ã‚¹
 @copyright Copyright (c) 2022 WiZ Tamura Hiroki,Yamanoi Yasushi.
  MIT License URL: https://opensource.org/license/mit
 */
@@ -11,75 +11,75 @@
 namespace basecross {
 
 	//--------------------------------------------------------------------------------------
-	///	ƒeƒNƒXƒ`ƒƒ
+	///	ãƒ†ã‚¯ã‚¹ãƒãƒ£
 	//--------------------------------------------------------------------------------------
 	class BaseTexture {
-		ComPtr<ID3D12Resource> m_texture; //ƒeƒNƒXƒ`ƒƒƒŠƒ\[ƒX
-		ComPtr<ID3D12Resource> m_textureUploadHeap; //ƒeƒNƒXƒ`ƒƒ‚ÌƒAƒbƒvƒ[ƒhƒq[ƒv
-		DirectX::ScratchImage m_image; //ƒCƒ[ƒW
-		std::vector<D3D12_SUBRESOURCE_DATA> m_subresources; //ƒTƒuƒŠƒ\[ƒX
-		CD3DX12_CPU_DESCRIPTOR_HANDLE m_maphandle; //ƒ}ƒbƒvƒnƒ“ƒhƒ‹
-		UINT m_srvIndex; //ƒVƒF[ƒ_[ƒŠƒ\[ƒXƒrƒ…[‚ÌƒCƒ“ƒfƒbƒNƒX
+		ComPtr<ID3D12Resource> m_texture; //ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒªã‚½ãƒ¼ã‚¹
+		ComPtr<ID3D12Resource> m_textureUploadHeap; //ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®ã‚¢ãƒƒãƒ—ãƒ­ãƒ¼ãƒ‰ãƒ’ãƒ¼ãƒ—
+		DirectX::ScratchImage m_image; //ã‚¤ãƒ¡ãƒ¼ã‚¸
+		std::vector<D3D12_SUBRESOURCE_DATA> m_subresources; //ã‚µãƒ–ãƒªã‚½ãƒ¼ã‚¹
+		CD3DX12_CPU_DESCRIPTOR_HANDLE m_maphandle; //ãƒãƒƒãƒ—ãƒãƒ³ãƒ‰ãƒ«
+		UINT m_srvIndex; //ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ãƒªã‚½ãƒ¼ã‚¹ãƒ“ãƒ¥ãƒ¼ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹
 		BaseTexture() {}
-		//ƒtƒ@ƒCƒ‹‚©‚çƒeƒNƒXƒ`ƒƒì¬(SRV‚àì¬‚·‚é)
+		//ãƒ•ã‚¡ã‚¤ãƒ«ã‹ã‚‰ãƒ†ã‚¯ã‚¹ãƒãƒ£ä½œæˆ(SRVã‚‚ä½œæˆã™ã‚‹)
 		static std::shared_ptr<BaseTexture>
 			CreateBaseTextureFromFilePrim(ID3D12GraphicsCommandList* pCommandList, const std::wstring& fileName, const CD3DX12_CPU_DESCRIPTOR_HANDLE& mapHandle);
-		//“Ç‚İ‚İÏ‚İ‚ÌƒCƒ[ƒWim_imagej‚©‚çƒeƒNƒXƒ`ƒƒƒŠƒ\[ƒX‚ÆSRV‚ğì¬‚·‚éiƒtƒ@ƒCƒ‹”ÅEƒƒ‚ƒŠ”ÅEƒsƒNƒZƒ‹”Å‚Å‹¤’Êj
+		//èª­ã¿è¾¼ã¿æ¸ˆã¿ã®ã‚¤ãƒ¡ãƒ¼ã‚¸ï¼ˆm_imageï¼‰ã‹ã‚‰ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒªã‚½ãƒ¼ã‚¹ã¨SRVã‚’ä½œæˆã™ã‚‹ï¼ˆãƒ•ã‚¡ã‚¤ãƒ«ç‰ˆãƒ»ãƒ¡ãƒ¢ãƒªç‰ˆãƒ»ãƒ”ã‚¯ã‚»ãƒ«ç‰ˆã§å…±é€šï¼‰
 		static std::shared_ptr<BaseTexture>
 			CreateFromLoadedImagePrim(ID3D12GraphicsCommandList* pCommandList, const std::shared_ptr<BaseTexture>& ptrTexture,
 				const DirectX::TexMetadata& metadata, const std::wstring& name, const CD3DX12_CPU_DESCRIPTOR_HANDLE& mapHandle);
-		//SRV‚Ìƒnƒ“ƒhƒ‹‚ğV‚µ‚­•¥‚¢o‚·
+		//SRVã®ãƒãƒ³ãƒ‰ãƒ«ã‚’æ–°ã—ãæ‰•ã„å‡ºã™
 		static CD3DX12_CPU_DESCRIPTOR_HANDLE NewSrvHandle(UINT& srvIndex);
 	public:
 		~BaseTexture() {}
-		//ƒeƒNƒXƒ`ƒƒ‚Ìæ“¾
+		//ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®å–å¾—
 		ComPtr<ID3D12Resource> GetTexture() const {
 			return m_texture;
 		}
-		//ƒeƒNƒXƒ`ƒƒ‚ÌƒAƒbƒvƒ[ƒhƒq[ƒv‚Ìæ“¾
+		//ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®ã‚¢ãƒƒãƒ—ãƒ­ãƒ¼ãƒ‰ãƒ’ãƒ¼ãƒ—ã®å–å¾—
 		ComPtr<ID3D12Resource> GetTextureUploadHeap() const {
 			return m_textureUploadHeap;
 		}
-		//ƒ}ƒbƒvƒnƒ“ƒhƒ‹‚Ìæ“¾
+		//ãƒãƒƒãƒ—ãƒãƒ³ãƒ‰ãƒ«ã®å–å¾—
 		CD3DX12_CPU_DESCRIPTOR_HANDLE GetMapHandle() const {
 			return m_maphandle;
 		}
-		//ƒVƒF[ƒ_[ƒŠƒ\[ƒXƒrƒ…[ƒCƒ“ƒfƒbƒNƒX‚Ìİ’è
+		//ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ãƒªã‚½ãƒ¼ã‚¹ãƒ“ãƒ¥ãƒ¼ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã®è¨­å®š
 		void SetSrvIndex(UINT srvIndex) {
 			m_srvIndex = srvIndex;
 		}
-		//ƒVƒF[ƒ_[ƒŠƒ\[ƒXƒrƒ…[ƒCƒ“ƒfƒbƒNƒX‚Ìæ“¾
+		//ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ãƒªã‚½ãƒ¼ã‚¹ãƒ“ãƒ¥ãƒ¼ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã®å–å¾—
 		UINT GetSrvIndex() const {
 			return m_srvIndex;
 		}
-		//ƒTƒuƒŠƒ\[ƒX‚ÌƒAƒbƒvƒf[ƒg‚ÆƒVƒF[ƒ_ƒŠƒ\[ƒXƒrƒ…[‚Ìì¬
+		//ã‚µãƒ–ãƒªã‚½ãƒ¼ã‚¹ã®ã‚¢ãƒƒãƒ—ãƒ‡ãƒ¼ãƒˆã¨ã‚·ã‚§ãƒ¼ãƒ€ãƒªã‚½ãƒ¼ã‚¹ãƒ“ãƒ¥ãƒ¼ã®ä½œæˆ
 		void UpdateSRAndCreateSRV(ID3D12GraphicsCommandList* pCommandList);
-		//ƒtƒ@ƒCƒ‹‚©‚çƒeƒNƒXƒ`ƒƒì¬(SRV‚àì¬‚·‚é)
+		//ãƒ•ã‚¡ã‚¤ãƒ«ã‹ã‚‰ãƒ†ã‚¯ã‚¹ãƒãƒ£ä½œæˆ(SRVã‚‚ä½œæˆã™ã‚‹)
 		static std::shared_ptr<BaseTexture> CreateTextureFromFile(ID3D12GraphicsCommandList* pCommandList, const std::wstring& filename);
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ƒƒ‚ƒŠã‚Ì‰æ‘œƒf[ƒ^iPNGAJPGADDSATGAAHDR‚È‚Ç‚Ìƒtƒ@ƒCƒ‹‚Ì’†gj‚©‚çƒeƒNƒXƒ`ƒƒ‚ğì¬‚·‚é(SRV‚àì¬‚·‚é)B
-		glb‚É–„‚ß‚Ü‚ê‚½‰æ‘œ‚È‚ÇAƒtƒ@ƒCƒ‹‚É‚È‚Á‚Ä‚¢‚È‚¢ƒf[ƒ^‚Ég‚¤
-		@param[in]	pCommandList	ƒRƒ}ƒ“ƒhƒŠƒXƒg
-		@param[in]	pData	‰æ‘œƒf[ƒ^
-		@param[in]	dataSize	‰æ‘œƒf[ƒ^‚ÌƒoƒCƒg”
-		@param[in]	formatHint	‰æ‘œ‚Ìí—Şi"png"A"jpg"A"dds"A"tga"A"hdr"‚È‚ÇBdds‚Ætga‚ÆhdrˆÈŠO‚ÍWIC‚Å“Ç‚Şj
-		@param[in]	name	ƒGƒ‰[•\¦—p‚Ì–¼‘O
-		@return	ƒeƒNƒXƒ`ƒƒ
+		@brief	ãƒ¡ãƒ¢ãƒªä¸Šã®ç”»åƒãƒ‡ãƒ¼ã‚¿ï¼ˆPNGã€JPGã€DDSã€TGAã€HDRãªã©ã®ãƒ•ã‚¡ã‚¤ãƒ«ã®ä¸­èº«ï¼‰ã‹ã‚‰ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’ä½œæˆã™ã‚‹(SRVã‚‚ä½œæˆã™ã‚‹)ã€‚
+		glbã«åŸ‹ã‚è¾¼ã¾ã‚ŒãŸç”»åƒãªã©ã€ãƒ•ã‚¡ã‚¤ãƒ«ã«ãªã£ã¦ã„ãªã„ãƒ‡ãƒ¼ã‚¿ã«ä½¿ã†
+		@param[in]	pCommandList	ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆ
+		@param[in]	pData	ç”»åƒãƒ‡ãƒ¼ã‚¿
+		@param[in]	dataSize	ç”»åƒãƒ‡ãƒ¼ã‚¿ã®ãƒã‚¤ãƒˆæ•°
+		@param[in]	formatHint	ç”»åƒã®ç¨®é¡ï¼ˆ"png"ã€"jpg"ã€"dds"ã€"tga"ã€"hdr"ãªã©ã€‚ddsã¨tgaã¨hdrä»¥å¤–ã¯WICã§èª­ã‚€ï¼‰
+		@param[in]	name	ã‚¨ãƒ©ãƒ¼è¡¨ç¤ºç”¨ã®åå‰
+		@return	ãƒ†ã‚¯ã‚¹ãƒãƒ£
 		*/
 		//--------------------------------------------------------------------------------------
 		static std::shared_ptr<BaseTexture> CreateTextureFromMemory(ID3D12GraphicsCommandList* pCommandList,
 			const void* pData, size_t dataSize, const std::wstring& formatHint, const std::wstring& name);
 		//--------------------------------------------------------------------------------------
 		/*!
-		@brief	ƒsƒNƒZƒ‹”z—ñ‚©‚çƒeƒNƒXƒ`ƒƒ‚ğì¬‚·‚é(SRV‚àì¬‚·‚é)
-		@param[in]	pCommandList	ƒRƒ}ƒ“ƒhƒŠƒXƒg
-		@param[in]	width	•
-		@param[in]	height	‚‚³
-		@param[in]	format	ƒsƒNƒZƒ‹‚ÌŒ`®iB8G8R8A8_UNORM‚È‚Çj
-		@param[in]	pPixels	ƒsƒNƒZƒ‹”z—ñ
-		@param[in]	rowPitch	1s‚ÌƒoƒCƒg”
-		@return	ƒeƒNƒXƒ`ƒƒ
+		@brief	ãƒ”ã‚¯ã‚»ãƒ«é…åˆ—ã‹ã‚‰ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’ä½œæˆã™ã‚‹(SRVã‚‚ä½œæˆã™ã‚‹)
+		@param[in]	pCommandList	ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆ
+		@param[in]	width	å¹…
+		@param[in]	height	é«˜ã•
+		@param[in]	format	ãƒ”ã‚¯ã‚»ãƒ«ã®å½¢å¼ï¼ˆB8G8R8A8_UNORMãªã©ï¼‰
+		@param[in]	pPixels	ãƒ”ã‚¯ã‚»ãƒ«é…åˆ—
+		@param[in]	rowPitch	1è¡Œã®ãƒã‚¤ãƒˆæ•°
+		@return	ãƒ†ã‚¯ã‚¹ãƒãƒ£
 		*/
 		//--------------------------------------------------------------------------------------
 		static std::shared_ptr<BaseTexture> CreateTextureFromPixels(ID3D12GraphicsCommandList* pCommandList,

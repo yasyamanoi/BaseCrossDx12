@@ -1,45 +1,45 @@
 /*!
 @file Coin.cpp
-@brief �R�C���̃I�u�W�F�N�g ����
+@brief コインのオブジェクト 実体
 */
 
 #include "stdafx.h"
 #include "Coin.h"
-// �e�N�X�`���E���f���E�^�O�̃L�[
+// テクスチャ・モデル・タグのキー
 #include "ResourceKeys.h"
-// �p�x�̐܂�Ԃ��� std::fmod ���g��
+// 角度の折り返しに std::fmod を使う
 #include <cmath>
 
 namespace basecross
 {
-	// coin.fbx ��ǂݍ��񂾂܂܂̃R�C���̒��a(�Q�[���̒��̒P�ʂ� 36m �ɂ��Ȃ�B����)�B
-	// �R�m�̐g�� 2.54m �Ɣ�ׂċ���Ȃ̂ŁA�k�߂Ďg��
+	// coin.fbx を読み込んだままのコインの直径(ゲームの中の単位で 36m にもなる。実測)。
+	// 騎士の身長 2.54m と比べて巨大なので、縮めて使う
 	constexpr float ModelDiameter = 36.0f;
-	// �Q�[���̒��ł̃R�C���̒��a(m)�B�v���C���[�̑�(�J�v�Z��)�̒��a 0.8m �ɍ��킹��
+	// ゲームの中でのコインの直径(m)。プレイヤーの体(カプセル)の直径 0.8m に合わせた
 	constexpr float CoinDiameter = 0.8f;
-	// Transform �ɐݒ肷��傫���B���f���̒��a�� CoinDiameter �ɂȂ�{��(�{���Ȃ̂ŒP�ʂ͖���)
+	// Transform に設定する大きさ。モデルの直径が CoinDiameter になる倍率(倍率なので単位は無い)
 	constexpr float CoinScale = CoinDiameter / ModelDiameter;
-	// �R�C���𗧂����邽�߂ɁAX ���܂��ɉ񂷊p�x(�x)�B���f���͉~�Ղ��Q�������œǂݍ��܂��(����)
+	// コインを立たせるために、X 軸まわりに回す角度(度)。モデルは円盤が寝た向きで読み込まれる(実測)
 	constexpr float StandUpDegrees = 90.0f;
-	// �R�C�����c�̎��̂܂�����鑬��(�x/�b)
+	// コインが縦の軸のまわりを回る速さ(度/秒)
 	constexpr float SpinSpeedDegrees = 90.0f;
-	// ��]�p��܂�Ԃ�1���̊p�x(�x)
+	// 回転角を折り返す1周の角度(度)
 	constexpr float FullTurnDegrees = 360.0f;
-	// �G�ꂽ�ƌ��Ȃ����̒��a(m)�B�����ڂƓ����ɂ���
+	// 触れたと見なす球の直径(m)。見た目と同じにした
 	constexpr float CollisionDiameter = CoinDiameter;
 
-	// �R���X�g���N�^
-	// �󂯎�����l���A�������q���X�g�Ń����o�ϐ��ɓ����
+	// コンストラクタ
+	// 受け取った値を、初期化子リストでメンバ変数に入れる
 	Coin::Coin(const std::shared_ptr<Stage>& stage, const Vec3& position) :
 		GameObject(stage),
 		m_startPosition(position)
 	{
 	}
 
-	// ����������
+	// 初期化処理
 	void Coin::OnCreate()
 	{
-		// �u����̓R�C�����v�Ƃ�����(�^�O)��t����B���肪�R�C�����ǂ������A���O�ŕ�����悤�ɂȂ�
+		// 「これはコインだ」という印(タグ)を付ける。相手がコインかどうかを、名前で聞けるようになる
 		AddTag(TagKey::Coin);
 		SetupShadow();
 		SetupDraw();
@@ -47,78 +47,78 @@ namespace basecross
 		SetupCollision();
 	}
 
-	// �X�V����
+	// 更新処理
 	void Coin::OnUpdate(double delta)
 	{
 		const float deltaSeconds = static_cast<float>(delta);
-		// 1�b������̉�]��(�x/�b) �~ �o�ߎ���(�b)�BFPS ������Ă��A1�b�Ԃɉ��p�x�͓����ɂȂ�B
-		// �p�x�����������Ȃ��悤�A1�����Ƃɐ܂�Ԃ�
+		// 1秒あたりの回転量(度/秒) × 経過時間(秒)。FPS が違っても、1秒間に回る角度は同じになる。
+		// 角度が増え続けないよう、1周ごとに折り返す
 		m_spinDegrees = std::fmod(m_spinDegrees + SpinSpeedDegrees * deltaSeconds, FullTurnDegrees);
 		ApplyRotation();
 	}
 
-	// �W�߂�ꂽ�Ƃ��̏���
+	// 集められたときの処理
 	void Coin::Collect()
 	{
-		// STEP2: �����������Ăق����ƁA�X�e�[�W�ɗ���(�e�� Vanish �Ɠ���)�B
-		// ��14��� SetDrawActive / SetUpdateActive �́A�����Ȃ����ē������~�߂邾���ŁA�R�C���͈ꗗ�Ɏc��A���������g�����܂܂������B
-		// RemoveGameObject �́A�ꗗ����O���B�ق��� shared_ptr �Ŏ����Ă���҂����Ȃ���΁A���������Еt���B������͎̂��̃t���[���̍ŏ�
+		// STEP2: 自分を消してほしいと、ステージに頼む(弾の Vanish と同じ)。
+		// 第14回の SetDrawActive / SetUpdateActive は、見えなくして動きを止めるだけで、コインは一覧に残り、メモリも使ったままだった。
+		// RemoveGameObject は、一覧から外す。ほかに shared_ptr で持っている者がいなければ、メモリも片付く。消えるのは次のフレームの最初
 		GetStage()->RemoveGameObject(GetThis<Coin>());
 	}
 
-	// �e(�V���h�E�}�b�v)��p�ӂ���
+	// 影(シャドウマップ)を用意する
 	void Coin::SetupShadow()
 	{
-		// �R�C���̃��f���̓{�[����1���������A�������Ȃ��̂ŁA���Ɠ����ÓI�ȉe�ł悢�B
-		// �e�̌`�Ɏg�����b�V���́A���f���������Ă���(�����ڂƓ���)
+		// コインのモデルはボーンを1つだけ持つが、動かさないので、箱と同じ静的な影でよい。
+		// 影の形に使うメッシュは、モデルが持っている(見た目と同じ)
 		const std::shared_ptr<BaseModel> model = BaseScene::Get()->GetModel(ModelKey::Coin);
 		auto shadow = AddComponent<Shadowmap>();
 		shadow->SetBaseMesh(model->GetMesh());
 	}
 
-	// ������(�`��R���|�[�l���g)��p�ӂ���
+	// 見た目(描画コンポーネント)を用意する
 	void Coin::SetupDraw()
 	{
-		// ���Ɠ����ÓI�ȕ`��R���|�[�l���g�ɁA���f���̃��b�V����n���B�R�C���̓{�[���̃A�j���[�V�������g��Ȃ�
+		// 箱と同じ静的な描画コンポーネントに、モデルのメッシュを渡す。コインはボーンのアニメーションを使わない
 		const std::shared_ptr<BaseModel> model = BaseScene::Get()->GetModel(ModelKey::Coin);
 		auto draw = AddComponent<PNTStaticDraw>();
 		draw->SetBaseMesh(model->GetMesh());
-		// ���f����ǂނƂ��ɖ͗l�͓ǂ܂Ȃ������̂ŁAScene �ɓo�^�����͗l�������œ\��
+		// モデルを読むときに模様は読まなかったので、Scene に登録した模様をここで貼る
 		draw->SetBaseTexture(TextureKey::Dungeon);
-		// ���̕������Ƃ����e���A�R�C���̕\�ʂɂ��f��悤�ɂ���
+		// 他の物が落とした影が、コインの表面にも映るようにする
 		draw->SetOwnShadowActive(true);
 	}
 
-	// �ʒu�E�傫���E������ݒ肷��
+	// 位置・大きさ・向きを設定する
 	void Coin::SetupTransform()
 	{
 		auto transform = GetComponent<Transform>();
-		// ���f���̌��_�̓R�C���̒��S�Ȃ̂ŁA�ʒu�̓R�C���̒��S�̈ʒu�ɂȂ�
+		// モデルの原点はコインの中心なので、位置はコインの中心の位置になる
 		transform->SetPosition(m_startPosition);
-		// �k�߂�{���́A�c�E���E���݂œ����ɂ���(�`���ς��Ȃ��悤��)
+		// 縮める倍率は、縦・横・厚みで同じにする(形が変わらないように)
 		transform->SetScale(Vec3(CoinScale, CoinScale, CoinScale));
 		ApplyRotation();
 	}
 
-	// �Փ˔����p�ӂ���
+	// 衝突判定を用意する
 	void Coin::SetupCollision()
 	{
-		// ���̌`�̏Փ˔����t����B�傫���ɂ� Transform �̑傫��(CoinScale)���|����̂ŁA
-		// �|����O�̒l�ɒ����ēn���B�����Ȃ��ƁA�G���͈͂� CoinScale �{�̋ɏ��̋��ɂȂ�
+		// 球の形の衝突判定を付ける。大きさには Transform の大きさ(CoinScale)も掛かるので、
+		// 掛かる前の値に直して渡す。直さないと、触れる範囲が CoinScale 倍の極小の球になる
 		auto collision = AddComponent<CollisionSphere>();
 		collision->SetBaseDiameter(CollisionDiameter / CoinScale);
-		// �R�C���͓����Ȃ����Ȃ̂� Fixed(�Œ�)�ɂ���B�R�[���o�b�N�́AFixed �łȂ��v���C���[�̑��ɂ�������
+		// コインは動かない側なので Fixed(固定)にする。コールバックは、Fixed でないプレイヤーの側にだけ来る
 		collision->SetFixed(true);
-		// �����߂����ɁA�ʂ蔲��������B�Ԃ�����(�G�ꂽ)���Ƃ������A�R�[���o�b�N�ŕ�����B
-		// �w�肵�Ȃ�(Auto)�ƁA���ʂ̔��Ɠ����悤�ɕǂɂȂ��āA�v���C���[���ʂ�Ȃ��Ȃ�
+		// 押し戻さずに、通り抜けさせる。ぶつかった(触れた)ことだけが、コールバックで分かる。
+		// 指定しない(Auto)と、普通の箱と同じように壁になって、プレイヤーが通れなくなる
 		collision->SetAfterCollision(AfterCollision::None);
 	}
 
-	// ���̉�]�p�� Transform �ɐݒ肷��
+	// 今の回転角を Transform に設定する
 	void Coin::ApplyRotation()
 	{
-		// SetRotation �� (X, Y, Z) �́AX ���܂��ɉ񂵂ė����������ƁA���E�� Y ���܂��ɉ�鏇�Ɍ���(����)�B
-		// ������A�������܂܁A�c�̎��̂܂������邭����BSetRotation �̓��W�A���Ŏ󂯎��̂ŁA�x����ϊ�����
+		// SetRotation の (X, Y, Z) は、X 軸まわりに回して立たせたあと、世界の Y 軸まわりに回る順に効く(実測)。
+		// だから、立ったまま、縦の軸のまわりをくるくる回る。SetRotation はラジアンで受け取るので、度から変換する
 		const Vec3 rotation(XMConvertToRadians(StandUpDegrees), XMConvertToRadians(m_spinDegrees), 0.0f);
 		GetComponent<Transform>()->SetRotation(rotation);
 	}

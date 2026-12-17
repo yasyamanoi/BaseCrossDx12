@@ -1,57 +1,57 @@
 /*!
 @file Bullet.cpp
-@brief �e�̃I�u�W�F�N�g ����
+@brief 弾のオブジェクト 実体
 */
 
 #include "stdafx.h"
 #include "Bullet.h"
-// ������������� Barrel �^�Ƃ��Ĉ����̂œǂݍ���
+// 当たった相手を Barrel 型として扱うので読み込む
 #include "Barrel.h"
-// �e�N�X�`���E���b�V���E�^�O�̃L�[
+// テクスチャ・メッシュ・タグのキー
 #include "ResourceKeys.h"
 
 namespace basecross
 {
-	// �e�̒��a(m)
+	// 弾の直径(m)
 	constexpr float BulletDiameter = 0.3f;
-	// �e�̑���(m/�b)�B��������ƁA1�t���[���Ői�ދ����������Ȃ�A���������щz���ē�����Ȃ��Ȃ�
-	// (�Փ˔���́A���̏u�Ԃɏd�Ȃ��Ă��邩�����𒲂ׂ邽��)�B
-	// 10m/�b�Ȃ�A60fps ��1�t���[���ɖ� 0.17m �i�݁A�e�̒��a(0.3m)���Z���B
-	// ����: ���� 0.5m �̖�̒��� 60fps ��17�������ƁA10m/�b�� 25m/�b�͑S�e�����A50m/�b��16���A100m/�b��4������������Ȃ�����
+	// 弾の速さ(m/秒)。速すぎると、1フレームで進む距離が長くなり、薄い物を飛び越えて当たらなくなる
+	// (衝突判定は、その瞬間に重なっているかだけを調べるため)。
+	// 10m/秒なら、60fps で1フレームに約 0.17m 進み、弾の直径(0.3m)より短い。
+	// 実測: 厚さ 0.5m の門の柱に 60fps で17発ずつ撃つと、10m/秒と 25m/秒は全弾命中、50m/秒は16発、100m/秒は4発しか当たらなかった
 	constexpr float BulletSpeed = 10.0f;
-	// �e�����ł����鎞��(�b)�B���̎��Ԃ����ƁA���ɂ�������Ȃ��Ă��߂�B
-	// 1.5�b �~ 10m/�b = 15m ���(���̕��� 20m)
+	// 弾が飛んでいられる時間(秒)。この時間がたつと、何にも当たらなくても戻る。
+	// 1.5秒 × 10m/秒 = 15m 飛ぶ(床の幅は 20m)
 	constexpr float BulletLifeSeconds = 1.5f;
 
-	// �R���X�g���N�^
-	// STEP2: �󂯎�����l���A�������q���X�g�Ń����o�ϐ��ɓ����B�ʒu�ƌ����́A���Ƃ�(Launch)�Ɍ��܂�
+	// コンストラクタ
+	// STEP2: 受け取った値を、初期化子リストでメンバ変数に入れる。位置と向きは、撃つとき(Launch)に決まる
 	Bullet::Bullet(const std::shared_ptr<Stage>& stage, const std::shared_ptr<GameObject>& owner) :
 		GameObject(stage),
 		m_owner(owner)
 	{
 	}
 
-	// ����������
+	// 初期化処理
 	void Bullet::OnCreate()
 	{
 		SetupShadow();
 		SetupDraw();
 		SetupTransform();
 		SetupCollision();
-		// STEP2: ���������̒e�́A�������܂Ŏg��Ȃ��B�~�߂āA�B���Ă���
+		// STEP2: 作った直後の弾は、撃たれるまで使わない。止めて、隠しておく
 		SetActive(false);
 	}
 
-	// �X�V����
+	// 更新処理
 	void Bullet::OnUpdate(double delta)
 	{
 		const float deltaSeconds = static_cast<float>(delta);
 		auto transform = GetComponent<Transform>();
 
-		// ����(����1) �~ ����(m/�b) �~ �o�ߎ���(�b) = ���̃t���[���Ői�ދ���(m)
+		// 向き(長さ1) × 速さ(m/秒) × 経過時間(秒) = このフレームで進む距離(m)
 		transform->SetPosition(transform->GetPosition() + m_direction * (BulletSpeed * deltaSeconds));
 
-		// STEP2: �c��̎��Ԃ����炵�āA�Ȃ��Ȃ�����߂�
+		// STEP2: 残りの時間を減らして、なくなったら戻る
 		m_remainingSeconds -= deltaSeconds;
 		if (m_remainingSeconds <= 0.0f)
 		{
@@ -59,10 +59,10 @@ namespace basecross
 		}
 	}
 
-	// STEP2: ���̕��ɂԂ������ŏ��̃t���[���ɌĂ΂��B���ɓ������Ă��e�͖߂�
+	// STEP2: 他の物にぶつかった最初のフレームに呼ばれる。何に当たっても弾は戻る
 	void Bullet::OnCollisionEnter(const CollisionPair& pair)
 	{
-		// ���肪�M�Ȃ�A�󂵂Ă��炤
+		// 相手が樽なら、壊してもらう
 		const std::shared_ptr<Barrel> barrel = GetBarrel(pair);
 		if (barrel)
 		{
@@ -72,94 +72,94 @@ namespace basecross
 		Recall();
 	}
 
-	// �e(�V���h�E�}�b�v)��p�ӂ���
+	// 影(シャドウマップ)を用意する
 	void Bullet::SetupShadow()
 	{
-		// ���̒e�̉e�����B�e�̌`�Ɏg�����b�V���́A�����ڂƓ������ɂ���
+		// この弾の影を作る。影の形に使うメッシュは、見た目と同じ球にする
 		auto shadow = AddComponent<Shadowmap>();
 		shadow->SetBaseMesh(MeshKey::Sphere);
 	}
 
-	// ������(�`��R���|�[�l���g)��p�ӂ���
+	// 見た目(描画コンポーネント)を用意する
 	void Bullet::SetupDraw()
 	{
-		// �`��R���|�[�l���g��t���āA���̃��b�V���ƁA���Ɠ����͗l���w�肷��
+		// 描画コンポーネントを付けて、球のメッシュと、球と同じ模様を指定する
 		auto draw = AddComponent<PNTStaticDraw>();
 		draw->SetBaseMesh(MeshKey::Sphere);
 		draw->SetBaseTexture(TextureKey::Ball);
-		// ���Ɠ����͗l�ɂ͔������̕���������̂ŁA�����Č�����
+		// 球と同じ模様には半透明の部分があるので、透けて見せる
 		SetAlphaActive(true);
 	}
 
-	// STEP2: �傫����ݒ肷��B�ʒu�́A���Ƃ�(Launch)�Ɍ��߂�
+	// STEP2: 大きさを設定する。位置は、撃つとき(Launch)に決める
 	void Bullet::SetupTransform()
 	{
 		auto transform = GetComponent<Transform>();
-		// ���̃��b�V���͒��a 1m �Ȃ̂ŁA���a�����̂܂ܑ傫��(�{��)�ɂ���΁A���̒��a�̋��ɂȂ�
+		// 球のメッシュは直径 1m なので、直径をそのまま大きさ(倍率)にすれば、その直径の球になる
 		transform->SetScale(Vec3(BulletDiameter, BulletDiameter, BulletDiameter));
 	}
 
-	// �Փ˔����p�ӂ���
+	// 衝突判定を用意する
 	void Bullet::SetupCollision()
 	{
-		// ���̌`�̏Փ˔����t����B�傫���� Transform �̑傫��(���a 0.3m)�����̂܂܎g����
+		// 球の形の衝突判定を付ける。大きさは Transform の大きさ(直径 0.3m)がそのまま使われる
 		auto collision = AddComponent<CollisionSphere>();
-		// �e�� Fixed �ɂ��Ȃ��B�Ԃ������Ƃ��̃R�[���o�b�N�� Fixed �łȂ����ɂ�������̂ŁA
-		// �e�� OnCollisionEnter ���󂯎��ɂ� Fixed �łȂ��K�v������
+		// 弾は Fixed にしない。ぶつかったときのコールバックは Fixed でない側にだけ来るので、
+		// 弾が OnCollisionEnter を受け取るには Fixed でない必要がある
 		collision->SetFixed(false);
-		// �������҂Ƃ͓�����Ȃ��悤�ɂ���B�e�͌������҂̑̂Əd�Ȃ�ʒu���猂���o�����̂ŁA���O���Ȃ��ƁA�����Ă���(�ŏ��̏Փ˔����)�������҂ɓ������Ė߂�(60fps �ł̎����B�t���[�����[�g���Ⴂ�ƁA1�t���[���ő̂̊O�܂Ői��œ�����Ȃ����Ƃ�����)�B
-		// STEP2: ���O�́A�e��������Ƃ���1�񂾂��ɂ���B�e�͎g���񂷂̂ŁA�����тɑ����ƁA���O�̈ꗗ�����������Ă��܂�(�������肩�ǂ����͒��ׂ��ɑ������)�B
-		// �������҂����ɂ��Ȃ��Ƃ�(lock ����)�́A���O���鑊�肪���Ȃ��̂Ŕ�΂�
+		// 撃った者とは当たらないようにする。弾は撃った者の体と重なる位置から撃ち出されるので、除外しないと、撃ってすぐ(最初の衝突判定で)撃った者に当たって戻る(60fps での実測。フレームレートが低いと、1フレームで体の外まで進んで当たらないこともある)。
+		// STEP2: 除外は、弾を作ったときの1回だけにする。弾は使い回すので、撃つたびに足すと、除外の一覧が増え続けてしまう(同じ相手かどうかは調べずに足される)。
+		// 撃った者が既にいないとき(lock が空)は、除外する相手がいないので飛ばす
 		const std::shared_ptr<GameObject> owner = m_owner.lock();
 		if (owner)
 		{
 			collision->AddExcludeCollisionGameObject(owner);
 		}
-		// �R�C���͒ʂ蔲����B�^�O�ŏ��O����΁A�R�C�������������Ă��A��������������Ȃ��Ȃ�
-		// (OnCollisionEnter �̒��Ō������� return �����14��̂����Ƃ͈Ⴂ�A�Փ˔��肻�̂��̂��N���Ȃ�)
+		// コインは通り抜ける。タグで除外すれば、コインが何枚あっても、そもそも当たらなくなる
+		// (OnCollisionEnter の中で見分けて return する第14回のやり方とは違い、衝突判定そのものが起きない)
 		collision->AddExcludeCollisionTag(TagKey::Coin);
 	}
 
-	// �����������肪�M�Ȃ炻�̒M��Ԃ��B�M�łȂ���� nullptr ��Ԃ�
+	// 当たった相手が樽ならその樽を返す。樽でなければ nullptr を返す
 	std::shared_ptr<Barrel> Bullet::GetBarrel(const CollisionPair& pair) const
 	{
-		// ����̏Փ˔���R���|�[�l���g�� weak_ptr �Ŏ����Ă���Block() �� shared_ptr �����o�����A
-		// ���肪����������΋�(nullptr)�ɂȂ�̂ŁA�g���O�ɕK���m���߂�
+		// 相手の衝突判定コンポーネントは weak_ptr で持っている。lock() で shared_ptr を取り出すが、
+		// 相手がもう無ければ空(nullptr)になるので、使う前に必ず確かめる
 		const std::shared_ptr<Collision> otherCollision = pair.m_Dest.lock();
 		if (!otherCollision)
 		{
 			return nullptr;
 		}
 
-		// �{���ɒM�Ȃ� dynamic_pointer_cast ���������Ē��g������A�ǂ┠�ȂǕʂ̕��Ȃ� nullptr �ɂȂ�
+		// 本当に樽なら dynamic_pointer_cast が成功して中身が入り、壁や箱など別の物なら nullptr になる
 		return std::dynamic_pointer_cast<Barrel>(otherCollision->GetGameObject());
 	}
 
-	// STEP2: ���B�~�߂Ă����e���A�ʒu�ƌ��������߂āA�������n�߂�
+	// STEP2: 撃つ。止めていた弾を、位置と向きを決めて、動かし始める
 	void Bullet::Launch(const Vec3& position, const Vec3& direction)
 	{
-		// SetPosition �ł͂Ȃ� ResetPosition ���g���B�e���~�߂Ă���Ԃ́A�O�̃t���[���̈ʒu���X�V���ꂸ�A�Â��܂܎c���Ă���B
-		// SetPosition ���ƁA���̌Â��ʒu�����C�ɓ����Ă��������ɂȂ�A�������ꏊ���ǂȂǂɏd�Ȃ��Ă���Ƃ��A
-		// �Փ˔��肪�Ԉ�����������牟���߂��āA�e��ǂ̗��։����o�����Ƃ�����(����)�B
-		// ResetPosition �͍��̈ʒu�ƑO�̈ʒu�̗�����ݒ肷��̂ŁA�ŏ����炻���ɂ��������ɂȂ�(Player::ResetPosition �Ɠ������R)
+		// SetPosition ではなく ResetPosition を使う。弾を止めている間は、前のフレームの位置が更新されず、古いまま残っている。
+		// SetPosition だと、その古い位置から一気に動いてきた扱いになり、撃った場所が壁などに重なっているとき、
+		// 衝突判定が間違った向きから押し戻して、弾を壁の裏へ押し出すことがある(実測)。
+		// ResetPosition は今の位置と前の位置の両方を設定するので、最初からそこにいた扱いになる(Player::ResetPosition と同じ理由)
 		GetComponent<Transform>()->ResetPosition(position);
 		m_direction = direction;
 		m_remainingSeconds = BulletLifeSeconds;
 		SetActive(true);
 	}
 
-	// STEP2: ������Ĕ��ł���Œ�(�g�p��)�Ȃ� true ��Ԃ�
+	// STEP2: 撃たれて飛んでいる最中(使用中)なら true を返す
 	bool Bullet::IsActive() const
 	{
 		return m_isActive;
 	}
 
-	// STEP2: �e��߂��B�~�߂āA�B���B�����킯�ł͂Ȃ��̂ŁA���� Launch �ł܂��g����
+	// STEP2: 弾を戻す。止めて、隠す。消すわけではないので、次の Launch でまた使える
 	void Bullet::Recall()
 	{
-		// �߂��Ă���e���A������x�߂��Ȃ��B�ǂ̔��Ɣ��̌p���ڂ̂悤�ɁA2�̕��ɓ����ɏd�Ȃ�ƁA
-		// �����t���[���� OnCollisionEnter ��2��Ă΂�ARecall ��2��Ă΂��(����)�B1��ڂŋ󂫂ɂȂ��Ă���̂ŁA2��ڂ͉������Ȃ��B
-		// ����2��ڂ�ʂ��Ă������͕ς��Ȃ����A�߂��Ƃ��ɂ��邱�Ƃ��������Ƃ�(������A����炷�Ȃ�)�ɁA��d�Ɏ��s����Ȃ��悤�ɂ���
+		// 戻っている弾を、もう一度戻さない。壁の箱と箱の継ぎ目のように、2つの物に同時に重なると、
+		// 同じフレームに OnCollisionEnter が2回呼ばれ、Recall も2回呼ばれる(実測)。1回目で空きになっているので、2回目は何もしない。
+		// 今は2回目を通しても動きは変わらないが、戻すときにすることが増えたとき(数える、音を鳴らすなど)に、二重に実行されないようにする
 		if (!m_isActive)
 		{
 			return;
@@ -168,11 +168,11 @@ namespace basecross
 		SetActive(false);
 	}
 
-	// STEP2: �g�p�����󂫂���؂�ւ���
+	// STEP2: 使用中か空きかを切り替える
 	void Bullet::SetActive(bool isActive)
 	{
-		// SetUpdateActive �� OnUpdate �ƏՓ˔�����ASetDrawActive �͌����ڂƉe���~�߂�B�ʁX�̃t���O�Ȃ̂ŁA�������낦�Đ؂�ւ���B
-		// �Е��������ƁA�����Ȃ��e����ё����ĒM���󂵂���A�����Ȃ��e���󒆂Ɍ����������肷��(����)
+		// SetUpdateActive は OnUpdate と衝突判定を、SetDrawActive は見た目と影を止める。別々のフラグなので、両方そろえて切り替える。
+		// 片方だけだと、見えない弾が飛び続けて樽を壊したり、動かない弾が空中に見え続けたりする(実測)
 		SetUpdateActive(isActive);
 		SetDrawActive(isActive);
 		m_isActive = isActive;

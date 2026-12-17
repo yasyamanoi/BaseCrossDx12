@@ -1,95 +1,95 @@
 /*!
 @file ResultStage.cpp
-@brief Œ‹‰ÊƒXƒe[ƒWƒNƒ‰ƒX@À‘Ì
+@brief çµæœã‚¹ãƒ†ãƒ¼ã‚¸ã‚¯ãƒ©ã‚¹ã€€å®Ÿä½“
 */
 
 #include "stdafx.h"
 #include "ResultStage.h"
-// ‰æ‘œ‚ğo‚·”Â
+// ç”»åƒã‚’å‡ºã™æ¿
 #include "ImageSprite.h"
-// ”š‚ğo‚·“ü‚ê•¨
+// æ•°å­—ã‚’å‡ºã™å…¥ã‚Œç‰©
 #include "NumberDisplay.h"
-// ‰Û‘è2: ”š‚Ì•‚Æ‚‚³‚Ì”ä(DigitWidthPerHeight)‚ğg‚¤
+// èª²é¡Œ2: æ•°å­—ã®å¹…ã¨é«˜ã•ã®æ¯”(DigitWidthPerHeight)ã‚’ä½¿ã†
 #include "DigitSprite.h"
-// –ß‚éæ‚ÌƒXƒe[ƒW(‚±‚±(.cpp)‚Å“Ç‚İ‚Ş——R‚ÍATitleStage.cpp ‚Æ“¯‚¶)
+// æˆ»ã‚‹å…ˆã®ã‚¹ãƒ†ãƒ¼ã‚¸(ã“ã“(.cpp)ã§èª­ã¿è¾¼ã‚€ç†ç”±ã¯ã€TitleStage.cpp ã¨åŒã˜)
 #include "TitleStage.h"
-// ‰æ‘œ‚ÌƒL[
+// ç”»åƒã®ã‚­ãƒ¼
 #include "ResourceKeys.h"
 
 namespace basecross
 {
-	// Œ©o‚µ‚Ì‰æ‘œ‚ÌˆÊ’u(’†SBƒsƒNƒZƒ‹)‚ÆA‘å‚«‚³‚Ì”{—¦(ƒAƒgƒ‰ƒX‚Ì1ƒ}ƒX‚É‘Î‚·‚é”{—¦)B‰æ–Ê‚Ì’†S‚ª (0, 0) ‚ÅAx ‚Í‰E‚ª³Ay ‚Íã‚ª³
+	// è¦‹å‡ºã—ã®ç”»åƒã®ä½ç½®(ä¸­å¿ƒã€‚ãƒ”ã‚¯ã‚»ãƒ«)ã¨ã€å¤§ãã•ã®å€ç‡(ã‚¢ãƒˆãƒ©ã‚¹ã®1ãƒã‚¹ã«å¯¾ã™ã‚‹å€ç‡)ã€‚ç”»é¢ã®ä¸­å¿ƒãŒ (0, 0) ã§ã€x ã¯å³ãŒæ­£ã€y ã¯ä¸ŠãŒæ­£
 	constexpr float HeadlineCenterY = 210.0f;
 	constexpr float HeadlineScale = 1.0f;
 
-	// W‚ß‚½”‚ÆŠÔ‚Ì•\¦‚Ìİ’è(ƒsƒNƒZƒ‹)
-	// s‚Ì’†S‚Ì‚‚³(W‚ß‚½”‚Ìs‚ÆA‚©‚©‚Á‚½ŠÔ‚Ìs)
+	// é›†ã‚ãŸæ•°ã¨æ™‚é–“ã®è¡¨ç¤ºã®è¨­å®š(ãƒ”ã‚¯ã‚»ãƒ«)
+	// è¡Œã®ä¸­å¿ƒã®é«˜ã•(é›†ã‚ãŸæ•°ã®è¡Œã¨ã€ã‹ã‹ã£ãŸæ™‚é–“ã®è¡Œ)
 	constexpr float CoinRowCenterY = 80.0f;
 	constexpr float TimeRowCenterY = -30.0f;
-	// uCOINSvuTIMEv‚Ì•¶š‚Ì”Â‚ÌA’†S‚Ì x ‚ÆA‘å‚«‚³‚Ì”{—¦(ƒAƒgƒ‰ƒX‚Ì1ƒ}ƒX‚É‘Î‚·‚é”{—¦B1 ”{‚ÅA‰æ‘œ(256 x 64)‚ª‚»‚Ì‚Ü‚Ü‚Ì‘å‚«‚³‚Åo‚é)
+	// ã€ŒCOINSã€ã€ŒTIMEã€ã®æ–‡å­—ã®æ¿ã®ã€ä¸­å¿ƒã® x ã¨ã€å¤§ãã•ã®å€ç‡(ã‚¢ãƒˆãƒ©ã‚¹ã®1ãƒã‚¹ã«å¯¾ã™ã‚‹å€ç‡ã€‚1 å€ã§ã€ç”»åƒ(256 x 64)ãŒãã®ã¾ã¾ã®å¤§ãã•ã§å‡ºã‚‹)
 	constexpr float LabelCenterX = -250.0f;
 	constexpr float LabelScale = 1.0f;
-	// ”š‚Ì¶’[‚Ì x(W‚ß‚½”B‘S•”‚Ì”‚ÍA‚»‚Ì‰E‚Ç‚È‚è‚É’u‚­)
+	// æ•°å­—ã®å·¦ç«¯ã® x(é›†ã‚ãŸæ•°ã€‚å…¨éƒ¨ã®æ•°ã¯ã€ãã®å³ã©ãªã‚Šã«ç½®ã)
 	constexpr float DigitsLeft = -90.0f;
-	// ”š1•¶š‚Ì‚‚³(ƒsƒNƒZƒ‹)‚ÆŒ…”(2Œ…‚Å 99 ‚Ü‚Å)
+	// æ•°å­—1æ–‡å­—ã®é«˜ã•(ãƒ”ã‚¯ã‚»ãƒ«)ã¨æ¡æ•°(2æ¡ã§ 99 ã¾ã§)
 	constexpr float ResultDigitHeight = 64.0f;
 	constexpr int ResultDigitCount = 2;
-	// W‚ß‚½”‚Æ‘S•”‚Ì”‚Ì‚ ‚¢‚¾‚ÌŠÔŠu(ƒsƒNƒZƒ‹)BƒQ[ƒ€’†‚Ì•\¦(GameStage)‚Æ“¯‚¶‚­Au/v‚Ì‰æ‘œ‚Í–³‚¢‚Ì‚ÅA‚ ‚¯‚½ŠÔŠu‚Å‹æØ‚é
+	// é›†ã‚ãŸæ•°ã¨å…¨éƒ¨ã®æ•°ã®ã‚ã„ã ã®é–“éš”(ãƒ”ã‚¯ã‚»ãƒ«)ã€‚ã‚²ãƒ¼ãƒ ä¸­ã®è¡¨ç¤º(GameStage)ã¨åŒã˜ãã€ã€Œ/ã€ã®ç”»åƒã¯ç„¡ã„ã®ã§ã€ã‚ã‘ãŸé–“éš”ã§åŒºåˆ‡ã‚‹
 	constexpr float DigitsGap = 36.0f;
 
-	// ‰Û‘è2: “_”‚Ì•\¦‚Ìİ’è(ƒsƒNƒZƒ‹)BW‚ß‚½”‚ÆŠÔ‚Ì‰º‚ÉA‘å‚«‚­o‚·
+	// èª²é¡Œ2: ç‚¹æ•°ã®è¡¨ç¤ºã®è¨­å®š(ãƒ”ã‚¯ã‚»ãƒ«)ã€‚é›†ã‚ãŸæ•°ã¨æ™‚é–“ã®ä¸‹ã«ã€å¤§ããå‡ºã™
 	constexpr float ScoreRowCenterY = -150.0f;
 	constexpr float ScoreDigitHeight = 80.0f;
-	// “_”‚ÌŒ…”BÅ‘å‚Ì“_”‚Í 3000 “_‚É“Í‚©‚È‚¢‚Ì‚ÅA5Œ…(99999 ‚Ü‚Å)‚ ‚ê‚Î‘«‚è‚é
+	// ç‚¹æ•°ã®æ¡æ•°ã€‚æœ€å¤§ã®ç‚¹æ•°ã¯ 3000 ç‚¹ã«å±Šã‹ãªã„ã®ã§ã€5æ¡(99999 ã¾ã§)ã‚ã‚Œã°è¶³ã‚Šã‚‹
 	constexpr int ScoreDigitCount = 5;
 
-	// A ƒ{ƒ^ƒ“‚ğó‚¯•t‚¯n‚ß‚é‚Ü‚Å‚Ì‘Ò‚¿ŠÔ(•b)BŒ‹‰Ê‚ğŒ©‚éŠÔ‚ğæ‚é‚½‚ßA­‚µ‘Ò‚Â
+	// A ãƒœã‚¿ãƒ³ã‚’å—ã‘ä»˜ã‘å§‹ã‚ã‚‹ã¾ã§ã®å¾…ã¡æ™‚é–“(ç§’)ã€‚çµæœã‚’è¦‹ã‚‹æ™‚é–“ã‚’å–ã‚‹ãŸã‚ã€å°‘ã—å¾…ã¤
 	constexpr float InputDelaySeconds = 1.0f;
 
-	// ” value ‚ğA¶ã‚ÌŠp‚ª topLeft ‚ÌˆÊ’u‚ÉAdigitCount Œ…E1Œ…‚Ì‚‚³ digitHeight(ƒsƒNƒZƒ‹)‚Åo‚·Bo‚µ‚½”š‚Ì‘S‘Ì‚Ì•(ƒsƒNƒZƒ‹)‚ğ•Ô‚·
+	// æ•° value ã‚’ã€å·¦ä¸Šã®è§’ãŒ topLeft ã®ä½ç½®ã«ã€digitCount æ¡ãƒ»1æ¡ã®é«˜ã• digitHeight(ãƒ”ã‚¯ã‚»ãƒ«)ã§å‡ºã™ã€‚å‡ºã—ãŸæ•°å­—ã®å…¨ä½“ã®å¹…(ãƒ”ã‚¯ã‚»ãƒ«)ã‚’è¿”ã™
 	static float CreateNumber(const std::shared_ptr<Stage>& stage, const Vec2& topLeft, int value, int digitCount, float digitHeight)
 	{
-		// NumberDisplay ‚ÍA”š‚Ì”Â‚ğƒXƒe[ƒW‚Éì‚Á‚ÄA”‚ğ“n‚·‚Æ‚±‚ë‚Ü‚Å‚ªd–B
-		// ì‚Á‚½”Â‚ÍƒXƒe[ƒW‚ª‚Á‚Ä‚¢‚é‚Ì‚ÅANumberDisplay ©g‚ÍŠo‚¦‚Ä‚¨‚©‚È‚­‚Ä‚æ‚¢(‚±‚ÌŠÖ”‚ÌI‚í‚è‚ÅÁ‚¦‚Ä‚æ‚¢)
+		// NumberDisplay ã¯ã€æ•°å­—ã®æ¿ã‚’ã‚¹ãƒ†ãƒ¼ã‚¸ã«ä½œã£ã¦ã€æ•°ã‚’æ¸¡ã™ã¨ã“ã‚ã¾ã§ãŒä»•äº‹ã€‚
+		// ä½œã£ãŸæ¿ã¯ã‚¹ãƒ†ãƒ¼ã‚¸ãŒæŒã£ã¦ã„ã‚‹ã®ã§ã€NumberDisplay è‡ªèº«ã¯è¦šãˆã¦ãŠã‹ãªãã¦ã‚ˆã„(ã“ã®é–¢æ•°ã®çµ‚ã‚ã‚Šã§æ¶ˆãˆã¦ã‚ˆã„)
 		NumberDisplay display(stage, topLeft, digitCount, digitHeight);
 		display.SetValue(value);
 		return display.GetWidth();
 	}
 
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^BƒfƒoƒCƒX‚ÍAeƒNƒ‰ƒX(ƒXƒe[ƒW)‚Ö“n‚·
+	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã€‚ãƒ‡ãƒã‚¤ã‚¹ã¯ã€è¦ªã‚¯ãƒ©ã‚¹(ã‚¹ãƒ†ãƒ¼ã‚¸)ã¸æ¸¡ã™
 	ResultStage::ResultStage(ID3D12Device* pDevice, const GameResult& result) :
 		MenuStage(pDevice, InputDelaySeconds),
 		m_result(result)
 	{
 	}
 
-	// ‰æ–Ê‚É•À‚×‚é‰æ‘œ‚ğì‚é(uA ƒ{ƒ^ƒ“‚Ån‚ß‚év‚ÌˆÄ“à‚ÍAeƒNƒ‰ƒX‚ª•À‚×‚é)
+	// ç”»é¢ã«ä¸¦ã¹ã‚‹ç”»åƒã‚’ä½œã‚‹(ã€ŒA ãƒœã‚¿ãƒ³ã§å§‹ã‚ã‚‹ã€ã®æ¡ˆå†…ã¯ã€è¦ªã‚¯ãƒ©ã‚¹ãŒä¸¦ã¹ã‚‹)
 	void ResultStage::CreateSprites()
 	{
-		// Œ©o‚µ‚ÍAI‚í‚è•û‚ÅAƒAƒgƒ‰ƒX‚Ì‚Ç‚Ìƒ}ƒX‚ğo‚·‚©‚ğ‘I‚Ô
+		// è¦‹å‡ºã—ã¯ã€çµ‚ã‚ã‚Šæ–¹ã§ã€ã‚¢ãƒˆãƒ©ã‚¹ã®ã©ã®ãƒã‚¹ã‚’å‡ºã™ã‹ã‚’é¸ã¶
 		const UiCell headlineCell = (m_result.ending == GameEnding::Cleared) ? UiCell::Clear : UiCell::TimeUp;
 		AddGameObject<ImageSprite>(headlineCell, Vec2(0.0f, HeadlineCenterY), HeadlineScale);
 
-		// W‚ß‚½”‚Æ‘S•”‚Ì”BuCOINSv‚Ì•¶š‚Ì‰E‚ÉAuW‚ß‚½”  ‘S•”‚Ì”v‚Æ•À‚×‚é
+		// é›†ã‚ãŸæ•°ã¨å…¨éƒ¨ã®æ•°ã€‚ã€ŒCOINSã€ã®æ–‡å­—ã®å³ã«ã€ã€Œé›†ã‚ãŸæ•°  å…¨éƒ¨ã®æ•°ã€ã¨ä¸¦ã¹ã‚‹
 		const std::shared_ptr<Stage> stage = GetThis<Stage>();
 		AddGameObject<ImageSprite>(UiCell::CoinLabel, Vec2(LabelCenterX, CoinRowCenterY), LabelScale);
 		const float coinTop = CoinRowCenterY + ResultDigitHeight / 2.0f;
 		const float countWidth = CreateNumber(stage, Vec2(DigitsLeft, coinTop), m_result.coinCount, ResultDigitCount, ResultDigitHeight);
 		CreateNumber(stage, Vec2(DigitsLeft + countWidth + DigitsGap, coinTop), m_result.coinTotal, ResultDigitCount, ResultDigitHeight);
 
-		// ‚©‚©‚Á‚½ŠÔ(•b)B¬”“_ˆÈ‰º‚ÍØ‚èÌ‚Ä‚ÄA®”‚Ì•b‚Åo‚·
+		// ã‹ã‹ã£ãŸæ™‚é–“(ç§’)ã€‚å°æ•°ç‚¹ä»¥ä¸‹ã¯åˆ‡ã‚Šæ¨ã¦ã¦ã€æ•´æ•°ã®ç§’ã§å‡ºã™
 		AddGameObject<ImageSprite>(UiCell::TimeLabel, Vec2(LabelCenterX, TimeRowCenterY), LabelScale);
 		const float timeTop = TimeRowCenterY + ResultDigitHeight / 2.0f;
 		CreateNumber(stage, Vec2(DigitsLeft, timeTop), static_cast<int>(m_result.elapsedSeconds), ResultDigitCount, ResultDigitHeight);
 
-		// ‰Û‘è2: “_”BuSCOREv‚Ì•¶š‚Ì‰æ‘œ‚Í–³‚¢‚Ì‚ÅA”š‚¾‚¯‚ğA‰æ–Ê‚Ì^‚ñ’†‚ÉA‘å‚«‚­o‚·B
-		// ^‚ñ’†‚É’u‚­‚É‚ÍA”š‘S‘Ì‚Ì•‚ª—v‚éB”š1•¶š‚Ì•‚ÍA‚‚³‚Ì DigitWidthPerHeight ”{
+		// èª²é¡Œ2: ç‚¹æ•°ã€‚ã€ŒSCOREã€ã®æ–‡å­—ã®ç”»åƒã¯ç„¡ã„ã®ã§ã€æ•°å­—ã ã‘ã‚’ã€ç”»é¢ã®çœŸã‚“ä¸­ã«ã€å¤§ããå‡ºã™ã€‚
+		// çœŸã‚“ä¸­ã«ç½®ãã«ã¯ã€æ•°å­—å…¨ä½“ã®å¹…ãŒè¦ã‚‹ã€‚æ•°å­—1æ–‡å­—ã®å¹…ã¯ã€é«˜ã•ã® DigitWidthPerHeight å€
 		const float scoreWidth = static_cast<float>(ScoreDigitCount) * ScoreDigitHeight * DigitWidthPerHeight;
 		const float scoreTop = ScoreRowCenterY + ScoreDigitHeight / 2.0f;
 		CreateNumber(stage, Vec2(-scoreWidth / 2.0f, scoreTop), m_result.score, ScoreDigitCount, ScoreDigitHeight);
 	}
 
-	// A ƒ{ƒ^ƒ“‚ª‰Ÿ‚³‚ê‚½‚çAƒ^ƒCƒgƒ‹‚ÌƒXƒe[ƒW‚Ö–ß‚é
+	// A ãƒœã‚¿ãƒ³ãŒæŠ¼ã•ã‚ŒãŸã‚‰ã€ã‚¿ã‚¤ãƒˆãƒ«ã®ã‚¹ãƒ†ãƒ¼ã‚¸ã¸æˆ»ã‚‹
 	void ResultStage::OnConfirm()
 	{
 		BaseScene::Get()->ResetActiveStage<TitleStage>(m_pDevice);

@@ -1,6 +1,6 @@
 /*!
 @file WinMain.cpp
-@brief ƒGƒ“ƒgƒŠƒ|ƒCƒ“ƒg
+@brief ã‚¨ãƒ³ãƒˆãƒªãƒã‚¤ãƒ³ãƒˆ
 */
 
 
@@ -22,6 +22,6 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE, LPSTR, int nCmdShow)
 		FreeLibrary(hUser32);
 	}
 
-	basecross::BaseDevice device(1280, 720, L"Appendix03 •¨—ƒGƒ“ƒWƒ“‚É’u‚«Š·‚¦‚é");
+	basecross::BaseDevice device(1280, 720, L"Appendix03 ç‰©ç†ã‚¨ãƒ³ã‚¸ãƒ³ã«ç½®ãæ›ãˆã‚‹");
 	return basecross::App::Run(&device, hInstance, nCmdShow);
 }

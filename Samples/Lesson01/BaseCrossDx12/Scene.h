@@ -1,6 +1,6 @@
 /*!
 @file Scene.h
-@brief ƒV[ƒ“ƒNƒ‰ƒX
+@brief ã‚·ãƒ¼ãƒ³ã‚¯ãƒ©ã‚¹
 */
 #pragma once
 #include "stdafx.h"
@@ -9,7 +9,7 @@ namespace basecross {
 
 
 	//--------------------------------------------------------------------------------------
-	// ƒV[ƒ“
+	// ã‚·ãƒ¼ãƒ³
 	//--------------------------------------------------------------------------------------
 	class Scene : public BaseScene
 	{
@@ -25,7 +25,7 @@ namespace basecross {
 		virtual void ShadowPass(ID3D12GraphicsCommandList* pCommandList)override;
 		virtual void ScenePass(ID3D12GraphicsCommandList* pCommandList)override;
 	private:
-		// STEP4: ‹N“®‚µ‚Ä‚©‚ç‚ÌŒo‰ßŠÔ(•b)
+		// STEP4: èµ·å‹•ã—ã¦ã‹ã‚‰ã®çµŒéæ™‚é–“(ç§’)
 		double m_totalTime = 0.0;
 	};
 }

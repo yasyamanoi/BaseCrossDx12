@@ -1,12 +1,12 @@
 /*!
 @file Ball.h
-@brief ���̃I�u�W�F�N�g
+@brief 球のオブジェクト
 */
 
 
 #pragma once
 #include "stdafx.h"
-// �y��̃N���X���p������̂ŁA�w�b�_�œǂݍ���
+// 土台のクラスを継承するので、ヘッダで読み込む
 #include "GameObjectEx.h"
 
 namespace basecross
@@ -14,33 +14,33 @@ namespace basecross
 	class Ball : public GameObjectEx
 	{
 	public :
-		// �R���X�g���N�^�ƃf�X�g���N�^
-		// �ʒu�Ƒ��x(�P�ʂ�m/�b)���󂯎��
+		// コンストラクタとデストラクタ
+		// 位置と速度(単位はm/秒)を受け取る
 		Ball(const std::shared_ptr<Stage>& stage, const Vec3& position, const Vec3& velocity);
 		~Ball() override = default;
 
-		// ��������1�x�����Ă΂�鏉�����p�֐�
+		// 生成時に1度だけ呼ばれる初期化用関数
 		void OnCreate() override;
 
-		// ���t���[���Ă΂��X�V�p�֐�
+		// 毎フレーム呼ばれる更新用関数
 		void OnUpdate(double delta) override;
 
 	private:
-		// �e(�V���h�E�}�b�v)��p�ӂ���
+		// 影(シャドウマップ)を用意する
 		void SetupShadow();
 
-		// ������(�`��R���|�[�l���g)��p�ӂ���
+		// 見た目(描画コンポーネント)を用意する
 		void SetupDraw();
 
-		// �ŏ��̈ʒu��ݒ肷��
+		// 最初の位置を設定する
 		void SetupTransform();
 
-		// �����̃{�f�B��p�ӂ���
+		// 物理のボディを用意する
 		void SetupCollision();
 
-		// �������Ɏ󂯎�����l���o���Ă��������o�ϐ�
+		// 生成時に受け取った値を覚えておくメンバ変数
 		Vec3 m_startPosition;
-		// ���x(�P�ʂ�m/�b)�B�[�Ő܂�Ԃ��Ƃ��Ɍ�����ς���̂ŁA���t���[���l���ς��
+		// 速度(単位はm/秒)。端で折り返すときに向きを変えるので、毎フレーム値が変わる
 		Vec3 m_velocity;
 	};
 }

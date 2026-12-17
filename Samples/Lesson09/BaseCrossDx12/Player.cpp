@@ -1,34 +1,34 @@
 /*!
 @file Player.cpp
-@brief ƒvƒŒƒCƒ„[(ƒRƒ“ƒgƒ[ƒ‰‚Å“®‚©‚·‹…) À‘Ì
+@brief ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼(ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ã§å‹•ã‹ã™çƒ) å®Ÿä½“
 */
 
 #include "stdafx.h"
 #include "Player.h"
-// ƒeƒNƒXƒ`ƒƒ‚ÆƒƒbƒVƒ…‚ÌƒL[
+// ãƒ†ã‚¯ã‚¹ãƒãƒ£ã¨ãƒ¡ãƒƒã‚·ãƒ¥ã®ã‚­ãƒ¼
 #include "ResourceKeys.h"
-// std::clamp ‚ğg‚¤
+// std::clamp ã‚’ä½¿ã†
 #include <algorithm>
 
 namespace basecross
 {
-	// ƒXƒeƒBƒbƒN‚ğÅ‘å‚Ü‚Å“|‚µ‚½‚Æ‚«‚ÌˆÚ“®‚Ì‘¬‚³(m/•b)
+	// ã‚¹ãƒ†ã‚£ãƒƒã‚¯ã‚’æœ€å¤§ã¾ã§å€’ã—ãŸã¨ãã®ç§»å‹•ã®é€Ÿã•(m/ç§’)
 	constexpr float MoveSpeed = 4.0f;
-	// ƒ_ƒbƒVƒ…’†‚Ì‘¬‚³‚ªA‚Ó‚¾‚ñ‚Ì‰½”{‚É‚È‚é‚©(”{—¦‚È‚Ì‚Å’PˆÊ‚Í–³‚¢)
+	// ãƒ€ãƒƒã‚·ãƒ¥ä¸­ã®é€Ÿã•ãŒã€ãµã ã‚“ã®ä½•å€ã«ãªã‚‹ã‹(å€ç‡ãªã®ã§å˜ä½ã¯ç„¡ã„)
 	constexpr float DashSpeedScale = 2.0f;
-	// °‚©‚ç—‚¿‚È‚¢‚½‚ß‚ÌAŒ´“_‚©‚ç‚Ì‹——£‚ÌãŒÀ(m)B°(20m x 14m)‚Ì”¼•ª‚©‚ç‹…‚Ì”¼Œa0.5‚ğˆø‚¢‚½’l
+	// åºŠã‹ã‚‰è½ã¡ãªã„ãŸã‚ã®ã€åŸç‚¹ã‹ã‚‰ã®è·é›¢ã®ä¸Šé™(m)ã€‚åºŠ(20m x 14m)ã®åŠåˆ†ã‹ã‚‰çƒã®åŠå¾„0.5ã‚’å¼•ã„ãŸå€¤
 	constexpr float MoveLimitX = 9.5f;
 	constexpr float MoveLimitZ = 6.5f;
 
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	// ó‚¯æ‚Á‚½’l‚ğA‰Šú‰»qƒŠƒXƒg‚Åƒƒ“ƒo•Ï”‚É“ü‚ê‚é
+	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	// å—ã‘å–ã£ãŸå€¤ã‚’ã€åˆæœŸåŒ–å­ãƒªã‚¹ãƒˆã§ãƒ¡ãƒ³ãƒå¤‰æ•°ã«å…¥ã‚Œã‚‹
 	Player::Player(const std::shared_ptr<Stage>& stage, const Vec3& position) :
 		GameObject(stage),
 		m_startPosition(position)
 	{
 	}
 
-	// ‰Šú‰»ˆ—
+	// åˆæœŸåŒ–å‡¦ç†
 	void Player::OnCreate()
 	{
 		SetupShadow();
@@ -36,13 +36,13 @@ namespace basecross
 		SetupTransform();
 	}
 
-	// XVˆ—
+	// æ›´æ–°å‡¦ç†
 	void Player::OnUpdate(double delta)
 	{
-		// “ü—Í‚ğ“Ç‚ŞEˆÚ“®—Ê‚ğ‹‚ß‚éEˆÊ’u‚É”½‰f‚·‚éA‚Í Move ‚É‚Ü‚Æ‚ß‚½
+		// å…¥åŠ›ã‚’èª­ã‚€ãƒ»ç§»å‹•é‡ã‚’æ±‚ã‚ã‚‹ãƒ»ä½ç½®ã«åæ˜ ã™ã‚‹ã€ã¯ Move ã«ã¾ã¨ã‚ãŸ
 		Move(static_cast<float>(delta));
 
-		// STEP4: ‰½‚ğ‚µ‚½‚¢‚©‚ğ PlayerInput ‚É•·‚¢‚ÄA‘Î‰‚·‚éˆ—‚ğŒÄ‚ÔB‚Ç‚Ìƒ{ƒ^ƒ“‚©‚ÍA‚±‚±‚Å‚Í’m‚ç‚È‚­‚Ä‚æ‚¢
+		// STEP4: ä½•ã‚’ã—ãŸã„ã‹ã‚’ PlayerInput ã«èã„ã¦ã€å¯¾å¿œã™ã‚‹å‡¦ç†ã‚’å‘¼ã¶ã€‚ã©ã®ãƒœã‚¿ãƒ³ã‹ã¯ã€ã“ã“ã§ã¯çŸ¥ã‚‰ãªãã¦ã‚ˆã„
 		if (m_input.IsLookChangeTriggered())
 		{
 			ToggleLook();
@@ -53,67 +53,67 @@ namespace basecross
 		}
 	}
 
-	// ‰e(ƒVƒƒƒhƒEƒ}ƒbƒv)‚ğ—pˆÓ‚·‚é
+	// å½±(ã‚·ãƒ£ãƒ‰ã‚¦ãƒãƒƒãƒ—)ã‚’ç”¨æ„ã™ã‚‹
 	void Player::SetupShadow()
 	{
-		// ‚±‚ÌƒvƒŒƒCƒ„[‚Ì‰e‚ğì‚éB‰e‚ÌŒ`‚Ég‚¤ƒƒbƒVƒ…‚ÍAŒ©‚½–Ú‚Æ“¯‚¶‹…‚É‚·‚é
+		// ã“ã®ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®å½±ã‚’ä½œã‚‹ã€‚å½±ã®å½¢ã«ä½¿ã†ãƒ¡ãƒƒã‚·ãƒ¥ã¯ã€è¦‹ãŸç›®ã¨åŒã˜çƒã«ã™ã‚‹
 		auto shadow = AddComponent<Shadowmap>();
 		shadow->SetBaseMesh(MeshKey::Sphere);
 	}
 
-	// Œ©‚½–Ú(•`‰æƒRƒ“ƒ|[ƒlƒ“ƒg)‚ğ—pˆÓ‚·‚é
+	// è¦‹ãŸç›®(æç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ)ã‚’ç”¨æ„ã™ã‚‹
 	void Player::SetupDraw()
 	{
-		// •`‰æƒRƒ“ƒ|[ƒlƒ“ƒg‚ğ•t‚¯‚ÄA‹…‚ÌƒƒbƒVƒ…‚Æ–Í—l‚ğw’è‚·‚é
+		// æç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’ä»˜ã‘ã¦ã€çƒã®ãƒ¡ãƒƒã‚·ãƒ¥ã¨æ¨¡æ§˜ã‚’æŒ‡å®šã™ã‚‹
 		auto draw = AddComponent<PNTStaticDraw>();
 		draw->SetBaseMesh(MeshKey::Sphere);
-		// ”¼“§–¾‚Ì–Í—l‚Å‚Í‚È‚¢‚Ì‚ÅASetAlphaActive ‚Í•K—v‚È‚¢
+		// åŠé€æ˜ã®æ¨¡æ§˜ã§ã¯ãªã„ã®ã§ã€SetAlphaActive ã¯å¿…è¦ãªã„
 		draw->SetBaseTexture(TextureKey::Player);
 	}
 
-	// Å‰‚ÌˆÊ’u‚ğİ’è‚·‚é
+	// æœ€åˆã®ä½ç½®ã‚’è¨­å®šã™ã‚‹
 	void Player::SetupTransform()
 	{
 		auto transform = GetComponent<Transform>();
 		transform->SetPosition(m_startPosition);
 	}
 
-	// “ü—Í‚©‚çˆÚ“®—Ê‚ğ‹‚ß‚ÄAˆÊ’u‚É‘«‚·
+	// å…¥åŠ›ã‹ã‚‰ç§»å‹•é‡ã‚’æ±‚ã‚ã¦ã€ä½ç½®ã«è¶³ã™
 	void Player::Move(float deltaSeconds)
 	{
-		// STEP4: ˆÚ“®‚µ‚½‚¢•ûŒü‚Æƒ_ƒbƒVƒ…‚µ‚½‚¢‚©‚Ç‚¤‚©‚ÍAPlayerInput ‚É•·‚­
+		// STEP4: ç§»å‹•ã—ãŸã„æ–¹å‘ã¨ãƒ€ãƒƒã‚·ãƒ¥ã—ãŸã„ã‹ã©ã†ã‹ã¯ã€PlayerInput ã«èã
 		const Vec3 moveDirection = m_input.GetMoveDirection();
 
-		// ƒ_ƒbƒVƒ…‚µ‚½‚¢‚Æ‚«(ƒ{ƒ^ƒ“‚ğ‰Ÿ‚µ‚Ä‚¢‚éŠÔ)‚ÍA‘¬‚³‚ğ DashSpeedScale ”{‚É‚·‚é
+		// ãƒ€ãƒƒã‚·ãƒ¥ã—ãŸã„ã¨ã(ãƒœã‚¿ãƒ³ã‚’æŠ¼ã—ã¦ã„ã‚‹é–“)ã¯ã€é€Ÿã•ã‚’ DashSpeedScale å€ã«ã™ã‚‹
 		float speed = MoveSpeed;
 		if (m_input.IsDashing())
 		{
 			speed *= DashSpeedScale;
 		}
 
-		// •ûŒü(’·‚³0‚©‚ç1) ~ ‘¬‚³(m/•b) ~ Œo‰ßŠÔ(•b) = ‚±‚ÌƒtƒŒ[ƒ€‚ÌˆÚ“®—Ê(m)BÅ‘å‚Ü‚Å“|‚·‚Æ speed ‚Ì‘¬‚³‚É‚È‚é
+		// æ–¹å‘(é•·ã•0ã‹ã‚‰1) Ã— é€Ÿã•(m/ç§’) Ã— çµŒéæ™‚é–“(ç§’) = ã“ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®ç§»å‹•é‡(m)ã€‚æœ€å¤§ã¾ã§å€’ã™ã¨ speed ã®é€Ÿã•ã«ãªã‚‹
 		const Vec3 movement = moveDirection * (speed * deltaSeconds);
 
 		auto transform = GetComponent<Transform>();
 		Vec3 position = transform->GetPosition() + movement;
 
-		// °‚ÌŠO‚Éo‚È‚¢‚æ‚¤AˆÊ’u‚ğ”ÍˆÍ‚Ì’†‚Éû‚ß‚é
+		// åºŠã®å¤–ã«å‡ºãªã„ã‚ˆã†ã€ä½ç½®ã‚’ç¯„å›²ã®ä¸­ã«åã‚ã‚‹
 		position.x = std::clamp(position.x, -MoveLimitX, MoveLimitX);
 		position.z = std::clamp(position.z, -MoveLimitZ, MoveLimitZ);
 
 		transform->SetPosition(position);
 	}
 
-	// STEP4: Œ©‚½–Ú‚ğA’Êí‚Æ‚à‚¤1‚Â‚Ì–Í—l‚ÅŒğŒİ‚ÉØ‚è‘Ö‚¦‚é
+	// STEP4: è¦‹ãŸç›®ã‚’ã€é€šå¸¸ã¨ã‚‚ã†1ã¤ã®æ¨¡æ§˜ã§äº¤äº’ã«åˆ‡ã‚Šæ›¿ãˆã‚‹
 	void Player::ToggleLook()
 	{
 		m_isAlternateLook = !m_isAlternateLook;
 		const std::wstring& textureKey = m_isAlternateLook ? TextureKey::PlayerAlternate : TextureKey::Player;
-		// •`‰æ‚Ì‚½‚Ñ‚É¡‚ÌƒeƒNƒXƒ`ƒƒ‚ğQÆ‚·‚é‚Ì‚ÅAÀs’†‚É·‚µ‘Ö‚¦‚Ä‚à‚æ‚¢
+		// æç”»ã®ãŸã³ã«ä»Šã®ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’å‚ç…§ã™ã‚‹ã®ã§ã€å®Ÿè¡Œä¸­ã«å·®ã—æ›¿ãˆã¦ã‚‚ã‚ˆã„
 		GetComponent<PNTStaticDraw>()->SetBaseTexture(textureKey);
 	}
 
-	// STEP4: Å‰‚ÌˆÊ’u‚É–ß‚·
+	// STEP4: æœ€åˆã®ä½ç½®ã«æˆ»ã™
 	void Player::ResetPosition()
 	{
 		GetComponent<Transform>()->SetPosition(m_startPosition);

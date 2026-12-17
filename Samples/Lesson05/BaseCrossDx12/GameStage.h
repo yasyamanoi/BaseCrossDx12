@@ -1,6 +1,6 @@
 /*!
 @file GameStage.h
-@brief ƒQ[ƒ€ƒXƒe[ƒWƒNƒ‰ƒX
+@brief ã‚²ãƒ¼ãƒ ã‚¹ãƒ†ãƒ¼ã‚¸ã‚¯ãƒ©ã‚¹
 */
 
 
@@ -11,7 +11,7 @@
 namespace basecross {
 
 	//--------------------------------------------------------------------------------------
-	// ƒQ[ƒ€ƒXƒe[ƒW
+	// ã‚²ãƒ¼ãƒ ã‚¹ãƒ†ãƒ¼ã‚¸
 	//--------------------------------------------------------------------------------------
 	class GameStage : public Stage
 	{
@@ -23,22 +23,22 @@ namespace basecross {
 
 		virtual ~GameStage() {}
 
-		//\’zˆ—
+		//æ§‹ç¯‰æ™‚å‡¦ç†
 		virtual void OnCreate()override;
 
-		//ƒJƒƒ‰‚ğ‚ğ“¾‚é
+		//ã‚«ãƒ¡ãƒ©ã‚’ã‚’å¾—ã‚‹
 		virtual std::shared_ptr<Camera> GetCamera() const override
 		{
 			return m_camera;
 		}
 
-		//ƒ‰ƒCƒgƒZƒbƒg‚ğ“¾‚é
+		//ãƒ©ã‚¤ãƒˆã‚»ãƒƒãƒˆã‚’å¾—ã‚‹
 		virtual std::shared_ptr<LightSet> GetLightSet() const override
 		{
 			return m_lightSet;
 		}
 
-		//ƒJƒƒ‰‚Æƒ‰ƒCƒgXV
+		//ã‚«ãƒ¡ãƒ©ã¨ãƒ©ã‚¤ãƒˆæ›´æ–°
 		virtual void UpdateCameraLight(double elapsedTime)override
 		{
 			m_camera->OnUpdate(elapsedTime);
@@ -46,16 +46,16 @@ namespace basecross {
 		}
 
 	private :
-		// STEP2: ƒXƒe[ƒW‚ğ–ğŠ„‚²‚Æ‚É•ª‚¯‚½ŠÖ”(OnCreate ‚©‚ç‡‚ÉŒÄ‚Ô)
-		// °‚ğì‚é
+		// STEP2: ã‚¹ãƒ†ãƒ¼ã‚¸ã‚’å½¹å‰²ã”ã¨ã«åˆ†ã‘ãŸé–¢æ•°(OnCreate ã‹ã‚‰é †ã«å‘¼ã¶)
+		// åºŠã‚’ä½œã‚‹
 		void CreateFloor();
-		// STEP3: ” ‚Ì•Ç‚ğì‚é
+		// STEP3: ç®±ã®å£ã‚’ä½œã‚‹
 		void CreateWall();
-		// STEP4: ŠK’i‚ğì‚é
+		// STEP4: éšæ®µã‚’ä½œã‚‹
 		void CreateStairs();
-		// STEP5: ‰~üã‚É•À‚Ô” ‚Ì—Ö‚ğì‚é
+		// STEP5: å††å‘¨ä¸Šã«ä¸¦ã¶ç®±ã®è¼ªã‚’ä½œã‚‹
 		void CreateRing();
-		// STEP6: ‹…‚ğ’u‚­
+		// STEP6: çƒã‚’ç½®ã
 		void CreateBalls();
 
 		std::shared_ptr<Camera> m_camera;

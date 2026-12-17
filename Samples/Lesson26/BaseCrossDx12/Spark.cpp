@@ -1,20 +1,20 @@
 /*!
 @file Spark.cpp
-@brief ‰Î‰Ô‚ğ—Š‚ŞŠÖ” À‘Ì
+@brief ç«èŠ±ã‚’é ¼ã‚€é–¢æ•° å®Ÿä½“
 */
 
 #include "stdafx.h"
 #include "Spark.h"
-// ‰Î‰Ô‚ğ‚Á‚Ä‚¢‚éƒXƒe[ƒW(GameStage)‚É—Š‚Ş‚Ì‚Å“Ç‚İ‚ŞBGameStage ‚ğ’m‚Á‚Ä‚¢‚é‚Ì‚ÍA‚±‚Ì .cpp ‚¾‚¯‚Å‚æ‚¢
+// ç«èŠ±ã‚’æŒã£ã¦ã„ã‚‹ã‚¹ãƒ†ãƒ¼ã‚¸(GameStage)ã«é ¼ã‚€ã®ã§èª­ã¿è¾¼ã‚€ã€‚GameStage ã‚’çŸ¥ã£ã¦ã„ã‚‹ã®ã¯ã€ã“ã® .cpp ã ã‘ã§ã‚ˆã„
 #include "GameStage.h"
 
 namespace basecross
 {
-	// ƒXƒe[ƒW‚ÉA‰Î‰Ô‚ğ”ò‚ÑU‚ç‚¹‚Ä‚Ù‚µ‚¢‚Æ—Š‚Ş
+	// ã‚¹ãƒ†ãƒ¼ã‚¸ã«ã€ç«èŠ±ã‚’é£›ã³æ•£ã‚‰ã›ã¦ã»ã—ã„ã¨é ¼ã‚€
 	void RequestSparks(const std::shared_ptr<Stage>& stage, const Vec3& position, const SparkBurst& burst)
 	{
-		// ‰Î‰Ô‚ğ‚Á‚Ä‚¢‚é‚Ì‚Í GameStageBˆø”‚Í Stage Œ^‚È‚Ì‚ÅAdynamic_pointer_cast ‚Å GameStage Œ^‚É’¼‚µ‚Ä—Š‚ŞB
-		// •Ê‚ÌƒXƒe[ƒW(ƒ^ƒCƒgƒ‹‚È‚Ç)‚¾‚Á‚½‚ç nullptr ‚É‚È‚é‚Ì‚ÅAg‚¤‘O‚ÉŠm‚©‚ß‚é(Scene::UpdateUI ‚Æ“¯‚¶)
+		// ç«èŠ±ã‚’æŒã£ã¦ã„ã‚‹ã®ã¯ GameStageã€‚å¼•æ•°ã¯ Stage å‹ãªã®ã§ã€dynamic_pointer_cast ã§ GameStage å‹ã«ç›´ã—ã¦é ¼ã‚€ã€‚
+		// åˆ¥ã®ã‚¹ãƒ†ãƒ¼ã‚¸(ã‚¿ã‚¤ãƒˆãƒ«ãªã©)ã ã£ãŸã‚‰ nullptr ã«ãªã‚‹ã®ã§ã€ä½¿ã†å‰ã«ç¢ºã‹ã‚ã‚‹(Scene::UpdateUI ã¨åŒã˜)
 		const std::shared_ptr<GameStage> gameStage = std::dynamic_pointer_cast<GameStage>(stage);
 		if (!gameStage)
 		{

@@ -1,6 +1,6 @@
 /*!
 @file Box.h
-@brief ” ‚ÌƒIƒuƒWƒFƒNƒg
+@brief ç®±ã®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
 */
 
 
@@ -12,46 +12,46 @@ namespace basecross
 	class Box : public GameObject
 	{
 	public :
-		// ƒRƒ“ƒXƒgƒ‰ƒNƒ^‚ÆƒfƒXƒgƒ‰ƒNƒ^
-		// Œ©‚½–Ú(ƒeƒNƒXƒ`ƒƒ‚ÌƒL[)EˆÊ’uE‘å‚«‚³EŒü‚«(Y²‚Ü‚í‚è‚ÌŠp“xB’PˆÊ‚Í“x)E‰ñ‚é‘¬‚³(’PˆÊ‚Í“x/•bB0‚È‚ç‰ñ‚ç‚È‚¢)‚ğó‚¯æ‚é
+		// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã¨ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+		// è¦‹ãŸç›®(ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®ã‚­ãƒ¼)ãƒ»ä½ç½®ãƒ»å¤§ãã•ãƒ»å‘ã(Yè»¸ã¾ã‚ã‚Šã®è§’åº¦ã€‚å˜ä½ã¯åº¦)ãƒ»å›ã‚‹é€Ÿã•(å˜ä½ã¯åº¦/ç§’ã€‚0ãªã‚‰å›ã‚‰ãªã„)ã‚’å—ã‘å–ã‚‹
 		Box(const std::shared_ptr<Stage>& stage, const std::wstring& textureKey, const Vec3& position, const Vec3& scale, float rotationYDegrees, float spinSpeedDegrees);
 		~Box() override = default;
 
-		// ¶¬‚É1“x‚¾‚¯ŒÄ‚Î‚ê‚é‰Šú‰»—pŠÖ”
+		// ç”Ÿæˆæ™‚ã«1åº¦ã ã‘å‘¼ã°ã‚Œã‚‹åˆæœŸåŒ–ç”¨é–¢æ•°
 		void OnCreate() override;
 
-		// –ˆƒtƒŒ[ƒ€ŒÄ‚Î‚ê‚éXV—pŠÖ”
+		// æ¯ãƒ•ãƒ¬ãƒ¼ãƒ å‘¼ã°ã‚Œã‚‹æ›´æ–°ç”¨é–¢æ•°
 		void OnUpdate(double delta) override;
 
 	private:
-		// ‰e(ƒVƒƒƒhƒEƒ}ƒbƒv)‚ğ—pˆÓ‚·‚é
+		// å½±(ã‚·ãƒ£ãƒ‰ã‚¦ãƒãƒƒãƒ—)ã‚’ç”¨æ„ã™ã‚‹
 		void SetupShadow();
 
-		// Œ©‚½–Ú(•`‰æƒRƒ“ƒ|[ƒlƒ“ƒg)‚ğ—pˆÓ‚·‚é
+		// è¦‹ãŸç›®(æç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ)ã‚’ç”¨æ„ã™ã‚‹
 		void SetupDraw();
 
-		// ˆÊ’uE‘å‚«‚³EŒü‚«‚ğİ’è‚·‚é
+		// ä½ç½®ãƒ»å¤§ãã•ãƒ»å‘ãã‚’è¨­å®šã™ã‚‹
 		void SetupTransform();
 
-		// Õ“Ë”»’è‚ğ—pˆÓ‚·‚é
+		// è¡çªåˆ¤å®šã‚’ç”¨æ„ã™ã‚‹
 		void SetupCollision();
 
-		// ¡‚ÌŒü‚«(m_rotationYDegrees)‚ğ Transform ‚Éİ’è‚·‚éBSetupTransform ‚Æ OnUpdate ‚Ì—¼•û‚©‚çŒÄ‚Ô
+		// ä»Šã®å‘ã(m_rotationYDegrees)ã‚’ Transform ã«è¨­å®šã™ã‚‹ã€‚SetupTransform ã¨ OnUpdate ã®ä¸¡æ–¹ã‹ã‚‰å‘¼ã¶
 		void ApplyRotation();
 
-		// ¶¬‚Éó‚¯æ‚Á‚½’l‚ğŠo‚¦‚Ä‚¨‚­ƒƒ“ƒo•Ï”
-		// “\‚éƒeƒNƒXƒ`ƒƒ‚ÌƒL[(SetupDraw ‚Åg‚¤)
+		// ç”Ÿæˆæ™‚ã«å—ã‘å–ã£ãŸå€¤ã‚’è¦šãˆã¦ãŠããƒ¡ãƒ³ãƒå¤‰æ•°
+		// è²¼ã‚‹ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®ã‚­ãƒ¼(SetupDraw ã§ä½¿ã†)
 		std::wstring m_textureKey;
 		Vec3 m_startPosition;
 		Vec3 m_startScale;
-		// Y²‚Ü‚í‚è‚É‰ñ‚é‘¬‚³(’PˆÊ‚Í“x/•bB•‰‚Ì’l‚È‚ç‹t‰ñ“])
+		// Yè»¸ã¾ã‚ã‚Šã«å›ã‚‹é€Ÿã•(å˜ä½ã¯åº¦/ç§’ã€‚è² ã®å€¤ãªã‚‰é€†å›è»¢)
 		float m_spinSpeedDegrees;
 
-		// ¡‚ÌŒü‚«(Y²‚Ü‚í‚è‚ÌŠp“xB’PˆÊ‚Í“x)B‘O‚ÌƒtƒŒ[ƒ€‚Ì’l‚ğŠo‚¦‚Ä‚¨‚­‚Ì‚Åƒƒ“ƒo•Ï”‚É‚·‚é
+		// ä»Šã®å‘ã(Yè»¸ã¾ã‚ã‚Šã®è§’åº¦ã€‚å˜ä½ã¯åº¦)ã€‚å‰ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®å€¤ã‚’è¦šãˆã¦ãŠãã®ã§ãƒ¡ãƒ³ãƒå¤‰æ•°ã«ã™ã‚‹
 		float m_rotationYDegrees;
 
-		// STEP4: Transform ‚ÌƒRƒ“ƒ|[ƒlƒ“ƒgB–ˆƒtƒŒ[ƒ€g‚¤‚Ì‚ÅAì‚Á‚½‚Æ‚«‚É1‰ñ‚¾‚¯Šo‚¦‚é(Player ‚Ì m_transform ‚Æ“¯‚¶B——R‚Í Player.h ‚É‘‚¢‚½)B
-		// Šo‚¦‚é‚Ì‚Í GetComponent ‚Ì‚ ‚Æ(SetupTransform ‚Ì’†)
+		// STEP4: Transform ã®ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã€‚æ¯ãƒ•ãƒ¬ãƒ¼ãƒ ä½¿ã†ã®ã§ã€ä½œã£ãŸã¨ãã«1å›ã ã‘è¦šãˆã‚‹(Player ã® m_transform ã¨åŒã˜ã€‚ç†ç”±ã¯ Player.h ã«æ›¸ã„ãŸ)ã€‚
+		// è¦šãˆã‚‹ã®ã¯ GetComponent ã®ã‚ã¨(SetupTransform ã®ä¸­)
 		std::shared_ptr<Transform> m_transform;
 	};
 }

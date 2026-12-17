@@ -1,6 +1,6 @@
 /*!
 @file PNTModelDraw.h
-@brief ���E�e�E�����v�Z���郂�f���`��R���|�[�l���g(�ގ����Ƃ̉摜�E�F�A���̍s���)
+@brief 光・影・霧を計算するモデル描画コンポーネント(材質ごとの画像・色、骨の行列つき)
 */
 
 #pragma once
@@ -10,44 +10,44 @@ namespace basecross {
 
 	//--------------------------------------------------------------------------------------
 	/*!
-	@brief	BaseModel ���A���E�e�E�����v�Z���ĕ`���R���|�[�l���g(BcPNTModelDraw �̌����ڂ�V����������)�B<br />
-	�ގ�(�T�u�Z�b�g)���Ƃɉ摜�E�F��ւ��ĕ`���B�摜�̖����ގ��͍ގ��̐F�ŕ`���B
-	���̍s��́A�������� Animator ��D�悵�A������� SetBoneTransforms �̍s����g���B<br />
-	�F: �ގ����Ƃ̊g�U�̐F �~ ���i�� SetDiffuse(����͔��B�����x������)�A������ �ގ��̔��� + ���i�� SetEmissive�B
-	���ʂ̋����E�s���͕��i��1�B<br />
-	�������̍ގ�(alphaBlend)�́A�s�����̍ގ��̂��Ƃɕ`��(���� SetAlphaActive(true) �Ȃ�S��������)�B
-	�؂蔲���̍ގ�(alphaMask)�́A�F�̓����x(�摜 �~ �ގ��̐F �~ ���i�� SetDiffuse)�� 0.5 ��菬��������`�����A
-	�`�����͕s�����Ƃ��ĕ`��(�s�����̑g�Ő[�x���������݁A�e�̒��̐F���s�����Ɠ���)�B
-	�e�̒n�}(ShadowmapBone)�͐؂蔲���Ȃ��̂ŁA�؂蔲�����`�̉e�͓���Ȃ�
+	@brief	BaseModel を、光・影・霧を計算して描くコンポーネント(BcPNTModelDraw の見た目を新しくした版)。<br />
+	材質(サブセット)ごとに画像・色を替えて描く。画像の無い材質は材質の色で描く。
+	骨の行列は、同じ物の Animator を優先し、無ければ SetBoneTransforms の行列を使う。<br />
+	色: 材質ごとの拡散の色 × 部品の SetDiffuse(既定は白。透明度もここ)、発光は 材質の発光 + 部品の SetEmissive。
+	鏡面の強さ・鋭さは部品で1つ。<br />
+	半透明の材質(alphaBlend)は、不透明の材質のあとに描く(物の SetAlphaActive(true) なら全部があと)。
+	切り抜きの材質(alphaMask)は、色の透明度(画像 × 材質の色 × 部品の SetDiffuse)が 0.5 より小さい所を描かず、
+	描く所は不透明として描く(不透明の組で深度を書き込み、影の中の色も不透明と同じ)。
+	影の地図(ShadowmapBone)は切り抜かないので、切り抜いた形の影は入らない
 	*/
 	//--------------------------------------------------------------------------------------
 	class PNTModelDraw : public PNTBoneDraw {
 		std::shared_ptr<BaseModel> m_model;
-		//�ގ����Ƃ̃R���X�^���g�o�b�t�@
+		//材質ごとのコンスタントバッファ
 		std::vector<size_t> m_materialBufferIndex;
 		std::vector<PNTBoneConstant> m_materialConstants;
-		//�ގ����Ƃ̏㏑��
+		//材質ごとの上書き
 		std::vector<std::shared_ptr<BaseTexture>> m_textureOverride;
 		std::vector<bool> m_diffuseOverrideActive;
 		std::vector<Col4> m_diffuseOverride;
-		//�ގ��̐������R���X�^���g�o�b�t�@��p�ӂ���
+		//材質の数だけコンスタントバッファを用意する
 		void EnsureMaterialBuffers(size_t count);
 	public:
 		explicit PNTModelDraw(const std::shared_ptr<GameObject>& gameObjectPtr);
 		virtual ~PNTModelDraw() {}
-		//���f�����AScene �ɓo�^�����L�[�Őݒ肷��
+		//モデルを、Scene に登録したキーで設定する
 		void SetModel(const std::wstring& key);
-		//���f����ݒ肷��B���b�V�����ݒ肳���(�ގ����Ƃ̏㏑���͏�����)
+		//モデルを設定する。メッシュも設定される(材質ごとの上書きは消える)
 		void SetModel(const std::shared_ptr<BaseModel>& model);
-		//���f���𓾂�
+		//モデルを得る
 		const std::shared_ptr<BaseModel>& GetModel() const {
 			return m_model;
 		}
-		//�ގ��̉摜���㏑������(nullptr �ŏ㏑��������)
+		//材質の画像を上書きする(nullptr で上書きを解除)
 		void SetMaterialTexture(size_t materialIndex, const std::shared_ptr<BaseTexture>& texture);
-		//�ގ��̊g�U�̐F���㏑������
+		//材質の拡散の色を上書きする
 		void SetMaterialDiffuse(size_t materialIndex, const Col4& color);
-		//�㏑�������ׂĉ�������
+		//上書きをすべて解除する
 		void ClearMaterialOverrides();
 		virtual void OnUpdateConstantBuffers()override;
 		virtual void OnCommitConstantBuffers()override;

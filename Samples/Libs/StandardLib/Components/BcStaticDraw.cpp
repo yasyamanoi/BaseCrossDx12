@@ -1,6 +1,6 @@
 /*!
 @file BcStaticDraw.cpp
-@brief ƒxƒCƒVƒbƒNƒXƒ^ƒeƒBƒbƒN•`‰æƒRƒ“ƒ|[ƒlƒ“ƒg@À‘Ì
+@brief ãƒ™ã‚¤ã‚·ãƒƒã‚¯ã‚¹ã‚¿ãƒ†ã‚£ãƒƒã‚¯æç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã€€å®Ÿä½“
 */
 
 #include "stdafx.h"
@@ -32,12 +32,12 @@ namespace basecross {
 		auto pBaseScene = BaseScene::Get();
 		auto& frameResources = pBaseScene->GetFrameResources();
 		auto pBaseDevice = BaseDevice::GetBaseDevice();
-		//ƒxƒCƒVƒbƒNƒRƒ“ƒXƒ^ƒ“ƒgƒoƒbƒtƒ@
+		//ãƒ™ã‚¤ã‚·ãƒƒã‚¯ã‚³ãƒ³ã‚¹ã‚¿ãƒ³ãƒˆãƒãƒƒãƒ•ã‚¡
 		for (size_t i = 0; i < BaseDevice::FrameCount; i++) {
 			m_constantBufferIndex =
 				frameResources[i]->AddBaseConstantBufferSet<BasicConstant>(pBaseDevice->GetD3D12Device());
 		}
-		// ƒV[ƒ“ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg
+		// ã‚·ãƒ¼ãƒ³ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆ
 		{
 
 			ComPtr<ID3D12PipelineState> defaultPipelineState
@@ -51,7 +51,7 @@ namespace basecross {
 
 
 			CD3DX12_RASTERIZER_DESC rasterizerStateDesc(D3D12_DEFAULT);
-			//ƒJƒŠƒ“ƒO
+			//ã‚«ãƒªãƒ³ã‚°
 			rasterizerStateDesc.CullMode = D3D12_CULL_MODE_NONE;
 
 			D3D12_GRAPHICS_PIPELINE_STATE_DESC psoDesc = {};
@@ -77,20 +77,20 @@ namespace basecross {
 			psoDesc.NumRenderTargets = 1;
 			psoDesc.RTVFormats[0] = DXGI_FORMAT_R8G8B8A8_UNORM;
 			psoDesc.SampleDesc.Count = 1;
-			//ƒfƒtƒHƒ‹ƒg‰e–³‚µ
+			//ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆå½±ç„¡ã—
 			if (!defaultPipelineState) {
 				ThrowIfFailed(App::GetID3D12Device()->CreateGraphicsPipelineState(&psoDesc, IID_PPV_ARGS(&defaultPipelineState)));
 				NAME_D3D12_OBJECT(defaultPipelineState);
 				PipelineStatePool::AddPipelineState(L"BcPNTStatic", defaultPipelineState);
 			}
-			//ƒAƒ‹ƒtƒ@‰e‚È‚µ
+			//ã‚¢ãƒ«ãƒ•ã‚¡å½±ãªã—
 			psoDesc.BlendState = BlendState::GetAlphaBlendEx();
 			if (!alphaPipelineState) {
 				ThrowIfFailed(App::GetID3D12Device()->CreateGraphicsPipelineState(&psoDesc, IID_PPV_ARGS(&alphaPipelineState)));
 				NAME_D3D12_OBJECT(alphaPipelineState);
 				PipelineStatePool::AddPipelineState(L"BcPNTStaticAlpha", alphaPipelineState);
 			}
-			//ƒfƒtƒHƒ‹ƒg‰e‚ ‚è
+			//ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆå½±ã‚ã‚Š
 			psoDesc.BlendState = BlendState::GetOpaqueBlend();
 			psoDesc.VS =
 			{
@@ -108,7 +108,7 @@ namespace basecross {
 				PipelineStatePool::AddPipelineState(L"BcPNTStaticShadow", defaultShadowPipelineState);
 			}
 			psoDesc.BlendState = BlendState::GetAlphaBlendEx();
-			//ƒAƒ‹ƒtƒ@‰e‚ ‚è
+			//ã‚¢ãƒ«ãƒ•ã‚¡å½±ã‚ã‚Š
 			if (!alphaShadowPipelineState) {
 				ThrowIfFailed(App::GetID3D12Device()->CreateGraphicsPipelineState(&psoDesc, IID_PPV_ARGS(&alphaShadowPipelineState)));
 				NAME_D3D12_OBJECT(alphaShadowPipelineState);
@@ -135,13 +135,13 @@ namespace basecross {
 			myLightSet = gameObject->GetLightSet();
 
 
-			//TransformƒRƒ“ƒ|[ƒlƒ“ƒg‚ğæ‚èo‚·
+			//Transformã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’å–ã‚Šå‡ºã™
 			auto ptrTrans = gameObject->GetComponent<Transform>();
 			auto& param = ptrTrans->GetTransParam();
-			//ƒV[ƒ“‚ÌƒRƒ“ƒXƒ^ƒ“ƒgƒoƒbƒtƒ@
+			//ã‚·ãƒ¼ãƒ³ã®ã‚³ãƒ³ã‚¹ã‚¿ãƒ³ãƒˆãƒãƒƒãƒ•ã‚¡
 			{
 
-				//‰Šú‰»
+				//åˆæœŸåŒ–
 				m_constantBuffer = {};
 				if (GetBaseTexture()) {
 					m_constantBuffer.activeFlg.y = 1;
@@ -151,7 +151,7 @@ namespace basecross {
 				}
 				m_constantBuffer.activeFlg.x = 3;
 
-				//ƒ[ƒ‹ƒhs—ñ‚Ìİ’è
+				//ãƒ¯ãƒ¼ãƒ«ãƒ‰è¡Œåˆ—ã®è¨­å®š
 				auto world = XMMatrixAffineTransformation(
 					param.scale,
 					param.rotOrigin,
@@ -162,7 +162,7 @@ namespace basecross {
 				auto proj = (XMMATRIX)((Mat4x4)myCamera->GetProjMatrix());
 				auto worldView = world * view;
 				m_constantBuffer.worldViewProj = Mat4x4(XMMatrixTranspose(XMMatrixMultiply(worldView, proj)));
-				//ƒtƒHƒO‚Ìİ’è
+				//ãƒ•ã‚©ã‚°ã®è¨­å®š
 				if (m_fogEnabled)
 				{
 					auto start = m_fogStart;
@@ -189,13 +189,13 @@ namespace basecross {
 					m_constantBuffer.fogVector = Vec4(g_XMZero);
 					m_constantBuffer.fogColor = Vec4(g_XMZero);
 				}
-				//ƒ‰ƒCƒg‚ÌŒˆ’è
+				//ãƒ©ã‚¤ãƒˆã®æ±ºå®š
 				for (int i = 0; i < myLightSet->GetNumLights(); i++) {
 					m_constantBuffer.lightDirection[i] = (Vec4)myLightSet->GetLight(i).m_directional;
 					m_constantBuffer.lightDiffuseColor[i] = (Vec4)myLightSet->GetLight(i).m_diffuseColor;
 					m_constantBuffer.lightSpecularColor[i] = (Vec4)myLightSet->GetLight(i).m_specularColor;
 				}
-				//ƒ[ƒ‹ƒhs—ñ
+				//ãƒ¯ãƒ¼ãƒ«ãƒ‰è¡Œåˆ—
 				m_constantBuffer.world = Mat4x4(world);
 				m_constantBuffer.world.transpose();
 
@@ -212,7 +212,7 @@ namespace basecross {
 				Col4 emissiveColor = Col4(0.0f);
 				Col4 ambientLightColor = (Col4)myLightSet->GetAmbient();
 
-				// emissive ‚Æ ambient‚Æƒ‰ƒCƒg‚ğƒ}[ƒW‚·‚é
+				// emissive ã¨ ambientã¨ãƒ©ã‚¤ãƒˆã‚’ãƒãƒ¼ã‚¸ã™ã‚‹
 				m_constantBuffer.emissiveColor = (emissiveColor + (ambientLightColor * diffuse)) * alphaVector;
 				m_constantBuffer.specularColorAndPower = Col4(0, 0, 0, 1);
 
@@ -234,7 +234,7 @@ namespace basecross {
 				Vec4 eyePos4 = Vec4((Vec3)myCamera->GetEye(), 1.0f);
 				m_constantBuffer.eyePos = eyePos4;
 				XMMATRIX LightView, LightProj;
-				//ƒ‰ƒCƒg‚Ìƒrƒ…[‚ÆË‰e‚ğŒvZ
+				//ãƒ©ã‚¤ãƒˆã®ãƒ“ãƒ¥ãƒ¼ã¨å°„å½±ã‚’è¨ˆç®—
 				LightView = XMMatrixLookAtLH(
 					Vec3(lightEye),
 					Vec3(lightAt),
@@ -253,7 +253,7 @@ namespace basecross {
 	void BcPNTStaticDraw::OnCommitConstantBuffers() {
 		auto scene = dynamic_cast<Scene*>(BaseScene::Get());
 		auto pCurrentFrameResource = scene->GetCurrentFrameResource();
-		//ƒV[ƒ“
+		//ã‚·ãƒ¼ãƒ³
 		memcpy(pCurrentFrameResource->m_baseConstantBufferSetVec[m_constantBufferIndex].m_pBaseConstantBufferWO,
 			&m_constantBuffer, sizeof(m_constantBuffer));
 	}
@@ -315,7 +315,7 @@ namespace basecross {
 			UINT index = pBaseScene->GetSamplerIndex(L"LinearClamp");
 			if (index == UINT_MAX) {
 				throw BaseException(
-					L"LinearClampƒTƒ“ƒvƒ‰[‚ª“Á’è‚Å‚«‚Ü‚¹‚ñB",
+					L"LinearClampã‚µãƒ³ãƒ—ãƒ©ãƒ¼ãŒç‰¹å®šã§ãã¾ã›ã‚“ã€‚",
 					L"Scene::ScenePass()"
 				);
 			}
@@ -329,7 +329,7 @@ namespace basecross {
 			index = pBaseScene->GetSamplerIndex(L"ComparisonLinear");
 			if (index == UINT_MAX) {
 				throw BaseException(
-					L"ComparisonLinearƒTƒ“ƒvƒ‰[‚ª“Á’è‚Å‚«‚Ü‚¹‚ñB",
+					L"ComparisonLinearã‚µãƒ³ãƒ—ãƒ©ãƒ¼ãŒç‰¹å®šã§ãã¾ã›ã‚“ã€‚",
 					L"Scene::ScenePass()"
 				);
 			}
@@ -339,7 +339,7 @@ namespace basecross {
 				pBaseScene->GetSamplerDescriptorHandleIncrementSize()
 			);
 			pCommandList->SetGraphicsRootDescriptorTable(pBaseScene->GetGpuSlotID(L"s1"), samplerHandle2);
-			//ƒVƒF[ƒ_ƒŠƒ\[ƒXiƒeƒNƒXƒ`ƒƒj‚Ìƒnƒ“ƒhƒ‹‚Ìİ’è
+			//ã‚·ã‚§ãƒ¼ãƒ€ãƒªã‚½ãƒ¼ã‚¹ï¼ˆãƒ†ã‚¯ã‚¹ãƒãƒ£ï¼‰ã®ãƒãƒ³ãƒ‰ãƒ«ã®è¨­å®š
 			if (texture) {
 				CD3DX12_GPU_DESCRIPTOR_HANDLE srvHandle(
 					pBaseScene->GetCbvSrvUavDescriptorHeap()->GetGPUDescriptorHandleForHeapStart(),

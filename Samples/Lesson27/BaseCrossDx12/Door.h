@@ -1,6 +1,6 @@
 /*!
 @file Door.h
-@brief �߂Â��ƊJ���A�����ƕ����
+@brief 近づくと開き、離れると閉じる扉
 */
 
 
@@ -9,82 +9,82 @@
 
 namespace basecross
 {
-	// ���̏�ԁBenum class �́A�l�� DoorState::Closed �̂悤�ɁA�^�̖��O��t���ď����B
-	// �̂� enum �ƈ���āA���O���O�ɘR�ꂸ(Closed �����ł͎g���Ȃ�)�A�����ɏ���ɕς�邱�Ƃ��Ȃ�
+	// 扉の状態。enum class は、値を DoorState::Closed のように、型の名前を付けて書く。
+	// 昔の enum と違って、名前が外に漏れず(Closed だけでは使えない)、整数に勝手に変わることもない
 	enum class DoorState
 	{
-		Closed,		// �������Ă���(�~�܂��Ă���)
-		Opening,	// �J���Ă���r��
-		Open,		// �J�������Ă���(�~�܂��Ă���)
-		Closing,	// ���Ă���r��
+		Closed,		// 閉じきっている(止まっている)
+		Opening,	// 開いている途中
+		Open,		// 開ききっている(止まっている)
+		Closing,	// 閉じている途中
 	};
 
 	class Door : public GameObject
 	{
 	public :
-		// �R���X�g���N�^�ƃf�X�g���N�^
-		// ���Ă���Ƃ��̈ʒu(���S�B�P�ʂ�m)�ƁA�傫��(m)���󂯎��
+		// コンストラクタとデストラクタ
+		// 閉じているときの位置(中心。単位はm)と、大きさ(m)を受け取る
 		Door(const std::shared_ptr<Stage>& stage, const Vec3& closedPosition, const Vec3& size);
 		~Door() override = default;
 
-		// ��������1�x�����Ă΂�鏉�����p�֐�
+		// 生成時に1度だけ呼ばれる初期化用関数
 		void OnCreate() override;
 
-		// ���t���[���Ă΂��X�V�p�֐�
+		// 毎フレーム呼ばれる更新用関数
 		void OnUpdate(double delta) override;
 
-		// �߂Â������ǂ����𒲂ׂ鑊��(�R�m)���o����
+		// 近づいたかどうかを調べる相手(騎士)を覚える
 		void SetTarget(const std::shared_ptr<GameObject>& target);
 
 	private:
-		// �e(�V���h�E�}�b�v)��p�ӂ���
+		// 影(シャドウマップ)を用意する
 		void SetupShadow();
 
-		// ������(�`��R���|�[�l���g)��p�ӂ���
+		// 見た目(描画コンポーネント)を用意する
 		void SetupDraw();
 
-		// �ʒu�Ƒ傫����ݒ肷��
+		// 位置と大きさを設定する
 		void SetupTransform();
 
-		// �Փ˔����p�ӂ���
+		// 衝突判定を用意する
 		void SetupCollision();
 
-		// ���肪�A���̋߂�(OpenDistance ���߂�)�ɂ���� true ��Ԃ��B���肪���Ȃ���� false
+		// 相手が、扉の近く(OpenDistance より近く)にいれば true を返す。相手がいなければ false
 		bool IsTargetNear() const;
 
-		// ��Ԃ����āA�J�����i�߁A���̏�Ԃ����߂�
+		// 状態を見て、開き具合を進め、次の状態を決める
 		void UpdateState(float deltaSeconds);
 
-		// �J�������A���̈ʒu�����߂�
+		// 開き具合から、扉の位置を決める
 		void ApplyPosition();
 
-		// ��Ԃ��ς�����t���[�������A���̉����~�߂���炵���肷��BpreviousState �́A�ς��O�̏��
+		// 状態が変わったフレームだけ、扉の音を止めたり鳴らしたりする。previousState は、変わる前の状態
 		void UpdateSound(DoorState previousState);
 
-		// �������Ɏ󂯎�����l���o���Ă��������o�ϐ�
-		// ���Ă���Ƃ��̈ʒu(m)
+		// 生成時に受け取った値を覚えておくメンバ変数
+		// 閉じているときの位置(m)
 		Vec3 m_closedPosition;
-		// �J���������Ƃ��̈ʒu(m)�B�����ʒu��艺(���̉�)
+		// 開ききったときの位置(m)。閉じた位置より下(床の下)
 		Vec3 m_openPosition;
-		// �傫��(m)
+		// 大きさ(m)
 		Vec3 m_size;
 
-		// �߂Â������ǂ����𒲂ׂ鑊��B���͑�����u�����Ă���v�̂ł͂Ȃ��u���Ă��邾���v�Ȃ̂� weak_ptr �ɂ���
+		// 近づいたかどうかを調べる相手。扉は相手を「持っている」のではなく「見ているだけ」なので weak_ptr にする
 		std::weak_ptr<GameObject> m_target;
 
-		// ���̏�ԁB�ŏ��͕��Ă���
+		// 今の状態。最初は閉じている
 		DoorState m_state = DoorState::Closed;
 
-		// �J���(0 ���� 1�B�P�ʂ͖���)�B0 ������������ԁA1 ���J����������ԁB
-		// ���Ԃɔ�Ⴕ�đ������茸�����肷��̂ŁA�O�̃t���[���̒l���o���Ă��������o�ϐ��ɂ���
+		// 開き具合(0 から 1。単位は無い)。0 が閉じきった状態、1 が開ききった状態。
+		// 時間に比例して増えたり減ったりするので、前のフレームの値を覚えておくメンバ変数にする
 		float m_openRatio = 0.0f;
 
-		// ���̉���炵�Ă���Ԃ����A���̉����o���Ă����B�~�߂�Ƃ��ɁA�ǂ̉����� Stop �ɋ����邽�߂ɗv��B
-		// �J�����ƕ܂鉹�͓����ɂ͖炳�Ȃ��̂ŁA1 �ő����B�炵�Ă��Ȃ��Ƃ��� nullptr
+		// 扉の音を鳴らしている間だけ、その音を覚えておく。止めるときに、どの音かを Stop に教えるために要る。
+		// 開く音と閉まる音は同時には鳴らさないので、1 つで足りる。鳴らしていないときは nullptr
 		std::shared_ptr<SoundItem> m_doorSound;
 
-		// Transform �̃R���|�[�l���g�B���t���[���g���̂ŁA������Ƃ���1�񂾂��o����(Player �� m_transform �Ɠ����B���R�� Player.h �ɏ�����)�B
-		// �o����̂� GetComponent �̂���(SetupTransform �̒�)
+		// Transform のコンポーネント。毎フレーム使うので、作ったときに1回だけ覚える(Player の m_transform と同じ。理由は Player.h に書いた)。
+		// 覚えるのは GetComponent のあと(SetupTransform の中)
 		std::shared_ptr<Transform> m_transform;
 	};
 }

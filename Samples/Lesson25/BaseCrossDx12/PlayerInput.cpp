@@ -1,6 +1,6 @@
 /*!
 @file PlayerInput.cpp
-@brief �v���C���[�̓���(������������)�𓚂���N���X ����
+@brief プレイヤーの入力(何をしたいか)を答えるクラス 実体
 */
 
 #include "stdafx.h"
@@ -8,35 +8,35 @@
 
 namespace basecross
 {
-	// �������R���g���[���̔ԍ��B0 ��1�l�ڂ̃R���g���[��(GetControllerVec ��4��Ԃ�̏�Ԃ�����)
+	// 動かすコントローラの番号。0 は1人目のコントローラ(GetControllerVec は4台ぶんの状態を持つ)
 	constexpr int ControllerIndex = 0;
 
-	// �{�^���̊��蓖�āB���蓖�Ă�ς���Ƃ��́A�������������΂悢
+	// ボタンの割り当て。割り当てを変えるときは、ここだけ直せばよい
 	constexpr WORD DashButton = XINPUT_GAMEPAD_X;
 	constexpr WORD JumpButton = XINPUT_GAMEPAD_A;
-	// ����̃{�^���B�W�����v�Ɠ��� A �{�^�������A���������Ƃ��Ⴄ�̂ŁA�ʂ̖��O�ɂ��Ă���
-	// (�ǂ��炩�����ʂ̃{�^���ɕς������Ȃ����Ƃ��A�������������΂悢)
+	// 決定のボタン。ジャンプと同じ A ボタンだが、したいことが違うので、別の名前にしておく
+	// (どちらかだけ別のボタンに変えたくなったとき、ここだけ直せばよい)
 	constexpr WORD ConfirmButton = XINPUT_GAMEPAD_A;
 	constexpr WORD ResetButton = XINPUT_GAMEPAD_B;
-	// �E�̏�̃{�^��(RB)
+	// 右の上のボタン(RB)
 	constexpr WORD ShootButton = XINPUT_GAMEPAD_RIGHT_SHOULDER;
 
-	// ���X�e�B�b�N�̓��͂��AXZ���ʂ̈ړ������ɂ��ĕԂ�
+	// 左スティックの入力を、XZ平面の移動方向にして返す
 	Vec3 PlayerInput::GetMoveDirection() const
 	{
 		const CONTROLLER_STATE& controller = GetController();
 
-		// �ڑ�����Ă��Ȃ���Γ��͂Ȃ�(����0)��Ԃ�
+		// 接続されていなければ入力なし(長さ0)を返す
 		if (!controller.bConnected)
 		{
 			return Vec3(0.0f, 0.0f, 0.0f);
 		}
 
-		// �X�e�B�b�N���E�ɓ|���� +X�A��ɓ|���� +Z(��)�B
-		// �X�e�B�b�N�̏㉺(fThumbLY)���A��ʂ̉��s��(Z)�ɑΉ�������
+		// スティックを右に倒すと +X、上に倒すと +Z(奥)。
+		// スティックの上下(fThumbLY)を、画面の奥行き(Z)に対応させる
 		Vec3 moveDirection(controller.fThumbLX, 0.0f, controller.fThumbLY);
 
-		// �΂߂ɓ|���ƒ�����1�𒴂���(��1.4)�̂ŁA1�Ɏ��߂�B1�ȉ��Ȃ炻�̂܂�(�キ�|���΂�����蓮��)
+		// 斜めに倒すと長さが1を超える(約1.4)ので、1に収める。1以下ならそのまま(弱く倒せばゆっくり動く)
 		if (moveDirection.length() > 1.0f)
 		{
 			moveDirection.normalize();
@@ -45,70 +45,70 @@ namespace basecross
 		return moveDirection;
 	}
 
-	// �E�X�e�B�b�N�̍��E�̓��͂��A�J�������񂵂��������Ƌ����ɂ��ĕԂ�
+	// 右スティックの左右の入力を、カメラを回したい向きと強さにして返す
 	float PlayerInput::GetCameraTurn() const
 	{
 		const CONTROLLER_STATE& controller = GetController();
 
-		// �ڑ�����Ă��Ȃ���Γ��͂Ȃ�(0)��Ԃ�
+		// 接続されていなければ入力なし(0)を返す
 		if (!controller.bConnected)
 		{
 			return 0.0f;
 		}
 
-		// �E�ɓ|���Ɛ��A���ɓ|���ƕ��B�㉺(fThumbRY)�͎g��Ȃ��B
-		// �X�e�B�b�N���V��(�f�b�h�]�[��)�̒��ɂ���Ƃ��͂��傤�� 0 �ɂȂ�̂ŁA�G���Ă��Ȃ��Ƃ��ɃJ����������ɉ�邱�Ƃ͂Ȃ�
+		// 右に倒すと正、左に倒すと負。上下(fThumbRY)は使わない。
+		// スティックが遊び(デッドゾーン)の中にあるときはちょうど 0 になるので、触っていないときにカメラが勝手に回ることはない
 		return controller.fThumbRX;
 	}
 
-	// �_�b�V���́u�����Ă���ԁv�̓���
+	// ダッシュは「押している間」の入力
 	bool PlayerInput::IsDashing() const
 	{
 		return IsButtonDown(DashButton);
 	}
 
-	// �W�����v�́u�������u�ԁv�̓��́B�������ςȂ��Ŗ��t���[���n�܂�Ȃ��悤�ɂ���
+	// ジャンプは「押した瞬間」の入力。押しっぱなしで毎フレーム始まらないようにする
 	bool PlayerInput::IsJumpTriggered() const
 	{
 		return IsButtonPressed(JumpButton);
 	}
 
-	// ���Z�b�g���u�������u�ԁv�̓���
+	// リセットも「押した瞬間」の入力
 	bool PlayerInput::IsResetTriggered() const
 	{
 		return IsButtonPressed(ResetButton);
 	}
 
-	// ���̂́u�����Ă���ԁv�̓��́B�����Ă���ԁAPlayer �����܂����Ԋu�Ō���������(�A��)
+	// 撃つのは「押している間」の入力。押している間、Player が決まった間隔で撃ち続ける(連射)
 	bool PlayerInput::IsShooting() const
 	{
 		return IsButtonDown(ShootButton);
 	}
 
-	// ����́u�������u�ԁv�̓��́B�������ςȂ��ɂ��Ă��A���̉�ʂ܂ő����Đi��ł��܂�Ȃ�
+	// 決定は「押した瞬間」の入力。押しっぱなしにしても、次の画面まで続けて進んでしまわない
 	bool PlayerInput::IsConfirmTriggered() const
 	{
 		return IsButtonPressed(ConfirmButton);
 	}
 
-	// �������R���g���[���̏�Ԃ�Ԃ�
+	// 動かすコントローラの状態を返す
 	const CONTROLLER_STATE& PlayerInput::GetController() const
 	{
-		// 4��Ԃ�̃R���g���[���̏�Ԃ��A�R�s�[������ const �Q�ƂŎ󂯂�
+		// 4台ぶんのコントローラの状態を、コピーせずに const 参照で受ける
 		const auto& controllers = App::GetInputDevice().GetControllerVec();
 		return controllers[ControllerIndex];
 	}
 
-	// �{�^���������Ă���� true ��Ԃ�
+	// ボタンを押している間 true を返す
 	bool PlayerInput::IsButtonDown(WORD button) const
 	{
 		const CONTROLLER_STATE& controller = GetController();
-		// �ڑ�����Ă��Ȃ��Ƃ��́A�{�^���̒l���Â��܂܎c��̂ŁA�K���ڑ����m���߂�B
-		// �r�b�g���Z�̌��ʂ�0���ǂ����Ŕ�ׂāAbool �ɂ���
+		// 接続されていないときは、ボタンの値が古いまま残るので、必ず接続を確かめる。
+		// ビット演算の結果は0かどうかで比べて、bool にする
 		return controller.bConnected && (controller.wButtons & button) != 0;
 	}
 
-	// �{�^�����������u��(�������ŏ���1�t���[������) true ��Ԃ�
+	// ボタンを押した瞬間(押した最初の1フレームだけ) true を返す
 	bool PlayerInput::IsButtonPressed(WORD button) const
 	{
 		const CONTROLLER_STATE& controller = GetController();

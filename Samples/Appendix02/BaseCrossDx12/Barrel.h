@@ -1,12 +1,12 @@
 /*!
 @file Barrel.h
-@brief �M(���ŉ󂹂镨)
+@brief 樽(剣で壊せる物)
 */
 
 
 #pragma once
 #include "stdafx.h"
-// STEP3: �y��̃N���X���p������̂ŁA�w�b�_�œǂݍ���
+// STEP3: 土台のクラスを継承するので、ヘッダで読み込む
 #include "GameObjectEx.h"
 
 namespace basecross
@@ -14,37 +14,37 @@ namespace basecross
 	class Barrel : public GameObjectEx
 	{
 	public :
-		// �R���X�g���N�^�ƃf�X�g���N�^
-		// �u���ʒu(�M�̒�̒��S�B�P�ʂ�m)���󂯎��
+		// コンストラクタとデストラクタ
+		// 置く位置(樽の底の中心。単位はm)を受け取る
 		Barrel(const std::shared_ptr<Stage>& stage, const Vec3& position);
 		~Barrel() override = default;
 
-		// ��������1�x�����Ă΂�鏉�����p�֐�
+		// 生成時に1度だけ呼ばれる初期化用関数
 		void OnCreate() override;
 
-		// ���t���[���Ă΂��X�V�p�֐�
+		// 毎フレーム呼ばれる更新用関数
 		void OnUpdate(double delta) override;
 
-		// STEP3: �M�̐^�񒆂̈ʒu(�P�ʂ�m)��Ԃ��B��̈ʒu(GetPosition)�ł͂Ȃ��A����Ƃ̋����𑪂�Ƃ��̊�ɂ���
+		// STEP3: 樽の真ん中の位置(単位はm)を返す。底の位置(GetPosition)ではなく、剣先との距離を測るときの基準にする
 		Vec3 GetCenterPosition() const;
 
-		// STEP3: ��ꂽ�Ƃ��ɌĂԁBSTEP4: �����Ȃ����邾������߂āA�X�e�[�W����O��
+		// STEP3: 壊れたときに呼ぶ。STEP4: 見えなくするだけをやめて、ステージから外す
 		void Break();
 
 	private:
-		// �e(�V���h�E�}�b�v)��p�ӂ���
+		// 影(シャドウマップ)を用意する
 		void SetupShadow();
 
-		// ������(�`��R���|�[�l���g)��p�ӂ���
+		// 見た目(描画コンポーネント)を用意する
 		void SetupDraw();
 
-		// �ʒu�Ƒ傫����ݒ肷��
+		// 位置と大きさを設定する
 		void SetupTransform();
 
-		// �Փ˔����p�ӂ���
+		// 衝突判定を用意する
 		void SetupCollision();
 
-		// �������Ɏ󂯎�����l���o���Ă��������o�ϐ�
+		// 生成時に受け取った値を覚えておくメンバ変数
 		Vec3 m_startPosition;
 	};
 }

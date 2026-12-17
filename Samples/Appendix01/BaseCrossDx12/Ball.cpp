@@ -1,17 +1,17 @@
 /*!
 @file Ball.cpp
-@brief ���̃I�u�W�F�N�g ����
+@brief 球のオブジェクト 実体
 */
 
 #include "stdafx.h"
 #include "Ball.h"
-// �e�N�X�`���ƃ��b�V���̃L�[
+// テクスチャとメッシュのキー
 #include "ResourceKeys.h"
 
 namespace basecross
 {
-	// �R���X�g���N�^
-	// �󂯎�����l���A�������q���X�g�Ń����o�ϐ��ɓ����
+	// コンストラクタ
+	// 受け取った値を、初期化子リストでメンバ変数に入れる
 	Ball::Ball(const std::shared_ptr<Stage>& stage, const Vec3& position, const Vec3& velocity) :
 		GameObjectEx(stage),
 		m_startPosition(position),
@@ -19,7 +19,7 @@ namespace basecross
 	{
 	}
 
-	// ����������
+	// 初期化処理
 	void Ball::OnCreate()
 	{
 		SetupShadow();
@@ -28,20 +28,20 @@ namespace basecross
 		SetupCollision();
 	}
 
-	// �X�V����
+	// 更新処理
 	void Ball::OnUpdate(double delta)
 	{
-		// STEP3: float �ւ̌^�ϊ��́A�y��� ToSeconds �ɔC����
+		// STEP3: float への型変換は、土台の ToSeconds に任せる
 		const float deltaSeconds = ToSeconds(delta);
 
-		// ���x(m/�b) �~ �o�ߎ���(�b) = ���̃t���[���Ői�ދ���(m)
-		// STEP2: �y��� GetPosition �ŁA�ʒu��ǂ�
+		// 速度(m/秒) × 経過時間(秒) = このフレームで進む距離(m)
+		// STEP2: 土台の GetPosition で、位置を読む
 		Vec3 position = GetPosition();
 		position += m_velocity * deltaSeconds;
 
-		// ���_���獶�E�ɂ��̋���(�P�ʂ�m)�܂ōs������܂�Ԃ�
+		// 原点から左右にこの距離(単位はm)まで行ったら折り返す
 		constexpr float MoveLimitX = 4.0f;
-		// �[�𒴂������͈ʒu��[�ɖ߂��B�߂��Ȃ��ƁA�[�̊O�Ŗ��t���[�����������]���Đk���邱�Ƃ�����
+		// 端を超えた分は位置を端に戻す。戻さないと、端の外で毎フレーム符号が反転して震えることがある
 		if (position.x > MoveLimitX)
 		{
 			position.x = MoveLimitX;
@@ -56,39 +56,39 @@ namespace basecross
 		SetPosition(position);
 	}
 
-	// �e(�V���h�E�}�b�v)��p�ӂ���
+	// 影(シャドウマップ)を用意する
 	void Ball::SetupShadow()
 	{
-		// ���̋��̉e�����B�e�̌`�Ɏg�����b�V���́A�����ڂƓ������ɂ���
+		// この球の影を作る。影の形に使うメッシュは、見た目と同じ球にする
 		auto shadow = AddComponent<Shadowmap>();
 		shadow->SetBaseMesh(MeshKey::Sphere);
 	}
 
-	// ������(�`��R���|�[�l���g)��p�ӂ���
+	// 見た目(描画コンポーネント)を用意する
 	void Ball::SetupDraw()
 	{
-		// �`��R���|�[�l���g��t���āA���̃��b�V�����w�肷��
+		// 描画コンポーネントを付けて、球のメッシュを指定する
 		auto draw = AddComponent<PNTStaticDraw>();
 		draw->SetBaseMesh(MeshKey::Sphere);
-		// ����1��ނ̌����ڂ����Ȃ̂ŁA�e�N�X�`���̃L�[�͊O����󂯎�炸�A�����Œ��ڎw�肷��
+		// 球は1種類の見た目だけなので、テクスチャのキーは外から受け取らず、ここで直接指定する
 		draw->SetBaseTexture(TextureKey::Ball);
-		// �������̕����𓧂��Č�����B���������̎w��͕`��R���|�[�l���g�ł͂Ȃ��AGameObject �̊֐��ōs��
+		// 半透明の部分を透けて見せる。透明処理の指定は描画コンポーネントではなく、GameObject の関数で行う
 		SetAlphaActive(true);
 	}
 
-	// �ŏ��̈ʒu��ݒ肷��
+	// 最初の位置を設定する
 	void Ball::SetupTransform()
 	{
 		SetPosition(m_startPosition);
 	}
 
-	// �Փ˔����p�ӂ���
+	// 衝突判定を用意する
 	void Ball::SetupCollision()
 	{
-		// ���̌`�̏Փ˔����t����B�傫���� Transform �̑傫��(���a 1m)�����̂܂܎g����
+		// 球の形の衝突判定を付ける。大きさは Transform の大きさ(直径 1m)がそのまま使われる
 		auto collision = AddComponent<CollisionSphere>();
-		// ���́A������ OnUpdate �Ō��߂������œ���������B�Ԃ����Ă������߂���Ȃ��悤 Fixed �ɂ���B
-		// ����ƁA���ɂԂ������v���C���[�������������
+		// 球は、自分の OnUpdate で決めた速さで動き続ける。ぶつかっても押し戻されないよう Fixed にする。
+		// すると、球にぶつかったプレイヤーだけが押される
 		collision->SetFixed(true);
 	}
 

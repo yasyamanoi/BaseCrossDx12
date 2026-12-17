@@ -1,6 +1,6 @@
 /*!
 @file SpPCTSpriteDraw.cpp
-@brief •W€“I‚ÈƒXƒvƒ‰ƒCƒgƒRƒ“ƒ|[ƒlƒ“ƒg@À‘Ì
+@brief æ¨™æº–çš„ãªã‚¹ãƒ—ãƒ©ã‚¤ãƒˆã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã€€å®Ÿä½“
 */
 
 #include "stdafx.h"
@@ -25,16 +25,16 @@ namespace basecross {
 		try {
 			if (vertices.empty() || indices.empty()) {
 				throw BaseException(
-					L"’¸“_‚Ü‚½‚ÍƒCƒ“ƒfƒbƒNƒX‚ª‹ó‚Å‚·B",
+					L"é ‚ç‚¹ã¾ãŸã¯ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãŒç©ºã§ã™ã€‚",
 					L"if (vertices.empty() || indices.empty())",
 					L"SpPCTSpriteDraw::SpPCTSpriteDraw()"
 				);
 			}
-			//ƒRƒ}ƒ“ƒhƒŠƒXƒg‚Íg‚í‚¸AUPLOADƒq[ƒv‚É’¼Ú‘‚­iƒQ[ƒ€‚Ì“r’†‚Å‚àì‚ê‚éj
+			//ã‚³ãƒãƒ³ãƒ‰ãƒªã‚¹ãƒˆã¯ä½¿ã‚ãšã€UPLOADãƒ’ãƒ¼ãƒ—ã«ç›´æ¥æ›¸ãï¼ˆã‚²ãƒ¼ãƒ ã®é€”ä¸­ã§ã‚‚ä½œã‚Œã‚‹ï¼‰
 			auto device = App::GetD3D12Device();
 			CD3DX12_HEAP_PROPERTIES heapProp(D3D12_HEAP_TYPE_UPLOAD);
 			CD3DX12_RANGE readRange(0, 0);
-			//’¸“_ƒoƒbƒtƒ@iƒtƒŒ[ƒ€‚Ì”‚¾‚¯ì‚éj
+			//é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ï¼ˆãƒ•ãƒ¬ãƒ¼ãƒ ã®æ•°ã ã‘ä½œã‚‹ï¼‰
 			UINT vertexBufferSize = static_cast<UINT>(sizeof(VertexPositionColorTexture) * vertices.size());
 			CD3DX12_RESOURCE_DESC vertexDesc = CD3DX12_RESOURCE_DESC::Buffer(vertexBufferSize);
 			for (UINT i = 0; i < BaseDevice::FrameCount; i++) {
@@ -45,24 +45,24 @@ namespace basecross {
 					D3D12_RESOURCE_STATE_GENERIC_READ,
 					nullptr,
 					IID_PPV_ARGS(&m_vertexBuffers[i])),
-					L"’¸“_ƒoƒbƒtƒ@ì¬‚É¸”s‚µ‚Ü‚µ‚½B",
+					L"é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ä½œæˆã«å¤±æ•—ã—ã¾ã—ãŸã€‚",
 					L"if(FAILED(device->CreateCommittedResource())",
 					L"SpPCTSpriteDraw::SpPCTSpriteDraw()"
 				);
-				//Map‚µ‚½‚Ü‚Ü‚É‚·‚éi‘‚«‚İê—p‚Æ‚µ‚Äg‚¤j
+				//Mapã—ãŸã¾ã¾ã«ã™ã‚‹ï¼ˆæ›¸ãè¾¼ã¿å°‚ç”¨ã¨ã—ã¦ä½¿ã†ï¼‰
 				ThrowIfFailedEx(m_vertexBuffers[i]->Map(0, &readRange,
 					reinterpret_cast<void**>(&m_pVertexBufferWOs[i])),
-					L"’¸“_ƒoƒbƒtƒ@‚ÌMap‚É¸”s‚µ‚Ü‚µ‚½B",
+					L"é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã®Mapã«å¤±æ•—ã—ã¾ã—ãŸã€‚",
 					L"if(FAILED(m_vertexBuffers[i]->Map())",
 					L"SpPCTSpriteDraw::SpPCTSpriteDraw()"
 				);
-				//ì¬’¼Œã‚Ì•`‰æ‚É”õ‚¦‚ÄAÅ‰‚Ì’¸“_‚ğÊ‚µ‚Ä‚¨‚­
+				//ä½œæˆç›´å¾Œã®æç”»ã«å‚™ãˆã¦ã€æœ€åˆã®é ‚ç‚¹ã‚’å†™ã—ã¦ãŠã
 				memcpy(m_pVertexBufferWOs[i], vertices.data(), vertexBufferSize);
 				m_vertexBufferViews[i].BufferLocation = m_vertexBuffers[i]->GetGPUVirtualAddress();
 				m_vertexBufferViews[i].StrideInBytes = static_cast<UINT>(sizeof(VertexPositionColorTexture));
 				m_vertexBufferViews[i].SizeInBytes = vertexBufferSize;
 			}
-			//ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@i1‚Â‚¾‚¯ì‚èA1‰ñ‚¾‚¯‘‚­j
+			//ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ï¼ˆ1ã¤ã ã‘ä½œã‚Šã€1å›ã ã‘æ›¸ãï¼‰
 			UINT indexBufferSize = static_cast<UINT>(sizeof(uint32_t) * indices.size());
 			CD3DX12_RESOURCE_DESC indexDesc = CD3DX12_RESOURCE_DESC::Buffer(indexBufferSize);
 			ThrowIfFailedEx(device->CreateCommittedResource(
@@ -72,13 +72,13 @@ namespace basecross {
 				D3D12_RESOURCE_STATE_GENERIC_READ,
 				nullptr,
 				IID_PPV_ARGS(&m_indexBuffer)),
-				L"ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@ì¬‚É¸”s‚µ‚Ü‚µ‚½B",
+				L"ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ä½œæˆã«å¤±æ•—ã—ã¾ã—ãŸã€‚",
 				L"if(FAILED(device->CreateCommittedResource())",
 				L"SpPCTSpriteDraw::SpPCTSpriteDraw()"
 			);
 			UINT8* pIndexData = nullptr;
 			ThrowIfFailedEx(m_indexBuffer->Map(0, &readRange, reinterpret_cast<void**>(&pIndexData)),
-				L"ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@‚ÌMap‚É¸”s‚µ‚Ü‚µ‚½B",
+				L"ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ã®Mapã«å¤±æ•—ã—ã¾ã—ãŸã€‚",
 				L"if(FAILED(m_indexBuffer->Map())",
 				L"SpPCTSpriteDraw::SpPCTSpriteDraw()"
 			);
@@ -95,7 +95,7 @@ namespace basecross {
 
 	}
 
-	//Œ»İ‚ÌƒtƒŒ[ƒ€‚Ì”Ô†iƒtƒŒ[ƒ€ƒŠƒ\[ƒX‚Ì•À‚Ñ‚Ì’†‚Å‚ÌˆÊ’uj
+	//ç¾åœ¨ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®ç•ªå·ï¼ˆãƒ•ãƒ¬ãƒ¼ãƒ ãƒªã‚½ãƒ¼ã‚¹ã®ä¸¦ã³ã®ä¸­ã§ã®ä½ç½®ï¼‰
 	size_t SpPCTSpriteDraw::GetCurrentFrameIndex()const {
 		auto pBaseScene = BaseScene::Get();
 		auto pCurrentFrameResource = pBaseScene->GetCurrentFrameResource();
@@ -106,18 +106,18 @@ namespace basecross {
 			}
 		}
 		throw BaseException(
-			L"Œ»İ‚ÌƒtƒŒ[ƒ€ƒŠƒ\[ƒX‚ªŒ©‚Â‚©‚è‚Ü‚¹‚ñB",
+			L"ç¾åœ¨ã®ãƒ•ãƒ¬ãƒ¼ãƒ ãƒªã‚½ãƒ¼ã‚¹ãŒè¦‹ã¤ã‹ã‚Šã¾ã›ã‚“ã€‚",
 			L"if (frameResources[i].get() == pCurrentFrameResource)",
 			L"SpPCTSpriteDraw::GetCurrentFrameIndex()"
 		);
 		return 0;
 	}
 
-	//’¸“_‚Ìİ’èi”‚ªˆá‚¤‚Æ‚«‚Í—áŠOj
+	//é ‚ç‚¹ã®è¨­å®šï¼ˆæ•°ãŒé•ã†ã¨ãã¯ä¾‹å¤–ï¼‰
 	void SpPCTSpriteDraw::SetVertices(const std::vector<VertexPositionColorTexture>& vertices) {
 		if (vertices.size() != m_vertices.size()) {
 			throw BaseException(
-				L"’¸“_‚Ì”‚ªì¬‚Æˆá‚¢‚Ü‚·B",
+				L"é ‚ç‚¹ã®æ•°ãŒä½œæˆæ™‚ã¨é•ã„ã¾ã™ã€‚",
 				L"if (vertices.size() != m_vertices.size())",
 				L"SpPCTSpriteDraw::SetVertices()"
 			);
@@ -130,17 +130,17 @@ namespace basecross {
 		auto pBaseScene = BaseScene::Get();
 		auto& frameResources = pBaseScene->GetFrameResources();
 		auto pBaseDevice = BaseDevice::GetBaseDevice();
-		//ƒVƒ“ƒvƒ‹ƒRƒ“ƒXƒ^ƒ“ƒgƒoƒbƒtƒ@
+		//ã‚·ãƒ³ãƒ—ãƒ«ã‚³ãƒ³ã‚¹ã‚¿ãƒ³ãƒˆãƒãƒƒãƒ•ã‚¡
 		for (size_t i = 0; i < BaseDevice::FrameCount; i++) {
 			m_constantIndex =
 				frameResources[i]->AddBaseConstantBufferSet<SimpleConstant>(pBaseDevice->GetD3D12Device());
 		}
-		// ƒV[ƒ“ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg
+		// ã‚·ãƒ¼ãƒ³ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆ
 		{
 			ComPtr<ID3D12PipelineState> alphaPipelineState
 				= PipelineStatePool::GetPipelineState(L"SpPCTSpriteAlpha");
 			CD3DX12_RASTERIZER_DESC rasterizerStateDesc(D3D12_DEFAULT);
-			//ƒJƒŠƒ“ƒO
+			//ã‚«ãƒªãƒ³ã‚°
 			rasterizerStateDesc.CullMode = D3D12_CULL_MODE_BACK;
 
 			D3D12_GRAPHICS_PIPELINE_STATE_DESC psoDesc = {};
@@ -196,21 +196,21 @@ namespace basecross {
 			myCamera = std::dynamic_pointer_cast<PerspecCamera>(gameObject->GetCamera());
 			myLightSet = gameObject->GetLightSet();
 
-			//TransformƒRƒ“ƒ|[ƒlƒ“ƒg‚ğæ‚èo‚·
+			//Transformã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’å–ã‚Šå‡ºã™
 			auto ptrTrans = gameObject->GetComponent<Transform>();
 			auto& param = ptrTrans->GetTransParam();
-			//ƒV[ƒ“‚ÌƒRƒ“ƒXƒ^ƒ“ƒgƒoƒbƒtƒ@
+			//ã‚·ãƒ¼ãƒ³ã®ã‚³ãƒ³ã‚¹ã‚¿ãƒ³ãƒˆãƒãƒƒãƒ•ã‚¡
 			{
-				//‰Šú‰»
+				//åˆæœŸåŒ–
 				m_spriteConstant = {};
 				Mat4x4 world = ptrTrans->Get2DWorldMatrix();
 				Mat4x4 proj;
 				gameObject->Get2DDrawProjMatrix(proj);
 				world *= proj;
 				m_spriteConstant.world = world;
-				//ƒGƒ~ƒbƒVƒu
+				//ã‚¨ãƒŸãƒƒã‚·ãƒ–
 				m_spriteConstant.emissive = GetEmissive();
-				//ƒfƒBƒtƒ…[ƒY
+				//ãƒ‡ã‚£ãƒ•ãƒ¥ãƒ¼ã‚º
 				m_spriteConstant.diffuse = GetDiffuse();
 			}
 		}
@@ -219,10 +219,10 @@ namespace basecross {
 	void SpPCTSpriteDraw::OnCommitConstantBuffers() {
 		auto scene = dynamic_cast<Scene*>(BaseScene::Get());
 		auto pCurrentFrameResource = scene->GetCurrentFrameResource();
-		//ƒV[ƒ“
+		//ã‚·ãƒ¼ãƒ³
 		memcpy(pCurrentFrameResource->m_baseConstantBufferSetVec[m_constantIndex].m_pBaseConstantBufferWO,
 			&m_spriteConstant, sizeof(m_spriteConstant));
-		//’¸“_‚ğŒ»İ‚ÌƒtƒŒ[ƒ€‚Ìƒoƒbƒtƒ@‚ÖÊ‚·i–ˆƒtƒŒ[ƒ€j
+		//é ‚ç‚¹ã‚’ç¾åœ¨ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®ãƒãƒƒãƒ•ã‚¡ã¸å†™ã™ï¼ˆæ¯ãƒ•ãƒ¬ãƒ¼ãƒ ï¼‰
 		memcpy(m_pVertexBufferWOs[GetCurrentFrameIndex()], m_vertices.data(),
 			sizeof(VertexPositionColorTexture) * m_vertices.size());
 	}
@@ -239,7 +239,7 @@ namespace basecross {
 		auto depthGPUDsvs = pBaseScene->GetDepthSrvGpuHandles();
 
 		auto CbvSrvUavDescriptorHeap = pBaseScene->GetCbvSrvUavDescriptorHeap();
-		//ƒeƒNƒXƒ`ƒƒ‚Í•”•i‚Éw’è‚³‚ê‚½‚à‚Ì‚ğg‚¤B–³‚¯‚ê‚ÎMESSAGE_TX
+		//ãƒ†ã‚¯ã‚¹ãƒãƒ£ã¯éƒ¨å“ã«æŒ‡å®šã•ã‚ŒãŸã‚‚ã®ã‚’ä½¿ã†ã€‚ç„¡ã‘ã‚Œã°MESSAGE_TX
 		auto texture = GetBaseTexture();
 		if (!texture) {
 			texture = pBaseScene->GetTexture(L"MESSAGE_TX");
@@ -257,7 +257,7 @@ namespace basecross {
 			UINT index = pBaseScene->GetSamplerIndex(L"LinearWrap");
 			if (index == UINT_MAX) {
 				throw BaseException(
-					L"LinearClampƒTƒ“ƒvƒ‰[‚ª“Á’è‚Å‚«‚Ü‚¹‚ñB",
+					L"LinearClampã‚µãƒ³ãƒ—ãƒ©ãƒ¼ãŒç‰¹å®šã§ãã¾ã›ã‚“ã€‚",
 					L"Scene::ScenePass()"
 				);
 			}
@@ -268,7 +268,7 @@ namespace basecross {
 			);
 			pCommandList->SetGraphicsRootDescriptorTable(pBaseScene->GetGpuSlotID(L"s0"), samplerHandle);
 
-			//ƒVƒF[ƒ_ƒŠƒ\[ƒXiƒeƒNƒXƒ`ƒƒj‚Ìƒnƒ“ƒhƒ‹‚Ìİ’è
+			//ã‚·ã‚§ãƒ¼ãƒ€ãƒªã‚½ãƒ¼ã‚¹ï¼ˆãƒ†ã‚¯ã‚¹ãƒãƒ£ï¼‰ã®ãƒãƒ³ãƒ‰ãƒ«ã®è¨­å®š
 			CD3DX12_GPU_DESCRIPTOR_HANDLE srvHandle(
 				pBaseScene->GetCbvSrvUavDescriptorHeap()->GetGPUDescriptorHandleForHeapStart(),
 				texture->GetSrvIndex(),
@@ -281,7 +281,7 @@ namespace basecross {
 				pCurrentFrameResource->m_baseConstantBufferSetVec[m_constantIndex].m_baseConstantBuffer->GetGPUVirtualAddress());
 			//Draw
 			pCommandList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
-			//Œ»İ‚ÌƒtƒŒ[ƒ€‚Ì’¸“_ƒoƒbƒtƒ@ƒrƒ…[‚ğg‚¤
+			//ç¾åœ¨ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ãƒ“ãƒ¥ãƒ¼ã‚’ä½¿ã†
 			size_t frameIndex = GetCurrentFrameIndex();
 			pCommandList->IASetVertexBuffers(0, 1, &m_vertexBufferViews[frameIndex]);
 			pCommandList->IASetIndexBuffer(&m_indexBufferView);

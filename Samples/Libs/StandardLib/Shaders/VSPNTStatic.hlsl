@@ -1,6 +1,6 @@
 //--------------------------------------------------------------------------------------
 // File: VSPNTStatic.hlsl
-// PNTStaticDraw�p�̒��_�V�F�[�_�[(���E�e�E���̌v�Z�� INCPNTLighting.hlsli)
+// PNTStaticDraw用の頂点シェーダー(光・影・霧の計算は INCPNTLighting.hlsli)
 //--------------------------------------------------------------------------------------
 
 #include "INCPNTLighting.hlsli"
@@ -14,9 +14,9 @@ struct VSPNTInput
 
 PSPNTLitInput main(VSPNTInput input)
 {
-	//���[���h�ʒu
+	//ワールド位置
 	float3 worldPos = mul(float4(input.position.xyz, 1.0f), World).xyz;
-	//�@���́A���[���h�s��̋t�]�u�ŉ�(�k�ڂ��c���ň���Ă�������)
+	//法線は、ワールド行列の逆転置で回す(縮尺が縦横で違っても正しい)
 	float3 worldNormal = mul(input.normal, (float3x3)WorldInverseTranspose);
 	return PNTMakeLitOutput(worldPos, worldNormal, input.tex);
 }

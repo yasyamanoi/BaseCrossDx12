@@ -1,6 +1,6 @@
 /*!
 @file PNTBoneDraw.cpp
-@brief ŒõE‰eE–¶‚ğŒvZ‚·‚éœ‚Å“®‚­•¨‚Ì•`‰æƒRƒ“ƒ|[ƒlƒ“ƒg@À‘Ì
+@brief å…‰ãƒ»å½±ãƒ»éœ§ã‚’è¨ˆç®—ã™ã‚‹éª¨ã§å‹•ãç‰©ã®æç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã€€å®Ÿä½“
 */
 
 #include "stdafx.h"
@@ -8,9 +8,9 @@
 namespace basecross {
 
 	//--------------------------------------------------------------------------------------
-	///	PNTBone•`‰æƒRƒ“ƒ|[ƒlƒ“ƒg
+	///	PNTBoneæç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ
 	//--------------------------------------------------------------------------------------
-	//ƒsƒNƒZƒ‹ƒVƒF[ƒ_[‚Í PNTStaticDraw ‚Æ‹¤’Ê‚Ì PSPNTStatic
+	//ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã¯ PNTStaticDraw ã¨å…±é€šã® PSPNTStatic
 	IMPLEMENT_DX12SHADER(VSPNTBone, App::GetShadersDir() + L"VSPNTBone.cso")
 
 	PNTBoneDraw::PNTBoneDraw(const std::shared_ptr<GameObject>& gameObjectPtr) :
@@ -23,7 +23,7 @@ namespace basecross {
 		auto pBaseScene = BaseScene::Get();
 		auto& frameResources = pBaseScene->GetFrameResources();
 		auto pBaseDevice = BaseDevice::GetBaseDevice();
-		//ƒRƒ“ƒXƒ^ƒ“ƒgƒoƒbƒtƒ@(ƒtƒŒ[ƒ€•ª)
+		//ã‚³ãƒ³ã‚¹ã‚¿ãƒ³ãƒˆãƒãƒƒãƒ•ã‚¡(ãƒ•ãƒ¬ãƒ¼ãƒ åˆ†)
 		for (size_t i = 0; i < BaseDevice::FrameCount; i++) {
 			m_constantIndex =
 				frameResources[i]->AddBaseConstantBufferSet<PNTBoneConstant>(pBaseDevice->GetD3D12Device());
@@ -41,14 +41,14 @@ namespace basecross {
 			reinterpret_cast<UINT8*>(PSPNTStatic::GetPtr()->GetShaderComPtr()->GetBufferPointer()),
 			PSPNTStatic::GetPtr()->GetShaderComPtr()->GetBufferSize()
 		};
-		//‰e‚Ì—L–³‚Í’è”‚ÅØ‚è‘Ö‚¦‚é‚Ì‚ÅAƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg‚Í“¯‚¶
+		//å½±ã®æœ‰ç„¡ã¯å®šæ•°ã§åˆ‡ã‚Šæ›¿ãˆã‚‹ã®ã§ã€ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆã¯åŒã˜
 		return StaticDrawUtil::GetPipelineState(L"PNTBone", layout, vs, ps, kind, true);
 	}
 
 	const std::vector<Mat4x4>& PNTBoneDraw::GetEffectiveBoneTransforms() const {
 		auto gameObject = m_gameObject.lock();
 		if (gameObject) {
-			//“¯‚¶•¨‚É Animator ‚ª‚ ‚ê‚ÎA‚»‚Ìs—ñ‚ğ—Dæ‚·‚é
+			//åŒã˜ç‰©ã« Animator ãŒã‚ã‚Œã°ã€ãã®è¡Œåˆ—ã‚’å„ªå…ˆã™ã‚‹
 			auto animator = gameObject->GetComponent<Animator>(false);
 			if (animator) {
 				return animator->GetBoneTransforms();
@@ -65,7 +65,7 @@ namespace basecross {
 			rows[i * 3 + 1] = mat.r[1];
 			rows[i * 3 + 2] = mat.r[2];
 		}
-		//œ‚ª–³‚¢‚Æ‚«‚ÍA‘S•”‚Ìœ‚ğ’PˆÊs—ñ‚É‚µ‚ÄAŒ³‚ÌŒ`‚Ì‚Ü‚Ü•`‚­
+		//éª¨ãŒç„¡ã„ã¨ãã¯ã€å…¨éƒ¨ã®éª¨ã‚’å˜ä½è¡Œåˆ—ã«ã—ã¦ã€å…ƒã®å½¢ã®ã¾ã¾æã
 		if (count == 0) {
 			const XMMATRIX identity = XMMatrixIdentity();
 			for (size_t i = 0; i < static_cast<size_t>(MAX_BONES); i++) {
@@ -81,11 +81,11 @@ namespace basecross {
 		if (!gameObject) {
 			return false;
 		}
-		//ŒõE‰eE–¶EŞ¿Es—ñ‚Í PNTStaticDraw ‚Æ‹¤’Ê‚Ì“¹‹ï‚Åì‚é
+		//å…‰ãƒ»å½±ãƒ»éœ§ãƒ»æè³ªãƒ»è¡Œåˆ—ã¯ PNTStaticDraw ã¨å…±é€šã®é“å…·ã§ä½œã‚‹
 		if (!StaticLitUtil::FillConstant(constant.lit, m_state, m_lit, gameObject, hasTexture)) {
 			return false;
 		}
-		//œ‚Ìs—ñ(1–{‚É‚Â‚«ã3sBBcPNTBoneDraw ‚Æ“¯‚¶‹l‚ß•û)
+		//éª¨ã®è¡Œåˆ—(1æœ¬ã«ã¤ãä¸Š3è¡Œã€‚BcPNTBoneDraw ã¨åŒã˜è©°ã‚æ–¹)
 		FillBoneRows(constant.bones, GetEffectiveBoneTransforms());
 		return true;
 	}
@@ -94,7 +94,7 @@ namespace basecross {
 		if (!FillBoneConstant(m_constant, GetBaseTexture() != nullptr)) {
 			return;
 		}
-		//g‚¤•`‚«•û‚ÌƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg‚ÍA•`‚­‘O(’è”‚ÌXV)‚É—pˆÓ‚µ‚Ä‚¨‚­
+		//ä½¿ã†æãæ–¹ã®ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆã¯ã€æãå‰(å®šæ•°ã®æ›´æ–°)ã«ç”¨æ„ã—ã¦ãŠã
 		GetCurrentPipelineState(GetGameObject()->IsAlphaActive());
 	}
 

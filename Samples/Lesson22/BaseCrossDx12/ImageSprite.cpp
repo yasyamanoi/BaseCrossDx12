@@ -1,24 +1,24 @@
 /*!
 @file ImageSprite.cpp
-@brief UI ‚Ì‰æ‘œ(ƒAƒgƒ‰ƒX‚Ì1ƒ}ƒX)‚ğA‰æ–Ê‚É‚»‚Ì‚Ü‚Üo‚·”Â(ƒXƒvƒ‰ƒCƒg) À‘Ì
+@brief UI ã®ç”»åƒ(ã‚¢ãƒˆãƒ©ã‚¹ã®1ãƒã‚¹)ã‚’ã€ç”»é¢ã«ãã®ã¾ã¾å‡ºã™æ¿(ã‚¹ãƒ—ãƒ©ã‚¤ãƒˆ) å®Ÿä½“
 */
 
 #include "stdafx.h"
 #include "ImageSprite.h"
-// ƒAƒgƒ‰ƒX‚ÌƒeƒNƒXƒ`ƒƒ‚ÌƒL[
+// ã‚¢ãƒˆãƒ©ã‚¹ã®ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®ã‚­ãƒ¼
 #include "ResourceKeys.h"
-// ’¸“_‚ÆƒCƒ“ƒfƒbƒNƒX‚ğ•À‚×‚é std::vector ‚ğg‚¤
+// é ‚ç‚¹ã¨ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã‚’ä¸¦ã¹ã‚‹ std::vector ã‚’ä½¿ã†
 #include <vector>
 
 namespace basecross
 {
-	// ”Â‚Ì”¼•ª‚Ì‘å‚«‚³B’¸“_‚ÍŒ´“_‚ğ’†S‚É‚µ‚½ 1 x 1 ‚Ì”Â‚É‚µ‚Ä(-0.5 ‚©‚ç 0.5)AÀÛ‚Ì‘å‚«‚³‚Í Transform ‚ÌŠg‘å‚ÅŒˆ‚ß‚é
+	// æ¿ã®åŠåˆ†ã®å¤§ãã•ã€‚é ‚ç‚¹ã¯åŸç‚¹ã‚’ä¸­å¿ƒã«ã—ãŸ 1 x 1 ã®æ¿ã«ã—ã¦(-0.5 ã‹ã‚‰ 0.5)ã€å®Ÿéš›ã®å¤§ãã•ã¯ Transform ã®æ‹¡å¤§ã§æ±ºã‚ã‚‹
 	constexpr float HalfSize = 0.5f;
-	// ƒXƒvƒ‰ƒCƒg‚Ì Z ‚ÌˆÊ’uBƒXƒvƒ‰ƒCƒg‚Í‰œs‚«‚ğg‚í‚È‚¢(Z ‚Í 0 ‚©‚ç 1 ‚Éû‚ß‚ç‚ê‚é)‚Ì‚ÅA0 ‚É‚µ‚Ä‚¨‚­
+	// ã‚¹ãƒ—ãƒ©ã‚¤ãƒˆã® Z ã®ä½ç½®ã€‚ã‚¹ãƒ—ãƒ©ã‚¤ãƒˆã¯å¥¥è¡Œãã‚’ä½¿ã‚ãªã„(Z ã¯ 0 ã‹ã‚‰ 1 ã«åã‚ã‚‰ã‚Œã‚‹)ã®ã§ã€0 ã«ã—ã¦ãŠã
 	constexpr float SpriteZ = 0.0f;
 
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	// ó‚¯æ‚Á‚½’l‚ğA‰Šú‰»qƒŠƒXƒg‚Åƒƒ“ƒo•Ï”‚É“ü‚ê‚é(‰Šú‰»‚Ì‡”Ô‚ÍAƒwƒbƒ_‚Å‚ÌéŒ¾‚Ì‡”Ô‚É‚»‚ë‚¦‚é)
+	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	// å—ã‘å–ã£ãŸå€¤ã‚’ã€åˆæœŸåŒ–å­ãƒªã‚¹ãƒˆã§ãƒ¡ãƒ³ãƒå¤‰æ•°ã«å…¥ã‚Œã‚‹(åˆæœŸåŒ–ã®é †ç•ªã¯ã€ãƒ˜ãƒƒãƒ€ã§ã®å®£è¨€ã®é †ç•ªã«ãã‚ãˆã‚‹)
 	ImageSprite::ImageSprite(const std::shared_ptr<Stage>& stage, UiCell cell, const Vec2& position, float scale) :
 		GameObject(stage),
 		m_cell(cell),
@@ -27,37 +27,37 @@ namespace basecross
 	{
 	}
 
-	// ‰Šú‰»ˆ—
+	// åˆæœŸåŒ–å‡¦ç†
 	void ImageSprite::OnCreate()
 	{
 		SetupDraw();
 		SetupTransform();
 	}
 
-	// XVˆ—
+	// æ›´æ–°å‡¦ç†
 	void ImageSprite::OnUpdate(double delta)
 	{
 
 	}
 
-	// Œ©‚½–Ú(•`‰æƒRƒ“ƒ|[ƒlƒ“ƒg)‚ğ—pˆÓ‚·‚é
+	// è¦‹ãŸç›®(æç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ)ã‚’ç”¨æ„ã™ã‚‹
 	void ImageSprite::SetupDraw()
 	{
-		// ƒAƒgƒ‰ƒX‚Ì’†‚ÌA‚±‚Ìƒ}ƒX‚Ì UV(‰æ‘œ‚Ì’†‚ÌˆÊ’uB0 ‚©‚ç 1)‚ğ‹‚ß‚éB
-		// ƒ}ƒX‚Ì”Ô†‚ğA—ñ‚Æs‚É’¼‚·(2 —ñ‚È‚Ì‚ÅA”Ô†‚ğ 2 ‚ÅŠ„‚Á‚½—]‚è‚ª—ñA¤‚ªs)B
-		// int ‚Ç‚¤‚µ‚ÅŠ„‚é‚ÆA¬”“_ˆÈ‰º‚ªØ‚èÌ‚Ä‚ç‚ê‚Ä 1 / 2 ‚ª 0 ‚É‚È‚Á‚Ä‚µ‚Ü‚¤Bfloat ‚É’¼‚µ‚Ä‚©‚çŠ„‚é
+		// ã‚¢ãƒˆãƒ©ã‚¹ã®ä¸­ã®ã€ã“ã®ãƒã‚¹ã® UV(ç”»åƒã®ä¸­ã®ä½ç½®ã€‚0 ã‹ã‚‰ 1)ã‚’æ±‚ã‚ã‚‹ã€‚
+		// ãƒã‚¹ã®ç•ªå·ã‚’ã€åˆ—ã¨è¡Œã«ç›´ã™(2 åˆ—ãªã®ã§ã€ç•ªå·ã‚’ 2 ã§å‰²ã£ãŸä½™ã‚ŠãŒåˆ—ã€å•†ãŒè¡Œ)ã€‚
+		// int ã©ã†ã—ã§å‰²ã‚‹ã¨ã€å°æ•°ç‚¹ä»¥ä¸‹ãŒåˆ‡ã‚Šæ¨ã¦ã‚‰ã‚Œã¦ 1 / 2 ãŒ 0 ã«ãªã£ã¦ã—ã¾ã†ã€‚float ã«ç›´ã—ã¦ã‹ã‚‰å‰²ã‚‹
 		const int cellIndex = static_cast<int>(m_cell);
 		const int column = cellIndex % UiAtlasColumns;
 		const int row = cellIndex / UiAtlasColumns;
 		const float leftU = static_cast<float>(column) / static_cast<float>(UiAtlasColumns);
 		const float rightU = static_cast<float>(column + 1) / static_cast<float>(UiAtlasColumns);
-		// v ‚ÍA‰æ‘œ‚Ìã’[‚ª 0A‰º’[‚ª 1(ˆÊ’u‚Ì y ‚Æ‚Í‹t‚ÅA‰ºŒü‚«‚ª³)
+		// v ã¯ã€ç”»åƒã®ä¸Šç«¯ãŒ 0ã€ä¸‹ç«¯ãŒ 1(ä½ç½®ã® y ã¨ã¯é€†ã§ã€ä¸‹å‘ããŒæ­£)
 		const float topV = static_cast<float>(row) / static_cast<float>(UiAtlasRows);
 		const float bottomV = static_cast<float>(row + 1) / static_cast<float>(UiAtlasRows);
 
-		// ’¸“_‚ÌF‚Í‰æ‘œ‚ÌF‚ÉŠ|‚¯‚ç‚ê‚éB”’(1, 1, 1, 1)‚È‚çA‰æ‘œ‚ÌF‚Ì‚Ü‚Ü
+		// é ‚ç‚¹ã®è‰²ã¯ç”»åƒã®è‰²ã«æ›ã‘ã‚‰ã‚Œã‚‹ã€‚ç™½(1, 1, 1, 1)ãªã‚‰ã€ç”»åƒã®è‰²ã®ã¾ã¾
 		const Col4 white(1.0f, 1.0f, 1.0f, 1.0f);
-		// ¶ãA‰EãA¶‰ºA‰E‰º‚Ì‡
+		// å·¦ä¸Šã€å³ä¸Šã€å·¦ä¸‹ã€å³ä¸‹ã®é †
 		std::vector<VertexPositionColorTexture> vertices =
 		{
 			VertexPositionColorTexture(Vec3(-HalfSize, HalfSize, 0.0f), white, Vec2(leftU, topV)),
@@ -65,21 +65,21 @@ namespace basecross
 			VertexPositionColorTexture(Vec3(-HalfSize, -HalfSize, 0.0f), white, Vec2(leftU, bottomV)),
 			VertexPositionColorTexture(Vec3(HalfSize, -HalfSize, 0.0f), white, Vec2(rightU, bottomV)),
 		};
-		// lŠpŒ`‚ÍOŠpŒ`2‚Â(0, 1, 2 ‚Æ 1, 3, 2)‚Åì‚éBŒv‰ñ‚è‚É‘I‚ñ‚¾–Ê‚ª•\‚É‚È‚é
+		// å››è§’å½¢ã¯ä¸‰è§’å½¢2ã¤(0, 1, 2 ã¨ 1, 3, 2)ã§ä½œã‚‹ã€‚æ™‚è¨ˆå›ã‚Šã«é¸ã‚“ã é¢ãŒè¡¨ã«ãªã‚‹
 		std::vector<uint32_t> indices = { 0, 1, 2, 1, 3, 2 };
 
 		const std::shared_ptr<SpPCTSpriteDraw> draw = AddComponent<SpPCTSpriteDraw>(vertices, indices);
 		draw->SetBaseTexture(TextureKey::UiAtlas);
-		// ƒƒS‚â•¶š‚Ì‰æ‘œ‚ÍA‚Ü‚í‚è‚ª“§–¾B“§–¾‚ğ¶‚©‚·‚½‚ßA”¼“§–¾‚Ì•¨‚Æ‚µ‚Ä•`‚­(3D ‚Ì•¨‚æ‚èŒã‚É•`‚©‚ê‚é)
+		// ãƒ­ã‚´ã‚„æ–‡å­—ã®ç”»åƒã¯ã€ã¾ã‚ã‚ŠãŒé€æ˜ã€‚é€æ˜ã‚’ç”Ÿã‹ã™ãŸã‚ã€åŠé€æ˜ã®ç‰©ã¨ã—ã¦æã(3D ã®ç‰©ã‚ˆã‚Šå¾Œã«æã‹ã‚Œã‚‹)
 		SetAlphaActive(true);
 	}
 
-	// ˆÊ’u‚Æ‘å‚«‚³‚ğİ’è‚·‚é
+	// ä½ç½®ã¨å¤§ãã•ã‚’è¨­å®šã™ã‚‹
 	void ImageSprite::SetupTransform()
 	{
 		auto transform = GetComponent<Transform>();
-		// ’¸“_‚Í 1 x 1 ‚Ì”Â‚È‚Ì‚ÅAŠg‘å‚Ì’l‚ª‚»‚Ì‚Ü‚ÜƒsƒNƒZƒ‹‚Ì‘å‚«‚³‚É‚È‚é(1 ƒ}ƒX‚Ì‘å‚«‚³‚Ì scale ”{)B
-		// –Y‚ê‚é‚Æ 1 x 1 ƒsƒNƒZƒ‹‚Ì‚Ü‚Ü‚ÅA‰æ–Ê‚Å‚ÍŒ©‚¦‚È‚¢
+		// é ‚ç‚¹ã¯ 1 x 1 ã®æ¿ãªã®ã§ã€æ‹¡å¤§ã®å€¤ãŒãã®ã¾ã¾ãƒ”ã‚¯ã‚»ãƒ«ã®å¤§ãã•ã«ãªã‚‹(1 ãƒã‚¹ã®å¤§ãã•ã® scale å€)ã€‚
+		// å¿˜ã‚Œã‚‹ã¨ 1 x 1 ãƒ”ã‚¯ã‚»ãƒ«ã®ã¾ã¾ã§ã€ç”»é¢ã§ã¯è¦‹ãˆãªã„
 		transform->SetScale(UiCellWidth * m_scale, UiCellHeight * m_scale, 1.0f);
 		transform->SetPosition(m_position.x, m_position.y, SpriteZ);
 	}

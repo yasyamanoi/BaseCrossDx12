@@ -1,6 +1,6 @@
 /*!
 @file Box.h
-@brief ” ‚ÌƒIƒuƒWƒFƒNƒg
+@brief ç®±ã®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
 */
 
 
@@ -12,25 +12,25 @@ namespace basecross
 	class Box : public GameObject
 	{
 	public :
-		// ƒRƒ“ƒXƒgƒ‰ƒNƒ^‚ÆƒfƒXƒgƒ‰ƒNƒ^
-		// STEP4: ˆÊ’uE‘å‚«‚³EŒü‚«(Y²‚Ü‚í‚è‚ÌŠp“xB’PˆÊ‚Í“x)‚ğó‚¯æ‚é
+		// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã¨ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+		// STEP4: ä½ç½®ãƒ»å¤§ãã•ãƒ»å‘ã(Yè»¸ã¾ã‚ã‚Šã®è§’åº¦ã€‚å˜ä½ã¯åº¦)ã‚’å—ã‘å–ã‚‹
 		Box(const std::shared_ptr<Stage>& stage, const Vec3& position, const Vec3& scale, float rotationYDegrees);
 		~Box() override = default;
 
-		// ¶¬‚É1“x‚¾‚¯ŒÄ‚Î‚ê‚é‰Šú‰»—pŠÖ”
+		// ç”Ÿæˆæ™‚ã«1åº¦ã ã‘å‘¼ã°ã‚Œã‚‹åˆæœŸåŒ–ç”¨é–¢æ•°
 		void OnCreate() override;
 
-		// –ˆƒtƒŒ[ƒ€ŒÄ‚Î‚ê‚éXV—pŠÖ”
+		// æ¯ãƒ•ãƒ¬ãƒ¼ãƒ å‘¼ã°ã‚Œã‚‹æ›´æ–°ç”¨é–¢æ•°
 		void OnUpdate(double delta) override;
 
 	private:
-		// Œ©‚½–Ú(•`‰æƒRƒ“ƒ|[ƒlƒ“ƒg)‚ğ—pˆÓ‚·‚é
+		// è¦‹ãŸç›®(æç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ)ã‚’ç”¨æ„ã™ã‚‹
 		void SetupDraw();
 
-		// STEP2: ˆÊ’uE‘å‚«‚³EŒü‚«‚ğİ’è‚·‚é
+		// STEP2: ä½ç½®ãƒ»å¤§ãã•ãƒ»å‘ãã‚’è¨­å®šã™ã‚‹
 		void SetupTransform();
 
-		// STEP4: ¶¬‚Éó‚¯æ‚Á‚½’l‚ğŠo‚¦‚Ä‚¨‚­ƒƒ“ƒo•Ï”
+		// STEP4: ç”Ÿæˆæ™‚ã«å—ã‘å–ã£ãŸå€¤ã‚’è¦šãˆã¦ãŠããƒ¡ãƒ³ãƒå¤‰æ•°
 		Vec3 m_startPosition;
 		Vec3 m_startScale;
 		float m_startRotationYDegrees;

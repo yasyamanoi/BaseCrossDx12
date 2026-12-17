@@ -1,6 +1,6 @@
 /*!
 @file Foo.cpp
-@brief GameObject”h¶ƒNƒ‰ƒX‚Ìƒeƒ“ƒvƒŒ
+@brief GameObjectæ´¾ç”Ÿã‚¯ãƒ©ã‚¹ã®ãƒ†ãƒ³ãƒ—ãƒ¬
 */
 
 #include "stdafx.h"
@@ -8,19 +8,19 @@
 
 namespace basecross
 {
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	Foo::Foo(const std::shared_ptr<Stage>& stage) :
 		GameObject(stage)
 	{
 	}
 
-	// ‰Šú‰»ˆ—
+	// åˆæœŸåŒ–å‡¦ç†
 	void Foo::OnCreate()
 	{
 
 	}
 
-	// XVˆ—
+	// æ›´æ–°å‡¦ç†
 	void Foo::OnUpdate(double delta)
 	{
 

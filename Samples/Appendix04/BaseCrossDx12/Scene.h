@@ -1,6 +1,6 @@
 /*!
 @file Scene.h
-@brief ƒV[ƒ“ƒNƒ‰ƒX
+@brief ã‚·ãƒ¼ãƒ³ã‚¯ãƒ©ã‚¹
 */
 #pragma once
 #include "stdafx.h"
@@ -9,7 +9,7 @@ namespace basecross {
 
 
 	//--------------------------------------------------------------------------------------
-	// ƒV[ƒ“
+	// ã‚·ãƒ¼ãƒ³
 	//--------------------------------------------------------------------------------------
 	class Scene : public BaseScene
 	{
@@ -26,16 +26,16 @@ namespace basecross {
 		virtual void ScenePass(ID3D12GraphicsCommandList* pCommandList)override;
 
 	private:
-		// ‰æ‘œƒtƒ@ƒCƒ‹‚ğ“Ç‚İ‚İAƒL[‚ğ•t‚¯‚ÄƒeƒNƒXƒ`ƒƒ‚Æ‚µ‚Ä“o˜^‚·‚é(media/Textures ƒtƒHƒ‹ƒ_‚Ì’†‚Ìƒtƒ@ƒCƒ‹–¼‚ğ“n‚·)
+		// ç”»åƒãƒ•ã‚¡ã‚¤ãƒ«ã‚’èª­ã¿è¾¼ã¿ã€ã‚­ãƒ¼ã‚’ä»˜ã‘ã¦ãƒ†ã‚¯ã‚¹ãƒãƒ£ã¨ã—ã¦ç™»éŒ²ã™ã‚‹(media/Textures ãƒ•ã‚©ãƒ«ãƒ€ã®ä¸­ã®ãƒ•ã‚¡ã‚¤ãƒ«åã‚’æ¸¡ã™)
 		void LoadTexture(ID3D12GraphicsCommandList* pCommandList, const std::wstring& key, const std::wstring& fileName);
 
-		// ƒvƒŒƒCƒ„[‚Ìƒ‚ƒfƒ‹(‹Rm)‚ÆƒAƒjƒ[ƒVƒ‡ƒ“‚ğ“Ç‚İ‚İAƒL[‚ğ•t‚¯‚Ä“o˜^‚·‚é
+		// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ãƒ¢ãƒ‡ãƒ«(é¨å£«)ã¨ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚’èª­ã¿è¾¼ã¿ã€ã‚­ãƒ¼ã‚’ä»˜ã‘ã¦ç™»éŒ²ã™ã‚‹
 		void LoadPlayerModel(ID3D12GraphicsCommandList* pCommandList);
 
-		// Œ•‚Ìƒ‚ƒfƒ‹‚Æ–Í—l‚ğ“Ç‚İ‚İAƒL[‚ğ•t‚¯‚Ä“o˜^‚·‚é
+		// å‰£ã®ãƒ¢ãƒ‡ãƒ«ã¨æ¨¡æ§˜ã‚’èª­ã¿è¾¼ã¿ã€ã‚­ãƒ¼ã‚’ä»˜ã‘ã¦ç™»éŒ²ã™ã‚‹
 		void LoadSwordModel(ID3D12GraphicsCommandList* pCommandList);
 
-		// ’M‚Ìƒ‚ƒfƒ‹‚Æ–Í—l‚ğ“Ç‚İ‚İAƒL[‚ğ•t‚¯‚Ä“o˜^‚·‚é
+		// æ¨½ã®ãƒ¢ãƒ‡ãƒ«ã¨æ¨¡æ§˜ã‚’èª­ã¿è¾¼ã¿ã€ã‚­ãƒ¼ã‚’ä»˜ã‘ã¦ç™»éŒ²ã™ã‚‹
 		void LoadBarrelModel(ID3D12GraphicsCommandList* pCommandList);
 	};
 }

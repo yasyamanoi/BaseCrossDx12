@@ -1,49 +1,49 @@
 /*!
 @file MenuStage.h
-@brief �摜�ƁuA �{�^���Ői�ށv�����łł������(�^�C�g���ƌ���)�́A���ʂ̐e�N���X
+@brief 画像と「A ボタンで進む」だけでできた画面(タイトルと結果)の、共通の親クラス
 */
 
 
 #pragma once
 #include "stdafx.h"
-// PlayerInput �������o�ϐ��̌^�Ɏg���̂ŁA�w�b�_�œǂݍ���
+// PlayerInput をメンバ変数の型に使うので、ヘッダで読み込む
 #include "PlayerInput.h"
 
 namespace basecross
 {
-	// �^�C�g���ƌ��ʂ́A�摜����ׂāAA �{�^���������ꂽ�玟�̉�ʂ֐i�ނ����̉�ʂŁA�J�����ƃ��C�g�̗p�ӂ��A���͂̌�����������B
-	// ����������2�̃N���X�ɏ����Ȃ��悤�A���ʂ̕��������̃N���X�ɂ܂Ƃ߂��B
-	// �Ⴄ����(�ǂ�ȉ摜����ׂ邩�AA �{�^���ŉ����N���邩)�́A�q�N���X�� CreateSprites �� OnConfirm �ɏ���
+	// タイトルと結果は、画像を並べて、A ボタンが押されたら次の画面へ進むだけの画面で、カメラとライトの用意も、入力の見張りも同じ。
+	// 同じ処理を2つのクラスに書かないよう、共通の部分をこのクラスにまとめた。
+	// 違う部分(どんな画像を並べるか、A ボタンで何が起きるか)は、子クラスが CreateSprites と OnConfirm に書く
 	class MenuStage : public Stage
 	{
 	public :
-		// STEP4: ��ʂ��o���Ă���AA �{�^�����󂯕t���n�߂�܂ł̑҂�����(�b)���󂯎��
+		// STEP4: 画面を出してから、A ボタンを受け付け始めるまでの待ち時間(秒)を受け取る
 		MenuStage(ID3D12Device* pDevice, float inputDelaySeconds);
 
 		~MenuStage() override = default;
 
-		//�\�z������
+		//構築時処理
 		void OnCreate() override;
 
-		// STEP4: �X�e�[�W��������Ƃ��ɌĂ΂��B�炵�n�߂� BGM ���~�߂�
+		// STEP4: ステージが消えるときに呼ばれる。鳴らし始めた BGM を止める
 		void OnDestroy() override;
 
-		// ���t���[���AA �{�^���������ꂽ���𒲂ׂ�
+		// 毎フレーム、A ボタンが押されたかを調べる
 		void OnUpdate(double elapsedTime) override;
 
-		//�J�������𓾂�
+		//カメラをを得る
 		std::shared_ptr<Camera> GetCamera() const override
 		{
 			return m_camera;
 		}
 
-		//���C�g�Z�b�g�𓾂�
+		//ライトセットを得る
 		std::shared_ptr<LightSet> GetLightSet() const override
 		{
 			return m_lightSet;
 		}
 
-		//�J�����ƃ��C�g�X�V
+		//カメラとライト更新
 		void UpdateCameraLight(double elapsedTime) override
 		{
 			m_camera->OnUpdate(elapsedTime);
@@ -51,26 +51,26 @@ namespace basecross
 		}
 
 	protected :
-		// ��ʂɕ��ׂ�摜(�X�v���C�g)�����B�q�N���X�����߂�(= 0 �́A�����ł͍��Ȃ��A�Ƃ����Ӗ�)
+		// 画面に並べる画像(スプライト)を作る。子クラスが決める(= 0 は、ここでは作らない、という意味)
 		virtual void CreateSprites() = 0;
 
-		// A �{�^���������ꂽ�Ƃ��̓���(���̉�ʂ֐؂�ւ���)�B�q�N���X�����߂�
+		// A ボタンが押されたときの動き(次の画面へ切り替える)。子クラスが決める
 		virtual void OnConfirm() = 0;
 
 	private :
 		std::shared_ptr<Camera> m_camera;
 		std::shared_ptr<LightSet> m_lightSet;
 
-		// A �{�^���������ꂽ���𕷂�
+		// A ボタンが押されたかを聞く
 		PlayerInput m_input;
 
-		// STEP4: A �{�^�����󂯕t���n�߂�܂ł̑҂�����(�b)
+		// STEP4: A ボタンを受け付け始めるまでの待ち時間(秒)
 		const float m_inputDelaySeconds;
 
-		// STEP4: ��ʂ��o���Ă���̌o�ߎ���(�b)
+		// STEP4: 画面を出してからの経過時間(秒)
 		float m_elapsedSeconds = 0.0f;
 
-		// STEP4: �炵�Ă��� BGM�B�~�߂�Ƃ��ɁA�ǂ̉����� Stop �ɋ����邽�߂Ɋo���Ă���
+		// STEP4: 鳴らしている BGM。止めるときに、どの音かを Stop に教えるために覚えておく
 		std::shared_ptr<SoundItem> m_bgm;
 	};
 }

@@ -1,6 +1,6 @@
 /*!
 @file GameStage.h
-@brief ƒQ[ƒ€ƒXƒe[ƒWƒNƒ‰ƒX
+@brief ã‚²ãƒ¼ãƒ ã‚¹ãƒ†ãƒ¼ã‚¸ã‚¯ãƒ©ã‚¹
 */
 
 
@@ -10,11 +10,11 @@
 
 namespace basecross {
 
-	// STEP4: W‚ß‚½ƒRƒCƒ“‚Ì”‚ğ•·‚­‚½‚ß‚É‚ÂBÚ‚µ‚¢’†g‚Í GameStage.cpp ‚Å“Ç‚İ‚Ş
+	// STEP4: é›†ã‚ãŸã‚³ã‚¤ãƒ³ã®æ•°ã‚’èããŸã‚ã«æŒã¤ã€‚è©³ã—ã„ä¸­èº«ã¯ GameStage.cpp ã§èª­ã¿è¾¼ã‚€
 	class Player;
 
 	//--------------------------------------------------------------------------------------
-	// ƒQ[ƒ€ƒXƒe[ƒW
+	// ã‚²ãƒ¼ãƒ ã‚¹ãƒ†ãƒ¼ã‚¸
 	//--------------------------------------------------------------------------------------
 	class GameStage : public Stage
 	{
@@ -26,59 +26,59 @@ namespace basecross {
 
 		virtual ~GameStage() {}
 
-		//\’zˆ—
+		//æ§‹ç¯‰æ™‚å‡¦ç†
 		virtual void OnCreate()override;
 
-		//ƒJƒƒ‰‚ğ‚ğ“¾‚é
+		//ã‚«ãƒ¡ãƒ©ã‚’ã‚’å¾—ã‚‹
 		virtual std::shared_ptr<Camera> GetCamera() const override
 		{
 			return m_camera;
 		}
 
-		//ƒ‰ƒCƒgƒZƒbƒg‚ğ“¾‚é
+		//ãƒ©ã‚¤ãƒˆã‚»ãƒƒãƒˆã‚’å¾—ã‚‹
 		virtual std::shared_ptr<LightSet> GetLightSet() const override
 		{
 			return m_lightSet;
 		}
 
-		//ƒJƒƒ‰‚Æƒ‰ƒCƒgXV
+		//ã‚«ãƒ¡ãƒ©ã¨ãƒ©ã‚¤ãƒˆæ›´æ–°
 		virtual void UpdateCameraLight(double elapsedTime)override
 		{
 			m_camera->OnUpdate(elapsedTime);
 			m_lightSet->OnUpdate(elapsedTime);
 		}
 
-		// W‚ß‚½ƒRƒCƒ“‚Ì”‚ğA‰æ–Ê‚Éo‚·•¶š—ñ‚É‚µ‚Ä•Ô‚·(—á: "Coins: 3 / 10")BScene ‚ªŒÄ‚Ô
+		// é›†ã‚ãŸã‚³ã‚¤ãƒ³ã®æ•°ã‚’ã€ç”»é¢ã«å‡ºã™æ–‡å­—åˆ—ã«ã—ã¦è¿”ã™(ä¾‹: "Coins: 3 / 10")ã€‚Scene ãŒå‘¼ã¶
 		std::wstring GetCoinText() const;
 
 	private :
-		// ƒXƒe[ƒW‚ğ–ğŠ„‚²‚Æ‚É•ª‚¯‚½ŠÖ”(OnCreate ‚©‚ç‡‚ÉŒÄ‚Ô)
-		// °‚ğì‚é
+		// ã‚¹ãƒ†ãƒ¼ã‚¸ã‚’å½¹å‰²ã”ã¨ã«åˆ†ã‘ãŸé–¢æ•°(OnCreate ã‹ã‚‰é †ã«å‘¼ã¶)
+		// åºŠã‚’ä½œã‚‹
 		void CreateFloor();
-		// ” ‚Ì•Ç‚ğì‚é
+		// ç®±ã®å£ã‚’ä½œã‚‹
 		void CreateWall();
-		// ŠK’i‚ğì‚é
+		// éšæ®µã‚’ä½œã‚‹
 		void CreateStairs();
-		// ‰~üã‚É•À‚Ô” ‚Ì—Ö‚ğì‚é
+		// å††å‘¨ä¸Šã«ä¸¦ã¶ç®±ã®è¼ªã‚’ä½œã‚‹
 		void CreateRing();
-		// 2–{‚Ì’Œ‚Æ‰¡–Ø‚Å‚Å‚«‚½–å‚ğì‚é
+		// 2æœ¬ã®æŸ±ã¨æ¨ªæœ¨ã§ã§ããŸé–€ã‚’ä½œã‚‹
 		void CreateGate();
-		// ‹…‚ğ’u‚­
+		// çƒã‚’ç½®ã
 		void CreateBalls();
-		// STEP1: ƒRƒCƒ“‚ğ’u‚­
+		// STEP1: ã‚³ã‚¤ãƒ³ã‚’ç½®ã
 		void CreateCoins();
-		// STEP1: ŠK’i‚Ì stepNumber ’i–Ú(1 ‚©‚ç”‚¦‚é)‚Ìã‚É’u‚­ƒRƒCƒ“‚ÌˆÊ’u(m)‚ğ•Ô‚·
+		// STEP1: éšæ®µã® stepNumber æ®µç›®(1 ã‹ã‚‰æ•°ãˆã‚‹)ã®ä¸Šã«ç½®ãã‚³ã‚¤ãƒ³ã®ä½ç½®(m)ã‚’è¿”ã™
 		Vec3 CalculateStairsCoinPosition(int stepNumber) const;
-		// ƒvƒŒƒCƒ„[‚ğ’u‚­BƒJƒƒ‰‚É’Ç‚¢‚©‚¯‚³‚¹‚é‚½‚ßAì‚Á‚½ƒvƒŒƒCƒ„[‚ğ•Ô‚·
+		// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’ç½®ãã€‚ã‚«ãƒ¡ãƒ©ã«è¿½ã„ã‹ã‘ã•ã›ã‚‹ãŸã‚ã€ä½œã£ãŸãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’è¿”ã™
 		std::shared_ptr<GameObject> CreatePlayer();
 
 		std::shared_ptr<Camera> m_camera;
 		std::shared_ptr<LightSet> m_lightSet;
 
-		// STEP4: W‚ß‚½”‚ğ•·‚­‚½‚ß‚ÉŠo‚¦‚Ä‚¨‚­BƒXƒe[ƒW‚ª‚ÂƒIƒuƒWƒFƒNƒg‚Ìˆê——‚É‚à“ü‚Á‚Ä‚¢‚é‚Ì‚ÅA“¯‚¶‚à‚Ì‚ğw‚·
+		// STEP4: é›†ã‚ãŸæ•°ã‚’èããŸã‚ã«è¦šãˆã¦ãŠãã€‚ã‚¹ãƒ†ãƒ¼ã‚¸ãŒæŒã¤ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ä¸€è¦§ã«ã‚‚å…¥ã£ã¦ã„ã‚‹ã®ã§ã€åŒã˜ã‚‚ã®ã‚’æŒ‡ã™
 		std::shared_ptr<Player> m_player;
 
-		// STEP6: ’u‚¢‚½ƒRƒCƒ“‚Ì–‡”(–‡)
+		// STEP6: ç½®ã„ãŸã‚³ã‚¤ãƒ³ã®æšæ•°(æš)
 		int m_coinTotal = 0;
 	};
 

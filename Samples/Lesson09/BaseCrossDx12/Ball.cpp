@@ -1,17 +1,17 @@
 /*!
 @file Ball.cpp
-@brief ‹…‚ÌƒIƒuƒWƒFƒNƒg À‘Ì
+@brief çƒã®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ å®Ÿä½“
 */
 
 #include "stdafx.h"
 #include "Ball.h"
-// ƒeƒNƒXƒ`ƒƒ‚ÆƒƒbƒVƒ…‚ÌƒL[
+// ãƒ†ã‚¯ã‚¹ãƒãƒ£ã¨ãƒ¡ãƒƒã‚·ãƒ¥ã®ã‚­ãƒ¼
 #include "ResourceKeys.h"
 
 namespace basecross
 {
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	// ó‚¯æ‚Á‚½’l‚ğA‰Šú‰»qƒŠƒXƒg‚Åƒƒ“ƒo•Ï”‚É“ü‚ê‚é
+	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	// å—ã‘å–ã£ãŸå€¤ã‚’ã€åˆæœŸåŒ–å­ãƒªã‚¹ãƒˆã§ãƒ¡ãƒ³ãƒå¤‰æ•°ã«å…¥ã‚Œã‚‹
 	Ball::Ball(const std::shared_ptr<Stage>& stage, const Vec3& position, const Vec3& velocity) :
 		GameObject(stage),
 		m_startPosition(position),
@@ -19,7 +19,7 @@ namespace basecross
 	{
 	}
 
-	// ‰Šú‰»ˆ—
+	// åˆæœŸåŒ–å‡¦ç†
 	void Ball::OnCreate()
 	{
 		SetupShadow();
@@ -27,19 +27,19 @@ namespace basecross
 		SetupTransform();
 	}
 
-	// XVˆ—
+	// æ›´æ–°å‡¦ç†
 	void Ball::OnUpdate(double delta)
 	{
 		const float deltaSeconds = static_cast<float>(delta);
 		auto transform = GetComponent<Transform>();
 
-		// ‘¬“x(m/•b) ~ Œo‰ßŠÔ(•b) = ‚±‚ÌƒtƒŒ[ƒ€‚Åi‚Ş‹——£(m)
+		// é€Ÿåº¦(m/ç§’) Ã— çµŒéæ™‚é–“(ç§’) = ã“ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã§é€²ã‚€è·é›¢(m)
 		Vec3 position = transform->GetPosition();
 		position += m_velocity * deltaSeconds;
 
-		// Œ´“_‚©‚ç¶‰E‚É‚±‚Ì‹——£(’PˆÊ‚Ím)‚Ü‚Ås‚Á‚½‚çÜ‚è•Ô‚·
+		// åŸç‚¹ã‹ã‚‰å·¦å³ã«ã“ã®è·é›¢(å˜ä½ã¯m)ã¾ã§è¡Œã£ãŸã‚‰æŠ˜ã‚Šè¿”ã™
 		constexpr float MoveLimitX = 4.0f;
-		// ’[‚ğ’´‚¦‚½•ª‚ÍˆÊ’u‚ğ’[‚É–ß‚·B–ß‚³‚È‚¢‚ÆA’[‚ÌŠO‚Å–ˆƒtƒŒ[ƒ€•„†‚ª”½“]‚µ‚Äk‚¦‚é‚±‚Æ‚ª‚ ‚é
+		// ç«¯ã‚’è¶…ãˆãŸåˆ†ã¯ä½ç½®ã‚’ç«¯ã«æˆ»ã™ã€‚æˆ»ã•ãªã„ã¨ã€ç«¯ã®å¤–ã§æ¯ãƒ•ãƒ¬ãƒ¼ãƒ ç¬¦å·ãŒåè»¢ã—ã¦éœ‡ãˆã‚‹ã“ã¨ãŒã‚ã‚‹
 		if (position.x > MoveLimitX)
 		{
 			position.x = MoveLimitX;
@@ -54,27 +54,27 @@ namespace basecross
 		transform->SetPosition(position);
 	}
 
-	// ‰e(ƒVƒƒƒhƒEƒ}ƒbƒv)‚ğ—pˆÓ‚·‚é
+	// å½±(ã‚·ãƒ£ãƒ‰ã‚¦ãƒãƒƒãƒ—)ã‚’ç”¨æ„ã™ã‚‹
 	void Ball::SetupShadow()
 	{
-		// ‚±‚Ì‹…‚Ì‰e‚ğì‚éB‰e‚ÌŒ`‚Ég‚¤ƒƒbƒVƒ…‚ÍAŒ©‚½–Ú‚Æ“¯‚¶‹…‚É‚·‚é
+		// ã“ã®çƒã®å½±ã‚’ä½œã‚‹ã€‚å½±ã®å½¢ã«ä½¿ã†ãƒ¡ãƒƒã‚·ãƒ¥ã¯ã€è¦‹ãŸç›®ã¨åŒã˜çƒã«ã™ã‚‹
 		auto shadow = AddComponent<Shadowmap>();
 		shadow->SetBaseMesh(MeshKey::Sphere);
 	}
 
-	// Œ©‚½–Ú(•`‰æƒRƒ“ƒ|[ƒlƒ“ƒg)‚ğ—pˆÓ‚·‚é
+	// è¦‹ãŸç›®(æç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ)ã‚’ç”¨æ„ã™ã‚‹
 	void Ball::SetupDraw()
 	{
-		// •`‰æƒRƒ“ƒ|[ƒlƒ“ƒg‚ğ•t‚¯‚ÄA‹…‚ÌƒƒbƒVƒ…‚ğw’è‚·‚é
+		// æç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’ä»˜ã‘ã¦ã€çƒã®ãƒ¡ãƒƒã‚·ãƒ¥ã‚’æŒ‡å®šã™ã‚‹
 		auto draw = AddComponent<PNTStaticDraw>();
 		draw->SetBaseMesh(MeshKey::Sphere);
-		// ‹…‚Í1í—Ş‚ÌŒ©‚½–Ú‚¾‚¯‚È‚Ì‚ÅAƒeƒNƒXƒ`ƒƒ‚ÌƒL[‚ÍŠO‚©‚çó‚¯æ‚ç‚¸A‚±‚±‚Å’¼Úw’è‚·‚é
+		// çƒã¯1ç¨®é¡ã®è¦‹ãŸç›®ã ã‘ãªã®ã§ã€ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®ã‚­ãƒ¼ã¯å¤–ã‹ã‚‰å—ã‘å–ã‚‰ãšã€ã“ã“ã§ç›´æ¥æŒ‡å®šã™ã‚‹
 		draw->SetBaseTexture(TextureKey::Ball);
-		// ”¼“§–¾‚Ì•”•ª‚ğ“§‚¯‚ÄŒ©‚¹‚éB“§–¾ˆ—‚Ìw’è‚Í•`‰æƒRƒ“ƒ|[ƒlƒ“ƒg‚Å‚Í‚È‚­AGameObject ‚ÌŠÖ”‚Ås‚¤
+		// åŠé€æ˜ã®éƒ¨åˆ†ã‚’é€ã‘ã¦è¦‹ã›ã‚‹ã€‚é€æ˜å‡¦ç†ã®æŒ‡å®šã¯æç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã§ã¯ãªãã€GameObject ã®é–¢æ•°ã§è¡Œã†
 		SetAlphaActive(true);
 	}
 
-	// Å‰‚ÌˆÊ’u‚ğİ’è‚·‚é
+	// æœ€åˆã®ä½ç½®ã‚’è¨­å®šã™ã‚‹
 	void Ball::SetupTransform()
 	{
 		auto transform = GetComponent<Transform>();

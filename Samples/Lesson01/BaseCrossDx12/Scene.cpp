@@ -1,6 +1,6 @@
 /*!
 @file Scene.cpp
-@brief ƒV[ƒ“ƒNƒ‰ƒX@À‘Ì
+@brief ã‚·ãƒ¼ãƒ³ã‚¯ãƒ©ã‚¹ã€€å®Ÿä½“
 */
 #include "stdafx.h"
 #include "GameStage.h"
@@ -12,7 +12,7 @@ namespace basecross
 	using namespace SceneEnums;
 
 	//--------------------------------------------------------------------------------------
-	// ƒV[ƒ“
+	// ã‚·ãƒ¼ãƒ³
 	//--------------------------------------------------------------------------------------
 	Scene::Scene(UINT frameCount, PrimDevice* pPrimDevice) :
 		BaseScene(frameCount, pPrimDevice)
@@ -25,7 +25,7 @@ namespace basecross
 
 	void Scene::CreateAssetResources(ID3D12Device* pDevice, ID3D12GraphicsCommandList* pCommandList)
 	{
-		//ƒXƒe[ƒWì¬
+		//ã‚¹ãƒ†ãƒ¼ã‚¸ä½œæˆ
 		ResetActiveStage<GameStage>(pDevice);
 	}
 
@@ -49,18 +49,18 @@ namespace basecross
 	void Scene::UpdateUI(std::unique_ptr<UILayer>& uiLayer)
 	{
 		auto device = BaseDevice::GetBaseDevice();
-		//1•bŠÔ‚É‚P‰ñXV‚³‚ê‚éˆÀ’è‚µ‚½fps‚ğ“¾‚é
+		//1ç§’é–“ã«ï¼‘å›æ›´æ–°ã•ã‚Œã‚‹å®‰å®šã—ãŸfpsã‚’å¾—ã‚‹
 		auto fps = device->GetStableFps();
-		//1•bŠÔ‚É‚P‰ñXV‚³‚ê‚éˆÀ’è‚µ‚½elapsedTime‚ğ“¾‚é
+		//1ç§’é–“ã«ï¼‘å›æ›´æ–°ã•ã‚Œã‚‹å®‰å®šã—ãŸelapsedTimeã‚’å¾—ã‚‹
 		auto elapsedTime = device->GetStableElapsedTime();
 
-		// ”’l‚ğ¬‚º‚½•¶š—ñ‚ÍAwstringstream ‚É << ‚Å—¬‚µ‚ñ‚Å‘g‚İ—§‚Ä‚é
+		// æ•°å€¤ã‚’æ··ãœãŸæ–‡å­—åˆ—ã¯ã€wstringstream ã« << ã§æµã—è¾¼ã‚“ã§çµ„ã¿ç«‹ã¦ã‚‹
 		std::wstringstream uiText;
-		// ¬”‚ğAŒˆ‚Ü‚Á‚½Œ…”‚Å•\¦‚·‚é(fixed)
+		// å°æ•°ã‚’ã€æ±ºã¾ã£ãŸæ¡æ•°ã§è¡¨ç¤ºã™ã‚‹(fixed)
 		uiText << std::fixed;
 		uiText << L"FPS: " << std::setprecision(1) << fps << std::endl;
 		uiText << L"ElapsedTime: " << std::setprecision(6) << elapsedTime << std::endl;
-		// STEP4: ©•ª‚ÌƒƒbƒZ[ƒW‚ğ’Ç‰Á‚·‚é
+		// STEP4: è‡ªåˆ†ã®ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã‚’è¿½åŠ ã™ã‚‹
 		uiText << L"Hello, BaseCross!" << std::endl;
 		uiText << L"TotalTime: " << std::setprecision(1) << m_totalTime << std::endl;
 		uiLayer->UpdateLabels(uiText.str());
@@ -68,9 +68,9 @@ namespace basecross
 
 	void Scene::Update(double elapsedTime)
 	{
-		//eƒNƒ‰ƒX‚Ìstatic•Ï”‚ÉelapsedTime‚ğƒRƒs[
+		//è¦ªã‚¯ãƒ©ã‚¹ã®staticå¤‰æ•°ã«elapsedTimeã‚’ã‚³ãƒ”ãƒ¼
 		s_elapsedTime = elapsedTime;
-		// STEP4: ‘O‚ÌƒtƒŒ[ƒ€‚©‚ç‚ÌŒo‰ßŠÔ‚ğ‘«‚µ‚Ä‚¢‚­
+		// STEP4: å‰ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã‹ã‚‰ã®çµŒéæ™‚é–“ã‚’è¶³ã—ã¦ã„ã
 		m_totalTime += elapsedTime;
 		if (m_activeStage)
 		{

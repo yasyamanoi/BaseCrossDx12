@@ -1,6 +1,6 @@
 /*!
 @file ShaderCache.cpp
-@brief .cso �̃t�@�C�����ŃV�F�[�_�[��ǂݍ��݁A�o���Ă����d�g�� ����
+@brief .cso のファイル名でシェーダーを読み込み、覚えておく仕組み 実体
 */
 
 #include "stdafx.h"
@@ -10,7 +10,7 @@ namespace basecross
 {
 	std::map<std::wstring, ComPtr<ID3DBlob>> ShaderCache::s_blobs;
 
-	// STEP1: �t�@�C���̒��g��Ԃ�
+	// STEP1: ファイルの中身を返す
 	const ComPtr<ID3DBlob>& ShaderCache::Get(const std::wstring& fileName)
 	{
 		const auto found = s_blobs.find(fileName);
@@ -19,35 +19,35 @@ namespace basecross
 			return found->second;
 		}
 
-		// .cso �ŏI����Ă��邩�̊m�F�́A���������ōs���B.hlsl(�\�[�X�̃t�@�C��)��n���Ă��܂��ԈႢ�ɁA�����C�Â���悤�ɂ���
+		// .cso で終わっているかの確認は、ここだけで行う。.hlsl(ソースのファイル)を渡してしまう間違いに、すぐ気づけるようにする
 		const std::wstring extension = L".cso";
 		if (fileName.size() < extension.size() || fileName.compare(fileName.size() - extension.size(), extension.size(), extension) != 0)
 		{
 			throw BaseException(
-				L".hlsl �ł͂Ȃ��A�r���h�łł��� .cso �̃t�@�C������n��(��: ShaderFile::VSLit)",
+				L".hlsl ではなく、ビルドでできる .cso のファイル名を渡す(例: ShaderFile::VSLit)",
 				fileName,
 				L"ShaderCache::Get()"
 			);
 		}
 
-		// media/Shaders �̒��� .cso ��ǂށB�t�H���_�͌��܂��Ă���̂ŁA�Ăԑ��̓t�@�C����������n��
+		// media/Shaders の中の .cso を読む。フォルダは決まっているので、呼ぶ側はファイル名だけを渡す
 		const std::wstring filePath = App::GetShadersDir() + fileName;
 		ComPtr<ID3DBlob> blob;
 		const HRESULT hr = D3DReadFileToBlob(filePath.c_str(), &blob);
 		if (FAILED(hr))
 		{
-			// �t�@�C�����̑ł��ԈႢ�A�r���h�̂��Y��(FxCompile �ɓo�^���Ă��Ȃ�)���A�t�@�C��������C�Â���悤�ɂ���
+			// ファイル名の打ち間違い、ビルドのし忘れ(FxCompile に登録していない)を、ファイル名から気づけるようにする
 			throw BaseException(
-				L"�V�F�[�_�[�t�@�C����ǂݍ��߂܂���B���O�̒Ԃ�ƁAFxCompile �ւ̓o�^���m���߂Ă��������B",
+				L"シェーダーファイルを読み込めません。名前の綴りと、FxCompile への登録を確かめてください。",
 				filePath,
 				L"ShaderCache::Get()"
 			);
 		}
-		// �ǂ߂��Ƃ������o����(�ǂ߂Ȃ������t�@�C���́A�o���Ȃ�)
+		// 読めたときだけ覚える(読めなかったファイルは、覚えない)
 		return s_blobs.emplace(fileName, blob).first->second;
 	}
 
-	// STEP1: ���܂łɓǂݍ��񂾃t�@�C���̐�
+	// STEP1: 今までに読み込んだファイルの数
 	size_t ShaderCache::GetCount()
 	{
 		return s_blobs.size();

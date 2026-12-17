@@ -1,34 +1,34 @@
 /*!
 @file Player.cpp
-@brief ƒvƒŒƒCƒ„[(¶ƒXƒeƒBƒbƒN‚Å“®‚©‚·‹…) À‘Ì
+@brief ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼(å·¦ã‚¹ãƒ†ã‚£ãƒƒã‚¯ã§å‹•ã‹ã™çƒ) å®Ÿä½“
 */
 
 #include "stdafx.h"
 #include "Player.h"
-// STEP2: ƒeƒNƒXƒ`ƒƒ‚ÆƒƒbƒVƒ…‚ÌƒL[
+// STEP2: ãƒ†ã‚¯ã‚¹ãƒãƒ£ã¨ãƒ¡ãƒƒã‚·ãƒ¥ã®ã‚­ãƒ¼
 #include "ResourceKeys.h"
-// STEP6: std::clamp ‚ğg‚¤
+// STEP6: std::clamp ã‚’ä½¿ã†
 #include <algorithm>
 
 namespace basecross
 {
-	// STEP3: “®‚©‚·ƒRƒ“ƒgƒ[ƒ‰‚Ì”Ô†B0 ‚Í1l–Ú‚ÌƒRƒ“ƒgƒ[ƒ‰(GetControllerVec ‚Í4‘ä‚Ô‚ñ‚Ìó‘Ô‚ğ‚Â)
+	// STEP3: å‹•ã‹ã™ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ã®ç•ªå·ã€‚0 ã¯1äººç›®ã®ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©(GetControllerVec ã¯4å°ã¶ã‚“ã®çŠ¶æ…‹ã‚’æŒã¤)
 	constexpr int ControllerIndex = 0;
-	// STEP3: ƒXƒeƒBƒbƒN‚ğÅ‘å‚Ü‚Å“|‚µ‚½‚Æ‚«‚ÌˆÚ“®‚Ì‘¬‚³(m/•b)
+	// STEP3: ã‚¹ãƒ†ã‚£ãƒƒã‚¯ã‚’æœ€å¤§ã¾ã§å€’ã—ãŸã¨ãã®ç§»å‹•ã®é€Ÿã•(m/ç§’)
 	constexpr float MoveSpeed = 4.0f;
-	// STEP6: °‚©‚ç—‚¿‚È‚¢‚½‚ß‚ÌAŒ´“_‚©‚ç‚Ì‹——£‚ÌãŒÀ(m)B°(20m x 14m)‚Ì”¼•ª‚©‚ç‹…‚Ì”¼Œa0.5‚ğˆø‚¢‚½’l
+	// STEP6: åºŠã‹ã‚‰è½ã¡ãªã„ãŸã‚ã®ã€åŸç‚¹ã‹ã‚‰ã®è·é›¢ã®ä¸Šé™(m)ã€‚åºŠ(20m x 14m)ã®åŠåˆ†ã‹ã‚‰çƒã®åŠå¾„0.5ã‚’å¼•ã„ãŸå€¤
 	constexpr float MoveLimitX = 9.5f;
 	constexpr float MoveLimitZ = 6.5f;
 
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	// ó‚¯æ‚Á‚½’l‚ğA‰Šú‰»qƒŠƒXƒg‚Åƒƒ“ƒo•Ï”‚É“ü‚ê‚é
+	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	// å—ã‘å–ã£ãŸå€¤ã‚’ã€åˆæœŸåŒ–å­ãƒªã‚¹ãƒˆã§ãƒ¡ãƒ³ãƒå¤‰æ•°ã«å…¥ã‚Œã‚‹
 	Player::Player(const std::shared_ptr<Stage>& stage, const Vec3& position) :
 		GameObject(stage),
 		m_startPosition(position)
 	{
 	}
 
-	// ‰Šú‰»ˆ—
+	// åˆæœŸåŒ–å‡¦ç†
 	void Player::OnCreate()
 	{
 		SetupShadow();
@@ -36,56 +36,56 @@ namespace basecross
 		SetupTransform();
 	}
 
-	// XVˆ—
+	// æ›´æ–°å‡¦ç†
 	void Player::OnUpdate(double delta)
 	{
-		// STEP4: “ü—Í‚ğ“Ç‚ŞEˆÚ“®—Ê‚ğ‹‚ß‚éEˆÊ’u‚É”½‰f‚·‚éA‚Í Move ‚É‚Ü‚Æ‚ß‚½
+		// STEP4: å…¥åŠ›ã‚’èª­ã‚€ãƒ»ç§»å‹•é‡ã‚’æ±‚ã‚ã‚‹ãƒ»ä½ç½®ã«åæ˜ ã™ã‚‹ã€ã¯ Move ã«ã¾ã¨ã‚ãŸ
 		Move(static_cast<float>(delta));
 	}
 
-	// STEP2: ‰e(ƒVƒƒƒhƒEƒ}ƒbƒv)‚ğ—pˆÓ‚·‚é
+	// STEP2: å½±(ã‚·ãƒ£ãƒ‰ã‚¦ãƒãƒƒãƒ—)ã‚’ç”¨æ„ã™ã‚‹
 	void Player::SetupShadow()
 	{
-		// ‚±‚ÌƒvƒŒƒCƒ„[‚Ì‰e‚ğì‚éB‰e‚ÌŒ`‚Ég‚¤ƒƒbƒVƒ…‚ÍAŒ©‚½–Ú‚Æ“¯‚¶‹…‚É‚·‚é
+		// ã“ã®ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®å½±ã‚’ä½œã‚‹ã€‚å½±ã®å½¢ã«ä½¿ã†ãƒ¡ãƒƒã‚·ãƒ¥ã¯ã€è¦‹ãŸç›®ã¨åŒã˜çƒã«ã™ã‚‹
 		auto shadow = AddComponent<Shadowmap>();
 		shadow->SetBaseMesh(MeshKey::Sphere);
 	}
 
-	// STEP2: Œ©‚½–Ú(•`‰æƒRƒ“ƒ|[ƒlƒ“ƒg)‚ğ—pˆÓ‚·‚é
+	// STEP2: è¦‹ãŸç›®(æç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ)ã‚’ç”¨æ„ã™ã‚‹
 	void Player::SetupDraw()
 	{
-		// •`‰æƒRƒ“ƒ|[ƒlƒ“ƒg‚ğ•t‚¯‚ÄA‹…‚ÌƒƒbƒVƒ…‚Æ–Í—l‚ğw’è‚·‚é
+		// æç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’ä»˜ã‘ã¦ã€çƒã®ãƒ¡ãƒƒã‚·ãƒ¥ã¨æ¨¡æ§˜ã‚’æŒ‡å®šã™ã‚‹
 		auto draw = AddComponent<PNTStaticDraw>();
 		draw->SetBaseMesh(MeshKey::Sphere);
-		// ”¼“§–¾‚Ì–Í—l‚Å‚Í‚È‚¢‚Ì‚ÅASetAlphaActive ‚Í•K—v‚È‚¢
+		// åŠé€æ˜ã®æ¨¡æ§˜ã§ã¯ãªã„ã®ã§ã€SetAlphaActive ã¯å¿…è¦ãªã„
 		draw->SetBaseTexture(TextureKey::Player);
 	}
 
-	// STEP2: Å‰‚ÌˆÊ’u‚ğİ’è‚·‚é
+	// STEP2: æœ€åˆã®ä½ç½®ã‚’è¨­å®šã™ã‚‹
 	void Player::SetupTransform()
 	{
 		auto transform = GetComponent<Transform>();
 		transform->SetPosition(m_startPosition);
 	}
 
-	// STEP4: ¶ƒXƒeƒBƒbƒN‚Ì“ü—Í‚ğAXZ•½–Ê‚ÌˆÚ“®•ûŒü‚É‚µ‚Ä•Ô‚·
+	// STEP4: å·¦ã‚¹ãƒ†ã‚£ãƒƒã‚¯ã®å…¥åŠ›ã‚’ã€XZå¹³é¢ã®ç§»å‹•æ–¹å‘ã«ã—ã¦è¿”ã™
 	Vec3 Player::GetMoveInput() const
 	{
-		// 4‘ä‚Ô‚ñ‚ÌƒRƒ“ƒgƒ[ƒ‰‚Ìó‘Ô‚ğAƒRƒs[‚¹‚¸‚É const QÆ‚Åó‚¯‚é
+		// 4å°ã¶ã‚“ã®ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ã®çŠ¶æ…‹ã‚’ã€ã‚³ãƒ”ãƒ¼ã›ãšã« const å‚ç…§ã§å—ã‘ã‚‹
 		const auto& controllers = App::GetInputDevice().GetControllerVec();
 		const CONTROLLER_STATE& controller = controllers[ControllerIndex];
 
-		// Ú‘±‚³‚ê‚Ä‚¢‚È‚¯‚ê‚Î“ü—Í‚È‚µ(’·‚³0)‚ğ•Ô‚·
+		// æ¥ç¶šã•ã‚Œã¦ã„ãªã‘ã‚Œã°å…¥åŠ›ãªã—(é•·ã•0)ã‚’è¿”ã™
 		if (!controller.bConnected)
 		{
 			return Vec3(0.0f, 0.0f, 0.0f);
 		}
 
-		// ƒXƒeƒBƒbƒN‚ğ‰E‚É“|‚·‚Æ +XAã‚É“|‚·‚Æ +Z(‰œ)B
-		// ƒXƒeƒBƒbƒN‚Ìã‰º(fThumbLY)‚ğA‰æ–Ê‚Ì‰œs‚«(Z)‚É‘Î‰‚³‚¹‚é
+		// ã‚¹ãƒ†ã‚£ãƒƒã‚¯ã‚’å³ã«å€’ã™ã¨ +Xã€ä¸Šã«å€’ã™ã¨ +Z(å¥¥)ã€‚
+		// ã‚¹ãƒ†ã‚£ãƒƒã‚¯ã®ä¸Šä¸‹(fThumbLY)ã‚’ã€ç”»é¢ã®å¥¥è¡Œã(Z)ã«å¯¾å¿œã•ã›ã‚‹
 		Vec3 moveInput(controller.fThumbLX, 0.0f, controller.fThumbLY);
 
-		// STEP5: Î‚ß‚É“|‚·‚Æ’·‚³‚ª1‚ğ’´‚¦‚é(–ñ1.4)‚Ì‚ÅA1‚Éû‚ß‚éB1ˆÈ‰º‚È‚ç‚»‚Ì‚Ü‚Ü(ã‚­“|‚¹‚Î‚ä‚Á‚­‚è“®‚­)
+		// STEP5: æ–œã‚ã«å€’ã™ã¨é•·ã•ãŒ1ã‚’è¶…ãˆã‚‹(ç´„1.4)ã®ã§ã€1ã«åã‚ã‚‹ã€‚1ä»¥ä¸‹ãªã‚‰ãã®ã¾ã¾(å¼±ãå€’ã›ã°ã‚†ã£ãã‚Šå‹•ã)
 		if (moveInput.length() > 1.0f)
 		{
 			moveInput.normalize();
@@ -94,17 +94,17 @@ namespace basecross
 		return moveInput;
 	}
 
-	// STEP4: “ü—Í‚©‚çˆÚ“®—Ê‚ğ‹‚ß‚ÄAˆÊ’u‚É‘«‚·
+	// STEP4: å…¥åŠ›ã‹ã‚‰ç§»å‹•é‡ã‚’æ±‚ã‚ã¦ã€ä½ç½®ã«è¶³ã™
 	void Player::Move(float deltaSeconds)
 	{
 		const Vec3 moveInput = GetMoveInput();
-		// “ü—Í(’·‚³0‚©‚ç1) ~ ‘¬‚³(m/•b) ~ Œo‰ßŠÔ(•b) = ‚±‚ÌƒtƒŒ[ƒ€‚ÌˆÚ“®—Ê(m)BÅ‘å‚Ü‚Å“|‚·‚Æ MoveSpeed ‚Ì‘¬‚³‚É‚È‚é
+		// å…¥åŠ›(é•·ã•0ã‹ã‚‰1) Ã— é€Ÿã•(m/ç§’) Ã— çµŒéæ™‚é–“(ç§’) = ã“ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®ç§»å‹•é‡(m)ã€‚æœ€å¤§ã¾ã§å€’ã™ã¨ MoveSpeed ã®é€Ÿã•ã«ãªã‚‹
 		const Vec3 movement = moveInput * (MoveSpeed * deltaSeconds);
 
 		auto transform = GetComponent<Transform>();
 		Vec3 position = transform->GetPosition() + movement;
 
-		// STEP6: °‚ÌŠO‚Éo‚È‚¢‚æ‚¤AˆÊ’u‚ğ”ÍˆÍ‚Ì’†‚Éû‚ß‚é
+		// STEP6: åºŠã®å¤–ã«å‡ºãªã„ã‚ˆã†ã€ä½ç½®ã‚’ç¯„å›²ã®ä¸­ã«åã‚ã‚‹
 		position.x = std::clamp(position.x, -MoveLimitX, MoveLimitX);
 		position.z = std::clamp(position.z, -MoveLimitZ, MoveLimitZ);
 

@@ -1,6 +1,6 @@
 /*!
 @file BaseModel.cpp
-@brief ƒ‚ƒfƒ‹ƒNƒ‰ƒX@À‘Ì
+@brief ãƒ¢ãƒ‡ãƒ«ã‚¯ãƒ©ã‚¹ã€€å®Ÿä½“
 @copyright WiZ Tamura Hiroki,Yamanoi Yasushi MIT License (MIT).
  MIT License URL: https://opensource.org/license/mit
 */
@@ -10,7 +10,7 @@
 namespace basecross {
 
 	namespace {
-		//ƒ[ƒ_[‚Ì’¸“_‚ğAƒXƒLƒjƒ“ƒO—p‚Ì’¸“_‚ÌŒ^‚É•ÏŠ·‚·‚é
+		//ãƒ­ãƒ¼ãƒ€ãƒ¼ã®é ‚ç‚¹ã‚’ã€ã‚¹ã‚­ãƒ‹ãƒ³ã‚°ç”¨ã®é ‚ç‚¹ã®å‹ã«å¤‰æ›ã™ã‚‹
 		std::vector<VertexPositionNormalTextureSkinning> ToSkinningVertices(const ModelLoader& loader) {
 			std::vector<VertexPositionNormalTextureSkinning> vertices;
 			vertices.reserve(loader.GetVertices().size());
@@ -39,16 +39,16 @@ namespace basecross {
 		std::wstring errorText;
 		if (!ptrModel->m_loader->LoadModel(modelFile, options, errorText)) {
 			throw BaseException(
-				L"ƒ‚ƒfƒ‹‚Ì“Ç‚İ‚İ‚É¸”s‚µ‚Ü‚µ‚½",
+				L"ãƒ¢ãƒ‡ãƒ«ã®èª­ã¿è¾¼ã¿ã«å¤±æ•—ã—ã¾ã—ãŸ",
 				modelFile + L" " + errorText,
 				L"BaseModel::CreateFromFile()"
 			);
 		}
 		auto& loader = *ptrModel->m_loader;
-		//ƒƒbƒVƒ…
+		//ãƒ¡ãƒƒã‚·ãƒ¥
 		ptrModel->m_mesh = BaseMesh::CreateBaseMesh<VertexPositionNormalTextureSkinning>(
 			pCommandList, ToSkinningVertices(loader), loader.GetIndices());
-		//ƒeƒNƒXƒ`ƒƒiƒ‚ƒfƒ‹‚Ì’†‚Åd•¡‚µ‚È‚¢‚æ‚¤‚É1‚Â‚¸‚Âj
+		//ãƒ†ã‚¯ã‚¹ãƒãƒ£ï¼ˆãƒ¢ãƒ‡ãƒ«ã®ä¸­ã§é‡è¤‡ã—ãªã„ã‚ˆã†ã«1ã¤ãšã¤ï¼‰
 		for (auto& src : loader.GetTextures()) {
 			std::shared_ptr<BaseTexture> texture;
 			try {
@@ -69,13 +69,13 @@ namespace basecross {
 				}
 			}
 			catch (...) {
-				//ƒeƒNƒXƒ`ƒƒ‚ª“Ç‚ß‚È‚­‚Ä‚àAƒ‚ƒfƒ‹‚ÍF‚¾‚¯‚Å•`‚¯‚é‚Ì‚ÅAŒx‚É‚Æ‚Ç‚ß‚é
+				//ãƒ†ã‚¯ã‚¹ãƒãƒ£ãŒèª­ã‚ãªãã¦ã‚‚ã€ãƒ¢ãƒ‡ãƒ«ã¯è‰²ã ã‘ã§æã‘ã‚‹ã®ã§ã€è­¦å‘Šã«ã¨ã©ã‚ã‚‹
 				ModelUtil::Warn(L"texture load failed: " + src.name);
 				texture = nullptr;
 			}
 			ptrModel->m_textures.push_back(texture);
 		}
-		//ƒ}ƒeƒŠƒAƒ‹
+		//ãƒãƒ†ãƒªã‚¢ãƒ«
 		for (auto& data : loader.GetMaterials()) {
 			ModelMaterial material;
 			material.data = data;

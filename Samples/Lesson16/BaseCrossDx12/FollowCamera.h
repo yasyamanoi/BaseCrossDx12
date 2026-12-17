@@ -1,44 +1,44 @@
 /*!
 @file FollowCamera.h
-@brief �v���C���[��ǂ�������J����
+@brief プレイヤーを追いかけるカメラ
 */
 
 
 #pragma once
 #include "stdafx.h"
-// PlayerInput �������o�ϐ��̌^�Ɏg���̂ŁA�w�b�_�œǂݍ���
+// PlayerInput をメンバ変数の型に使うので、ヘッダで読み込む
 #include "PlayerInput.h"
 
 namespace basecross
 {
-	// PerspecCamera ���p�������J�����B�ǂ������鑊����o���āA���t���[���A���̎�������Ȃ���t���Ă���
+	// PerspecCamera を継承したカメラ。追いかける相手を覚えて、毎フレーム、その周りを回りながら付いていく
 	class FollowCamera : public PerspecCamera
 	{
 	public :
-		// �ǂ������鑊����o����B�ŏ��̃t���[�����瑊����f����悤�A�����ɃJ�����̈ʒu�����߂�
+		// 追いかける相手を覚える。最初のフレームから相手を映せるよう、すぐにカメラの位置も決める
 		void SetTarget(const std::shared_ptr<GameObject>& target);
 
-		// ���t���[���Ă΂��X�V�p�֐��B�e�� OnUpdate ���㏑�����āA����ɕt���Ă���
+		// 毎フレーム呼ばれる更新用関数。親の OnUpdate を上書きして、相手に付いていく
 		void OnUpdate(double elapsedTime) override;
 
 	private:
-		// �E�X�e�B�b�N�̓��͂ɍ��킹�āA�J����������̎�������p�x��i�߂�
+		// 右スティックの入力に合わせて、カメラが相手の周りを回る角度を進める
 		void Turn(float deltaSeconds);
 
-		// ����̈ʒu����A�J�����̈ʒu(Eye)�ƒ����_(At)�����߂�B���肪���Ȃ���Ή������Ȃ�
+		// 相手の位置から、カメラの位置(Eye)と注視点(At)を決める。相手がいなければ何もしない
 		void FollowTarget();
 
-		// �����_�ƁA������p�x����A�J�����̈ʒu(Eye)�����߂�
+		// 注視点と、回った角度から、カメラの位置(Eye)を求める
 		Vec3 CalculateEye(const Vec3& at) const;
 
-		// �ǂ������鑊��B�J�����͑�����u�����Ă���v�̂ł͂Ȃ��u���Ă��邾���v�Ȃ̂ŁAweak_ptr �ɂ���
-		// (���肪�����Ă��A�J����������𐶂��������Ȃ��悤�ɂ��邽��)
+		// 追いかける相手。カメラは相手を「持っている」のではなく「見ているだけ」なので、weak_ptr にする
+		// (相手が消えても、カメラが相手を生かし続けないようにするため)
 		std::weak_ptr<GameObject> m_target;
 
-		// �J����������̎����������p�x(���W�A��)�B0 �̂Ƃ��A����̐^���(-Z ��)���� +Z ������
+		// カメラが相手の周りを回った角度(ラジアン)。0 のとき、相手の真後ろ(-Z 側)から +Z を向く
 		float m_angleYRadians = 0.0f;
 
-		// �E�X�e�B�b�N�̓��͂�ǂރN���X�BPlayerInput �͏�Ԃ������Ȃ��̂ŁAPlayer �ƃJ�������ʁX�Ɏ����Ă悢
+		// 右スティックの入力を読むクラス。PlayerInput は状態を持たないので、Player とカメラが別々に持ってよい
 		PlayerInput m_input;
 	};
 }

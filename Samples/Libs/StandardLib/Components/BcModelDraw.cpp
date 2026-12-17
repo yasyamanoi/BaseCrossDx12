@@ -1,6 +1,6 @@
 /*!
 @file BcModelDraw.cpp
-@brief ƒ‚ƒfƒ‹•`‰æƒRƒ“ƒ|[ƒlƒ“ƒg@À‘Ì
+@brief ãƒ¢ãƒ‡ãƒ«æç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã€€å®Ÿä½“
 @copyright WiZ Tamura Hiroki,Yamanoi Yasushi MIT License (MIT).
  MIT License URL: https://opensource.org/license/mit
 */
@@ -70,17 +70,17 @@ namespace basecross {
 		if (!gameObject) {
 			return;
 		}
-		//“¯‚¶ƒIƒuƒWƒFƒNƒg‚ÉAnimator‚ª‚ ‚ê‚ÎA‚»‚Ìƒ{[ƒ“s—ñ‚ğg‚¤
+		//åŒã˜ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã«AnimatorãŒã‚ã‚Œã°ã€ãã®ãƒœãƒ¼ãƒ³è¡Œåˆ—ã‚’ä½¿ã†
 		auto animator = gameObject->GetComponent<Animator>(false);
 		if (animator) {
 			SetBoneTransforms(animator->GetBoneTransforms());
 		}
-		//ƒ‰ƒCƒgAƒJƒƒ‰A–¶Aƒ{[ƒ“‚È‚Ç‚Ì‹¤’Ê‚Ì’l‚ğAeƒNƒ‰ƒX‚ÅŒvZ‚·‚é
+		//ãƒ©ã‚¤ãƒˆã€ã‚«ãƒ¡ãƒ©ã€éœ§ã€ãƒœãƒ¼ãƒ³ãªã©ã®å…±é€šã®å€¤ã‚’ã€è¦ªã‚¯ãƒ©ã‚¹ã§è¨ˆç®—ã™ã‚‹
 		BcPNTBoneDraw::OnUpdateConstantBuffers();
-		//ƒ}ƒeƒŠƒAƒ‹‚²‚Æ‚ÉAF‚ÆƒeƒNƒXƒ`ƒƒ‚Ì—L–³‚ğ·‚µ‘Ö‚¦‚é
+		//ãƒãƒ†ãƒªã‚¢ãƒ«ã”ã¨ã«ã€è‰²ã¨ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®æœ‰ç„¡ã‚’å·®ã—æ›¿ãˆã‚‹
 		const auto& materials = m_model->GetMaterials();
 		m_materialConstants.assign(materials.size(), m_constantBuffer);
-		//eƒNƒ‰ƒX‚ªŒvZ‚µ‚½AƒAƒ“ƒrƒGƒ“ƒg‚ğŠÜ‚ŞƒGƒ~ƒbƒVƒuFiŠgUF=1‚Ì‚Æ‚«j
+		//è¦ªã‚¯ãƒ©ã‚¹ãŒè¨ˆç®—ã—ãŸã€ã‚¢ãƒ³ãƒ“ã‚¨ãƒ³ãƒˆã‚’å«ã‚€ã‚¨ãƒŸãƒƒã‚·ãƒ–è‰²ï¼ˆæ‹¡æ•£è‰²=1ã®ã¨ãï¼‰
 		const Col4 ambient = m_constantBuffer.emissiveColor;
 		for (size_t i = 0; i < materials.size(); i++) {
 			BasicConstant& c = m_materialConstants[i];
@@ -99,7 +99,7 @@ namespace basecross {
 			c.activeFlg.y = texture ? 1 : 0;
 			const float a = diffuse[3];
 			c.diffuseColor = Col4(diffuse[0] * a, diffuse[1] * a, diffuse[2] * a, a);
-			//ƒGƒ~ƒbƒVƒu = ƒ}ƒeƒŠƒAƒ‹‚Ì”­Œõ + ƒAƒ“ƒrƒGƒ“ƒg ~ ŠgUF
+			//ã‚¨ãƒŸãƒƒã‚·ãƒ– = ãƒãƒ†ãƒªã‚¢ãƒ«ã®ç™ºå…‰ + ã‚¢ãƒ³ãƒ“ã‚¨ãƒ³ãƒˆ Ã— æ‹¡æ•£è‰²
 			c.emissiveColor = Col4(
 				data.emissive[0] + ambient.x * diffuse[0] * a,
 				data.emissive[1] + ambient.y * diffuse[1] * a,
@@ -135,7 +135,7 @@ namespace basecross {
 		pCommandList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 		pCommandList->IASetVertexBuffers(0, 1, &mesh->GetVertexBufferView());
 		pCommandList->IASetIndexBuffer(&mesh->GetIndexBufferView());
-		//•s“§–¾‚ÌƒTƒuƒZƒbƒgipass 0j‚ğæ‚ÉA“§–¾‚ÌƒTƒuƒZƒbƒgipass 1j‚ğŒã‚É•`‚­
+		//ä¸é€æ˜ã®ã‚µãƒ–ã‚»ãƒƒãƒˆï¼ˆpass 0ï¼‰ã‚’å…ˆã«ã€é€æ˜ã®ã‚µãƒ–ã‚»ãƒƒãƒˆï¼ˆpass 1ï¼‰ã‚’å¾Œã«æã
 		for (int pass = 0; pass < 2; pass++) {
 			for (auto& subset : subsets) {
 				if (subset.materialIndex >= materials.size()) {
@@ -146,9 +146,9 @@ namespace basecross {
 				if ((pass == 1) != alpha) {
 					continue;
 				}
-				//ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒgAƒVƒƒƒhƒEƒ}ƒbƒvAƒTƒ“ƒvƒ‰[
+				//ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆã€ã‚·ãƒ£ãƒ‰ã‚¦ãƒãƒƒãƒ—ã€ã‚µãƒ³ãƒ—ãƒ©ãƒ¼
 				SetCommonDrawState(pCommandList, alpha);
-				//ƒeƒNƒXƒ`ƒƒ
+				//ãƒ†ã‚¯ã‚¹ãƒãƒ£
 				std::shared_ptr<BaseTexture> texture = material.texture;
 				if (subset.materialIndex < m_textureOverride.size() && m_textureOverride[subset.materialIndex]) {
 					texture = m_textureOverride[subset.materialIndex];
@@ -167,7 +167,7 @@ namespace basecross {
 					);
 					pCommandList->SetGraphicsRootDescriptorTable(pBaseScene->GetGpuSlotID(L"t1"), srvNullHandle);
 				}
-				//‚±‚Ìƒ}ƒeƒŠƒAƒ‹‚ÌƒRƒ“ƒXƒ^ƒ“ƒgƒoƒbƒtƒ@
+				//ã“ã®ãƒãƒ†ãƒªã‚¢ãƒ«ã®ã‚³ãƒ³ã‚¹ã‚¿ãƒ³ãƒˆãƒãƒƒãƒ•ã‚¡
 				pCommandList->SetGraphicsRootConstantBufferView(pBaseScene->GetGpuSlotID(L"b0"),
 					pCurrentFrameResource->m_baseConstantBufferSetVec[m_materialBufferIndex[subset.materialIndex]].m_baseConstantBuffer->GetGPUVirtualAddress());
 				pCommandList->DrawIndexedInstanced(subset.indexCount, 1, subset.startIndex, 0, 0);

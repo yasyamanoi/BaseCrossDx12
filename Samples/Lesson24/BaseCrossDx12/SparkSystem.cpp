@@ -1,70 +1,70 @@
 /*!
 @file SparkSystem.cpp
-@brief ‰Î‰Ô‚Ì—±‚ğ‚Ü‚Æ‚ß‚Ä”ò‚Î‚·“ü‚ê•¨(ƒIƒuƒWƒFƒNƒgƒv[ƒ‹) À‘Ì
+@brief ç«èŠ±ã®ç²’ã‚’ã¾ã¨ã‚ã¦é£›ã°ã™å…¥ã‚Œç‰©(ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆãƒ—ãƒ¼ãƒ«) å®Ÿä½“
 */
 
 #include "stdafx.h"
 #include "SparkSystem.h"
-// Œõ‚Ì”Â‚ğì‚Á‚ÄA”š‚ğÊ‚·‚Ì‚Å“Ç‚İ‚Ş
+// å…‰ã®æ¿ã‚’ä½œã£ã¦ã€æ•°å­—ã‚’å†™ã™ã®ã§èª­ã¿è¾¼ã‚€
 #include "SparkBoard.h"
-// std::find_ifAstd::count_if ‚ğg‚¤
+// std::find_ifã€std::count_if ã‚’ä½¿ã†
 #include <algorithm>
-// std::sqrtAstd::cosAstd::sin ‚ğg‚¤
+// std::sqrtã€std::cosã€std::sin ã‚’ä½¿ã†
 #include <cmath>
 
 namespace basecross
 {
-	// ‰Î‰Ô‚ÉŠ|‚¯‚éd—Í‰Á‘¬“x(m/•b^2)B1•b‚½‚Â‚²‚Æ‚ÉAc‚Ì‘¬‚³‚ª‰½ m/•b •Ï‚í‚é‚©B‰ºŒü‚«‚È‚Ì‚Å•‰B
-	// ‘æ12‰ñ‚Ì‹Rm(Player ‚Ì GravityAcceleration)‚Æ“¯‚¶®‚Å©•ª‚ÅŒvZ‚·‚éB‹Rm‚Í“®‚«‚ğ‚«‚Ñ‚«‚Ñ‚³‚¹‚é‚½‚ß‚É -20 ‚É‚µ‚½‚ªA
-	// ‰Î‰Ô‚Í–{•¨‚Ìd—Í(-9.8)‚É‚µ‚ÄA‚Ó‚í‚Á‚Æ—‚¿‚é‚æ‚¤‚É‚µ‚½
+	// ç«èŠ±ã«æ›ã‘ã‚‹é‡åŠ›åŠ é€Ÿåº¦(m/ç§’^2)ã€‚1ç§’ãŸã¤ã”ã¨ã«ã€ç¸¦ã®é€Ÿã•ãŒä½• m/ç§’ å¤‰ã‚ã‚‹ã‹ã€‚ä¸‹å‘ããªã®ã§è² ã€‚
+	// ç¬¬12å›ã®é¨å£«(Player ã® GravityAcceleration)ã¨åŒã˜å¼ã§è‡ªåˆ†ã§è¨ˆç®—ã™ã‚‹ã€‚é¨å£«ã¯å‹•ãã‚’ãã³ãã³ã•ã›ã‚‹ãŸã‚ã« -20 ã«ã—ãŸãŒã€
+	// ç«èŠ±ã¯æœ¬ç‰©ã®é‡åŠ›(-9.8)ã«ã—ã¦ã€ãµã‚ã£ã¨è½ã¡ã‚‹ã‚ˆã†ã«ã—ãŸ
 	constexpr float SparkGravity = -9.8f;
 
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	SparkSystem::SparkSystem() :
-		// —”‚Ìí(ƒGƒ“ƒWƒ“‚ÌÅ‰‚Ìó‘Ô)‚ÍAstd::random_device ‚ª–ˆ‰ñˆá‚¤’l‚ÅŒˆ‚ß‚éB
-		// í‚ğŒˆ‚ß‚¸‚Éì‚é‚ÆA–ˆ‰ñ“¯‚¶•À‚Ñ‚Ì—”‚ªo‚ÄA‹N“®‚·‚é‚½‚Ñ‚É“¯‚¶‰Î‰Ô‚É‚È‚é
+		// ä¹±æ•°ã®ç¨®(ã‚¨ãƒ³ã‚¸ãƒ³ã®æœ€åˆã®çŠ¶æ…‹)ã¯ã€std::random_device ãŒæ¯å›é•ã†å€¤ã§æ±ºã‚ã‚‹ã€‚
+		// ç¨®ã‚’æ±ºã‚ãšã«ä½œã‚‹ã¨ã€æ¯å›åŒã˜ä¸¦ã³ã®ä¹±æ•°ãŒå‡ºã¦ã€èµ·å‹•ã™ã‚‹ãŸã³ã«åŒã˜ç«èŠ±ã«ãªã‚‹
 		m_random(std::random_device{}())
 	{
 	}
 
-	// —±‚ÆŒõ‚Ì”Â‚ğ count ŒÂ‚¸‚Âì‚é
+	// ç²’ã¨å…‰ã®æ¿ã‚’ count å€‹ãšã¤ä½œã‚‹
 	void SparkSystem::Create(const std::shared_ptr<Stage>& stage, int count)
 	{
-		// ‘S•”A‹ó‚«‚Ì—±(isActive ‚ª false)‚Ån‚ß‚éBvector ‚É“ü‚ê‚é”‚ªŒˆ‚Ü‚Á‚Ä‚¢‚é‚Ì‚ÅAæ‚ÉêŠ‚ğŠm•Û‚µ‚Ä‚¨‚­
+		// å…¨éƒ¨ã€ç©ºãã®ç²’(isActive ãŒ false)ã§å§‹ã‚ã‚‹ã€‚vector ã«å…¥ã‚Œã‚‹æ•°ãŒæ±ºã¾ã£ã¦ã„ã‚‹ã®ã§ã€å…ˆã«å ´æ‰€ã‚’ç¢ºä¿ã—ã¦ãŠã
 		m_sparks.resize(static_cast<size_t>(count));
 		m_boards.reserve(static_cast<size_t>(count));
 		for (int index = 0; index < count; ++index)
 		{
-			// ”Â‚ÍƒXƒe[ƒW‚Éì‚Á‚Ä‚à‚ç‚¤Bì‚Á‚½”Â‚Í‰B‚ê‚Ä‚¢‚ÄA—±‚ª”ò‚ñ‚¾‚Æ‚«‚É Show ‚Åo‚é
+			// æ¿ã¯ã‚¹ãƒ†ãƒ¼ã‚¸ã«ä½œã£ã¦ã‚‚ã‚‰ã†ã€‚ä½œã£ãŸæ¿ã¯éš ã‚Œã¦ã„ã¦ã€ç²’ãŒé£›ã‚“ã ã¨ãã« Show ã§å‡ºã‚‹
 			m_boards.push_back(stage->AddGameObject<SparkBoard>());
 		}
 	}
 
-	// ˆÊ’u‚©‚çAİ’è‚Ì‚Æ‚¨‚è‚É—±‚ğ”ò‚ÑU‚ç‚¹‚é
+	// ä½ç½®ã‹ã‚‰ã€è¨­å®šã®ã¨ãŠã‚Šã«ç²’ã‚’é£›ã³æ•£ã‚‰ã›ã‚‹
 	void SparkSystem::Emit(const Vec3& position, const SparkBurst& burst)
 	{
-		// —”‚Ì•ª•z(‚Ç‚ñ‚È”ÍˆÍ‚Ì’l‚ğA‚Ç‚ñ‚È•Î‚è‚Åo‚·‚©)BƒGƒ“ƒWƒ“‚ªì‚é—”‚ğA‚±‚Ì”ÍˆÍ‚Ì’l‚É’¼‚µ‚Ä‚­‚ê‚éB
-		// uniform_real_distribution ‚ÍA”ÍˆÍ‚Ì’†‚Ì‚Ç‚Ì’l‚à“¯‚¶Šm—¦‚Åo‚·
+		// ä¹±æ•°ã®åˆ†å¸ƒ(ã©ã‚“ãªç¯„å›²ã®å€¤ã‚’ã€ã©ã‚“ãªåã‚Šã§å‡ºã™ã‹)ã€‚ã‚¨ãƒ³ã‚¸ãƒ³ãŒä½œã‚‹ä¹±æ•°ã‚’ã€ã“ã®ç¯„å›²ã®å€¤ã«ç›´ã—ã¦ãã‚Œã‚‹ã€‚
+		// uniform_real_distribution ã¯ã€ç¯„å›²ã®ä¸­ã®ã©ã®å€¤ã‚‚åŒã˜ç¢ºç‡ã§å‡ºã™
 		std::uniform_real_distribution<float> speedDistribution(burst.minSpeed, burst.maxSpeed);
 		std::uniform_real_distribution<float> lifeDistribution(burst.minLifeSeconds, burst.maxLifeSeconds);
 
 		for (int emitted = 0; emitted < burst.count; ++emitted)
 		{
-			// ‹ó‚¢‚Ä‚¢‚é—±‚ğ’T‚·(‘æ16‰ñ‚Ì BulletPool::Fire ‚Æ“¯‚¶B”ÍˆÍ for ‚Å‘‚¢‚½uÅ‰‚Ì1‚Â‚ğ’T‚·v‚ğ find_if ‚É”C‚¹‚é)
+			// ç©ºã„ã¦ã„ã‚‹ç²’ã‚’æ¢ã™(ç¬¬16å›ã® BulletPool::Fire ã¨åŒã˜ã€‚ç¯„å›² for ã§æ›¸ã„ãŸã€Œæœ€åˆã®1ã¤ã‚’æ¢ã™ã€ã‚’ find_if ã«ä»»ã›ã‚‹)
 			const auto freeSpark = std::find_if(m_sparks.begin(), m_sparks.end(),
 				[](const Spark& spark)
 				{
 					return !spark.isActive;
 				});
 
-			// ‘S•”g—p’†‚È‚çA‚±‚êˆÈã‚Ío‚³‚È‚¢Bend() ‚Ìæ‚Í‰½‚à–³‚¢‚Ì‚ÅAg‚¤‘O‚É•K‚¸Šm‚©‚ß‚éB
-			// o‚»‚¤‚Æ‚µ‚½”‚æ‚è­‚È‚­‚È‚é‚ªA‘«‚è‚È‚¢•ª‚ğ–³—‚Éo‚·(g—p’†‚Ì—±‚ğ’D‚¤)‚ÆA”ò‚ñ‚Å‚¢‚é—±‚ª‹}‚ÉÁ‚¦‚Ä•s©‘R‚É‚È‚é
+			// å…¨éƒ¨ä½¿ç”¨ä¸­ãªã‚‰ã€ã“ã‚Œä»¥ä¸Šã¯å‡ºã•ãªã„ã€‚end() ã®å…ˆã¯ä½•ã‚‚ç„¡ã„ã®ã§ã€ä½¿ã†å‰ã«å¿…ãšç¢ºã‹ã‚ã‚‹ã€‚
+			// å‡ºãã†ã¨ã—ãŸæ•°ã‚ˆã‚Šå°‘ãªããªã‚‹ãŒã€è¶³ã‚Šãªã„åˆ†ã‚’ç„¡ç†ã«å‡ºã™(ä½¿ç”¨ä¸­ã®ç²’ã‚’å¥ªã†)ã¨ã€é£›ã‚“ã§ã„ã‚‹ç²’ãŒæ€¥ã«æ¶ˆãˆã¦ä¸è‡ªç„¶ã«ãªã‚‹
 			if (freeSpark == m_sparks.end())
 			{
 				break;
 			}
 
-			// Œü‚«‚Í•Î‚è‚Ì‚È‚¢—”A‘¬‚³‚Æõ–½‚Í”ÍˆÍ‚Ì’†‚Ì—”B“¯‚¶İ’è‚Å‚àA—±‚²‚Æ‚É‚Î‚ç‚Î‚ç‚Ì’l‚É‚È‚é
+			// å‘ãã¯åã‚Šã®ãªã„ä¹±æ•°ã€é€Ÿã•ã¨å¯¿å‘½ã¯ç¯„å›²ã®ä¸­ã®ä¹±æ•°ã€‚åŒã˜è¨­å®šã§ã‚‚ã€ç²’ã”ã¨ã«ã°ã‚‰ã°ã‚‰ã®å€¤ã«ãªã‚‹
 			const float lifeSeconds = lifeDistribution(m_random);
 			freeSpark->position = position;
 			freeSpark->velocity = CalculateRandomDirection() * speedDistribution(m_random);
@@ -74,28 +74,28 @@ namespace basecross
 			freeSpark->color = burst.color;
 			freeSpark->isActive = true;
 
-			// o‚µ‚½uŠÔ‚©‚çŒ©‚¦‚é‚æ‚¤‚ÉA‚·‚®”Â‚ÉÊ‚·BŸ‚Ì Update ‚Ü‚Å‘Ò‚Â‚ÆA’e‚ªÁ‚¦‚Ä‚©‚ç‰Î‰Ô‚ªo‚é‚Ü‚Å‚ÉA1ƒtƒŒ[ƒ€‰½‚àŒ©‚¦‚È‚¢ŠÔ‚ª‚Å‚«‚é
+			// å‡ºã—ãŸç¬é–“ã‹ã‚‰è¦‹ãˆã‚‹ã‚ˆã†ã«ã€ã™ãæ¿ã«å†™ã™ã€‚æ¬¡ã® Update ã¾ã§å¾…ã¤ã¨ã€å¼¾ãŒæ¶ˆãˆã¦ã‹ã‚‰ç«èŠ±ãŒå‡ºã‚‹ã¾ã§ã«ã€1ãƒ•ãƒ¬ãƒ¼ãƒ ä½•ã‚‚è¦‹ãˆãªã„æ™‚é–“ãŒã§ãã‚‹
 			ShowSpark(static_cast<size_t>(freeSpark - m_sparks.begin()));
 		}
 	}
 
-	// ‘S•”‚Ì—±‚ği‚ß‚é
+	// å…¨éƒ¨ã®ç²’ã‚’é€²ã‚ã‚‹
 	void SparkSystem::Update(float deltaSeconds)
 	{
 		for (size_t index = 0; index < m_sparks.size(); ++index)
 		{
-			// QÆ‚Åó‚¯‚é‚ÆAƒRƒs[‚¹‚¸‚ÉAvector ‚Ì’†‚Ì—±‚»‚Ì‚à‚Ì‚ğ‘‚«Š·‚¦‚ç‚ê‚é(ƒRƒs[‚ğ‘‚«Š·‚¦‚Ä‚àAŒ³‚Ì—±‚Í•Ï‚í‚ç‚È‚¢)
+			// å‚ç…§ã§å—ã‘ã‚‹ã¨ã€ã‚³ãƒ”ãƒ¼ã›ãšã«ã€vector ã®ä¸­ã®ç²’ãã®ã‚‚ã®ã‚’æ›¸ãæ›ãˆã‚‰ã‚Œã‚‹(ã‚³ãƒ”ãƒ¼ã‚’æ›¸ãæ›ãˆã¦ã‚‚ã€å…ƒã®ç²’ã¯å¤‰ã‚ã‚‰ãªã„)
 			Spark& spark = m_sparks[index];
 			if (!spark.isActive)
 			{
 				continue;
 			}
 
-			// d—Í‚Åc‚Ì‘¬‚³‚ğ•Ï‚¦A‚»‚Ì‘¬‚³‚ÅˆÊ’u‚ği‚ß‚é(‘æ12‰ñ‚Ì Player::Fall ‚Æ“¯‚¶‡”Ô)
+			// é‡åŠ›ã§ç¸¦ã®é€Ÿã•ã‚’å¤‰ãˆã€ãã®é€Ÿã•ã§ä½ç½®ã‚’é€²ã‚ã‚‹(ç¬¬12å›ã® Player::Fall ã¨åŒã˜é †ç•ª)
 			spark.velocity.y += SparkGravity * deltaSeconds;
 			spark.position += spark.velocity * deltaSeconds;
 
-			// c‚è‚ÌŠÔ‚ğŒ¸‚ç‚µ‚ÄA‚È‚­‚È‚Á‚½‚ç‹ó‚«‚É–ß‚µA”Â‚ğ‰B‚·
+			// æ®‹ã‚Šã®æ™‚é–“ã‚’æ¸›ã‚‰ã—ã¦ã€ãªããªã£ãŸã‚‰ç©ºãã«æˆ»ã—ã€æ¿ã‚’éš ã™
 			spark.remainingSeconds -= deltaSeconds;
 			if (spark.remainingSeconds <= 0.0f)
 			{
@@ -112,7 +112,7 @@ namespace basecross
 		}
 	}
 
-	// g—p’†‚Ì—±‚ğ”‚¦‚é
+	// ä½¿ç”¨ä¸­ã®ç²’ã‚’æ•°ãˆã‚‹
 	int SparkSystem::GetActiveCount() const
 	{
 		const auto activeCount = std::count_if(m_sparks.begin(), m_sparks.end(),
@@ -123,28 +123,28 @@ namespace basecross
 		return static_cast<int>(activeCount);
 	}
 
-	// —pˆÓ‚µ‚½—±‚Ì”‚ğ•Ô‚·
+	// ç”¨æ„ã—ãŸç²’ã®æ•°ã‚’è¿”ã™
 	int SparkSystem::GetCount() const
 	{
 		return static_cast<int>(m_sparks.size());
 	}
 
-	// ‘S•”‚ÌŒü‚«‚É•Î‚è‚È‚­A‚Î‚ç‚Î‚ç‚ÌŒü‚«‚ğŒˆ‚ß‚é
+	// å…¨éƒ¨ã®å‘ãã«åã‚Šãªãã€ã°ã‚‰ã°ã‚‰ã®å‘ãã‚’æ±ºã‚ã‚‹
 	Vec3 SparkSystem::CalculateRandomDirection()
 	{
-		// Šp“x‚ğ2‚Â—”‚ÅŒˆ‚ß‚é‚ÆA^ã‚Æ^‰º‚Ì‹ß‚­‚ÉŒü‚«‚ªW‚Ü‚Á‚Ä‚µ‚Ü‚¤B
-		// ‹…‚Ì•\–Ê‚ÍA‚‚³(Y)‚ª“¯‚¶•‚²‚Æ‚ÉA“¯‚¶–ÊÏ‚É‚È‚éB‚»‚±‚ÅA‚‚³(-1 ‚©‚ç 1)‚ÆA…•½‚ÌŠp“x(0 ‚©‚ç 2ƒÎ)‚ğ—”‚ÅŒˆ‚ß‚é
+		// è§’åº¦ã‚’2ã¤ä¹±æ•°ã§æ±ºã‚ã‚‹ã¨ã€çœŸä¸Šã¨çœŸä¸‹ã®è¿‘ãã«å‘ããŒé›†ã¾ã£ã¦ã—ã¾ã†ã€‚
+		// çƒã®è¡¨é¢ã¯ã€é«˜ã•(Y)ãŒåŒã˜å¹…ã”ã¨ã«ã€åŒã˜é¢ç©ã«ãªã‚‹ã€‚ãã“ã§ã€é«˜ã•(-1 ã‹ã‚‰ 1)ã¨ã€æ°´å¹³ã®è§’åº¦(0 ã‹ã‚‰ 2Ï€)ã‚’ä¹±æ•°ã§æ±ºã‚ã‚‹
 		std::uniform_real_distribution<float> heightDistribution(-1.0f, 1.0f);
 		std::uniform_real_distribution<float> angleDistribution(0.0f, XM_2PI);
 
 		const float y = heightDistribution(m_random);
 		const float angleRadians = angleDistribution(m_random);
-		// ’·‚³ 1 ‚ÌŒü‚«‚È‚Ì‚ÅA‚‚³‚ª y ‚È‚çA…•½‚Ì’·‚³‚Í ã(1 - y^2)
+		// é•·ã• 1 ã®å‘ããªã®ã§ã€é«˜ã•ãŒ y ãªã‚‰ã€æ°´å¹³ã®é•·ã•ã¯ âˆš(1 - y^2)
 		const float horizontalLength = std::sqrt(1.0f - y * y);
 		return Vec3(horizontalLength * std::cos(angleRadians), y, horizontalLength * std::sin(angleRadians));
 	}
 
-	// index ”Ô–Ú‚Ì—±‚Ì”š‚ğAŒõ‚Ì”Â‚ÉÊ‚·
+	// index ç•ªç›®ã®ç²’ã®æ•°å­—ã‚’ã€å…‰ã®æ¿ã«å†™ã™
 	void SparkSystem::ShowSpark(size_t index) const
 	{
 		const std::shared_ptr<SparkBoard> board = m_boards[index].lock();
@@ -153,10 +153,10 @@ namespace basecross
 			return;
 		}
 
-		// c‚è‚ÌŠÔ‚ªõ–½‚Ì‰½Š„‚©(1 ‚©‚ç 0)B¶‚Ü‚ê‚½’¼Œã‚Í 1AÁ‚¦‚é’¼‘O‚Í 0 ‚É‹ß‚¢
+		// æ®‹ã‚Šã®æ™‚é–“ãŒå¯¿å‘½ã®ä½•å‰²ã‹(1 ã‹ã‚‰ 0)ã€‚ç”Ÿã¾ã‚ŒãŸç›´å¾Œã¯ 1ã€æ¶ˆãˆã‚‹ç›´å‰ã¯ 0 ã«è¿‘ã„
 		const Spark& spark = m_sparks[index];
 		const float lifeRatio = spark.remainingSeconds / spark.lifeSeconds;
-		// Š„‡‚ğŠ|‚¯‚ÄAÁ‚¦‚é‚É‚Â‚ê‚Ä”Â‚ğ¬‚³‚­AF‚ğˆÃ‚­‚·‚éB‰ÁZ‚Å•`‚­‚Ì‚ÅAF‚ªˆÃ‚¢‚Ù‚Ç”wŒi‚É—n‚¯‚ÄŒ©‚¦‚È‚­‚È‚é
+		// å‰²åˆã‚’æ›ã‘ã¦ã€æ¶ˆãˆã‚‹ã«ã¤ã‚Œã¦æ¿ã‚’å°ã•ãã€è‰²ã‚’æš—ãã™ã‚‹ã€‚åŠ ç®—ã§æãã®ã§ã€è‰²ãŒæš—ã„ã»ã©èƒŒæ™¯ã«æº¶ã‘ã¦è¦‹ãˆãªããªã‚‹
 		board->Show(spark.position, spark.startSize * lifeRatio, Col4(spark.color.x * lifeRatio, spark.color.y * lifeRatio, spark.color.z * lifeRatio, 1.0f));
 	}
 

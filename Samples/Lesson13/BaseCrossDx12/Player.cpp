@@ -1,53 +1,53 @@
 /*!
 @file Player.cpp
-@brief �v���C���[(�R���g���[���œ������L�����N�^�[) ����
+@brief プレイヤー(コントローラで動かすキャラクター) 実体
 */
 
 #include "stdafx.h"
 #include "Player.h"
-// ���f���E�e�N�X�`���E�A�j���[�V�����̃L�[
+// モデル・テクスチャ・アニメーションのキー
 #include "ResourceKeys.h"
-// std::atan2 ���g��
+// std::atan2 を使う
 #include <cmath>
 
 namespace basecross
 {
-	// �X�e�B�b�N���ő�܂œ|�����Ƃ��́A�����̑���(m/�b)�B�����̃A�j���[�V�����̑��̓���(��0.8m/�b)�ɋ߂Â��邽�߁A���̂Ƃ��� 4.0 ����x������
+	// スティックを最大まで倒したときの、歩きの速さ(m/秒)。歩きのアニメーションの足の動き(約0.8m/秒)に近づけるため、球のときの 4.0 から遅くした
 	constexpr float MoveSpeed = 2.0f;
-	// �_�b�V�����̑������A�ӂ���̉��{�ɂȂ邩(�{���Ȃ̂ŒP�ʂ͖���)
+	// ダッシュ中の速さが、ふだんの何倍になるか(倍率なので単位は無い)
 	constexpr float DashSpeedScale = 2.0f;
-	// �d�͉����x(m/�b^2)�B1�b�����ƂɁA�c�̑������� m/�b �ς�邩�B�������Ȃ̂ŕ��B
-	// �����̏d�͂� -9.8 �����A�Q�[���ł͑傫�߂ɂ��āA���т��ѓ�����
+	// 重力加速度(m/秒^2)。1秒たつごとに、縦の速さが何 m/秒 変わるか。下向きなので負。
+	// 現実の重力は -9.8 だが、ゲームでは大きめにして、きびきび動かす
 	constexpr float GravityAcceleration = -20.0f;
-	// �����艺�܂ŗ�������A�ŏ��̈ʒu�ɖ߂�����(m)
+	// これより下まで落ちたら、最初の位置に戻す高さ(m)
 	constexpr float FallLimitY = -10.0f;
-	// ���񂾏u�Ԃ̏�����̑���(m/�b)�B�ō��_�̍��� = ����^2 �� (2 �~ �d�͂̑傫��) �� 1.0m �ɂ��邽�߁A
-	// ���� = ��(2 �~ 20 �~ 1.0) = 6.3245... ���A������4�ʂ܂łŊۂ߂��l�ɂ����B�d�͉����x��ς�����A�������v�Z������
+	// 跳んだ瞬間の上向きの速さ(m/秒)。最高点の高さ = 速さ^2 ÷ (2 × 重力の大きさ) を 1.0m にするため、
+	// 速さ = √(2 × 20 × 1.0) = 6.3245... を、小数第4位までで丸めた値にした。重力加速度を変えたら、ここも計算し直す
 	constexpr float JumpSpeed = 6.3246f;
-	// STEP1: �̂̏Փ˔���(�J�v�Z��)�̑傫���B�J�v�Z���́A�~���̏㉺�ɔ�����t�����`
-	constexpr float BodyDiameter = 0.8f;			// ����=���a(m)
-	// �~���̕����̍���(m)�B�㉺�̔����̒��S�ǂ����̋����ŁA�����͊܂܂Ȃ��B
-	// �S���� 1.74 + 0.8 = 2.54m �ŁA�R�m�̐g���ɍ��킹�Ă���
+	// STEP1: 体の衝突判定(カプセル)の大きさ。カプセルは、円柱の上下に半球を付けた形
+	constexpr float BodyDiameter = 0.8f;			// 太さ=直径(m)
+	// 円柱の部分の高さ(m)。上下の半球の中心どうしの距離で、半球は含まない。
+	// 全高は 1.74 + 0.8 = 2.54m で、騎士の身長に合わせてある
 	constexpr float BodyCylinderHeight = 1.74f;
-	// STEP2: ����(Transform �̈ʒu)����A�J�v�Z���̒��S�܂ł̍���(m)�B�S�� 2.54m �̔���
+	// STEP2: 足元(Transform の位置)から、カプセルの中心までの高さ(m)。全高 2.54m の半分
 	constexpr float BodyCenterHeight = 1.27f;
-	// STEP3: �Փ˂̖@���� Y ���������̒l���傫����΁u������x�����Ă���(���┠�̏�)�v�A-���̒l��菬������΁u�ォ�牟�������Ă���(�����Ԃ���)�v�ƌ��Ȃ��B
-	// �@���� Y �����́A�ʂ��^��������Ă���� 1�A�^���Ȃ� 0�B0.7 �́A�ʂ̌X������45�x�܂łȂ珰�ƌ��Ȃ�����(cos45�x = ��0.71)
+	// STEP3: 衝突の法線の Y 成分がこの値より大きければ「下から支えられている(床や箱の上)」、-この値より小さければ「上から押さえられている(頭をぶつけた)」と見なす。
+	// 法線の Y 成分は、面が真上を向いていれば 1、真横なら 0。0.7 は、面の傾きが約45度までなら床と見なす境目(cos45度 = 約0.71)
 	constexpr float GroundNormalMinY = 0.7f;
-	// �R�m�̃��f���̃}�e���A��(�͗l��\��P��)�̔ԍ��B�}�e���A����1�����Ȃ̂� 0
+	// 騎士のモデルのマテリアル(模様を貼る単位)の番号。マテリアルは1つだけなので 0
 	constexpr size_t KnightMaterialIndex = 0;
-	// �A�j���[�V������؂�ւ���Ƃ��A�O�̓����ƍ������킹��b��(0�Ȃ瑦���ɐ؂�ւ��)
+	// アニメーションを切り替えるとき、前の動きと混ぜ合わせる秒数(0なら即座に切り替わる)
 	constexpr float AnimationFadeSeconds = 0.2f;
 
-	// �R���X�g���N�^
-	// �󂯎�����l���A�������q���X�g�Ń����o�ϐ��ɓ����
+	// コンストラクタ
+	// 受け取った値を、初期化子リストでメンバ変数に入れる
 	Player::Player(const std::shared_ptr<Stage>& stage, const Vec3& position) :
 		GameObject(stage),
 		m_startPosition(position)
 	{
 	}
 
-	// ����������
+	// 初期化処理
 	void Player::OnCreate()
 	{
 		SetupShadow();
@@ -57,17 +57,17 @@ namespace basecross
 		SetupCollision();
 	}
 
-	// �X�V����
+	// 更新処理
 	void Player::OnUpdate(double delta)
 	{
 		const float deltaSeconds = static_cast<float>(delta);
 
-		// �X�e�B�b�N�̓��͂��A�J�������猩�������ɒ����B�ړ��E�̂̌����E�A�j���[�V�����̑I���́A���ׂĂ��̕������g��
+		// スティックの入力を、カメラから見た向きに直す。移動・体の向き・アニメーションの選択は、すべてこの方向を使う
 		const Vec3 moveDirection = CalculateMoveDirection();
 		Move(moveDirection, deltaSeconds);
 		FaceDirection(moveDirection);
 
-		// A ���������u�Ԃɒ��ԁB���̂��� Fall ���A�d�͂ŏ�����̑��������炵�Ă���
+		// A を押した瞬間に跳ぶ。そのあと Fall が、重力で上向きの速さを減らしていく
 		if (m_input.IsJumpTriggered())
 		{
 			Jump();
@@ -79,46 +79,46 @@ namespace basecross
 			ResetPosition();
 		}
 
-		// ���̏󋵂ɍ����A�j���[�V������I��ŁA�Ⴄ�Ƃ������؂�ւ���
+		// 今の状況に合うアニメーションを選んで、違うときだけ切り替える
 		ChangeAnimation(SelectAnimation(moveDirection));
 
-		// STEP3: ���ɗ����Ă��邩�ǂ����́A���̂��Ƃ̏Փ˔��肪���ߒ����B�����Ă���΁A�����߂������ƂɃR�[���o�b�N�� true �ɂ���
+		// STEP3: 床に立っているかどうかは、このあとの衝突判定が決め直す。立っていれば、押し戻したあとにコールバックが true にする
 		m_isGrounded = false;
 	}
 
-	// STEP3: ���̕��ɂԂ������ŏ��̃t���[���ɌĂ΂��B�Ԃ���������̖ʂ̌��������ď�������
+	// STEP3: 他の物にぶつかった最初のフレームに呼ばれる。ぶつかった相手の面の向きを見て処理する
 	void Player::OnCollisionEnter(const CollisionPair& pair)
 	{
 		HandleCollision(pair);
 	}
 
-	// STEP3: ���̕��ɂԂ��葱���Ă���ԁA���t���[���Ă΂��B�����Ă��邾���̂Ƃ����Ă΂ꑱ����
+	// STEP3: 他の物にぶつかり続けている間、毎フレーム呼ばれる。立っているだけのときも呼ばれ続ける
 	void Player::OnCollisionExecute(const CollisionPair& pair)
 	{
 		HandleCollision(pair);
 	}
 
-	// �e(�V���h�E�}�b�v)��p�ӂ���
+	// 影(シャドウマップ)を用意する
 	void Player::SetupShadow()
 	{
-		// ���̃v���C���[�̉e�����B�A�j���[�V�����̎p���ɍ��킹�ĉe�������悤�AShadowmapBone ���g���B
-		// �e�̌`�Ɏg�����b�V���́A���f���������Ă���
+		// このプレイヤーの影を作る。アニメーションの姿勢に合わせて影も動くよう、ShadowmapBone を使う。
+		// 影の形に使うメッシュは、モデルが持っている
 		const std::shared_ptr<BaseModel> model = BaseScene::Get()->GetModel(ModelKey::Player);
 		auto shadow = AddComponent<ShadowmapBone>();
 		shadow->SetBaseMesh(model->GetMesh());
 	}
 
-	// ������(�`��R���|�[�l���g)��p�ӂ���
+	// 見た目(描画コンポーネント)を用意する
 	void Player::SetupDraw()
 	{
-		// �`��R���|�[�l���g��t���āAScene �ɓo�^�������f�����w�肷��
+		// 描画コンポーネントを付けて、Scene に登録したモデルを指定する
 		auto draw = AddComponent<PNTModelDraw>();
 		draw->SetModel(ModelKey::Player);
-		// ���f����ǂނƂ��ɖ͗l�͓ǂ܂Ȃ������̂ŁAScene �ɓo�^�����͗l�������œ\��
+		// モデルを読むときに模様は読まなかったので、Scene に登録した模様をここで貼る
 		draw->SetMaterialTexture(KnightMaterialIndex, BaseScene::Get()->GetTexture(TextureKey::Player));
 	}
 
-	// �A�j���[�V�������Đ�����R���|�[�l���g��p�ӂ��A�ŏ��͑ҋ@�̓����ɂ���
+	// アニメーションを再生するコンポーネントを用意し、最初は待機の動きにする
 	void Player::SetupAnimator()
 	{
 		auto animator = AddComponent<Animator>();
@@ -126,120 +126,120 @@ namespace basecross
 		animator->Play(AnimationKey::Idle);
 	}
 
-	// �ŏ��̈ʒu��ݒ肷��
+	// 最初の位置を設定する
 	void Player::SetupTransform()
 	{
 		auto transform = GetComponent<Transform>();
 		transform->SetPosition(m_startPosition);
 	}
 
-	// STEP1: �Փ˔���(�̂̌`)��p�ӂ���
+	// STEP1: 衝突判定(体の形)を用意する
 	void Player::SetupCollision()
 	{
-		// �J�v�Z��(�~���̏㉺�ɔ�����t�����`)�̏Փ˔����t����B�l�̑̂Ɍ������`
+		// カプセル(円柱の上下に半球を付けた形)の衝突判定を付ける。人の体に向いた形
 		auto collision = AddComponent<CollisionCapsule>();
 		collision->SetBaseDiameter(BodyDiameter);
 		collision->SetBaseHeight(BodyCylinderHeight);
-		// STEP2: �`�̒��S�́A�ӂ� Transform �̈ʒu(�R�m�̑���)�ɒu�����B���̂܂܂��ƁA�`�̉�������������艺�ɂ͂ݏo���A
-		// ���̂Ԃ�̂������畂���Ă��܂��̂ŁA�`�̒��S��̂̐^�񒆂̍����ւ��炷
+		// STEP2: 形の中心は、ふつう Transform の位置(騎士の足元)に置かれる。そのままだと、形の下半分が足元より下にはみ出し、
+		// そのぶん体が床から浮いてしまうので、形の中心を体の真ん中の高さへずらす
 		collision->SetCenterOffset(Vec3(0.0f, BodyCenterHeight, 0.0f));
-		// �v���C���[�͕ǂ⏰�ɂԂ������牟���߂���鑤�Ȃ̂ŁAFixed �ɂ��Ȃ�(Fixed �̊���l�� false �����A���Ƃ̈Ⴂ��������悤����)
+		// プレイヤーは壁や床にぶつかったら押し戻される側なので、Fixed にしない(Fixed の既定値は false だが、箱との違いが分かるよう書く)
 		collision->SetFixed(false);
 	}
 
-	// �X�e�B�b�N�̓��͂��A�J�������猩�������ɒ����āA�ړ������ɂ���
+	// スティックの入力を、カメラから見た向きに直して、移動方向にする
 	Vec3 Player::CalculateMoveDirection() const
 	{
-		// �X�e�B�b�N�̓��͂́A�E�� +X�A�オ +Z(��)�B����́A�J������ +Z �������Ă���Ƃ��̌���
+		// スティックの入力は、右が +X、上が +Z(奥)。これは、カメラが +Z を向いているときの向き
 		const Vec3 input = m_input.GetMoveDirection();
 
-		// �J�����̌���(�O)�́A�����_ - �J�����̈ʒu�B�����̌��������g�������̂ŁAY �� 0 �ɂ���
+		// カメラの向き(前)は、注視点 - カメラの位置。水平の向きだけ使いたいので、Y を 0 にする
 		const std::shared_ptr<Camera> camera = GetStage()->GetCamera();
 		Vec3 forward = camera->GetAt() - camera->GetEye();
 		forward.y = 0.0f;
 
-		// �^�ォ�猩���낵�Ă���ƁA�����̌��������܂�Ȃ�(����0�̂��̂𒷂�1�ɂ͂ł��Ȃ�)�̂ŁA�ϊ������ɂ��̂܂ܕԂ�
+		// 真上から見下ろしていると、水平の向きが決まらない(長さ0のものを長さ1にはできない)ので、変換せずにそのまま返す
 		if (forward.length() == 0.0f)
 		{
 			return input;
 		}
 		forward.normalize();
 
-		// �E�́A�O�� Y ���܂���90�x�񂵂������B�O�� +Z (0, 0, 1) �̂Ƃ��A�E�� +X (1, 0, 0) �ɂȂ�
+		// 右は、前を Y 軸まわりに90度回した向き。前が +Z (0, 0, 1) のとき、右は +X (1, 0, 0) になる
 		const Vec3 right(forward.z, 0.0f, -forward.x);
 
-		// �E�ւ̓��� �~ �E + ���ւ̓��� �~ �O�B�E�ƑO�͒���1�Œ��p�Ȃ̂ŁA�X�e�B�b�N�̓|���(����)�͕ς��Ȃ�
+		// 右への入力 × 右 + 奥への入力 × 前。右と前は長さ1で直角なので、スティックの倒し具合(長さ)は変わらない
 		return right * input.x + forward * input.z;
 	}
 
-	// �ړ���������ړ��ʂ����߂āA�ʒu�ɑ���
+	// 移動方向から移動量を求めて、位置に足す
 	void Player::Move(const Vec3& moveDirection, float deltaSeconds)
 	{
-		// �_�b�V���������Ƃ�(�{�^���������Ă����)�́A������ DashSpeedScale �{�ɂ���
+		// ダッシュしたいとき(ボタンを押している間)は、速さを DashSpeedScale 倍にする
 		float speed = MoveSpeed;
 		if (m_input.IsDashing())
 		{
 			speed *= DashSpeedScale;
 		}
 
-		// ����(����0����1) �~ ����(m/�b) �~ �o�ߎ���(�b) = ���̃t���[���̈ړ���(m)�B�ő�܂œ|���� speed �̑����ɂȂ�
+		// 方向(長さ0から1) × 速さ(m/秒) × 経過時間(秒) = このフレームの移動量(m)。最大まで倒すと speed の速さになる
 		const Vec3 movement = moveDirection * (speed * deltaSeconds);
 
-		// STEP1: �ʒu�͐������Ȃ��B�ǂ┠�ɂԂ������Ƃ��̉����߂��́A���Ƃ̏Փ˔��肪����B
-		// ���̒[���z���ďo����A���������̂ŁA���Ƃ� Fall �����Ƃ�
+		// STEP1: 位置は制限しない。壁や箱にぶつかったときの押し戻しは、あとの衝突判定がする。
+		// 床の端を越えて出たら、床が無いので、あとの Fall が落とす
 		auto transform = GetComponent<Transform>();
 		transform->SetPosition(transform->GetPosition() + movement);
 	}
 
-	// �c�̑������A������̑���(JumpSpeed)�ɂ���B���ɗ����Ă���Ƃ��������ׂ�
+	// 縦の速さを、上向きの速さ(JumpSpeed)にする。床に立っているときだけ跳べる
 	void Player::Jump()
 	{
-		// �󒆂ŉ�����Ă��A�������Ȃ�(�󒆂ŉ��x�ł����ׂĂ��܂�Ȃ��悤��)
+		// 空中で押されても、何もしない(空中で何度でも跳べてしまわないように)
 		if (!m_isGrounded)
 		{
 			return;
 		}
 
 		m_verticalSpeed = JumpSpeed;
-		// ���񂾂̂ŁA�������ɂ͗����Ă��Ȃ��B���̃t���[���̃A�j���[�V�����̑I���ɂ��g���̂ŁA������ false �ɂ���
+		// 跳んだので、もう床には立っていない。このフレームのアニメーションの選択にも使うので、ここで false にする
 		m_isGrounded = false;
 	}
 
-	// �o�ߎ���(�b)�Ԃ񂾂��A���ɗ��Ƃ��B
-	// �����鑬���͈��ł͂Ȃ��A�d�͂Ŗ��t���[�������Ă����B
-	// STEP3: ���ɒ��������ǂ����́A�����ł͒��ׂȂ��B���Ƃ̏Փ˔��肪�A���̏�ɉ����߂��Ă����
+	// 経過時間(秒)ぶんだけ、下に落とす。
+	// 落ちる速さは一定ではなく、重力で毎フレーム増えていく。
+	// STEP3: 床に着いたかどうかは、ここでは調べない。あとの衝突判定が、床の上に押し戻してくれる
 	void Player::Fall(float deltaSeconds)
 	{
-		// ����(m/�b) += �����x(m/�b^2) �~ �o�ߎ���(�b)�B�������ɍX�V���Ă���A�ʒu�𓮂���
+		// 速さ(m/秒) += 加速度(m/秒^2) × 経過時間(秒)。速さを先に更新してから、位置を動かす
 		m_verticalSpeed += GravityAcceleration * deltaSeconds;
 
 		auto transform = GetComponent<Transform>();
 		Vec3 position = transform->GetPosition();
 
-		// �ʒu(m) += ����(m/�b) �~ �o�ߎ���(�b) = ���̃t���[���œ�������(m)
+		// 位置(m) += 速さ(m/秒) × 経過時間(秒) = このフレームで動く距離(m)
 		position.y += m_verticalSpeed * deltaSeconds;
 
 		transform->SetPosition(position);
 
-		// ���̊O�֗����āAFallLimitY ��艺�܂ŗ�����A�ŏ��̈ʒu�ɖ߂�(���������Č����Ȃ��Ȃ�Ȃ��悤��)
+		// 床の外へ落ちて、FallLimitY より下まで来たら、最初の位置に戻す(落ち続けて見えなくならないように)
 		if (position.y < FallLimitY)
 		{
 			ResetPosition();
 		}
 	}
 
-	// STEP3: �Ԃ���������̖ʂ̌���(�@��)�����āA���̏�ɗ������E�����Ԃ����A����������B
-	// �����߂������̓��C�u���������łɍς܂��Ă���̂ŁA�����ł́u���̂��Ɖ������邩�v����������
+	// STEP3: ぶつかった相手の面の向き(法線)を見て、床の上に立った・頭をぶつけた、を処理する。
+	// 押し戻す処理はライブラリがすでに済ませているので、ここでは「そのあと何をするか」だけを書く
 	void Player::HandleCollision(const CollisionPair& pair)
 	{
-		// m_SrcHitNormal �́A����̖ʂ����������������(����1)�B
-		// ����K�i�̏�ʂȂ�^�� (0, 1, 0)�A�ǂȂ牡�����A�V��̉��ʂȂ�^�� (0, -1, 0)
+		// m_SrcHitNormal は、相手の面がこちらを押す向き(長さ1)。
+		// 床や階段の上面なら真上 (0, 1, 0)、壁なら横向き、天井の下面なら真下 (0, -1, 0)
 		const float normalY = pair.m_SrcHitNormal.y;
 
 		if (normalY > GroundNormalMinY)
 		{
-			// �����牟���グ���Ă���=���┠�̏�ɗ����Ă���B
-			// �����鑬���� 0 �ɖ߂�(�߂��Ȃ��ƁA�����Ă���Ԃ����������������Ă��܂�)
+			// 下から押し上げられている=床や箱の上に立っている。
+			// 落ちる速さも 0 に戻す(戻さないと、立っている間も速さが増え続けてしまう)
 			m_isGrounded = true;
 			if (m_verticalSpeed < 0.0f)
 			{
@@ -248,50 +248,50 @@ namespace basecross
 		}
 		else if (normalY < -GroundNormalMinY)
 		{
-			// STEP4: �ォ�牟���������Ă���=�����Ԃ����B
-			// ������̑����� 0 �ɖ߂�(�߂��Ȃ��ƁA�V��ɉ�������ꂽ�܂܁A����������܂Œ���t���Ă��܂�)
+			// STEP4: 上から押し下げられている=頭をぶつけた。
+			// 上向きの速さを 0 に戻す(戻さないと、天井に押しつけられたまま、速さが減るまで張り付いてしまう)
 			if (m_verticalSpeed > 0.0f)
 			{
 				m_verticalSpeed = 0.0f;
 			}
 		}
-		// ������Ԃ������Ƃ�(��)�́A�������Ȃ��B�����߂��̓��C�u���������Ă���āA�ǂɉ����Ċ���
+		// 横からぶつかったとき(壁)は、何もしない。押し戻しはライブラリがしてくれて、壁に沿って滑る
 	}
 
-	// �i�ޕ����ɑ̂�������
+	// 進む方向に体を向ける
 	void Player::FaceDirection(const Vec3& direction)
 	{
-		// �~�܂��Ă���Ƃ�(����0)�͌��������܂�Ȃ��̂ŁA���̌����̂܂܂ɂ���B
-		// �X�e�B�b�N���V�т̒��ɂ���Ƃ��́APlayerInput �����傤�� 0 ��Ԃ�
+		// 止まっているとき(長さ0)は向きが決まらないので、今の向きのままにする。
+		// スティックが遊びの中にあるときは、PlayerInput がちょうど 0 を返す
 		if (direction.length() == 0.0f)
 		{
 			return;
 		}
 
-		// ���f���̐��ʂ� -Z�BY ���܂��� ��(���W�A��)�񂷂ƁA���ʂ� (-sin��, 0, -cos��) ������
-		// (BaseCross �� Y ��]�́AX ���� Z �̃}�C�i�X���։�)�B
-		// ����� direction �ɍ��킹��� �� = atan2(-direction.x, -direction.z) �ɂȂ�B
-		// �����͂����ɐ؂�ւ���(�Ȃ߂炩�ɉ񂷂̂́A��Ԃ��w�ԑ�17��ň���)
+		// モデルの正面は -Z。Y 軸まわりに θ(ラジアン)回すと、正面は (-sinθ, 0, -cosθ) を向く
+		// (BaseCross の Y 回転は、X 軸を Z のマイナス側へ回す)。
+		// これを direction に合わせると θ = atan2(-direction.x, -direction.z) になる。
+		// 向きはすぐに切り替える(なめらかに回すのは、補間を学ぶ第17回で扱う)
 		const float rotationYRadians = std::atan2(-direction.x, -direction.z);
 		GetComponent<Transform>()->SetRotation(0.0f, rotationYRadians, 0.0f);
 	}
 
-	// ���̏󋵂���A�Đ����ׂ��A�j���[�V�����̃L�[��1�Ԃ��B�؂�ւ��̏����͂��������ɏ���
+	// 今の状況から、再生すべきアニメーションのキーを1つ返す。切り替えの条件はここだけに書く
 	std::wstring Player::SelectAnimation(const Vec3& moveDirection) const
 	{
-		// ���ɗ����Ă��Ȃ�(����ł���E�����Ă���)�Ԃ́A�ق��̏��������D�悵�ċ󒆂̎p���ɂ���
+		// 床に立っていない(跳んでいる・落ちている)間は、ほかの条件よりも優先して空中の姿勢にする
 		if (!m_isGrounded)
 		{
 			return AnimationKey::Air;
 		}
 
-		// �����Ă��Ȃ�(����0)�Ȃ�ҋ@
+		// 動いていない(長さ0)なら待機
 		if (moveDirection.length() == 0.0f)
 		{
 			return AnimationKey::Idle;
 		}
 
-		// �_�b�V�����Ȃ瑖��A����ȊO�͕���
+		// ダッシュ中なら走り、それ以外は歩き
 		if (m_input.IsDashing())
 		{
 			return AnimationKey::Run;
@@ -299,11 +299,11 @@ namespace basecross
 		return AnimationKey::Walk;
 	}
 
-	// ���Đ����Ă�����̂ƈႤ�Ƃ������A�A�j���[�V������؂�ւ���
+	// 今再生しているものと違うときだけ、アニメーションを切り替える
 	void Player::ChangeAnimation(const std::wstring& animationKey)
 	{
-		// Play �͌ĂԂ��тɍŏ�����Đ��������̂ŁA���t���[���ĂԂƍŏ��̎p���Ŏ~�܂��Č�����B
-		// ���̃N���b�v�̖��O�� Animator ���o���Ă���̂ŁA�����Ŋo����ϐ��͗v��Ȃ�
+		// Play は呼ぶたびに最初から再生し直すので、毎フレーム呼ぶと最初の姿勢で止まって見える。
+		// 今のクリップの名前は Animator が覚えているので、自分で覚える変数は要らない
 		const auto animator = GetComponent<Animator>();
 		if (animator->GetCurrentClipName() != animationKey)
 		{
@@ -311,16 +311,16 @@ namespace basecross
 		}
 	}
 
-	// �ŏ��̈ʒu�ɖ߂�
+	// 最初の位置に戻す
 	void Player::ResetPosition()
 	{
-		// STEP6: SetPosition ���ƁA�O�̃t���[���̈ʒu�����C�ɓ����Ă��������ɂȂ�B�߂����悪���ɐڂ��Ă���ƁA
-		// �Փ˔��肪�A�����Ă����������牟���߂����Ƃ��āA���̉��։����o���Ă��܂����Ƃ�����B
-		// ResetPosition �͍��̈ʒu�ƑO�̈ʒu�̗�����ݒ肷��̂ŁA�ŏ����炻���ɂ��������ɂȂ�
+		// STEP6: SetPosition だと、前のフレームの位置から一気に動いてきた扱いになる。戻った先が床に接していると、
+		// 衝突判定が、動いてきた向きから押し戻そうとして、床の下へ押し出してしまうことがある。
+		// ResetPosition は今の位置と前の位置の両方を設定するので、最初からそこにいた扱いになる
 		GetComponent<Transform>()->ResetPosition(m_startPosition);
-		// �����Ă���r���Ŗ߂邱�Ƃ�����̂ŁA�c�̑����� 0 �ɖ߂�
+		// 落ちている途中で戻ることもあるので、縦の速さも 0 に戻す
 		m_verticalSpeed = 0.0f;
-		// �ŏ��̈ʒu�͋󒆂Ȃ̂ŁA���ɂ͗����Ă��Ȃ����Ƃɂ���(STEP3: �����Ă���΁A���̂��Ƃ̏Փ˔��肪 true �ɕt������)
+		// 最初の位置は空中なので、床には立っていないことにする(STEP3: 立っていれば、このあとの衝突判定が true に付け直す)
 		m_isGrounded = false;
 	}
 

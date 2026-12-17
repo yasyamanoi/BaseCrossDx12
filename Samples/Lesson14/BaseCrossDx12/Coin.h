@@ -1,6 +1,6 @@
 /*!
 @file Coin.h
-@brief �R�C���̃I�u�W�F�N�g
+@brief コインのオブジェクト
 */
 
 
@@ -12,40 +12,40 @@ namespace basecross
 	class Coin : public GameObject
 	{
 	public :
-		// �R���X�g���N�^�ƃf�X�g���N�^
-		// �R�C���̒��S�̈ʒu(�P�ʂ�m)���󂯎��
+		// コンストラクタとデストラクタ
+		// コインの中心の位置(単位はm)を受け取る
 		Coin(const std::shared_ptr<Stage>& stage, const Vec3& position);
 		~Coin() override = default;
 
-		// ��������1�x�����Ă΂�鏉�����p�֐�
+		// 生成時に1度だけ呼ばれる初期化用関数
 		void OnCreate() override;
 
-		// ���t���[���Ă΂��X�V�p�֐�
+		// 毎フレーム呼ばれる更新用関数
 		void OnUpdate(double delta) override;
 
-		// STEP4: �v���C���[�ɏW�߂�ꂽ�Ƃ��ɌĂ�
+		// STEP4: プレイヤーに集められたときに呼ぶ
 		void Collect();
 
 	private:
-		// �e(�V���h�E�}�b�v)��p�ӂ���
+		// 影(シャドウマップ)を用意する
 		void SetupShadow();
 
-		// ������(�`��R���|�[�l���g)��p�ӂ���
+		// 見た目(描画コンポーネント)を用意する
 		void SetupDraw();
 
-		// �ʒu�E�傫���E������ݒ肷��
+		// 位置・大きさ・向きを設定する
 		void SetupTransform();
 
-		// STEP2: �Փ˔����p�ӂ���
+		// STEP2: 衝突判定を用意する
 		void SetupCollision();
 
-		// ���̉�]�p(m_spinDegrees)�� Transform �ɐݒ肷��BSetupTransform �� OnUpdate �̗�������Ă�
+		// 今の回転角(m_spinDegrees)を Transform に設定する。SetupTransform と OnUpdate の両方から呼ぶ
 		void ApplyRotation();
 
-		// �������Ɏ󂯎�����l���o���Ă��������o�ϐ�
+		// 生成時に受け取った値を覚えておくメンバ変数
 		Vec3 m_startPosition;
 
-		// �c�̎��܂��̉�]�p(�P�ʂ͓x)�B�O�̃t���[���̒l���o���Ă����̂Ń����o�ϐ��ɂ���
+		// 縦の軸まわりの回転角(単位は度)。前のフレームの値を覚えておくのでメンバ変数にする
 		float m_spinDegrees = 0.0f;
 	};
 }

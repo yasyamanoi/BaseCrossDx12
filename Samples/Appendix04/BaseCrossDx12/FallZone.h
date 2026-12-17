@@ -1,12 +1,12 @@
 /*!
 @file FallZone.h
-@brief ���̉��́A����������Еt����̈�
+@brief 床の下の、落ちた物を片付ける領域
 */
 
 
 #pragma once
 #include "stdafx.h"
-// �y��̃N���X���p������̂ŁA�w�b�_�œǂݍ���
+// 土台のクラスを継承するので、ヘッダで読み込む
 #include "GameObjectEx.h"
 
 namespace basecross
@@ -14,29 +14,29 @@ namespace basecross
 	class FallZone : public GameObjectEx
 	{
 	public :
-		// �R���X�g���N�^�ƃf�X�g���N�^
-		// �̈�̒��S�̈ʒu�Ƒ傫��(�P�ʂ�m)���󂯎��
+		// コンストラクタとデストラクタ
+		// 領域の中心の位置と大きさ(単位はm)を受け取る
 		FallZone(const std::shared_ptr<Stage>& stage, const Vec3& position, const Vec3& scale);
 		~FallZone() override = default;
 
-		// ��������1�x�����Ă΂�鏉�����p�֐�
+		// 生成時に1度だけ呼ばれる初期化用関数
 		void OnCreate() override;
 
-		// ���t���[���Ă΂��X�V�p�֐�
+		// 毎フレーム呼ばれる更新用関数
 		void OnUpdate(double delta) override;
 
-		// ���������̗̈�ɓ������u�ԂɁA���C�u����(����)���Ă�ł����֐��B
-		// �����Ă��������A�Еt���Ă悢��(�^�O���t������)�Ȃ�A�X�e�[�W����O��
+		// 何かがこの領域に入った瞬間に、ライブラリ(物理)が呼んでくれる関数。
+		// 入ってきた物が、片付けてよい物(タグが付いた物)なら、ステージから外す
 		void OnTriggerEnter(const PhysicsTrigger& trigger) override;
 
 	private:
-		// �ʒu�Ƒ傫����ݒ肷��
+		// 位置と大きさを設定する
 		void SetupTransform();
 
-		// �����̃{�f�B(�g���K�[)��p�ӂ���
+		// 物理のボディ(トリガー)を用意する
 		void SetupCollision();
 
-		// �������Ɏ󂯎�����l���o���Ă��������o�ϐ�
+		// 生成時に受け取った値を覚えておくメンバ変数
 		Vec3 m_startPosition;
 		Vec3 m_startScale;
 	};

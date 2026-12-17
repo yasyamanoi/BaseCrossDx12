@@ -1,6 +1,6 @@
 /*!
 @file Box.cpp
-@brief ” ‚ÌƒIƒuƒWƒFƒNƒg À‘Ì
+@brief ç®±ã®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ å®Ÿä½“
 */
 
 #include "stdafx.h"
@@ -8,8 +8,8 @@
 
 namespace basecross
 {
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	// STEP4: ó‚¯æ‚Á‚½’l‚ğA‰Šú‰»qƒŠƒXƒg‚Åƒƒ“ƒo•Ï”‚É“ü‚ê‚é
+	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	// STEP4: å—ã‘å–ã£ãŸå€¤ã‚’ã€åˆæœŸåŒ–å­ãƒªã‚¹ãƒˆã§ãƒ¡ãƒ³ãƒå¤‰æ•°ã«å…¥ã‚Œã‚‹
 	Box::Box(const std::shared_ptr<Stage>& stage, const Vec3& position, const Vec3& scale, float rotationYDegrees) :
 		GameObject(stage),
 		m_startPosition(position),
@@ -18,35 +18,35 @@ namespace basecross
 	{
 	}
 
-	// ‰Šú‰»ˆ—
+	// åˆæœŸåŒ–å‡¦ç†
 	void Box::OnCreate()
 	{
 		SetupDraw();
 		SetupTransform();
 	}
 
-	// XVˆ—
+	// æ›´æ–°å‡¦ç†
 	void Box::OnUpdate(double delta)
 	{
 
 	}
 
-	// Œ©‚½–Ú(•`‰æƒRƒ“ƒ|[ƒlƒ“ƒg)‚ğ—pˆÓ‚·‚é
+	// è¦‹ãŸç›®(æç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ)ã‚’ç”¨æ„ã™ã‚‹
 	void Box::SetupDraw()
 	{
-		// •`‰æƒRƒ“ƒ|[ƒlƒ“ƒg‚ğ•t‚¯‚ÄA—§•û‘Ì‚ÌƒƒbƒVƒ…‚ğw’è‚·‚é
+		// æç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’ä»˜ã‘ã¦ã€ç«‹æ–¹ä½“ã®ãƒ¡ãƒƒã‚·ãƒ¥ã‚’æŒ‡å®šã™ã‚‹
 		auto draw = AddComponent<PNTStaticDraw>();
 		draw->SetBaseMesh(L"DEFAULT_CUBE");
 	}
 
-	// STEP2: ˆÊ’uE‘å‚«‚³EŒü‚«‚ğİ’è‚·‚é
+	// STEP2: ä½ç½®ãƒ»å¤§ãã•ãƒ»å‘ãã‚’è¨­å®šã™ã‚‹
 	void Box::SetupTransform()
 	{
 		auto transform = GetComponent<Transform>();
 		transform->SetPosition(m_startPosition);
-		// STEP3: ‘å‚«‚³‚ÆŒü‚«‚àİ’è‚·‚é
+		// STEP3: å¤§ãã•ã¨å‘ãã‚‚è¨­å®šã™ã‚‹
 		transform->SetScale(m_startScale);
-		// SetRotation ‚ÍŠp“x‚ğƒ‰ƒWƒAƒ“‚Åó‚¯æ‚é‚Ì‚ÅA“x‚©‚ç•ÏŠ·‚·‚é
+		// SetRotation ã¯è§’åº¦ã‚’ãƒ©ã‚¸ã‚¢ãƒ³ã§å—ã‘å–ã‚‹ã®ã§ã€åº¦ã‹ã‚‰å¤‰æ›ã™ã‚‹
 		transform->SetRotation(Vec3(0.0f, XMConvertToRadians(m_startRotationYDegrees), 0.0f));
 	}
 

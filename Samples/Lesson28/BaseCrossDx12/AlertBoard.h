@@ -1,6 +1,6 @@
 /*!
 @file AlertBoard.h
-@brief �G���R�m��ǂ��Ă���Ƃ��A����ɏo���u!�v�̔�
+@brief 敵が騎士を追っているとき、頭上に出す「!」の板
 */
 
 
@@ -9,46 +9,46 @@
 
 namespace basecross
 {
-	// �G�̓���ɏo���u!�v�̔�1���B�̗̓Q�[�W(GaugeBoard)�Ɠ������A���J�����̎����̔��΂֌�����(��19��� Billboard�B�e(Bullet)�̓J�����̈ʒu�֌�����̂ŁA���������Ⴄ)�B
-	// �����Ă���G�̓���Ȃ̂ŁAY ���܂�肾���񂵂ăJ�����̎����̔��΂֌�����(�㉺�ɂ͓|���Ȃ�)�B
-	// �u���o�����v�͎����ł͌��߂Ȃ��B�o���ʒu�� Show �œn����A�n���ꂽ�Ƃ���ɏo������(SparkBoard �Ɠ���)�B
-	// �o���E�B���̔��f�͎�����̓G������B������(���̔�)�ƁA����E�s��(�G�Ə��)���A�ʂ̃N���X�ɕ����Ă���
+	// 敵の頭上に出す「!」の板1枚。体力ゲージ(GaugeBoard)と同じく、板をカメラの視線の反対へ向ける(第19回の Billboard。弾(Bullet)はカメラの位置へ向けるので、向け方が違う)。
+	// 立っている敵の頭上なので、Y 軸まわりだけ回してカメラの視線の反対へ向ける(上下には倒さない)。
+	// 「いつ出すか」は自分では決めない。出す位置を Show で渡され、渡されたとおりに出すだけ(SparkBoard と同じ)。
+	// 出す・隠すの判断は持ち主の敵がする。見せ方(この板)と、判定・行動(敵と状態)を、別のクラスに分けておく
 	class AlertBoard : public GameObject
 	{
 	public :
-		// �R���X�g���N�^�ƃf�X�g���N�^
+		// コンストラクタとデストラクタ
 		AlertBoard(const std::shared_ptr<Stage>& stage);
 		~AlertBoard() override = default;
 
-		// ��������1�x�����Ă΂�鏉�����p�֐�
+		// 生成時に1度だけ呼ばれる初期化用関数
 		void OnCreate() override;
 
-		// ���t���[���Ă΂��X�V�p�֐��B�ʒu�� Show �œn�����̂ŁA�����ł��邱�Ƃ͖���(��)
+		// 毎フレーム呼ばれる更新用関数。位置は Show で渡されるので、ここですることは無い(空)
 		void OnUpdate(double delta) override;
 
-		// ���t���[���A�S���� OnUpdate �ƏՓ˔��肪�I��������ƂɌĂ΂��֐��B�����Ŕ��J�����̎����̔��΂֌�����
+		// 毎フレーム、全部の OnUpdate と衝突判定が終わったあとに呼ばれる関数。ここで板をカメラの視線の反対へ向ける
 		void OnUpdate2(double delta) override;
 
-		// �̒��S�̈ʒu(m)��n���āA���o���B�o���Ă���Ԃ́A�G�������̂ŁA���t���[���Ă�ňʒu���X�V����
+		// 板の中心の位置(m)を渡して、板を出す。出している間は、敵が動くので、毎フレーム呼んで位置を更新する
 		void Show(const Vec3& position);
 
-		// ���B���B�X�V���~�܂�
+		// 板を隠す。更新も止まる
 		void Hide();
 
 	private:
-		// ������(�`��R���|�[�l���g)��p�ӂ���
+		// 見た目(描画コンポーネント)を用意する
 		void SetupDraw();
 
-		// �傫�������߂āATransform �̃R���|�[�l���g���o����
+		// 大きさを決めて、Transform のコンポーネントを覚える
 		void SetupTransform();
 
-		// �g�p�����B��Ă��邩��؂�ւ���B�X�V�ƕ`������낦�Đ؂�ւ���(SparkBoard �Ɠ���)
+		// 使用中か隠れているかを切り替える。更新と描画をそろえて切り替える(SparkBoard と同じ)
 		void SetActive(bool isActive);
 
-		// ���̌���(Y���܂��̊p�x�B���W�A��)�BTransform ����ǂݖ߂����Ƃ͂ł��Ȃ��̂ŁA�����Ŋo����(GaugeBoard �� m_yawRadians �Ɠ������R)
+		// 今の向き(Y軸まわりの角度。ラジアン)。Transform から読み戻すことはできないので、自分で覚える(GaugeBoard の m_yawRadians と同じ理由)
 		float m_yawRadians = 0.0f;
 
-		// Transform �̃R���|�[�l���g�B���t���[���g���̂ŁA������Ƃ���1�񂾂��o����
+		// Transform のコンポーネント。毎フレーム使うので、作ったときに1回だけ覚える
 		std::shared_ptr<Transform> m_transform;
 	};
 }

@@ -1,12 +1,12 @@
 /*!
 @file Player.h
-@brief �v���C���[(�R���g���[���œ������L�����N�^�[)
+@brief プレイヤー(コントローラで動かすキャラクター)
 */
 
 
 #pragma once
 #include "stdafx.h"
-// PlayerInput �������o�ϐ��̌^�Ɏg���̂ŁA�w�b�_�œǂݍ���
+// PlayerInput をメンバ変数の型に使うので、ヘッダで読み込む
 #include "PlayerInput.h"
 
 namespace basecross
@@ -14,65 +14,65 @@ namespace basecross
 	class Player : public GameObject
 	{
 	public :
-		// �R���X�g���N�^�ƃf�X�g���N�^
-		// �ŏ��̈ʒu(�P�ʂ�m)���󂯎��
+		// コンストラクタとデストラクタ
+		// 最初の位置(単位はm)を受け取る
 		Player(const std::shared_ptr<Stage>& stage, const Vec3& position);
 		~Player() override = default;
 
-		// ��������1�x�����Ă΂�鏉�����p�֐�
+		// 生成時に1度だけ呼ばれる初期化用関数
 		void OnCreate() override;
 
-		// ���t���[���Ă΂��X�V�p�֐�
+		// 毎フレーム呼ばれる更新用関数
 		void OnUpdate(double delta) override;
 
 	private:
-		// �e(�V���h�E�}�b�v)��p�ӂ���
+		// 影(シャドウマップ)を用意する
 		void SetupShadow();
 
-		// ������(�`��R���|�[�l���g)��p�ӂ���
+		// 見た目(描画コンポーネント)を用意する
 		void SetupDraw();
 
-		// STEP3: �A�j���[�V�������Đ�����R���|�[�l���g��p�ӂ��A�ŏ��͑ҋ@�̓����ɂ���
+		// STEP3: アニメーションを再生するコンポーネントを用意し、最初は待機の動きにする
 		void SetupAnimator();
 
-		// �ŏ��̈ʒu��ݒ肷��
+		// 最初の位置を設定する
 		void SetupTransform();
 
-		// �ړ������Ƒ�������A�o�ߎ���(�b)�Ԃ񂾂��ʒu�𓮂���
+		// 移動方向と速さから、経過時間(秒)ぶんだけ位置を動かす
 		void Move(const Vec3& moveDirection, float deltaSeconds);
 
-		// STEP5: �i�ޕ����ɑ̂�������B�����̒�����0(�~�܂��Ă���)�Ƃ��́A���̌����̂܂܂ɂ���
+		// STEP5: 進む方向に体を向ける。方向の長さが0(止まっている)ときは、今の向きのままにする
 		void FaceDirection(const Vec3& direction);
 
-		// STEP4: ���̏󋵂���A�Đ����ׂ��A�j���[�V�����̃L�[��1�Ԃ��B�؂�ւ��̏����͂��������ɏ���
+		// STEP4: 今の状況から、再生すべきアニメーションのキーを1つ返す。切り替えの条件はここだけに書く
 		std::wstring SelectAnimation(const Vec3& moveDirection) const;
 
-		// STEP4: ���Đ����Ă�����̂ƈႤ�Ƃ������A�A�j���[�V������؂�ւ���
+		// STEP4: 今再生しているものと違うときだけ、アニメーションを切り替える
 		void ChangeAnimation(const std::wstring& animationKey);
 
-		// STEP6: �A�j���[�V�������Đ�����B�W�����v�����́A�J��Ԃ�����1�񂾂��Đ�����
+		// STEP6: アニメーションを再生する。ジャンプだけは、繰り返さずに1回だけ再生する
 		void PlayAnimation(const std::wstring& animationKey);
 
-		// STEP6: �W�����v���n�߂�B�W�����v���̂Ƃ��͉������Ȃ�
+		// STEP6: ジャンプを始める。ジャンプ中のときは何もしない
 		void StartJump();
 
-		// STEP6: �W�����v���̍��������߂Ĉʒu�ɔ��f���A�A�j���[�V�������I�������W�����v���I����
+		// STEP6: ジャンプ中の高さを求めて位置に反映し、アニメーションが終わったらジャンプを終える
 		void UpdateJump();
 
-		// STEP6: �W�����v���n�߂Ă���̎���(�b)����A�W�����v�̍���(m)�����߂�
+		// STEP6: ジャンプを始めてからの時間(秒)から、ジャンプの高さ(m)を求める
 		float CalculateJumpHeight(float jumpSeconds) const;
 
-		// �ŏ��̈ʒu�ɖ߂�
+		// 最初の位置に戻す
 		void ResetPosition();
 
-		// �������Ɏ󂯎�����l���o���Ă��������o�ϐ�
+		// 生成時に受け取った値を覚えておくメンバ変数
 		Vec3 m_startPosition;
 
-		// STEP6: �W�����v���̂Ƃ� true�BA ���������u�Ԃ���A�W�����v�̃A�j���[�V�������I���܂�
+		// STEP6: ジャンプ中のとき true。A を押した瞬間から、ジャンプのアニメーションが終わるまで
 		bool m_isJumping = false;
 
-		// �v���C���[��������������(�ړ��E�_�b�V���E�W�����v�E���Z�b�g)�𓚂��Ă����N���X�B
-		// Player �������g���A������ Player �Ɠ����Ȃ̂ŁA�|�C���^�ł͂Ȃ��A���̂܂܎���
+		// プレイヤーが何をしたいか(移動・ダッシュ・ジャンプ・リセット)を答えてくれるクラス。
+		// Player だけが使い、寿命も Player と同じなので、ポインタではなく、そのまま持つ
 		PlayerInput m_input;
 	};
 }

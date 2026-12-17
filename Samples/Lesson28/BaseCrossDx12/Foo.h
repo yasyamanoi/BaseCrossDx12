@@ -1,6 +1,6 @@
 /*!
 @file Foo.h
-@brief ƒQ[ƒ€ƒIƒuƒWƒFƒNƒg”h¶ƒNƒ‰ƒX‚Ìƒeƒ“ƒvƒŒ
+@brief ã‚²ãƒ¼ãƒ ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆæ´¾ç”Ÿã‚¯ãƒ©ã‚¹ã®ãƒ†ãƒ³ãƒ—ãƒ¬
 */
 
 
@@ -12,14 +12,14 @@ namespace basecross
 	class Foo : public GameObject
 	{
 	public :
-		// ƒRƒ“ƒXƒgƒ‰ƒNƒ^‚ÆƒfƒXƒgƒ‰ƒNƒ^
+		// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã¨ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 		Foo(const std::shared_ptr<Stage>& stage);
 		~Foo() override = default;
 
-		// ¶¬Žž‚É1“x‚¾‚¯ŒÄ‚Î‚ê‚é‰Šú‰»—pŠÖ”
+		// ç”Ÿæˆæ™‚ã«1åº¦ã ã‘å‘¼ã°ã‚Œã‚‹åˆæœŸåŒ–ç”¨é–¢æ•°
 		void OnCreate() override;
 
-		// –ˆƒtƒŒ[ƒ€ŒÄ‚Î‚ê‚éXV—pŠÖ”
+		// æ¯Žãƒ•ãƒ¬ãƒ¼ãƒ å‘¼ã°ã‚Œã‚‹æ›´æ–°ç”¨é–¢æ•°
 		void OnUpdate(double delta) override;
 	};
 }

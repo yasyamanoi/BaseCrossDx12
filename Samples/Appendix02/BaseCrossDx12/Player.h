@@ -1,129 +1,129 @@
 /*!
 @file Player.h
-@brief �v���C���[(�R���g���[���œ������L�����N�^�[)
+@brief プレイヤー(コントローラで動かすキャラクター)
 */
 
 
 #pragma once
 #include "stdafx.h"
-// �y��̃N���X���p������̂ŁA�w�b�_�œǂݍ���
+// 土台のクラスを継承するので、ヘッダで読み込む
 #include "GameObjectEx.h"
-// PlayerInput �������o�ϐ��̌^�Ɏg���̂ŁA�w�b�_�œǂݍ���
+// PlayerInput をメンバ変数の型に使うので、ヘッダで読み込む
 #include "PlayerInput.h"
 
 namespace basecross
 {
-	// STEP1: �����Ă��錕�� weak_ptr �Ŋo���邾���Ȃ̂ŁA�w�b�_�ł͖��O�̐錾�����ɂ���(���g�� Player.cpp �� Sword.h ��ǂݍ���)
+	// STEP1: 持っている剣を weak_ptr で覚えるだけなので、ヘッダでは名前の宣言だけにする(中身は Player.cpp で Sword.h を読み込む)
 	class Sword;
 
 	class Player : public GameObjectEx
 	{
 	public :
-		// �R���X�g���N�^�ƃf�X�g���N�^
-		// �ŏ��̈ʒu(�P�ʂ�m)���󂯎��
+		// コンストラクタとデストラクタ
+		// 最初の位置(単位はm)を受け取る
 		Player(const std::shared_ptr<Stage>& stage, const Vec3& position);
 		~Player() override = default;
 
-		// ��������1�x�����Ă΂�鏉�����p�֐�
+		// 生成時に1度だけ呼ばれる初期化用関数
 		void OnCreate() override;
 
-		// ���t���[���Ă΂��X�V�p�֐�
+		// 毎フレーム呼ばれる更新用関数
 		void OnUpdate(double delta) override;
 
-		// ���̕��ɂԂ������ŏ��̃t���[���ɁA���C�u����(�Փ˔���)���Ă�ł����֐�
+		// 他の物にぶつかった最初のフレームに、ライブラリ(衝突判定)が呼んでくれる関数
 		void OnCollisionEnter(const CollisionPair& pair) override;
 
-		// ���̕��ɂԂ��葱���Ă���ԁA���t���[���A���C�u�������Ă�ł����֐�
+		// 他の物にぶつかり続けている間、毎フレーム、ライブラリが呼んでくれる関数
 		void OnCollisionExecute(const CollisionPair& pair) override;
 
 	private:
-		// �e(�V���h�E�}�b�v)��p�ӂ���
+		// 影(シャドウマップ)を用意する
 		void SetupShadow();
 
-		// ������(�`��R���|�[�l���g)��p�ӂ���
+		// 見た目(描画コンポーネント)を用意する
 		void SetupDraw();
 
-		// �A�j���[�V�������Đ�����R���|�[�l���g��p�ӂ��A�ŏ��͑ҋ@�̓����ɂ���
+		// アニメーションを再生するコンポーネントを用意し、最初は待機の動きにする
 		void SetupAnimator();
 
-		// �ŏ��̈ʒu��ݒ肷��
+		// 最初の位置を設定する
 		void SetupTransform();
 
-		// �Փ˔���(�̂̌`)��p�ӂ���
+		// 衝突判定(体の形)を用意する
 		void SetupCollision();
 
-		// ���X�e�B�b�N�̓��͂��A�J�������猩�������ɒ������ړ�����(XZ���ʁB����0����1)��Ԃ�
+		// 左スティックの入力を、カメラから見た向きに直した移動方向(XZ平面。長さ0から1)を返す
 		Vec3 CalculateMoveDirection() const;
 
-		// �ړ������Ƒ�������A�o�ߎ���(�b)�Ԃ񂾂��ʒu�𓮂���
+		// 移動方向と速さから、経過時間(秒)ぶんだけ位置を動かす
 		void Move(const Vec3& moveDirection, float deltaSeconds);
 
-		// �W�����v����B�c�̑������A������̑����ɂ���B���ɗ����Ă��Ȃ��Ƃ��͉������Ȃ�
+		// ジャンプする。縦の速さを、上向きの速さにする。床に立っていないときは何もしない
 		void Jump();
 
-		// �o�ߎ���(�b)�Ԃ񂾂��A���ɗ��Ƃ��B�d�͂ŁA�����鑬���������������Ă����B
-		// ���ɒ��������ǂ����͒��ׂȂ��B���Ƃ̏Փ˔��肪���߂�
+		// 経過時間(秒)ぶんだけ、下に落とす。重力で、落ちる速さが少しずつ増えていく。
+		// 床に着いたかどうかは調べない。あとの衝突判定が決める
 		void Fall(float deltaSeconds);
 
-		// �Ԃ���������̖ʂ̌���(�@��)�����āA���̏�ɗ������E�����Ԃ����A����������
+		// ぶつかった相手の面の向き(法線)を見て、床の上に立った・頭をぶつけた、を処理する
 		void HandleCollision(const CollisionPair& pair);
 
-		// �i�ޕ����ɑ̂�������B�����̒�����0(�~�܂��Ă���)�Ƃ��́A���̌����̂܂܂ɂ���
+		// 進む方向に体を向ける。方向の長さが0(止まっている)ときは、今の向きのままにする
 		void FaceDirection(const Vec3& direction);
 
-		// ���̏󋵂���A�Đ����ׂ��A�j���[�V�����̃L�[��1�Ԃ��B�؂�ւ��̏����͂��������ɏ���
+		// 今の状況から、再生すべきアニメーションのキーを1つ返す。切り替えの条件はここだけに書く
 		std::wstring SelectAnimation(const Vec3& moveDirection) const;
 
-		// ���Đ����Ă�����̂ƈႤ�Ƃ������A�A�j���[�V������؂�ւ���
+		// 今再生しているものと違うときだけ、アニメーションを切り替える
 		void ChangeAnimation(const std::wstring& animationKey);
 
-		// STEP2: ���������Ă���΁A�U�铮�����n�߂�B�����Ă��Ȃ��Ƃ���A�U���Ă���r���͉������Ȃ�
+		// STEP2: 剣を持っていれば、振る動きを始める。持っていないときや、振っている途中は何もしない
 		void StartAttack();
 
-		// STEP3: ��(�t�������猕��܂ł̐n)���M�ɓ͂��Ă���΁A���̒M���󂷁B�U���Ă���Ԃ́A���܂������Ԃ̑��̂������������ׂ�
+		// STEP3: 剣(付け根から剣先までの刃)が樽に届いていれば、その樽を壊す。振っている間の、決まった時間の窓のあいだだけ調べる
 		void CheckAttackHit();
 
-		// STEP2: �U�铮�����I�������A�㔼�g�̃��C���[���O���Č��̓����ɖ߂��B�U���Ă��Ȃ��Ƃ��͉������Ȃ�
+		// STEP2: 振る動きが終わったら、上半身のレイヤーを外して元の動きに戻す。振っていないときは何もしない
 		void UpdateAttack();
 
-		// STEP1: �߂��Ɍ��������Ă���ΏE���āA�E��Ɏ��B���łɎ����Ă���Ƃ���A�����Ƃ��͉������Ȃ�
+		// STEP1: 近くに剣が落ちていれば拾って、右手に持つ。すでに持っているときや、遠いときは何もしない
 		void TryPickUp();
 
-		// STEP1: �����Ă��錕���A�v���C���[�̑O�̏��ɒu���B�����Ă��Ȃ��Ƃ���A�󒆂ɂ���Ƃ��͉������Ȃ�
+		// STEP1: 持っている剣を、プレイヤーの前の床に置く。持っていないときや、空中にいるときは何もしない
 		void PutDownSword();
 
-		// STEP1: �����Ă��錕��Ԃ��B�����Ă��Ȃ��Ƃ�(�܂��E���Ă��Ȃ��A�܂��͌����Еt����ꂽ)�� nullptr
+		// STEP1: 持っている剣を返す。持っていないとき(まだ拾っていない、または剣が片付けられた)は nullptr
 		std::shared_ptr<Sword> GetHeldSword() const;
 
-		// �ŏ��̈ʒu�ɖ߂��B�c�̑����� 0 �ɖ߂��B�O�̃t���[���̈ʒu���ꏏ�ɐݒ肷��(�u�Ԉړ�)
+		// 最初の位置に戻す。縦の速さも 0 に戻す。前のフレームの位置も一緒に設定する(瞬間移動)
 		void ResetPosition();
 
-		// �������Ɏ󂯎�����l���o���Ă��������o�ϐ�
+		// 生成時に受け取った値を覚えておくメンバ変数
 		Vec3 m_startPosition;
 
-		// �c�̑���(m/�b)�B����������A�����������B�d�͂����t���[�������ς���B
-		// �c�̑����E�ڒn�E���͂́APlayer �������g���̂ŁA�y��ł͂Ȃ� Player �ɒu��
+		// 縦の速さ(m/秒)。上向きが正、下向きが負。重力が毎フレームこれを変える。
+		// 縦の速さ・接地・入力は、Player だけが使うので、土台ではなく Player に置く
 		float m_verticalSpeed = 0.0f;
 
-		// ���┠�̏�ɗ����Ă���Ƃ� true�B�ŏ��͋󒆂���n�܂�̂� false�B
-		// ���t���[���AOnUpdate �̍Ō�� false �ɖ߂��B�����Ă���΁A���̂��Ƃ̏Փ˔���̃R�[���o�b�N�� true �ɕt������
+		// 床や箱の上に立っているとき true。最初は空中から始まるので false。
+		// 毎フレーム、OnUpdate の最後で false に戻す。立っていれば、そのあとの衝突判定のコールバックが true に付け直す
 		bool m_isGrounded = false;
 
-		// STEP1: �����Ă��錕�B���̎�����(���������߂鑤)�̓X�e�[�W�Ȃ̂ŁAPlayer �� shared_ptr �ł͂Ȃ� weak_ptr �Ŏ؂�邾���ɂ���B
-		// �E���O�͋�(expired)�B�g���Ƃ��� GetHeldSword �� shared_ptr �ɂ��āAnullptr �łȂ����m���߂Ă���g��
+		// STEP1: 持っている剣。剣の持ち主(寿命を決める側)はステージなので、Player は shared_ptr ではなく weak_ptr で借りるだけにする。
+		// 拾う前は空(expired)。使うときは GetHeldSword で shared_ptr にして、nullptr でないか確かめてから使う
 		std::weak_ptr<Sword> m_sword;
 
-		// STEP2: �㔼�g�����Ɍ����A�U�铮���p�̃��C���[�̔ԍ��B0 �Ԃ̓x�[�X�w(�����E����E�ҋ@)�ŁA���̏�ɏd�˂�
+		// STEP2: 上半身だけに効く、振る動き用のレイヤーの番号。0 番はベース層(歩き・走り・待機)で、その上に重ねる
 		size_t m_attackLayer = 0;
 
-		// STEP2: �U���Ă���� true�B���C���[�ɓ������c���Ă��邩�� Animator �ɕ������A�����Ŋo����
+		// STEP2: 振っている間 true。レイヤーに動きが残っているかを Animator に聞かず、自分で覚える
 		bool m_isAttacking = false;
 
-		// STEP3: �O�̃t���[���̌���(���[���h�B�P�ʂ�m)�B���悪1�t���[���Œʂ������𒲂ׂ邽�߂Ɋo����B�U��n�߂ɁA���̌���ŏ���������
+		// STEP3: 前のフレームの剣先(ワールド。単位はm)。剣先が1フレームで通った道を調べるために覚える。振り始めに、今の剣先で初期化する
 		Vec3 m_previousTipPosition;
 
-		// �v���C���[��������������(�ړ��E�_�b�V���E�E���E�U��E�W�����v�E���Z�b�g)�𓚂��Ă����N���X�B
-		// Player �������g���A������ Player �Ɠ����Ȃ̂ŁA�|�C���^�ł͂Ȃ��A���̂܂܎���
+		// プレイヤーが何をしたいか(移動・ダッシュ・拾う・振る・ジャンプ・リセット)を答えてくれるクラス。
+		// Player だけが使い、寿命も Player と同じなので、ポインタではなく、そのまま持つ
 		PlayerInput m_input;
 	};
 }

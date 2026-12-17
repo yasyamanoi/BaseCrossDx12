@@ -11,7 +11,7 @@ https://wiztamura.github.io/basecross-textbook/index.html
 - `Samples/Assets` …… 画像・モデルなどの素材  
 - `Samples/Lesson00` 〜 `Samples/Lesson28` …… 各回のサンプル  
 - `Samples/Appendix01` 〜 `Samples/Appendix04` …… 応用編のサンプル  
-- `Samples/Shader01` 〜 `Samples/Shader02` …… シェーダー編のサンプル  
+- `Samples/Shader01` 〜 `Samples/Shader03` …… シェーダー編のサンプル  
   
 ## ダウンロードのしかた
 次のどちらかで取得してください。  

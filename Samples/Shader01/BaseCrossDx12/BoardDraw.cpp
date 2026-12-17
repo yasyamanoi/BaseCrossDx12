@@ -1,6 +1,6 @@
 /*!
 @file BoardDraw.cpp
-@brief ”Â‚ğ©ì‚ÌƒVƒF[ƒ_[‚Å•`‚­•`‰æƒRƒ“ƒ|[ƒlƒ“ƒg À‘Ì
+@brief æ¿ã‚’è‡ªä½œã®ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã§æãæç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ å®Ÿä½“
 */
 
 #include "stdafx.h"
@@ -8,98 +8,98 @@
 
 namespace basecross
 {
-	// STEP1: ƒVƒF[ƒ_[‚ğ“Ç‚İ‚Şd‘g‚İB
-	// ÀÛ‚ÌƒVƒF[ƒ_[‚ÍAVSBoard.hlsl ‚Æ PSBoard.hlsl ‚ğƒrƒ‹ƒh‚µ‚½‚Æ‚«‚É media/Shaders ‚É‚Å‚«‚é .cso ƒtƒ@ƒCƒ‹B
-	// ‹N“®‚Å‚È‚­AÅ‰‚Ég‚¤‚Æ‚«‚É“Ç‚İ‚Ü‚ê‚é
+	// STEP1: ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã‚’èª­ã¿è¾¼ã‚€ä»•çµ„ã¿ã€‚
+	// å®Ÿéš›ã®ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã¯ã€VSBoard.hlsl ã¨ PSBoard.hlsl ã‚’ãƒ“ãƒ«ãƒ‰ã—ãŸã¨ãã« media/Shaders ã«ã§ãã‚‹ .cso ãƒ•ã‚¡ã‚¤ãƒ«ã€‚
+	// èµ·å‹•æ™‚ã§ãªãã€æœ€åˆã«ä½¿ã†ã¨ãã«èª­ã¿è¾¼ã¾ã‚Œã‚‹
 	DECLARE_DX12SHADER(VSBoard)
 	DECLARE_DX12SHADER(PSBoard)
 	IMPLEMENT_DX12SHADER(VSBoard, App::GetShadersDir() + L"VSBoard.cso")
 	IMPLEMENT_DX12SHADER(PSBoard, App::GetShadersDir() + L"PSBoard.cso")
 
-	// ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg‚ğƒv[ƒ‹‚É“ü‚ê‚é‚Æ‚«‚Ì–¼‘O
+	// ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆã‚’ãƒ—ãƒ¼ãƒ«ã«å…¥ã‚Œã‚‹ã¨ãã®åå‰
 	const std::wstring BoardPipelineName = L"Board";
-	// ’è”ƒoƒbƒtƒ@‚ğ“n‚·ƒ‹[ƒgƒVƒOƒlƒ`ƒƒ‚ÌƒXƒƒbƒg(ƒ‹[ƒgƒVƒOƒlƒ`ƒƒ "BaseCrossDefault" ‚Ì b0)‚Ì–¼‘O
+	// å®šæ•°ãƒãƒƒãƒ•ã‚¡ã‚’æ¸¡ã™ãƒ«ãƒ¼ãƒˆã‚·ã‚°ãƒãƒãƒ£ã®ã‚¹ãƒ­ãƒƒãƒˆ(ãƒ«ãƒ¼ãƒˆã‚·ã‚°ãƒãƒãƒ£ "BaseCrossDefault" ã® b0)ã®åå‰
 	const std::wstring ConstantBufferSlotName = L"b0";
-	// STEP1: ”Â‚ÌF(ÔE—ÎEÂE•s“§–¾“x)
+	// STEP1: æ¿ã®è‰²(èµ¤ãƒ»ç·‘ãƒ»é’ãƒ»ä¸é€æ˜åº¦)
 	const Col4 BoardColor(0.25f, 0.55f, 0.90f, 1.0f);
-	// STEP2: F‚ª—h‚ê‚é‘¬‚³(ƒ‰ƒWƒAƒ“/•b)Bsin ‚Í 2ƒÎ(–ñ 6.28)ƒ‰ƒWƒAƒ“‚Å1ü‚·‚é‚Ì‚ÅAƒÎ ‚È‚ç2•b‚Å1ü‚·‚é
+	// STEP2: è‰²ãŒæºã‚Œã‚‹é€Ÿã•(ãƒ©ã‚¸ã‚¢ãƒ³/ç§’)ã€‚sin ã¯ 2Ï€(ç´„ 6.28)ãƒ©ã‚¸ã‚¢ãƒ³ã§1å‘¨ã™ã‚‹ã®ã§ã€Ï€ ãªã‚‰2ç§’ã§1å‘¨ã™ã‚‹
 	constexpr float ColorSpeed = XM_PI;
-	// STEP3: ‚µ‚Ü‚Ì”B”Â‚Ì•(u ‚ª 0 ‚©‚ç 1)‚ÉA2F1‘g‚Ì‚µ‚Ü‚ª‚¢‚­‚Â“ü‚é‚©(‘g)
+	// STEP3: ã—ã¾ã®æ•°ã€‚æ¿ã®å¹…(u ãŒ 0 ã‹ã‚‰ 1)ã«ã€2è‰²1çµ„ã®ã—ã¾ãŒã„ãã¤å…¥ã‚‹ã‹(çµ„)
 	constexpr float StripeCount = 4.0f;
-	// STEP3: ‚µ‚Ü‚ª—¬‚ê‚é‘¬‚³(‘g/•b)B1•b‚ÉA‚±‚Ì‘g”‚Ô‚ñ‚¾‚¯–Í—l‚ªi‚Ş
+	// STEP3: ã—ã¾ãŒæµã‚Œã‚‹é€Ÿã•(çµ„/ç§’)ã€‚1ç§’ã«ã€ã“ã®çµ„æ•°ã¶ã‚“ã ã‘æ¨¡æ§˜ãŒé€²ã‚€
 	constexpr float StripeSpeed = 0.5f;
-	// STEP3: ‚µ‚Ü‚Ì‚à‚¤1F(ÔE—ÎEÂE•s“§–¾“x)
+	// STEP3: ã—ã¾ã®ã‚‚ã†1è‰²(èµ¤ãƒ»ç·‘ãƒ»é’ãƒ»ä¸é€æ˜åº¦)
 	const Col4 AccentColor(1.0f, 0.85f, 0.30f, 1.0f);
-	// STEP4: ŠÂ‹«Œõ‚Ì‹­‚³(0 ‚©‚ç 1)BŒõ‚ª‘S‚­“–‚½‚ç‚È‚¢–Ê‚Å‚àA‚±‚ÌŠ„‡‚Ì–¾‚é‚³‚Íc‚éB
-	// ƒ‰ƒCƒuƒ‰ƒŠ‚Ìƒ‰ƒCƒg‚ÌŠÂ‹«Œõ(GetAmbient)‚Íg‚í‚¸A‚±‚Ì”Â‚ÅŒˆ‚ß‚é
+	// STEP4: ç’°å¢ƒå…‰ã®å¼·ã•(0 ã‹ã‚‰ 1)ã€‚å…‰ãŒå…¨ãå½“ãŸã‚‰ãªã„é¢ã§ã‚‚ã€ã“ã®å‰²åˆã®æ˜ã‚‹ã•ã¯æ®‹ã‚‹ã€‚
+	// ãƒ©ã‚¤ãƒ–ãƒ©ãƒªã®ãƒ©ã‚¤ãƒˆã®ç’°å¢ƒå…‰(GetAmbient)ã¯ä½¿ã‚ãšã€ã“ã®æ¿ã§æ±ºã‚ã‚‹
 	constexpr float AmbientStrength = 0.25f;
-	// STEP5: ”g‚Ì‚‚³(”Â‚Ìˆê•Ó‚ğ 1 ‚Æ‚µ‚½Š„‡)B”Â‚Íˆê•Ó 2.5m ‚È‚Ì‚ÅA0.05 ‚È‚çA”g‚ÌR‚Æ’J‚Ì·‚ª•Ğ‘¤‚Å–ñ 0.13m
+	// STEP5: æ³¢ã®é«˜ã•(æ¿ã®ä¸€è¾ºã‚’ 1 ã¨ã—ãŸå‰²åˆ)ã€‚æ¿ã¯ä¸€è¾º 2.5m ãªã®ã§ã€0.05 ãªã‚‰ã€æ³¢ã®å±±ã¨è°·ã®å·®ãŒç‰‡å´ã§ç´„ 0.13m
 	constexpr float WaveAmplitude = 0.05f;
-	// STEP5: ”g‚Ì×‚©‚³(”Â‚Ìˆê•Ó‚ ‚½‚è‚Ìƒ‰ƒWƒAƒ“)B2ƒÎ(–ñ 6.28)‚Å”g‚ª1ŒÂB‰¡‚Í 1.5 ŒÂAc‚Í 0.5 ŒÂ“ü‚é
+	// STEP5: æ³¢ã®ç´°ã‹ã•(æ¿ã®ä¸€è¾ºã‚ãŸã‚Šã®ãƒ©ã‚¸ã‚¢ãƒ³)ã€‚2Ï€(ç´„ 6.28)ã§æ³¢ãŒ1å€‹ã€‚æ¨ªã¯ 1.5 å€‹ã€ç¸¦ã¯ 0.5 å€‹å…¥ã‚‹
 	constexpr float WaveNumberX = XM_2PI * 1.5f;
 	constexpr float WaveNumberY = XM_2PI * 0.5f;
-	// STEP5: ”g‚ªi‚Ş‘¬‚³(ƒ‰ƒWƒAƒ“/•b)B2ƒÎ ‚Ì 0.6 ”{‚È‚Ì‚ÅA–ñ 1.7 •b‚Å”g1ŒÂ‚Ô‚ñi‚Ş
+	// STEP5: æ³¢ãŒé€²ã‚€é€Ÿã•(ãƒ©ã‚¸ã‚¢ãƒ³/ç§’)ã€‚2Ï€ ã® 0.6 å€ãªã®ã§ã€ç´„ 1.7 ç§’ã§æ³¢1å€‹ã¶ã‚“é€²ã‚€
 	constexpr float WaveSpeed = XM_2PI * 0.6f;
 
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	BoardDraw::BoardDraw(const std::shared_ptr<GameObject>& gameObjectPtr) :
 		Component(gameObjectPtr)
 	{
 	}
 
-	// ‰Šú‰»ˆ—
+	// åˆæœŸåŒ–å‡¦ç†
 	void BoardDraw::OnCreate()
 	{
 		CreateConstantBuffers();
 		CreatePipelineState();
 	}
 
-	// STEP2: XVˆ—BŠÔ‚ği‚ß‚é
+	// STEP2: æ›´æ–°å‡¦ç†ã€‚æ™‚é–“ã‚’é€²ã‚ã‚‹
 	void BoardDraw::OnUpdate(double elapsedTime)
 	{
-		// Œo‰ßŠÔ‚Í double ‚È‚Ì‚ÅAfloat ‚É‡‚í‚¹‚ÄŒ^•ÏŠ·‚µ‚Ä‘«‚·B
-		// ‘«‚µ‘±‚¯‚½‡Œv‚ªAƒVƒF[ƒ_[‚Ì sin ‚É“n‚·ŠÔ‚É‚È‚é(ƒtƒŒ[ƒ€‚Ì‘¬‚³‚ªˆá‚Á‚Ä‚àAF‚ª—h‚ê‚é‘¬‚³‚Í“¯‚¶)
+		// çµŒéæ™‚é–“ã¯ double ãªã®ã§ã€float ã«åˆã‚ã›ã¦å‹å¤‰æ›ã—ã¦è¶³ã™ã€‚
+		// è¶³ã—ç¶šã‘ãŸåˆè¨ˆãŒã€ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã® sin ã«æ¸¡ã™æ™‚é–“ã«ãªã‚‹(ãƒ•ãƒ¬ãƒ¼ãƒ ã®é€Ÿã•ãŒé•ã£ã¦ã‚‚ã€è‰²ãŒæºã‚Œã‚‹é€Ÿã•ã¯åŒã˜)
 		m_time += static_cast<float>(elapsedTime);
 	}
 
-	// ƒtƒŒ[ƒ€‚²‚Æ‚Ì’è”ƒoƒbƒtƒ@‚ğì‚é
+	// ãƒ•ãƒ¬ãƒ¼ãƒ ã”ã¨ã®å®šæ•°ãƒãƒƒãƒ•ã‚¡ã‚’ä½œã‚‹
 	void BoardDraw::CreateConstantBuffers()
 	{
 		BaseScene* const scene = BaseScene::Get();
 		ID3D12Device* const device = BaseDevice::GetBaseDevice()->GetD3D12Device();
-		// GPU ‚ª‘O‚ÌƒtƒŒ[ƒ€‚ğ•`‚¢‚Ä‚¢‚éŠÔ‚ÉACPU ‚ÍŸ‚ÌƒtƒŒ[ƒ€‚Ì’l‚ğ‘‚­B
-		// “¯‚¶ƒoƒbƒtƒ@‚ğ—¼•û‚ªG‚ç‚È‚¢‚æ‚¤AƒtƒŒ[ƒ€ƒŠƒ\[ƒX‚²‚Æ‚É•Ê‚Ìƒoƒbƒtƒ@‚ğì‚éB
-		// ‚Ç‚ÌƒtƒŒ[ƒ€ƒŠƒ\[ƒX‚Å‚à“¯‚¶”Ô†‚É‚È‚é‚Ì‚ÅAÅŒã‚É•Ô‚Á‚½”Ô†‚ğŠo‚¦‚Ä‚¨‚¯‚Î‚æ‚¢
+		// GPU ãŒå‰ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã‚’æã„ã¦ã„ã‚‹é–“ã«ã€CPU ã¯æ¬¡ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®å€¤ã‚’æ›¸ãã€‚
+		// åŒã˜ãƒãƒƒãƒ•ã‚¡ã‚’ä¸¡æ–¹ãŒè§¦ã‚‰ãªã„ã‚ˆã†ã€ãƒ•ãƒ¬ãƒ¼ãƒ ãƒªã‚½ãƒ¼ã‚¹ã”ã¨ã«åˆ¥ã®ãƒãƒƒãƒ•ã‚¡ã‚’ä½œã‚‹ã€‚
+		// ã©ã®ãƒ•ãƒ¬ãƒ¼ãƒ ãƒªã‚½ãƒ¼ã‚¹ã§ã‚‚åŒã˜ç•ªå·ã«ãªã‚‹ã®ã§ã€æœ€å¾Œã«è¿”ã£ãŸç•ªå·ã‚’è¦šãˆã¦ãŠã‘ã°ã‚ˆã„
 		for (const auto& frameResource : scene->GetFrameResources())
 		{
 			m_constantIndex = frameResource->AddBaseConstantBufferSet<BoardConstant>(device);
 		}
 	}
 
-	// ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg‚ğ—pˆÓ‚·‚é
+	// ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆã‚’ç”¨æ„ã™ã‚‹
 	void BoardDraw::CreatePipelineState()
 	{
-		// ƒpƒCƒvƒ‰ƒCƒ“ƒXƒe[ƒg‚Íì‚é‚Ì‚ÉŠÔ‚ª‚©‚©‚èA“¯‚¶İ’è‚È‚ç‰½–‡‚Ì”Â‚Å‚à‹¤’Ê‚Ég‚¦‚éB
-		// ‚»‚±‚ÅAƒv[ƒ‹‚É–¼‘O‚Å“o˜^‚µ‚Ä‚¨‚«A2‚Â–Ú‚©‚ç‚Íì‚ç‚¸‚Ég‚¢‰ñ‚·
+		// ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆã¯ä½œã‚‹ã®ã«æ™‚é–“ãŒã‹ã‹ã‚Šã€åŒã˜è¨­å®šãªã‚‰ä½•æšã®æ¿ã§ã‚‚å…±é€šã«ä½¿ãˆã‚‹ã€‚
+		// ãã“ã§ã€ãƒ—ãƒ¼ãƒ«ã«åå‰ã§ç™»éŒ²ã—ã¦ãŠãã€2ã¤ç›®ã‹ã‚‰ã¯ä½œã‚‰ãšã«ä½¿ã„å›ã™
 		if (PipelineStatePool::GetPipelineState(BoardPipelineName))
 		{
 			return;
 		}
 
-		// STEP1: ”Â‚Í— ‚©‚ç‚àŒ©‚¦‚é‚æ‚¤‚É‚·‚éBŠù’è(D3D12_DEFAULT)‚Å‚ÍA— ‚ğŒü‚¢‚½–Ê‚Í•`‚©‚ê‚¸A
-		// ”Â‚ğ‰ñ‚è‚Ş‚ÆÁ‚¦‚ÄŒ©‚¦‚éB–Ê‚ğ•Ğ–Ê‚¾‚¯•`‚­İ’è‚ğA—¼–Ê‚É•Ï‚¦‚é
+		// STEP1: æ¿ã¯è£ã‹ã‚‰ã‚‚è¦‹ãˆã‚‹ã‚ˆã†ã«ã™ã‚‹ã€‚æ—¢å®š(D3D12_DEFAULT)ã§ã¯ã€è£ã‚’å‘ã„ãŸé¢ã¯æã‹ã‚Œãšã€
+		// æ¿ã‚’å›ã‚Šè¾¼ã‚€ã¨æ¶ˆãˆã¦è¦‹ãˆã‚‹ã€‚é¢ã‚’ç‰‡é¢ã ã‘æãè¨­å®šã‚’ã€ä¸¡é¢ã«å¤‰ãˆã‚‹
 		CD3DX12_RASTERIZER_DESC rasterizerState(D3D12_DEFAULT);
 		rasterizerState.CullMode = D3D12_CULL_MODE_NONE;
 
 		D3D12_GRAPHICS_PIPELINE_STATE_DESC desc = {};
-		// ’¸“_‚ª‚Â’l‚Ì•À‚ÑBƒƒbƒVƒ…‚Ì’¸“_(ˆÊ’uE–@üEUV)‚Æ“¯‚¶‚É‚·‚é
+		// é ‚ç‚¹ãŒæŒã¤å€¤ã®ä¸¦ã³ã€‚ãƒ¡ãƒƒã‚·ãƒ¥ã®é ‚ç‚¹(ä½ç½®ãƒ»æ³•ç·šãƒ»UV)ã¨åŒã˜ã«ã™ã‚‹
 		desc.InputLayout = { VertexPositionNormalTexture::GetVertexElement(), VertexPositionNormalTexture::GetNumElements() };
 		desc.pRootSignature = RootSignaturePool::GetRootSignature(L"BaseCrossDefault").Get();
-		// ’¸“_ƒVƒF[ƒ_[‚ÆƒsƒNƒZƒ‹ƒVƒF[ƒ_[B“Ç‚İ‚ñ‚¾ .cso ‚Ì’†g(ƒoƒCƒg—ñ)‚ğ“n‚·
+		// é ‚ç‚¹ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã¨ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã€‚èª­ã¿è¾¼ã‚“ã  .cso ã®ä¸­èº«(ãƒã‚¤ãƒˆåˆ—)ã‚’æ¸¡ã™
 		desc.VS = { VSBoard::GetPtr()->GetShaderComPtr()->GetBufferPointer(), VSBoard::GetPtr()->GetShaderComPtr()->GetBufferSize() };
 		desc.PS = { PSBoard::GetPtr()->GetShaderComPtr()->GetBufferPointer(), PSBoard::GetPtr()->GetShaderComPtr()->GetBufferSize() };
 		desc.RasterizerState = rasterizerState;
-		// ”¼“§–¾‚É‚µ‚È‚¢(•s“§–¾)
+		// åŠé€æ˜ã«ã—ãªã„(ä¸é€æ˜)
 		desc.BlendState = BlendState::GetOpaqueBlend();
 		desc.DepthStencilState = CD3DX12_DEPTH_STENCIL_DESC(D3D12_DEFAULT);
 		desc.DSVFormat = DXGI_FORMAT_D32_FLOAT;
@@ -115,10 +115,10 @@ namespace basecross
 		PipelineStatePool::AddPipelineState(BoardPipelineName, pipelineState);
 	}
 
-	// –ˆƒtƒŒ[ƒ€AƒVƒF[ƒ_[‚É“n‚·’l‚ğì‚é
+	// æ¯ãƒ•ãƒ¬ãƒ¼ãƒ ã€ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã«æ¸¡ã™å€¤ã‚’ä½œã‚‹
 	void BoardDraw::OnUpdateConstantBuffers()
 	{
-		// ‚¿å‚Ì GameObject ‚ÆƒJƒƒ‰‚ª–³‚¯‚ê‚ÎA‰½‚à‚µ‚È‚¢
+		// æŒã¡ä¸»ã® GameObject ã¨ã‚«ãƒ¡ãƒ©ãŒç„¡ã‘ã‚Œã°ã€ä½•ã‚‚ã—ãªã„
 		const std::shared_ptr<GameObject> gameObject = m_gameObject.lock();
 		if (!gameObject)
 		{
@@ -129,19 +129,19 @@ namespace basecross
 		{
 			return;
 		}
-		// STEP4: ƒXƒe[ƒW‚Ìƒ‰ƒCƒg‚Ì‘gBƒ‰ƒCƒg‚ª–³‚¯‚ê‚ÎAŒõ‚ÌŒvZ‚ª‚Å‚«‚È‚¢‚Ì‚Å‰½‚à‚µ‚È‚¢
+		// STEP4: ã‚¹ãƒ†ãƒ¼ã‚¸ã®ãƒ©ã‚¤ãƒˆã®çµ„ã€‚ãƒ©ã‚¤ãƒˆãŒç„¡ã‘ã‚Œã°ã€å…‰ã®è¨ˆç®—ãŒã§ããªã„ã®ã§ä½•ã‚‚ã—ãªã„
 		const std::shared_ptr<LightSet> lightSet = gameObject->GetLightSet();
 		if (!lightSet)
 		{
 			return;
 		}
 
-		// ‘O‚ÌƒtƒŒ[ƒ€‚Ì’l‚ğˆø‚«‚¸‚ç‚È‚¢‚æ‚¤A‚Ü‚¸‘S•”‚ğ‰Šú’l‚É–ß‚·
+		// å‰ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®å€¤ã‚’å¼•ããšã‚‰ãªã„ã‚ˆã†ã€ã¾ãšå…¨éƒ¨ã‚’åˆæœŸå€¤ã«æˆ»ã™
 		m_constant = BoardConstant();
 
-		// STEP1: C++ ‚Ìs—ñ‚ÍAƒƒ‚ƒŠ‚És‚²‚Æ‚É•À‚ÔBHLSL ‚Ì’è”ƒoƒbƒtƒ@‚ÍAŠù’è‚Å‚Í—ñ‚²‚Æ‚É•À‚ñ‚Å‚¢‚é‚Æ“Ç‚ŞB
-		// ‚»‚Ì‚Ü‚Ü“n‚·‚Æs‚Æ—ñ‚ª“ü‚ê‘Ö‚í‚Á‚½s—ñ‚Æ‚µ‚Ä“Ç‚Ü‚ê‚é‚Ì‚ÅA“n‚·‘O‚É“]’u(s‚Æ—ñ‚ğ“ü‚ê‘Ö‚¦‚é)‚µ‚Ä‚¨‚­B
-		// ‚·‚é‚ÆAƒVƒF[ƒ_[‚Ì mul(ˆÊ’u, s—ñ) ‚ªADirectXMath ‚ÌŒvZ‚Æ“¯‚¶‚É‚È‚é
+		// STEP1: C++ ã®è¡Œåˆ—ã¯ã€ãƒ¡ãƒ¢ãƒªã«è¡Œã”ã¨ã«ä¸¦ã¶ã€‚HLSL ã®å®šæ•°ãƒãƒƒãƒ•ã‚¡ã¯ã€æ—¢å®šã§ã¯åˆ—ã”ã¨ã«ä¸¦ã‚“ã§ã„ã‚‹ã¨èª­ã‚€ã€‚
+		// ãã®ã¾ã¾æ¸¡ã™ã¨è¡Œã¨åˆ—ãŒå…¥ã‚Œæ›¿ã‚ã£ãŸè¡Œåˆ—ã¨ã—ã¦èª­ã¾ã‚Œã‚‹ã®ã§ã€æ¸¡ã™å‰ã«è»¢ç½®(è¡Œã¨åˆ—ã‚’å…¥ã‚Œæ›¿ãˆã‚‹)ã—ã¦ãŠãã€‚
+		// ã™ã‚‹ã¨ã€ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã® mul(ä½ç½®, è¡Œåˆ—) ãŒã€DirectXMath ã®è¨ˆç®—ã¨åŒã˜ã«ãªã‚‹
 		Mat4x4 world = gameObject->GetComponent<Transform>()->GetWorldMatrix();
 		world.transpose();
 		Mat4x4 view = camera->GetViewMatrix();
@@ -152,39 +152,39 @@ namespace basecross
 		m_constant.view = view;
 		m_constant.projection = projection;
 		m_constant.baseColor = BoardColor;
-		// STEP2: ŠÔ‚ÆAF‚ª—h‚ê‚é‘¬‚³
+		// STEP2: æ™‚é–“ã¨ã€è‰²ãŒæºã‚Œã‚‹é€Ÿã•
 		m_constant.time = m_time;
 		m_constant.colorSpeed = ColorSpeed;
-		// STEP3: ‚µ‚Ü‚Ì”‚Æ‘¬‚³A‚à‚¤1F
+		// STEP3: ã—ã¾ã®æ•°ã¨é€Ÿã•ã€ã‚‚ã†1è‰²
 		m_constant.stripeCount = StripeCount;
 		m_constant.stripeSpeed = StripeSpeed;
 		m_constant.accentColor = AccentColor;
 
-		// STEP4: ƒ‰ƒCƒg‚Í3‚Â‚ ‚é‚ªAg‚¤‚Ì‚Íå–ğ(ƒƒCƒ“)‚Ì1‚Â‚¾‚¯B‚»‚ÌŒü‚«‚ÆF‚ğ“n‚·
+		// STEP4: ãƒ©ã‚¤ãƒˆã¯3ã¤ã‚ã‚‹ãŒã€ä½¿ã†ã®ã¯ä¸»å½¹(ãƒ¡ã‚¤ãƒ³)ã®1ã¤ã ã‘ã€‚ãã®å‘ãã¨è‰²ã‚’æ¸¡ã™
 		const Light light = lightSet->GetLight(lightSet->GetMainIndex());
 		m_constant.lightDirection = light.m_directional;
 		m_constant.ambient = AmbientStrength;
 		m_constant.lightColor = light.m_diffuseColor;
 
-		// STEP5: ”g‚Ì‚‚³E×‚©‚³E‘¬‚³
+		// STEP5: æ³¢ã®é«˜ã•ãƒ»ç´°ã‹ã•ãƒ»é€Ÿã•
 		m_constant.waveAmplitude = WaveAmplitude;
 		m_constant.waveNumberX = WaveNumberX;
 		m_constant.waveNumberY = WaveNumberY;
 		m_constant.waveSpeed = WaveSpeed;
 	}
 
-	// ì‚Á‚½’l‚ğAGPU ‚©‚ç“Ç‚ß‚é’è”ƒoƒbƒtƒ@‚Ö‘‚«‚Ş
+	// ä½œã£ãŸå€¤ã‚’ã€GPU ã‹ã‚‰èª­ã‚ã‚‹å®šæ•°ãƒãƒƒãƒ•ã‚¡ã¸æ›¸ãè¾¼ã‚€
 	void BoardDraw::OnCommitConstantBuffers()
 	{
-		// ¡‚ÌƒtƒŒ[ƒ€‚Åg‚¤ƒoƒbƒtƒ@‚ÖAƒoƒCƒg—ñ‚ğ‚»‚Ì‚Ü‚ÜƒRƒs[‚·‚é
+		// ä»Šã®ãƒ•ãƒ¬ãƒ¼ãƒ ã§ä½¿ã†ãƒãƒƒãƒ•ã‚¡ã¸ã€ãƒã‚¤ãƒˆåˆ—ã‚’ãã®ã¾ã¾ã‚³ãƒ”ãƒ¼ã™ã‚‹
 		const auto currentFrameResource = BaseScene::Get()->GetCurrentFrameResource();
 		memcpy(currentFrameResource->m_baseConstantBufferSetVec[m_constantIndex].m_pBaseConstantBufferWO, &m_constant, sizeof(m_constant));
 	}
 
-	// •`‰æ‚·‚é
+	// æç”»ã™ã‚‹
 	void BoardDraw::OnSceneDraw(ID3D12GraphicsCommandList* pCommandList)
 	{
-		// ƒƒbƒVƒ…‚ªw’è‚³‚ê‚Ä‚¢‚È‚¯‚ê‚ÎA•`‚­‚à‚Ì‚ª–³‚¢
+		// ãƒ¡ãƒƒã‚·ãƒ¥ãŒæŒ‡å®šã•ã‚Œã¦ã„ãªã‘ã‚Œã°ã€æãã‚‚ã®ãŒç„¡ã„
 		const std::shared_ptr<BaseMesh> mesh = GetBaseMesh();
 		if (!mesh)
 		{
@@ -194,15 +194,15 @@ namespace basecross
 		BaseScene* const scene = BaseScene::Get();
 		const auto currentFrameResource = scene->GetCurrentFrameResource();
 
-		// ‚Ç‚ÌƒVƒF[ƒ_[‚Å•`‚­‚©‚ğŒˆ‚ß‚é(ƒ‹[ƒgƒVƒOƒlƒ`ƒƒ‚ÍA•`‰æ‚Ì‘O‚É Scene ‚ªİ’èÏ‚İ)
+		// ã©ã®ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã§æãã‹ã‚’æ±ºã‚ã‚‹(ãƒ«ãƒ¼ãƒˆã‚·ã‚°ãƒãƒãƒ£ã¯ã€æç”»ã®å‰ã« Scene ãŒè¨­å®šæ¸ˆã¿)
 		const ComPtr<ID3D12PipelineState> pipelineState = PipelineStatePool::GetPipelineState(BoardPipelineName, true);
 		pCommandList->SetPipelineState(pipelineState.Get());
 
-		// ’è”ƒoƒbƒtƒ@‚ğƒVƒF[ƒ_[‚Ì b0 ‚É‚Â‚È‚®BƒeƒNƒXƒ`ƒƒ‚ÆƒTƒ“ƒvƒ‰[‚Íg‚í‚È‚¢
+		// å®šæ•°ãƒãƒƒãƒ•ã‚¡ã‚’ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã® b0 ã«ã¤ãªãã€‚ãƒ†ã‚¯ã‚¹ãƒãƒ£ã¨ã‚µãƒ³ãƒ—ãƒ©ãƒ¼ã¯ä½¿ã‚ãªã„
 		pCommandList->SetGraphicsRootConstantBufferView(scene->GetGpuSlotID(ConstantBufferSlotName),
 			currentFrameResource->m_baseConstantBufferSetVec[m_constantIndex].m_baseConstantBuffer->GetGPUVirtualAddress());
 
-		// OŠpŒ`‚ÌƒŠƒXƒg‚Æ‚µ‚ÄAƒƒbƒVƒ…‚Ì’¸“_‚ÆƒCƒ“ƒfƒbƒNƒX‚Å•`‚­
+		// ä¸‰è§’å½¢ã®ãƒªã‚¹ãƒˆã¨ã—ã¦ã€ãƒ¡ãƒƒã‚·ãƒ¥ã®é ‚ç‚¹ã¨ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã§æã
 		pCommandList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 		pCommandList->IASetVertexBuffers(0, 1, &mesh->GetVertexBufferView());
 		pCommandList->IASetIndexBuffer(&mesh->GetIndexBufferView());

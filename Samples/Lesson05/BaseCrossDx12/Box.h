@@ -1,6 +1,6 @@
 /*!
 @file Box.h
-@brief ���̃I�u�W�F�N�g
+@brief 箱のオブジェクト
 */
 
 
@@ -12,35 +12,35 @@ namespace basecross
 	class Box : public GameObject
 	{
 	public :
-		// �R���X�g���N�^�ƃf�X�g���N�^
-		// �ʒu�E�傫���E����(Y���܂��̊p�x�B�P�ʂ͓x)�E��鑬��(�P�ʂ͓x/�b�B0�Ȃ���Ȃ�)���󂯎��
+		// コンストラクタとデストラクタ
+		// 位置・大きさ・向き(Y軸まわりの角度。単位は度)・回る速さ(単位は度/秒。0なら回らない)を受け取る
 		Box(const std::shared_ptr<Stage>& stage, const Vec3& position, const Vec3& scale, float rotationYDegrees, float spinSpeedDegrees);
 		~Box() override = default;
 
-		// ��������1�x�����Ă΂�鏉�����p�֐�
+		// 生成時に1度だけ呼ばれる初期化用関数
 		void OnCreate() override;
 
-		// ���t���[���Ă΂��X�V�p�֐�
+		// 毎フレーム呼ばれる更新用関数
 		void OnUpdate(double delta) override;
 
 	private:
-		// ������(�`��R���|�[�l���g)��p�ӂ���
+		// 見た目(描画コンポーネント)を用意する
 		void SetupDraw();
 
-		// �ʒu�E�傫���E������ݒ肷��
+		// 位置・大きさ・向きを設定する
 		void SetupTransform();
 
-		// ���̌���(m_rotationYDegrees)�� Transform �ɐݒ肷��BSetupTransform �� OnUpdate �̗�������Ă�
+		// 今の向き(m_rotationYDegrees)を Transform に設定する。SetupTransform と OnUpdate の両方から呼ぶ
 		void ApplyRotation();
 
-		// �������Ɏ󂯎�����l���o���Ă��������o�ϐ�
-		// (������ m_rotationYDegrees �̍ŏ��̒l�Ƃ��Ďg���̂ŁA��p�̃����o�ϐ��͎����Ȃ�)
+		// 生成時に受け取った値を覚えておくメンバ変数
+		// (向きは m_rotationYDegrees の最初の値として使うので、専用のメンバ変数は持たない)
 		Vec3 m_startPosition;
 		Vec3 m_startScale;
-		// Y���܂��ɉ�鑬��(�P�ʂ͓x/�b�B���̒l�Ȃ�t��])
+		// Y軸まわりに回る速さ(単位は度/秒。負の値なら逆回転)
 		float m_spinSpeedDegrees;
 
-		// ���̌���(Y���܂��̊p�x�B�P�ʂ͓x)�B�ŏ��̒l�͐������Ɏ󂯎���������B�O�̃t���[���̒l���o���Ă����̂Ń����o�ϐ��ɂ���
+		// 今の向き(Y軸まわりの角度。単位は度)。最初の値は生成時に受け取った向き。前のフレームの値を覚えておくのでメンバ変数にする
 		float m_rotationYDegrees;
 	};
 }

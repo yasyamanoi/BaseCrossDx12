@@ -1,19 +1,19 @@
 /*!
 @file Box.cpp
-@brief ” ‚ÌƒIƒuƒWƒFƒNƒg À‘Ì
+@brief ç®±ã®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ å®Ÿä½“
 */
 
 #include "stdafx.h"
 #include "Box.h"
-// STEP3: ƒeƒNƒXƒ`ƒƒ‚ÆƒƒbƒVƒ…‚ÌƒL[
+// STEP3: ãƒ†ã‚¯ã‚¹ãƒãƒ£ã¨ãƒ¡ãƒƒã‚·ãƒ¥ã®ã‚­ãƒ¼
 #include "ResourceKeys.h"
-// Šp“x‚ÌÜ‚è•Ô‚µ‚É std::fmod ‚ğg‚¤
+// è§’åº¦ã®æŠ˜ã‚Šè¿”ã—ã« std::fmod ã‚’ä½¿ã†
 #include <cmath>
 
 namespace basecross
 {
-	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	// ó‚¯æ‚Á‚½’l‚ğA‰Šú‰»qƒŠƒXƒg‚Åƒƒ“ƒo•Ï”‚É“ü‚ê‚é(‰Šú‰»‚Ì‡”Ô‚ÍAƒwƒbƒ_‚Å‚ÌéŒ¾‚Ì‡”Ô‚É‚»‚ë‚¦‚é)
+	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	// å—ã‘å–ã£ãŸå€¤ã‚’ã€åˆæœŸåŒ–å­ãƒªã‚¹ãƒˆã§ãƒ¡ãƒ³ãƒå¤‰æ•°ã«å…¥ã‚Œã‚‹(åˆæœŸåŒ–ã®é †ç•ªã¯ã€ãƒ˜ãƒƒãƒ€ã§ã®å®£è¨€ã®é †ç•ªã«ãã‚ãˆã‚‹)
 	Box::Box(const std::shared_ptr<Stage>& stage, const std::wstring& textureKey, const Vec3& position, const Vec3& scale, float rotationYDegrees, float spinSpeedDegrees) :
 		GameObject(stage),
 		m_textureKey(textureKey),
@@ -24,7 +24,7 @@ namespace basecross
 	{
 	}
 
-	// ‰Šú‰»ˆ—
+	// åˆæœŸåŒ–å‡¦ç†
 	void Box::OnCreate()
 	{
 		SetupShadow();
@@ -32,63 +32,63 @@ namespace basecross
 		SetupTransform();
 	}
 
-	// XVˆ—
+	// æ›´æ–°å‡¦ç†
 	void Box::OnUpdate(double delta)
 	{
-		// ‰ñ‚ç‚È‚¢” ‚ÍA–ˆƒtƒŒ[ƒ€Œü‚«‚ğİ’è‚µ’¼‚µ‚Ä‚à‰½‚à•Ï‚í‚ç‚È‚¢‚Ì‚Å‰½‚à‚µ‚È‚¢
-		// (0 ‚ğ‘ã“ü‚µ‚½‚à‚Ì‚ğ 0 ‚Æ”ä‚×‚é‚Ì‚ÍAŒvZŒë·‚ª¬‚´‚ç‚È‚¢‚Ì‚Å–â‘è‚È‚¢)
+		// å›ã‚‰ãªã„ç®±ã¯ã€æ¯ãƒ•ãƒ¬ãƒ¼ãƒ å‘ãã‚’è¨­å®šã—ç›´ã—ã¦ã‚‚ä½•ã‚‚å¤‰ã‚ã‚‰ãªã„ã®ã§ä½•ã‚‚ã—ãªã„
+		// (0 ã‚’ä»£å…¥ã—ãŸã‚‚ã®ã‚’ 0 ã¨æ¯”ã¹ã‚‹ã®ã¯ã€è¨ˆç®—èª¤å·®ãŒæ··ã–ã‚‰ãªã„ã®ã§å•é¡Œãªã„)
 		if (m_spinSpeedDegrees == 0.0f)
 		{
 			return;
 		}
 
-		// delta ‚Í‘O‚ÌƒtƒŒ[ƒ€‚©‚ç‚ÌŒo‰ßŠÔ(’PˆÊ‚Í•b)Bfloat ‚É‡‚í‚¹‚ÄŒ^•ÏŠ·‚·‚é
+		// delta ã¯å‰ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã‹ã‚‰ã®çµŒéæ™‚é–“(å˜ä½ã¯ç§’)ã€‚float ã«åˆã‚ã›ã¦å‹å¤‰æ›ã™ã‚‹
 		const float deltaSeconds = static_cast<float>(delta);
-		// 1•b‚ ‚½‚è‚Ì‰ñ“]—Ê ~ Œo‰ßŠÔBFPS ‚ªˆá‚Á‚Ä‚àA1•bŠÔ‚É‰ñ‚éŠp“x‚Í“¯‚¶‚É‚È‚é
+		// 1ç§’ã‚ãŸã‚Šã®å›è»¢é‡ Ã— çµŒéæ™‚é–“ã€‚FPS ãŒé•ã£ã¦ã‚‚ã€1ç§’é–“ã«å›ã‚‹è§’åº¦ã¯åŒã˜ã«ãªã‚‹
 		m_rotationYDegrees += m_spinSpeedDegrees * deltaSeconds;
 
-		// Šp“x‚ª‘‚¦‘±‚¯‚È‚¢‚æ‚¤A1ü(360“x)‚²‚Æ‚ÉÜ‚è•Ô‚·Bfmod ‚Í•‰‚Ì’l(‹t‰ñ“])‚Å‚àg‚¦‚é
+		// è§’åº¦ãŒå¢—ãˆç¶šã‘ãªã„ã‚ˆã†ã€1å‘¨(360åº¦)ã”ã¨ã«æŠ˜ã‚Šè¿”ã™ã€‚fmod ã¯è² ã®å€¤(é€†å›è»¢)ã§ã‚‚ä½¿ãˆã‚‹
 		constexpr float FullTurnDegrees = 360.0f;
 		m_rotationYDegrees = std::fmod(m_rotationYDegrees, FullTurnDegrees);
 
 		ApplyRotation();
 	}
 
-	// STEP6: ‰e(ƒVƒƒƒhƒEƒ}ƒbƒv)‚ğ—pˆÓ‚·‚é
+	// STEP6: å½±(ã‚·ãƒ£ãƒ‰ã‚¦ãƒãƒƒãƒ—)ã‚’ç”¨æ„ã™ã‚‹
 	void Box::SetupShadow()
 	{
-		// ‚±‚Ì” ‚Ì‰e‚ğì‚éB‰e‚ÌŒ`‚Ég‚¤ƒƒbƒVƒ…‚ÍAŒ©‚½–Ú‚Æ“¯‚¶—§•û‘Ì‚É‚·‚é
+		// ã“ã®ç®±ã®å½±ã‚’ä½œã‚‹ã€‚å½±ã®å½¢ã«ä½¿ã†ãƒ¡ãƒƒã‚·ãƒ¥ã¯ã€è¦‹ãŸç›®ã¨åŒã˜ç«‹æ–¹ä½“ã«ã™ã‚‹
 		auto shadow = AddComponent<Shadowmap>();
 		shadow->SetBaseMesh(MeshKey::Cube);
 	}
 
-	// Œ©‚½–Ú(•`‰æƒRƒ“ƒ|[ƒlƒ“ƒg)‚ğ—pˆÓ‚·‚é
+	// è¦‹ãŸç›®(æç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ)ã‚’ç”¨æ„ã™ã‚‹
 	void Box::SetupDraw()
 	{
-		// •`‰æƒRƒ“ƒ|[ƒlƒ“ƒg‚ğ•t‚¯‚ÄA—§•û‘Ì‚ÌƒƒbƒVƒ…‚ğw’è‚·‚é
+		// æç”»ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’ä»˜ã‘ã¦ã€ç«‹æ–¹ä½“ã®ãƒ¡ãƒƒã‚·ãƒ¥ã‚’æŒ‡å®šã™ã‚‹
 		auto draw = AddComponent<PNTStaticDraw>();
 		draw->SetBaseMesh(MeshKey::Cube);
-		// STEP2: –Í—l(ƒeƒNƒXƒ`ƒƒ)‚ğ“\‚éBƒL[‚ÍA¶¬‚Éó‚¯æ‚Á‚ÄŠo‚¦‚Ä‚¨‚¢‚½‚à‚Ì(STEP4)
+		// STEP2: æ¨¡æ§˜(ãƒ†ã‚¯ã‚¹ãƒãƒ£)ã‚’è²¼ã‚‹ã€‚ã‚­ãƒ¼ã¯ã€ç”Ÿæˆæ™‚ã«å—ã‘å–ã£ã¦è¦šãˆã¦ãŠã„ãŸã‚‚ã®(STEP4)
 		draw->SetBaseTexture(m_textureKey);
-		// STEP6: ‘¼‚Ì” ‚â‹…‚ª—‚Æ‚µ‚½‰e‚ªA‚±‚Ì” ‚Ì•\–Ê‚É‚à‰f‚é‚æ‚¤‚É‚·‚é
+		// STEP6: ä»–ã®ç®±ã‚„çƒãŒè½ã¨ã—ãŸå½±ãŒã€ã“ã®ç®±ã®è¡¨é¢ã«ã‚‚æ˜ ã‚‹ã‚ˆã†ã«ã™ã‚‹
 		draw->SetOwnShadowActive(true);
 	}
 
-	// ˆÊ’uE‘å‚«‚³EŒü‚«‚ğİ’è‚·‚é
+	// ä½ç½®ãƒ»å¤§ãã•ãƒ»å‘ãã‚’è¨­å®šã™ã‚‹
 	void Box::SetupTransform()
 	{
 		auto transform = GetComponent<Transform>();
 		transform->SetPosition(m_startPosition);
-		// ‘å‚«‚³‚ÆŒü‚«‚àİ’è‚·‚é
+		// å¤§ãã•ã¨å‘ãã‚‚è¨­å®šã™ã‚‹
 		transform->SetScale(m_startScale);
 		ApplyRotation();
 	}
 
-	// ¡‚ÌŒü‚«‚ğ Transform ‚Éİ’è‚·‚é
+	// ä»Šã®å‘ãã‚’ Transform ã«è¨­å®šã™ã‚‹
 	void Box::ApplyRotation()
 	{
 		auto transform = GetComponent<Transform>();
-		// SetRotation ‚ÍŠp“x‚ğƒ‰ƒWƒAƒ“‚Åó‚¯æ‚é‚Ì‚ÅA“x‚©‚ç•ÏŠ·‚·‚é
+		// SetRotation ã¯è§’åº¦ã‚’ãƒ©ã‚¸ã‚¢ãƒ³ã§å—ã‘å–ã‚‹ã®ã§ã€åº¦ã‹ã‚‰å¤‰æ›ã™ã‚‹
 		transform->SetRotation(Vec3(0.0f, XMConvertToRadians(m_rotationYDegrees), 0.0f));
 	}
 

@@ -1,31 +1,31 @@
 /*!
 @file MovingFloor.cpp
-@brief 2�̒[�̂��������������铮���� ����
+@brief 2つの端のあいだを往復する動く床 実体
 */
 
 #include "stdafx.h"
 #include "MovingFloor.h"
-// �e�N�X�`���ƃ��b�V���̃L�[
+// テクスチャとメッシュのキー
 #include "ResourceKeys.h"
-// ��Ԃ̊֐�
+// 補間の関数
 #include "Interpolation.h"
-// �o�ߎ��Ԃ̐܂�Ԃ��� std::fmod ���A������ 1 �܂łɎ��߂�̂� std::min ���g��
+// 経過時間の折り返しに std::fmod を、割合を 1 までに収めるのに std::min を使う
 #include <cmath>
 #include <algorithm>
 
 namespace basecross
 {
-	// �Г��ŁA�����Ă��鎞��(�b)�B�[����[�܂ŁA���̎��ԂłȂ߂炩�ɓ���
+	// 片道で、動いている時間(秒)。端から端まで、この時間でなめらかに動く
 	constexpr float MoveSeconds = 4.0f;
-	// �[�ɒ��������ƁA�~�܂��Ă��鎞��(�b)�B�[�Ŏ~�܂炸�ɉ�����������ƁA���鎞�Ԃ��Z������̂ŁA�~�߂�
+	// 端に着いたあと、止まっている時間(秒)。端で止まらずに往復し続けると、乗れる時間が短すぎるので、止める
 	constexpr float PauseSeconds = 1.0f;
-	// �Г��Ԃ�(���� + �~�܂�)�̕b��(�b)
+	// 片道ぶん(動く + 止まる)の秒数(秒)
 	constexpr float LegSeconds = MoveSeconds + PauseSeconds;
-	// ����1��(�s���āA�A���Ă���)�ɂ�����b��(�b)
+	// 往復1回(行って、帰ってくる)にかかる秒数(秒)
 	constexpr float CycleSeconds = LegSeconds * 2.0f;
 
-	// �R���X�g���N�^
-	// �󂯎�����l���A�������q���X�g�Ń����o�ϐ��ɓ����(�������̏��Ԃ́A�w�b�_�ł̐錾�̏��Ԃɂ��낦��)
+	// コンストラクタ
+	// 受け取った値を、初期化子リストでメンバ変数に入れる(初期化の順番は、ヘッダでの宣言の順番にそろえる)
 	MovingFloor::MovingFloor(const std::shared_ptr<Stage>& stage, const Vec3& startPosition, const Vec3& endPosition, const Vec3& size) :
 		GameObject(stage),
 		m_startPosition(startPosition),
@@ -34,7 +34,7 @@ namespace basecross
 	{
 	}
 
-	// ����������
+	// 初期化処理
 	void MovingFloor::OnCreate()
 	{
 		SetupShadow();
@@ -43,82 +43,82 @@ namespace basecross
 		SetupCollision();
 	}
 
-	// �X�V����
+	// 更新処理
 	void MovingFloor::OnUpdate(double delta)
 	{
-		// �o�ߎ��Ԃ�i�߂āA�����̂ǂ��ɂ��邩�����߁A�ʒu�����߂�B
-		// �u�O�̈ʒu�ɑ����𑫂��v�̂ł͂Ȃ��A�o�ߎ��Ԃ���ʒu�𒼐ڋ��߂�(��12��́A��������ʒu�����߂�l�����Ɠ���)�B
-		// �t���[�����Ƃ̌덷���ςݏd�Ȃ�Ȃ��̂ŁA���������Ă��A�����ꏊ�𓯂��悤�ɉ�������B
-		// �o�ߎ��Ԃ́A����1��Ԃ�Ő܂�Ԃ��B����������ƁAfloat �ׂ̍�����������Ȃ��Ȃ�A�������e���Ȃ邽��
+		// 経過時間を進めて、往復のどこにいるかを求め、位置を決める。
+		// 「前の位置に速さを足す」のではなく、経過時間から位置を直接求める(第12回の、時刻から位置を決める考え方と同じ)。
+		// フレームごとの誤差が積み重ならないので、何往復しても、同じ場所を同じように往復する。
+		// 経過時間は、往復1回ぶんで折り返す。増え続けると、float の細かい数が足りなくなり、動きが粗くなるため
 		const float deltaSeconds = static_cast<float>(delta);
 		m_elapsedSeconds = std::fmod(m_elapsedSeconds + deltaSeconds, CycleSeconds);
 
-		// ���t���[���Ă΂��̂ŁAGetComponent �ŒT�����A�o���Ă������R���|�[�l���g���g��
+		// 毎フレーム呼ばれるので、GetComponent で探さず、覚えておいたコンポーネントを使う
 		const Vec3 previousPosition = m_transform->GetPosition();
 		const Vec3 position = Interpolation::Lerp(m_startPosition, m_endPosition, CalculateRatio());
-		// SetPosition ��1�t���[����1�񂾂��ĂԁB�t���[���̍ŏ��̈ʒu�ƁA�����Ō��߂��ʒu�̍����A���̃t���[���ł̏��̑����ɂȂ�A�Փ˔��肪�g��
+		// SetPosition は1フレームに1回だけ呼ぶ。フレームの最初の位置と、ここで決めた位置の差が、そのフレームでの床の速さになり、衝突判定が使う
 		m_transform->SetPosition(position);
-		// ���̃t���[���ɓ������ʂ��o����B����Ă��镨���A���Ƃł����ǂ�ŁA�ꏏ�ɓ���
+		// このフレームに動いた量を覚える。乗っている物が、あとでこれを読んで、一緒に動く
 		m_movement = position - previousPosition;
 	}
 
-	// �O�̃t���[������A���̃t���[���܂łɓ������ʂ�Ԃ�
+	// 前のフレームから、このフレームまでに動いた量を返す
 	Vec3 MovingFloor::GetMovement() const
 	{
 		return m_movement;
 	}
 
-	// �e(�V���h�E�}�b�v)��p�ӂ���
+	// 影(シャドウマップ)を用意する
 	void MovingFloor::SetupShadow()
 	{
-		// ���̏��̉e�����B�e�̌`�Ɏg�����b�V���́A�����ڂƓ��������̂ɂ���
+		// この床の影を作る。影の形に使うメッシュは、見た目と同じ立方体にする
 		auto shadow = AddComponent<Shadowmap>();
 		shadow->SetBaseMesh(MeshKey::Cube);
 	}
 
-	// ������(�`��R���|�[�l���g)��p�ӂ���
+	// 見た目(描画コンポーネント)を用意する
 	void MovingFloor::SetupDraw()
 	{
-		// �`��R���|�[�l���g��t���āA�����̂̃��b�V���ƁA���Ɠ����͗l���w�肷��
+		// 描画コンポーネントを付けて、立方体のメッシュと、床と同じ模様を指定する
 		auto draw = AddComponent<PNTStaticDraw>();
 		draw->SetBaseMesh(MeshKey::Cube);
 		draw->SetBaseTexture(TextureKey::Floor);
-		// ���̔��⋅�����Ƃ����e���A���̏��̕\�ʂɂ��f��悤�ɂ���
+		// 他の箱や球が落とした影が、この床の表面にも映るようにする
 		draw->SetOwnShadowActive(true);
 	}
 
-	// �ʒu�Ƒ傫����ݒ肷��
+	// 位置と大きさを設定する
 	void MovingFloor::SetupTransform()
 	{
-		// Transform �͍ŏ�����t���Ă���̂ŁAGetComponent �Ŏ��o���ă����o�ϐ��Ɋo����
+		// Transform は最初から付いているので、GetComponent で取り出してメンバ変数に覚える
 		m_transform = GetComponent<Transform>();
 		m_transform->SetPosition(m_startPosition);
 		m_transform->SetScale(m_size);
 	}
 
-	// �Փ˔����p�ӂ���
+	// 衝突判定を用意する
 	void MovingFloor::SetupCollision()
 	{
-		// ���̌`�̏Փ˔����t����B���́A������R�m�ɉ�����镨�ł͂Ȃ��̂� Fixed(�Œ�)�ɂ���B
-		// �ʒu�͖��t���[�������ŕς��邪�A�����߂���鑤�ɂ͂Ȃ炸�A�Ԃ��������肾���������߂����
+		// 箱の形の衝突判定を付ける。床は、乗った騎士に押される物ではないので Fixed(固定)にする。
+		// 位置は毎フレーム自分で変えるが、押し戻される側にはならず、ぶつかった相手だけが押し戻される
 		auto collision = AddComponent<CollisionObb>();
 		collision->SetFixed(true);
 	}
 
-	// �o�ߎ��Ԃ���A�����̂ǂ��ɂ��邩�̊��������߂�
+	// 経過時間から、往復のどこにいるかの割合を求める
 	float MovingFloor::CalculateRatio() const
 	{
-		// ����1��̂����A�ǂ��ɂ��邩�B�O��(0 ���� LegSeconds)�͍s���A�㔼�͋A��
+		// 往復1回のうち、どこにいるか。前半(0 から LegSeconds)は行き、後半は帰り
 		const bool isReturning = m_elapsedSeconds >= LegSeconds;
 		const float legElapsedSeconds = isReturning ? m_elapsedSeconds - LegSeconds : m_elapsedSeconds;
 
-		// ��������(MoveSeconds)���g���؂�����A������ 1 �̂܂ܕς��Ȃ��B���ꂪ�[�Ŏ~�܂��Ă���ԁB
-		// std::min �� 1 �Ɏ��߂邾���ŁA�~�܂鏈���ɂȂ�
+		// 動く時間(MoveSeconds)を使い切ったら、割合は 1 のまま変わらない。これが端で止まっている間。
+		// std::min で 1 に収めるだけで、止まる処理になる
 		const float moveRatio = std::min(1.0f, legElapsedSeconds / MoveSeconds);
-		// �����o���Ǝ~�܂�Ƃ����������ɂ���
+		// 動き出しと止まるときをゆっくりにする
 		const float easedRatio = Interpolation::EaseInOut(moveRatio);
 
-		// �A��́A�s���̋t�����ɐi��
+		// 帰りは、行きの逆向きに進む
 		return isReturning ? 1.0f - easedRatio : easedRatio;
 	}
 

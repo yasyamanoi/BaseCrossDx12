@@ -1,6 +1,6 @@
 /*!
 @file GameStage.h
-@brief �Q�[���X�e�[�W�N���X
+@brief ゲームステージクラス
 */
 
 
@@ -10,13 +10,13 @@
 
 namespace basecross {
 
-	// �W�߂��R�C���̐��𕷂����߂Ɏ��B�ڂ������g�� GameStage.cpp �œǂݍ���
+	// 集めたコインの数を聞くために持つ。詳しい中身は GameStage.cpp で読み込む
 	class Player;
-	// STEP1: �������֐��̖߂�l�Ɏg���B�ڂ������g�� GameStage.cpp �œǂݍ���
+	// STEP1: 扉を作る関数の戻り値に使う。詳しい中身は GameStage.cpp で読み込む
 	class Door;
 
 	//--------------------------------------------------------------------------------------
-	// �Q�[���X�e�[�W
+	// ゲームステージ
 	//--------------------------------------------------------------------------------------
 	class GameStage : public Stage
 	{
@@ -28,69 +28,69 @@ namespace basecross {
 
 		virtual ~GameStage() {}
 
-		//�\�z������
+		//構築時処理
 		virtual void OnCreate()override;
 
-		//�J�������𓾂�
+		//カメラをを得る
 		virtual std::shared_ptr<Camera> GetCamera() const override
 		{
 			return m_camera;
 		}
 
-		//���C�g�Z�b�g�𓾂�
+		//ライトセットを得る
 		virtual std::shared_ptr<LightSet> GetLightSet() const override
 		{
 			return m_lightSet;
 		}
 
-		//�J�����ƃ��C�g�X�V
+		//カメラとライト更新
 		virtual void UpdateCameraLight(double elapsedTime)override
 		{
 			m_camera->OnUpdate(elapsedTime);
 			m_lightSet->OnUpdate(elapsedTime);
 		}
 
-		// �W�߂��R�C���̐����A��ʂɏo��������ɂ��ĕԂ�(��: "Coins: 3 / 10")�BScene ���Ă�
+		// 集めたコインの数を、画面に出す文字列にして返す(例: "Coins: 3 / 10")。Scene が呼ぶ
 		std::wstring GetCoinText() const;
 
-		// �g�p���̒e�̐����A��ʂɏo��������ɂ��ĕԂ�(��: "Bullets: 3 / 16")�BScene ���Ă�
+		// 使用中の弾の数を、画面に出す文字列にして返す(例: "Bullets: 3 / 16")。Scene が呼ぶ
 		std::wstring GetBulletText() const;
 
 	private :
-		// �X�e�[�W��������Ƃɕ������֐�(OnCreate ���珇�ɌĂ�)
-		// �������
+		// ステージを役割ごとに分けた関数(OnCreate から順に呼ぶ)
+		// 床を作る
 		void CreateFloor();
-		// ���̕ǂ����
+		// 箱の壁を作る
 		void CreateWall();
-		// �K�i�����
+		// 階段を作る
 		void CreateStairs();
-		// �~����ɕ��Ԕ��̗ւ����
+		// 円周上に並ぶ箱の輪を作る
 		void CreateRing();
-		// 2�{�̒��Ɖ��؂łł���������
+		// 2本の柱と横木でできた門を作る
 		void CreateGate();
-		// STEP1: ��̒��̂������ɁA�߂Â��ƊJ������u���B�߂Â������𒲂ׂ鑊��(�v���C���[)���ォ�狳���邽�߁A���������Ԃ�
+		// STEP1: 門の柱のあいだに、近づくと開く扉を置く。近づいたかを調べる相手(プレイヤー)を後から教えるため、作った扉を返す
 		std::shared_ptr<Door> CreateDoor();
-		// ����u��
+		// 球を置く
 		void CreateBalls();
-		// �R�C����u��
+		// コインを置く
 		void CreateCoins();
-		// �K�i�� stepNumber �i��(1 ���琔����)�̏�ɒu���R�C���̈ʒu(m)��Ԃ�
+		// 階段の stepNumber 段目(1 から数える)の上に置くコインの位置(m)を返す
 		Vec3 CalculateStairsCoinPosition(int stepNumber) const;
-		// �M��u��
+		// 樽を置く
 		void CreateBarrels();
-		// STEP3: ���E�ɉ������铮���������B�v���C���[���O�ɍ��K�v������
+		// STEP3: 左右に往復する動く床を作る。プレイヤーより前に作る必要がある
 		void CreateMovingFloor();
-		// �v���C���[��u���B�J�����ɒǂ����������邽�߁A������v���C���[��Ԃ�
+		// プレイヤーを置く。カメラに追いかけさせるため、作ったプレイヤーを返す
 		std::shared_ptr<GameObject> CreatePlayer();
 
 		std::shared_ptr<Camera> m_camera;
 		std::shared_ptr<LightSet> m_lightSet;
 
-		// �W�߂����𕷂����߂Ɋo���Ă����B�v���C���[�̎�����̓X�e�[�W�̈ꗗ�ŁAGameStage �͌��Ă��邾���Ȃ̂� weak_ptr �ɂ���
-		// (�ȑO�� shared_ptr �ŁA�ꗗ�Ɠ������̂��w���Ď����Ă���)
+		// 集めた数を聞くために覚えておく。プレイヤーの持ち主はステージの一覧で、GameStage は見ているだけなので weak_ptr にする
+		// (以前は shared_ptr で、一覧と同じものを指して持っていた)
 		std::weak_ptr<Player> m_player;
 
-		// �u�����R�C���̖���(��)
+		// 置いたコインの枚数(枚)
 		int m_coinTotal = 0;
 	};
 

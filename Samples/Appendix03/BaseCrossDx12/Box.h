@@ -1,71 +1,71 @@
 /*!
 @file Box.h
-@brief ���̃I�u�W�F�N�g
+@brief 箱のオブジェクト
 */
 
 
 #pragma once
 #include "stdafx.h"
-// �y��̃N���X���p������̂ŁA�w�b�_�œǂݍ���
+// 土台のクラスを継承するので、ヘッダで読み込む
 #include "GameObjectEx.h"
-// STEP3: ���Œ@����镨�̋��ʂ̑���
+// STEP3: 剣で叩かれる物の共通の窓口
 #include "Hittable.h"
 
 namespace basecross
 {
-	// STEP3: Dynamic �̔��͌��Œ@����Ĕ�Ԃ̂ŁAHittable ���p������(�e��2�ɂȂ�BHittable �͊֐������̑���)
+	// STEP3: Dynamic の箱は剣で叩かれて飛ぶので、Hittable も継承する(親が2つになる。Hittable は関数だけの窓口)
 	class Box : public GameObjectEx, public Hittable
 	{
 	public :
-		// �R���X�g���N�^�ƃf�X�g���N�^
-		// ������(�e�N�X�`���̃L�[)�E�ʒu�E�傫���E����(Y���܂��̊p�x�B�P�ʂ͓x)�E�����̃{�f�B�̎�ށE�d��(kg)���󂯎��B
-		// ��鑬��(spinSpeedDegrees)�̈����́A�{�f�B�̎�ނɒu���������B���R�� Box.cpp �� SetupCollision �ɏ������B
-		// STEP3: �d���́ADynamic �̔��������g���B�ȗ�(0)����ƁA�傫�����猈�܂�B�ȗ��ł���̂ŁAStatic �̔�����鑤�͏����Ȃ��Ă悢
+		// コンストラクタとデストラクタ
+		// 見た目(テクスチャのキー)・位置・大きさ・向き(Y軸まわりの角度。単位は度)・物理のボディの種類・重さ(kg)を受け取る。
+		// 回る速さ(spinSpeedDegrees)の引数は、ボディの種類に置き換えた。理由は Box.cpp の SetupCollision に書いた。
+		// STEP3: 重さは、Dynamic の箱だけが使う。省略(0)すると、大きさから決まる。省略できるので、Static の箱を作る側は書かなくてよい
 		Box(const std::shared_ptr<Stage>& stage, const std::wstring& textureKey, const Vec3& position, const Vec3& scale, float rotationYDegrees, PhysicsBodyType bodyType, float mass = 0.0f);
 		~Box() override = default;
 
-		// ��������1�x�����Ă΂�鏉�����p�֐�
+		// 生成時に1度だけ呼ばれる初期化用関数
 		void OnCreate() override;
 
-		// ���t���[���Ă΂��X�V�p�֐�
+		// 毎フレーム呼ばれる更新用関数
 		void OnUpdate(double delta) override;
 
-		// STEP3: �@����镨���ǂ����BDynamic �̔��������A���Œ@����Ĕ��(Static �̔��͓����Ȃ��̂ŁA���ׂ�Ώۂ���O��)
+		// STEP3: 叩かれる物かどうか。Dynamic の箱だけが、剣で叩かれて飛ぶ(Static の箱は動かないので、調べる対象から外す)
 		bool CanBeHit() const override;
 
-		// ���̐^�񒆂̈ʒu(�P�ʂ�m)��Ԃ�
+		// 箱の真ん中の位置(単位はm)を返す
 		Vec3 GetHitCenter() const override;
 
-		// ���̑傫����\�����a(�P�ʂ�m)��Ԃ��B�����΂񒷂��ӂ̔���
+		// 箱の大きさを表す半径(単位はm)を返す。いちばん長い辺の半分
 		float GetHitRadius() const override;
 
-		// STEP3: ���Œ@���ꂽ�Ƃ��ɌĂԁB���͉󂳂��A������΂������B
-		// direction �́A�@���������甠�֌����������̌���(����1�B0�ł��悢)�B��Ԍ����́A����ɏ�����̐����𑫂��Č��܂�
+		// STEP3: 剣で叩かれたときに呼ぶ。箱は壊さず、押し飛ばすだけ。
+		// direction は、叩いた側から箱へ向かう水平の向き(長さ1。0でもよい)。飛ぶ向きは、これに上向きの成分を足して決まる
 		void TakeHit(const Vec3& direction) override;
 
 	private:
-		// �e(�V���h�E�}�b�v)��p�ӂ���
+		// 影(シャドウマップ)を用意する
 		void SetupShadow();
 
-		// ������(�`��R���|�[�l���g)��p�ӂ���
+		// 見た目(描画コンポーネント)を用意する
 		void SetupDraw();
 
-		// �ʒu�E�傫���E������ݒ肷��
+		// 位置・大きさ・向きを設定する
 		void SetupTransform();
 
-		// �����̃{�f�B��p�ӂ���
+		// 物理のボディを用意する
 		void SetupCollision();
 
-		// �������Ɏ󂯎�����l���o���Ă��������o�ϐ�
-		// �\��e�N�X�`���̃L�[(SetupDraw �Ŏg��)
+		// 生成時に受け取った値を覚えておくメンバ変数
+		// 貼るテクスチャのキー(SetupDraw で使う)
 		std::wstring m_textureKey;
 		Vec3 m_startPosition;
 		Vec3 m_startScale;
-		// �ŏ��̌���(Y���܂��̊p�x�B�P�ʂ͓x)�B�u�������Ƃ́A����(Dynamic �̂Ƃ�)�����������߂�
+		// 最初の向き(Y軸まわりの角度。単位は度)。置いたあとは、物理(Dynamic のとき)が向きを決める
 		float m_startRotationYDegrees;
-		// �����̃{�f�B�̎��(Static �͓����Ȃ��ADynamic �͕����œ���)
+		// 物理のボディの種類(Static は動かない、Dynamic は物理で動く)
 		PhysicsBodyType m_bodyType;
-		// ���̏d��(kg)�B0 �Ȃ�A�傫�����猈�܂�(Dynamic �̂Ƃ������g��)
+		// 箱の重さ(kg)。0 なら、大きさから決まる(Dynamic のときだけ使う)
 		float m_mass;
 	};
 }

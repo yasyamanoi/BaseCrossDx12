@@ -1,17 +1,17 @@
 /*!
 @file FallZone.cpp
-@brief ���̉��́A����������Еt����̈� ����
+@brief 床の下の、落ちた物を片付ける領域 実体
 */
 
 #include "stdafx.h"
 #include "FallZone.h"
-// �Еt���Ă悢���̈�(�^�O)�̖��O
+// 片付けてよい物の印(タグ)の名前
 #include "ResourceKeys.h"
 
 namespace basecross
 {
-	// �R���X�g���N�^
-	// �󂯎�����l���A�������q���X�g�Ń����o�ϐ��ɓ����
+	// コンストラクタ
+	// 受け取った値を、初期化子リストでメンバ変数に入れる
 	FallZone::FallZone(const std::shared_ptr<Stage>& stage, const Vec3& position, const Vec3& scale) :
 		GameObjectEx(stage),
 		m_startPosition(position),
@@ -19,49 +19,49 @@ namespace basecross
 	{
 	}
 
-	// ����������
+	// 初期化処理
 	void FallZone::OnCreate()
 	{
 		SetupTransform();
 		SetupCollision();
 	}
 
-	// �X�V����
+	// 更新処理
 	void FallZone::OnUpdate(double delta)
 	{
-		// �̈�͓������A�����ڂ�����(�`��̃R���|�[�l���g��t���Ȃ��̂ŁA��ʂɂ͉����o�Ȃ�)�B���t���[�����邱�Ƃ͖���
+		// 領域は動かず、見た目も無い(描画のコンポーネントを付けないので、画面には何も出ない)。毎フレームすることは無い
 	}
 
-	// �������̈�ɓ������u�Ԃ̏���
+	// 何かが領域に入った瞬間の処理
 	void FallZone::OnTriggerEnter(const PhysicsTrigger& trigger)
 	{
-		// �����Ă�������́A�R�m��������Ȃ�(�R�m���A���̊O�֗�����ƁA���̗̈��ʂ�)�B
-		// �R�m�́APlayer �� FallLimitY �ōŏ��̈ʒu�ɖ߂��̂ŁA�����ł͏����Ȃ��B
-		// �Еt���Ă悢�����ǂ����́A�^�O�Ō�������B�^�O�̕t���Ă��Ȃ���(�R�m�E��)�́A�������Ȃ�
+		// 入ってきた相手は、騎士かもしれない(騎士も、床の外へ落ちると、この領域を通る)。
+		// 騎士は、Player が FallLimitY で最初の位置に戻すので、ここでは消さない。
+		// 片付けてよい物かどうかは、タグで見分ける。タグの付いていない物(騎士・球)は、何もしない
 		if (!trigger.other->FindTag(TagKey::RemoveOnFall))
 		{
 			return;
 		}
 
-		// �X�e�[�W����O���B�O���͎̂��̃t���[���̏��߂ŁA���̂Ƃ������̃{�f�B�����E����O���B
-		// �ʒm��z���Ă���r���ł��A���S�ɊO����(�����̍X�V���I��������ƂɁA�ʒm���z���邽��)
+		// ステージから外す。外れるのは次のフレームの初めで、そのとき物理のボディも世界から外れる。
+		// 通知を配っている途中でも、安全に外せる(物理の更新が終わったあとに、通知が配られるため)
 		GetStage()->RemoveGameObject(trigger.other);
 	}
 
-	// �ʒu�Ƒ傫����ݒ肷��
+	// 位置と大きさを設定する
 	void FallZone::SetupTransform()
 	{
 		SetPosition(m_startPosition);
 		SetScale(m_startScale);
 	}
 
-	// �����̃{�f�B(�g���K�[)��p�ӂ���
+	// 物理のボディ(トリガー)を用意する
 	void FallZone::SetupCollision()
 	{
-		// �����Ȃ��̈�Ȃ̂� Static �̃{�f�B�ɂ���B�V�F�C�v�́ATransform �̑傫���̒�����
+		// 動かない領域なので Static のボディにする。シェイプは、Transform の大きさの直方体
 		auto body = AddComponent<PhysicsBody>(PhysicsBodyType::Static);
-		// �g���K�[�ɂ���B�g���K�[�́A�Ԃ����Ď~�߂��艟���Ԃ�����͂����A�������E�o�����Ƃ�����m�点��B
-		// �w���Y���ƁA�ӂ��� Static �̔��ɂȂ�A���������������Ȃ����ɏ���Ď~�܂�
+		// トリガーにする。トリガーは、ぶつかって止めたり押し返したりはせず、入った・出たことだけを知らせる。
+		// 指定を忘れると、ふつうの Static の箱になり、落ちた物が見えない床に乗って止まる
 		body->SetTrigger(true);
 	}
 

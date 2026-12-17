@@ -1,12 +1,12 @@
 /*!
 @file Player.h
-@brief �v���C���[(�R���g���[���œ������L�����N�^�[)
+@brief プレイヤー(コントローラで動かすキャラクター)
 */
 
 
 #pragma once
 #include "stdafx.h"
-// PlayerInput �������o�ϐ��̌^�Ɏg���̂ŁA�w�b�_�œǂݍ���
+// PlayerInput をメンバ変数の型に使うので、ヘッダで読み込む
 #include "PlayerInput.h"
 
 namespace basecross
@@ -14,72 +14,72 @@ namespace basecross
 	class Player : public GameObject
 	{
 	public :
-		// �R���X�g���N�^�ƃf�X�g���N�^
-		// �ŏ��̈ʒu(�P�ʂ�m)���󂯎��
+		// コンストラクタとデストラクタ
+		// 最初の位置(単位はm)を受け取る
 		Player(const std::shared_ptr<Stage>& stage, const Vec3& position);
 		~Player() override = default;
 
-		// ��������1�x�����Ă΂�鏉�����p�֐�
+		// 生成時に1度だけ呼ばれる初期化用関数
 		void OnCreate() override;
 
-		// ���t���[���Ă΂��X�V�p�֐�
+		// 毎フレーム呼ばれる更新用関数
 		void OnUpdate(double delta) override;
 
 	private:
-		// �e(�V���h�E�}�b�v)��p�ӂ���
+		// 影(シャドウマップ)を用意する
 		void SetupShadow();
 
-		// ������(�`��R���|�[�l���g)��p�ӂ���
+		// 見た目(描画コンポーネント)を用意する
 		void SetupDraw();
 
-		// �A�j���[�V�������Đ�����R���|�[�l���g��p�ӂ��A�ŏ��͑ҋ@�̓����ɂ���
+		// アニメーションを再生するコンポーネントを用意し、最初は待機の動きにする
 		void SetupAnimator();
 
-		// �ŏ��̈ʒu��ݒ肷��
+		// 最初の位置を設定する
 		void SetupTransform();
 
-		// ���X�e�B�b�N�̓��͂��A�J�������猩�������ɒ������ړ�����(XZ���ʁB����0����1)��Ԃ�
+		// 左スティックの入力を、カメラから見た向きに直した移動方向(XZ平面。長さ0から1)を返す
 		Vec3 CalculateMoveDirection() const;
 
-		// �ړ������Ƒ�������A�o�ߎ���(�b)�Ԃ񂾂��ʒu�𓮂���
+		// 移動方向と速さから、経過時間(秒)ぶんだけ位置を動かす
 		void Move(const Vec3& moveDirection, float deltaSeconds);
 
-		// STEP4: �W�����v����B�c�̑������A������̑����ɂ���B���ɗ����Ă��Ȃ��Ƃ��͉������Ȃ�
+		// STEP4: ジャンプする。縦の速さを、上向きの速さにする。床に立っていないときは何もしない
 		void Jump();
 
-		// STEP2: �o�ߎ���(�b)�Ԃ񂾂��A���ɗ��Ƃ��BSTEP3: �d�͂ŁA�����鑬���������������Ă���
+		// STEP2: 経過時間(秒)ぶんだけ、下に落とす。STEP3: 重力で、落ちる速さが少しずつ増えていく
 		void Fall(float deltaSeconds);
 
-		// STEP6: �����̈ʒu���A���͈̔�(XZ����)�̒��ɂ���Ƃ� true ��Ԃ�
+		// STEP6: 足元の位置が、床の範囲(XZ平面)の中にあるとき true を返す
 		bool IsOverFloor(const Vec3& position) const;
 
-		// STEP6: ���ɒ������Ƃ� true ��Ԃ��B���������̍����ȉ��ŁA���͈̔͂̏�ɂ��āA������ɓ����Ă��Ȃ�
+		// STEP6: 床に着いたとき true を返す。足元が床の高さ以下で、床の範囲の上にいて、上向きに動いていない
 		bool IsLanding(const Vec3& position) const;
 
-		// �i�ޕ����ɑ̂�������B�����̒�����0(�~�܂��Ă���)�Ƃ��́A���̌����̂܂܂ɂ���
+		// 進む方向に体を向ける。方向の長さが0(止まっている)ときは、今の向きのままにする
 		void FaceDirection(const Vec3& direction);
 
-		// ���̏󋵂���A�Đ����ׂ��A�j���[�V�����̃L�[��1�Ԃ��B�؂�ւ��̏����͂��������ɏ���
+		// 今の状況から、再生すべきアニメーションのキーを1つ返す。切り替えの条件はここだけに書く
 		std::wstring SelectAnimation(const Vec3& moveDirection) const;
 
-		// ���Đ����Ă�����̂ƈႤ�Ƃ������A�A�j���[�V������؂�ւ���
+		// 今再生しているものと違うときだけ、アニメーションを切り替える
 		void ChangeAnimation(const std::wstring& animationKey);
 
-		// �ŏ��̈ʒu�ɖ߂��BSTEP3: �c�̑����� 0 �ɖ߂�
+		// 最初の位置に戻す。STEP3: 縦の速さも 0 に戻す
 		void ResetPosition();
 
-		// �������Ɏ󂯎�����l���o���Ă��������o�ϐ�
+		// 生成時に受け取った値を覚えておくメンバ変数
 		Vec3 m_startPosition;
 
-		// STEP3: �c�̑���(m/�b)�B����������A�����������B�d�͂����t���[�������ς���
+		// STEP3: 縦の速さ(m/秒)。上向きが正、下向きが負。重力が毎フレームこれを変える
 		float m_verticalSpeed = 0.0f;
 
-		// STEP4: ���ɗ����Ă���Ƃ� true�B�ŏ��͋󒆂���n�܂�̂� false�B
-		// ���̏ォ��n�߂Ă��A�ŏ��� Fall �Ŕ��肵�������̂ō���Ȃ�
+		// STEP4: 床に立っているとき true。最初は空中から始まるので false。
+		// 床の上から始めても、最初の Fall で判定し直されるので困らない
 		bool m_isGrounded = false;
 
-		// �v���C���[��������������(�ړ��E�_�b�V���E�W�����v�E���Z�b�g)�𓚂��Ă����N���X�B
-		// Player �������g���A������ Player �Ɠ����Ȃ̂ŁA�|�C���^�ł͂Ȃ��A���̂܂܎���
+		// プレイヤーが何をしたいか(移動・ダッシュ・ジャンプ・リセット)を答えてくれるクラス。
+		// Player だけが使い、寿命も Player と同じなので、ポインタではなく、そのまま持つ
 		PlayerInput m_input;
 	};
 }

@@ -1,8 +1,8 @@
 /*!
 @file VSLit.hlsl
-@brief Lit �̒��_�V�F�[�_�[�B�ʒu�Ɩ@�������[���h�֕ϊ����邾���B
-�ǂ̃s�N�Z���V�F�[�_�[�Ƃ��g�ݍ��킹����(PSLit �̂ق��ASTEP6 �ł� PSDissolve �Ƒg��)�B
-���ʃt�@�C��(INCPNTShaderCommon.hlsli)�� PSInput ��n���̂ŁAPSInput ���󂯎��s�N�Z���V�F�[�_�[�Ƃ͌`������
+@brief Lit の頂点シェーダー。位置と法線をワールドへ変換するだけ。
+どのピクセルシェーダーとも組み合わせられる(PSLit のほか、STEP6 では PSDissolve と組む)。
+共通ファイル(INCPNTShaderCommon.hlsli)の PSInput を渡すので、PSInput を受け取るピクセルシェーダーとは形が合う
 */
 
 #include "INCLit.hlsli"
