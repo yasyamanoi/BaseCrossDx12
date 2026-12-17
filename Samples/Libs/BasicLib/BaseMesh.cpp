@@ -893,7 +893,8 @@ Assimp::Importer importer;
 			std::wstring modelFile = dataDir + dataFile;
 			if (modelFile.size() > 0) {
 				std::string mbModelFile;
-				Util::WStoMB(modelFile, mbModelFile);
+				//Assimp はパスを UTF-8 として開くので、UTF-8 で渡す
+				Util::ConvertWstringtoUtf8(modelFile, mbModelFile);
 
 				std::shared_ptr<BaseAssimp> ptrBaseAssimp = std::shared_ptr<BaseAssimp>(new BaseAssimp(mbModelFile));
 
