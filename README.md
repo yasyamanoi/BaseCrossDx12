@@ -10,7 +10,7 @@ https://wiztamura.github.io/basecross-textbook/index.html
 - `Samples/Libs` …… BaseCrossDx12 のライブラリ  
 - `Samples/Assets` …… 画像・モデルなどの素材  
 - `Samples/Lesson00` 〜 `Samples/Lesson28` …… 各回のサンプル  
-- `Samples/Appendix01` 〜 `Samples/Appendix04` …… 応用編のサンプル  
+- `Samples/Appendix01` 〜 `Samples/Appendix05` …… 応用編のサンプル  
 - `Samples/Shader01` 〜 `Samples/Shader03` …… シェーダー編のサンプル  
   
 ## ダウンロードのしかた
