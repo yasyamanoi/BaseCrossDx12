@@ -52,7 +52,7 @@ namespace basecross {
 			reinterpret_cast<UINT8*>(PSPCTStatic::GetPtr()->GetShaderComPtr()->GetBufferPointer()),
 			PSPCTStatic::GetPtr()->GetShaderComPtr()->GetBufferSize()
 		};
-		return StaticDrawUtil::GetPipelineState(L"PCTStatic", layout, vs, ps, kind, m_state.m_depthTestEnabled);
+		return StaticDrawUtil::GetPipelineState(L"PCTStatic", layout, vs, ps, kind, m_state.m_depthTestEnabled, m_state.m_drawFace);
 	}
 
 	void PCTStaticDraw::OnUpdateConstantBuffers() {

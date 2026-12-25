@@ -1,0 +1,32 @@
+{
+	"styles": [
+		{ "name": "OneHanded", "attackClip": "Melee_1H_Attack_Slice_Diagonal", "hitWindowStart": 0.33, "hitWindowEnd": 0.47 },
+		{ "name": "TwoHanded", "attackClip": "Melee_2H_Attack_Chop", "hitWindowStart": 0.37, "hitWindowEnd": 0.54, "idleClip": "Melee_2H_Idle" }
+	],
+	"weapons": [
+		{
+			"name": "Sword",
+			"model": "sword_B.fbx",
+			"style": "OneHanded",
+			"scale": 0.01,
+			"tipModelY": 141.98,
+			"bladeBaseModelY": 23.43,
+			"hitMargin": 0.1,
+			"restHeight": 0.06,
+			"gripPosition": [0, 0.08, 0],
+			"gripRotationDegrees": [0, 0, 0]
+		},
+		{
+			"name": "GreatSword",
+			"model": "sword_E.fbx",
+			"style": "TwoHanded",
+			"scale": 0.01,
+			"tipModelY": 282.37,
+			"bladeBaseModelY": 79,
+			"hitMargin": 0.12,
+			"restHeight": 0.12,
+			"gripPosition": [-0.01, 0.07, 0.02],
+			"gripRotationDegrees": [14.5, 0, 4.5]
+		}
+	]
+}
