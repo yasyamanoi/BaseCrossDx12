@@ -13,8 +13,8 @@ namespace basecross {
 	ComPtr<ID3D12PipelineState> StaticDrawUtil::GetPipelineState(const std::wstring& keyPrefix,
 		const D3D12_INPUT_LAYOUT_DESC& inputLayout,
 		const D3D12_SHADER_BYTECODE& vs, const D3D12_SHADER_BYTECODE& ps,
-		StaticBlendKind kind, bool depthTest) {
-		//名前: 前半_描き方_深度テストの有無
+		StaticBlendKind kind, bool depthTest, DrawFace drawFace) {
+		//名前: 前半_描き方_深度テストの有無(片面だけ描くときは、そのあとに面)
 		std::wstring key = keyPrefix;
 		switch (kind) {
 		case StaticBlendKind::Alpha:
@@ -31,6 +31,20 @@ namespace basecross {
 			break;
 		}
 		key += depthTest ? L"_Depth" : L"_NoDepth";
+		//描く面。DirectX12 には「描かない面」を指定するので、逆になる
+		D3D12_CULL_MODE cullMode = D3D12_CULL_MODE_NONE;
+		switch (drawFace) {
+		case DrawFace::Front:
+			key += L"_FrontFace";
+			cullMode = D3D12_CULL_MODE_BACK;
+			break;
+		case DrawFace::Back:
+			key += L"_BackFace";
+			cullMode = D3D12_CULL_MODE_FRONT;
+			break;
+		default:
+			break;
+		}
 		//プールを同時に触らないよう守る
 		static std::mutex s_mutex;
 		std::lock_guard<std::mutex> lock(s_mutex);
@@ -39,8 +53,8 @@ namespace basecross {
 			return pipelineState;
 		}
 		CD3DX12_RASTERIZER_DESC rasterizerStateDesc(D3D12_DEFAULT);
-		//カリングなし
-		rasterizerStateDesc.CullMode = D3D12_CULL_MODE_NONE;
+		//カリング
+		rasterizerStateDesc.CullMode = cullMode;
 		//深度
 		CD3DX12_DEPTH_STENCIL_DESC depthStencilDesc(D3D12_DEFAULT);
 		if (!depthTest) {

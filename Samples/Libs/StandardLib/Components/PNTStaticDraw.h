@@ -24,7 +24,7 @@ namespace basecross {
 	画像が無くても描ける。法線は、ワールド行列の逆転置で回す。<br />
 	メッシュは SetBaseMesh(動的なメッシュを含む)か、作るときに頂点とインデックスを渡す。
 	頂点を渡して作ったメッシュを物の Shadowmap にも使うときは、Shadowmap の SetBaseMesh に GetBaseMesh() を渡す。<br />
-	面は両面とも同じ法線で光を計算する(裏から見ても法線は反転しない)
+	描く面は SetDrawFace で選ぶ(既定は両面)。裏の面も表と同じ法線で光を計算する(法線は反転しない)
 	*/
 	//--------------------------------------------------------------------------------------
 	class PNTStaticDraw : public Component {
@@ -133,6 +133,13 @@ namespace basecross {
 		}
 		void SetUVScale(const Vec2& scale) {
 			m_state.m_uvScale = scale;
+		}
+		//描く面(既定は DrawFace::Both=両面)。影(Shadowmap)は、この設定に関係なく表の面だけで作る
+		DrawFace GetDrawFace()const {
+			return m_state.m_drawFace;
+		}
+		void SetDrawFace(DrawFace drawFace) {
+			m_state.m_drawFace = drawFace;
 		}
 
 		virtual void OnCreate()override;

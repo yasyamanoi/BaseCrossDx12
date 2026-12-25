@@ -20,7 +20,21 @@ namespace basecross {
 
 	//--------------------------------------------------------------------------------------
 	/*!
-	@brief	色・ブレンド・深度・サンプラー・UV の設定。<br />
+	@brief	描く面(名前は、描く面を表す)。<br />
+	表は、見ている側から頂点が時計回りに並ぶ面。
+	DirectX12 の設定(D3D12_CULL_MODE)は「描かない面」を指定するので、名前が逆になる(Front なら CULL_MODE_BACK)。<br />
+	影(Shadowmap)は、この設定に関係なく表の面だけで作る
+	*/
+	//--------------------------------------------------------------------------------------
+	enum class DrawFace {
+		Both,	///< 両面
+		Front,	///< 表だけ
+		Back,	///< 裏だけ
+	};
+
+	//--------------------------------------------------------------------------------------
+	/*!
+	@brief	色・ブレンド・深度・サンプラー・UV・描く面の設定。<br />
 	描画コンポーネントのメンバとして持って使う(PCTStaticDraw、PNTStaticDraw、骨用の部品)。
 	加算と乗算は同時に true にならない
 	*/
@@ -35,6 +49,7 @@ namespace basecross {
 		bool m_textureWrapEnabled = false;
 		Vec2 m_uvOffset = Vec2(0.0f, 0.0f);
 		Vec2 m_uvScale = Vec2(1.0f, 1.0f);
+		DrawFace m_drawFace = DrawFace::Both;
 
 		//加算にする(true にすると乗算は false になる)
 		void SetBlendAdditive(bool b) {
@@ -91,13 +106,14 @@ namespace basecross {
 		@param[in]	ps	ピクセルシェーダー
 		@param[in]	kind	描き方
 		@param[in]	depthTest	深度テストをするか
+		@param[in]	drawFace	描く面
 		@return	パイプラインステート
 		*/
 		//--------------------------------------------------------------------------------------
 		static ComPtr<ID3D12PipelineState> GetPipelineState(const std::wstring& keyPrefix,
 			const D3D12_INPUT_LAYOUT_DESC& inputLayout,
 			const D3D12_SHADER_BYTECODE& vs, const D3D12_SHADER_BYTECODE& ps,
-			StaticBlendKind kind, bool depthTest);
+			StaticBlendKind kind, bool depthTest, DrawFace drawFace = DrawFace::Both);
 		//--------------------------------------------------------------------------------------
 		/*!
 		@brief	ワールド・ビュー・射影の行列を転置して書く
