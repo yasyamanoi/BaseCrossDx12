@@ -55,9 +55,9 @@ namespace basecross
 	constexpr float PutDownDistance = 0.8f;
 	// 振る動きのレイヤーの名前(Animator の中で区別するための名前)
 	const std::wstring AttackLayerName = L"Attack";
-	// 当たりを調べる時間の窓。振る動き全体を 0(始まり)から 1(終わり)とした正規化した時刻で、始まりと終わりを決める。
+	// 攻撃が当たる時間(剣を振り下ろしている間のこと)。振る動き全体を 0(始まり)から 1(終わり)とした正規化した時刻で、始まりと終わりを決める。
 	// 振る動きは、剣を右上へ振り上げて構える(0 から 0.33 まで)、右上から左下へ一気に振り下ろす(0.33 から 0.47 まで)、
-	// 下ろしたままゆっくり戻っていく(0.47 から 1 まで)の3つの部分に分かれる。窓は、振り下ろす部分だけにする。
+	// 下ろしたままゆっくり戻っていく(0.47 から 1 まで)の3つの部分に分かれる。攻撃が当たる時間は、振り下ろす部分だけにする。
 	// 実測(経過時間を 1/60 秒に固定): 0.33 のとき、剣先は高さ 1.45m で、ほぼ止まっている(1フレームに 0.01m)。
 	// 0.47 までの8フレームで、剣先は高さ 0.21m まで下がり、横に 2.5m 動く(1フレームに最大 0.69m)。0.47 から先は、1フレームに 0.05m 以下しか動かない
 	constexpr double HitWindowStart = 0.33;
@@ -467,7 +467,7 @@ namespace basecross
 			return;
 		}
 
-		// 振っている間だけ、当たりを調べる(窓の外では、中で何もしない)
+		// 振っている間だけ、当たりを調べる(攻撃が当たる時間でなければ、中で何もしない)
 		CheckAttackHit();
 
 		// 1回だけの再生が最後まで来て、混ぜ合わせも済んだら true になる
@@ -494,12 +494,12 @@ namespace basecross
 		// Animator がまだこのフレームの姿勢に剣を動かしていないため。次に読む正規化した時刻も同じ1フレーム前の物なので、時刻と姿勢はずれない
 		const Vec3 tipPosition = sword->GetTipPosition();
 		const Vec3 basePosition = sword->GetBladeBasePosition();
-		// 前のフレームの剣先を取り出して、すぐに今の剣先で覚え直す。窓の外でも毎フレーム覚え直すので、
-		// 窓に入った最初のフレームでも、剣先が「1フレームで通った道」だけが調べられる
+		// 前のフレームの剣先を取り出して、すぐに今の剣先で覚え直す。攻撃が当たる時間でなくても毎フレーム覚え直すので、
+		// 攻撃が当たる時間になった最初のフレームでも、剣先が「1フレームで通った道」だけが調べられる
 		const Vec3 previousTipPosition = m_previousTipPosition;
 		m_previousTipPosition = tipPosition;
 
-		// 時間の窓の外では調べない。構えただけ、振り終わりの戻りだけでは、当たらない
+		// 攻撃が当たる時間でなければ調べない。構えただけ、振り終わりの戻りだけでは、当たらない
 		const double progress = GetComponent<Animator>()->GetNormalizedTime(m_attackLayer);
 		if (progress < HitWindowStart || progress > HitWindowEnd)
 		{
@@ -509,12 +509,12 @@ namespace basecross
 		// ステージの一覧から、叩かれる物(Hittable)だけを取り出して、1つずつ調べる。樽も箱も、同じ手順で調べる。
 		// 当たりの調べ方は、線分と物の真ん中との距離。Physics::SphereCast も使えるが、使わなかった。
 		// SphereCast は、道の上で最初に当たった1つしか返さない。1回の振りで、並んだ箱に何個も当てたいので、1つずつ距離を調べるほうが向いている。
-		// 箱の数(壁は84個)ぶんの距離の計算は、窓の間(約8フレーム)だけなので軽い
+		// 箱の数(壁は84個)ぶんの距離の計算は、攻撃が当たる時間の間(約8フレーム)だけなので軽い
 		for (const std::shared_ptr<GameObject>& object : GetStage()->GetGameObjectVec())
 		{
 			const std::shared_ptr<Hittable> hittable = std::dynamic_pointer_cast<Hittable>(object);
 			// 叩かれる物でないものは飛ばす。動かない箱(床・階段など)も、CanBeHit が false なので飛ばす。
-			// 今の振りで、もう叩いた物も飛ばす。窓は何フレームも続くので、これが無いと、1回目で飛ばした樽を、すぐ次のフレームでまた叩いて壊してしまう
+			// 今の振りで、もう叩いた物も飛ばす。攻撃が当たる時間は何フレームも続くので、これが無いと、1回目で飛ばした樽を、すぐ次のフレームでまた叩いて壊してしまう
 			// (実測: 1回の振りの中で、1フレーム目に飛ばし、次のフレームで壊した)。箱も、毎フレーム力が加わって飛びすぎる。
 			// (A2 までは、叩いた樽がすぐ壊れてステージの一覧から外れたので、覚えなくてよかった)
 			if (!hittable || !hittable->CanBeHit() || IsAlreadyHitInThisSwing(object))

@@ -46,9 +46,9 @@ namespace basecross
 	constexpr float PutDownDistance = 0.8f;
 	// STEP2: 振る動きのレイヤーの名前(Animator の中で区別するための名前)
 	const std::wstring AttackLayerName = L"Attack";
-	// STEP3: 当たりを調べる時間の窓。振る動き全体を 0(始まり)から 1(終わり)とした正規化した時刻で、始まりと終わりを決める。
+	// STEP3: 攻撃が当たる時間(剣を振り下ろしている間のこと)。振る動き全体を 0(始まり)から 1(終わり)とした正規化した時刻で、始まりと終わりを決める。
 	// 振る動きは、剣を右上へ振り上げて構える(0 から 0.33 まで)、右上から左下へ一気に振り下ろす(0.33 から 0.47 まで)、
-	// 下ろしたままゆっくり戻っていく(0.47 から 1 まで)の3つの部分に分かれる。窓は、振り下ろす部分だけにする。
+	// 下ろしたままゆっくり戻っていく(0.47 から 1 まで)の3つの部分に分かれる。攻撃が当たる時間は、振り下ろす部分だけにする。
 	// 実測(経過時間を 1/60 秒に固定): 0.33 のとき、剣先は高さ 1.45m で、ほぼ止まっている(1フレームに 0.01m)。
 	// 0.47 までの8フレームで、剣先は高さ 0.21m まで下がり、横に 2.5m 動く(1フレームに最大 0.69m)。0.47 から先は、1フレームに 0.05m 以下しか動かない
 	constexpr double HitWindowStart = 0.33;
@@ -480,7 +480,7 @@ namespace basecross
 			return;
 		}
 
-		// STEP3: 振っている間だけ、当たりを調べる(窓の外では、中で何もしない)
+		// STEP3: 振っている間だけ、当たりを調べる(攻撃が当たる時間でなければ、中で何もしない)
 		CheckAttackHit();
 
 		// 1回だけの再生が最後まで来て、混ぜ合わせも済んだら true になる
@@ -507,12 +507,12 @@ namespace basecross
 		// Animator がまだこのフレームの姿勢に剣を動かしていないため。次に読む正規化した時刻も同じ1フレーム前の物なので、時刻と姿勢はずれない
 		const Vec3 tipPosition = sword->GetTipPosition();
 		const Vec3 basePosition = sword->GetBladeBasePosition();
-		// 前のフレームの剣先を取り出して、すぐに今の剣先で覚え直す。窓の外でも毎フレーム覚え直すので、
-		// 窓に入った最初のフレームでも、剣先が「1フレームで通った道」だけが調べられる
+		// 前のフレームの剣先を取り出して、すぐに今の剣先で覚え直す。攻撃が当たる時間でなくても毎フレーム覚え直すので、
+		// 攻撃が当たる時間になった最初のフレームでも、剣先が「1フレームで通った道」だけが調べられる
 		const Vec3 previousTipPosition = m_previousTipPosition;
 		m_previousTipPosition = tipPosition;
 
-		// 時間の窓の外では調べない。構えただけ、振り終わりの戻りだけでは、当たらない
+		// 攻撃が当たる時間でなければ調べない。構えただけ、振り終わりの戻りだけでは、当たらない
 		const double progress = GetComponent<Animator>()->GetNormalizedTime(m_attackLayer);
 		if (progress < HitWindowStart || progress > HitWindowEnd)
 		{
@@ -523,7 +523,7 @@ namespace basecross
 		for (const std::shared_ptr<GameObject>& object : GetStage()->GetGameObjectVec())
 		{
 			const std::shared_ptr<Barrel> barrel = std::dynamic_pointer_cast<Barrel>(object);
-			// 樽でない物は飛ばす。壊れた樽はステージの一覧から外れるので、同じ樽を窓の中で何度も壊すことは無い
+			// 樽でない物は飛ばす。壊れた樽はステージの一覧から外れるので、同じ樽を攻撃が当たる時間の間に何度も壊すことは無い
 			if (!barrel)
 			{
 				continue;
