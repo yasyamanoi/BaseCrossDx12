@@ -97,6 +97,13 @@ namespace basecross {
 		*/
 		//--------------------------------------------------------------------------------------
 		void WaitForGpuIdle();
+
+		// GPU が使い終わるまでリソースを持っておく(メッシュや画像のデストラクタから呼ぶ)。
+		// BaseDevice やフェンスが無いときは何もしない(呼んだ側の ComPtr でそのまま解放される)
+		static void DeferredRelease(const ComPtr<ID3D12Resource>& resource) noexcept;
+		size_t GetDeferredReleaseCount() const {
+			return m_deferredResources.size();
+		}
 		//--------------------------------------------------------------------------------------
 		/*!
 		@brief	1秒に１回更新される安定したFPSを得る
@@ -155,6 +162,16 @@ namespace basecross {
 		ComPtr<ID3D12Resource> m_renderTargets[FrameCount];
 		ComPtr<ID3D12Fence> m_fence;
 
+		// GPU が使い終わるのを待っているリソースと、待つフェンス値。
+		// m_scene より後に壊れるように、m_scene より前に置く
+		struct DeferredResource
+		{
+			ComPtr<ID3D12Resource> resource;
+			UINT64 fenceValue;
+		};
+		std::vector<DeferredResource> m_deferredResources;
+		std::mutex m_deferredMutex;
+
 		// BaseScene rendering resources
 		std::unique_ptr<BaseScene> m_scene;
 
@@ -177,6 +194,12 @@ namespace basecross {
 
 		// Singleton object so that worker threads can share members.
 		static BaseDevice* s_app;
+		// s_app が使える間だけ true
+		static bool s_deferredAvailable;
+
+		// GPU が使い終わったリソースを手放す
+		void ReleaseCompletedResources();
+		void ClearDeferredResources();
 
 		void LoadPipeline();
 		void LoadAssets();

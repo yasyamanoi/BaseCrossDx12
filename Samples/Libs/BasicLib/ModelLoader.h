@@ -308,7 +308,7 @@ namespace basecross {
 			return a;
 		}
 		//ノードの階層を、親が先になる順で集める
-		void CollectNodes(const aiNode* node, int parent, std::vector<int>& nodeOfMesh) {
+		void CollectNodes(const aiNode* node, int parent, std::vector<std::vector<int>>& nodesOfMesh) {
 			const int index = static_cast<int>(m_nodes.size());
 			Node n;
 			n.name = node->mName.C_Str();
@@ -319,13 +319,17 @@ namespace basecross {
 			m_nodes.push_back(n);
 			m_nodeIndex[n.name] = index;
 			for (unsigned int i = 0; i < node->mNumMeshes; i++) {
-				if (node->mMeshes[i] >= nodeOfMesh.size()) {
-					nodeOfMesh.resize(node->mMeshes[i] + 1, -1);
+				if (node->mMeshes[i] >= nodesOfMesh.size()) {
+					nodesOfMesh.resize(node->mMeshes[i] + 1);
 				}
-				nodeOfMesh[node->mMeshes[i]] = index;
+				//同じノードに同じ形が2回並んでいても、1回と数える
+				auto& nodes = nodesOfMesh[node->mMeshes[i]];
+				if (nodes.empty() || nodes.back() != index) {
+					nodes.push_back(index);
+				}
 			}
 			for (unsigned int i = 0; i < node->mNumChildren; i++) {
-				CollectNodes(node->mChildren[i], index, nodeOfMesh);
+				CollectNodes(node->mChildren[i], index, nodesOfMesh);
 			}
 		}
 		int GetBoneIndex(int nodeIndex) {
@@ -528,9 +532,9 @@ namespace basecross {
 				const size_t pos = modelFile.find_last_of(L"\\/");
 				m_modelDir = pos == std::wstring::npos ? std::wstring() : modelFile.substr(0, pos + 1);
 			}
-			std::vector<int> nodeOfMesh;
-			CollectNodes(pScene->mRootNode, -1, nodeOfMesh);
-			nodeOfMesh.resize(pScene->mNumMeshes, -1);
+			std::vector<std::vector<int>> nodesOfMesh;	//形ごとの、使っているノード(集めた順)
+			CollectNodes(pScene->mRootNode, -1, nodesOfMesh);
+			nodesOfMesh.resize(pScene->mNumMeshes);
 			m_restPose.nodes.resize(m_nodes.size());
 			for (size_t i = 0; i < m_nodes.size(); i++) {
 				aiMatrix4x4 inv = m_nodes[i].restGlobal;
@@ -562,7 +566,6 @@ namespace basecross {
 			});
 			for (unsigned int m : order) {
 				const aiMesh* pMesh = pScene->mMeshes[m];
-				const uint32_t baseVertex = static_cast<uint32_t>(m_vertices.size());
 				const uint32_t startIndex = static_cast<uint32_t>(m_indices.size());
 				//頂点ごとの影響ボーン
 				struct Influence { int bone; float weight; aiMatrix4x4 skin; };
@@ -581,64 +584,75 @@ namespace basecross {
 					}
 				}
 				//ボーンの無い頂点は、そのメッシュが属するノード自身を（疑似）ボーンにする。
-				//ノードの階層のアニメーションに追従する
-				const int meshNode = nodeOfMesh[m] >= 0 ? nodeOfMesh[m] : 0;
-				const aiMatrix4x4 nodeGlobal = m_nodes[meshNode].restGlobal;
-				int attachBone = -1;
-				for (unsigned int v = 0; v < pMesh->mNumVertices; v++) {
-					const aiVector3D srcPos = pMesh->mVertices[v];
-					const aiVector3D srcNormal = pMesh->HasNormals() ? pMesh->mNormals[v] : aiVector3D(0.0f, 1.0f, 0.0f);
-					auto& infl = influences[v];
-					std::sort(infl.begin(), infl.end(), [](const Influence& a, const Influence& b) { return a.weight > b.weight; });
-					if (infl.size() > 4) {
-						infl.resize(4);
-					}
-					float total = 0.0f;
-					for (auto& i : infl) {
-						total += i.weight;
-					}
-					ModelSkinVertex sv = {};
-					aiVector3D pos(0.0f, 0.0f, 0.0f);
-					aiVector3D normal(0.0f, 0.0f, 0.0f);
-					if (total > 1e-6f) {
-						for (size_t i = 0; i < infl.size(); i++) {
-							const float rate = infl[i].weight / total;
-							pos += (infl[i].skin * srcPos) * rate;
-							normal += (aiMatrix3x3(infl[i].skin) * srcNormal) * rate;
-							sv.bone[i] = static_cast<uint32_t>(infl[i].bone);
-							sv.weight[i] = rate;
-						}
-					}
-					else {
-						if (attachBone < 0) {
-							attachBone = GetBoneIndex(meshNode);
-						}
-						pos = nodeGlobal * srcPos;
-						normal = aiMatrix3x3(nodeGlobal) * srcNormal;
-						sv.bone[0] = static_cast<uint32_t>(attachBone);
-						sv.weight[0] = 1.0f;
-					}
-					normal.NormalizeSafe();
-					sv.position[0] = pos.x;
-					sv.position[1] = pos.y;
-					sv.position[2] = pos.z;
-					sv.normal[0] = normal.x;
-					sv.normal[1] = normal.y;
-					sv.normal[2] = normal.z;
-					if (pMesh->HasTextureCoords(0)) {
-						sv.uv[0] = pMesh->mTextureCoords[0][v].x;
-						sv.uv[1] = pMesh->mTextureCoords[0][v].y;
-					}
-					m_vertices.push_back(sv);
+				//ノードの階層のアニメーションに追従する。
+				//ボーンの無い形を複数のノードが使うときは、ノードごとに頂点とインデックスを出す。
+				//ほかは1回だけ(最後のノード。どのノードも使わない形は先頭のノード)
+				std::vector<int> useNodes;
+				if (pMesh->mNumBones == 0 && nodesOfMesh[m].size() > 1) {
+					useNodes = nodesOfMesh[m];
 				}
-				for (unsigned int f = 0; f < pMesh->mNumFaces; f++) {
-					const aiFace& face = pMesh->mFaces[f];
-					if (face.mNumIndices != 3) {
-						continue;
+				else {
+					useNodes.push_back(nodesOfMesh[m].empty() ? 0 : nodesOfMesh[m].back());
+				}
+				for (int meshNode : useNodes) {
+					const uint32_t baseVertex = static_cast<uint32_t>(m_vertices.size());
+					const aiMatrix4x4 nodeGlobal = m_nodes[meshNode].restGlobal;
+					int attachBone = -1;
+					for (unsigned int v = 0; v < pMesh->mNumVertices; v++) {
+						const aiVector3D srcPos = pMesh->mVertices[v];
+						const aiVector3D srcNormal = pMesh->HasNormals() ? pMesh->mNormals[v] : aiVector3D(0.0f, 1.0f, 0.0f);
+						auto& infl = influences[v];
+						std::sort(infl.begin(), infl.end(), [](const Influence& a, const Influence& b) { return a.weight > b.weight; });
+						if (infl.size() > 4) {
+							infl.resize(4);
+						}
+						float total = 0.0f;
+						for (auto& i : infl) {
+							total += i.weight;
+						}
+						ModelSkinVertex sv = {};
+						aiVector3D pos(0.0f, 0.0f, 0.0f);
+						aiVector3D normal(0.0f, 0.0f, 0.0f);
+						if (total > 1e-6f) {
+							for (size_t i = 0; i < infl.size(); i++) {
+								const float rate = infl[i].weight / total;
+								pos += (infl[i].skin * srcPos) * rate;
+								normal += (aiMatrix3x3(infl[i].skin) * srcNormal) * rate;
+								sv.bone[i] = static_cast<uint32_t>(infl[i].bone);
+								sv.weight[i] = rate;
+							}
+						}
+						else {
+							if (attachBone < 0) {
+								attachBone = GetBoneIndex(meshNode);
+							}
+							pos = nodeGlobal * srcPos;
+							normal = aiMatrix3x3(nodeGlobal) * srcNormal;
+							sv.bone[0] = static_cast<uint32_t>(attachBone);
+							sv.weight[0] = 1.0f;
+						}
+						normal.NormalizeSafe();
+						sv.position[0] = pos.x;
+						sv.position[1] = pos.y;
+						sv.position[2] = pos.z;
+						sv.normal[0] = normal.x;
+						sv.normal[1] = normal.y;
+						sv.normal[2] = normal.z;
+						if (pMesh->HasTextureCoords(0)) {
+							sv.uv[0] = pMesh->mTextureCoords[0][v].x;
+							sv.uv[1] = pMesh->mTextureCoords[0][v].y;
+						}
+						m_vertices.push_back(sv);
 					}
-					m_indices.push_back(baseVertex + face.mIndices[0]);
-					m_indices.push_back(baseVertex + face.mIndices[1]);
-					m_indices.push_back(baseVertex + face.mIndices[2]);
+					for (unsigned int f = 0; f < pMesh->mNumFaces; f++) {
+						const aiFace& face = pMesh->mFaces[f];
+						if (face.mNumIndices != 3) {
+							continue;
+						}
+						m_indices.push_back(baseVertex + face.mIndices[0]);
+						m_indices.push_back(baseVertex + face.mIndices[1]);
+						m_indices.push_back(baseVertex + face.mIndices[2]);
+					}
 				}
 				//同じマテリアルが続くときは、サブセットをまとめる
 				const uint32_t count = static_cast<uint32_t>(m_indices.size()) - startIndex;
@@ -656,7 +670,7 @@ namespace basecross {
 				}
 			}
 			if (m_boneNode.size() > kMaxBones) {
-				errorText = L"too many bones";
+				errorText = L"too many bones: " + std::to_wstring(m_boneNode.size()) + L" (max " + std::to_wstring(kMaxBones) + L")";
 				return false;
 			}
 			if (m_boneNode.empty()) {

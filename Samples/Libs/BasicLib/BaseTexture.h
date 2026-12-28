@@ -31,7 +31,7 @@ namespace basecross {
 		//SRVのハンドルを新しく払い出す
 		static CD3DX12_CPU_DESCRIPTOR_HANDLE NewSrvHandle(UINT& srvIndex);
 	public:
-		~BaseTexture() {}
+		~BaseTexture();	// リソースは GPU が使い終わってから解放する
 		//テクスチャの取得
 		ComPtr<ID3D12Resource> GetTexture() const {
 			return m_texture;

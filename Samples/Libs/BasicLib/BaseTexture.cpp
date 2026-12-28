@@ -9,6 +9,12 @@
 
 namespace basecross {
 
+	BaseTexture::~BaseTexture()
+	{
+		BaseDevice::DeferredRelease(m_texture);
+		BaseDevice::DeferredRelease(m_textureUploadHeap);
+	}
+
 	std::shared_ptr<BaseTexture>  BaseTexture::CreateBaseTextureFromFilePrim(ID3D12GraphicsCommandList* pCommandList,
 		const std::wstring& fileName, const CD3DX12_CPU_DESCRIPTOR_HANDLE& mapHandle) {
 		if (fileName == L"") {

@@ -24,6 +24,7 @@ namespace basecross {
 	
 
 	BaseDevice* BaseDevice::s_app = nullptr;
+	bool BaseDevice::s_deferredAvailable = false;
 
 	BaseDevice::BaseDevice(UINT width, UINT height, std::wstring name) :
 		PrimDevice(width, height, name),
@@ -58,6 +59,7 @@ namespace basecross {
 		}
 
 		s_app = this;
+		s_deferredAvailable = true;
 
 		m_gpuPreferenceToName[DXGI_GPU_PREFERENCE_UNSPECIFIED] = L"Unspecified";
 		m_gpuPreferenceToName[DXGI_GPU_PREFERENCE_MINIMUM_POWER] = L"Minimum power";
@@ -66,6 +68,52 @@ namespace basecross {
 
 	BaseDevice::~BaseDevice()
 	{
+		// この後に壊れるシーンやメッシュのリソースは、その場で解放する
+		s_deferredAvailable = false;
+	}
+
+	void BaseDevice::DeferredRelease(const ComPtr<ID3D12Resource>& resource) noexcept
+	{
+		if (!resource || !s_deferredAvailable || !s_app->m_fence)
+		{
+			return;
+		}
+		try
+		{
+			std::lock_guard<std::mutex> lock(s_app->m_deferredMutex);
+			// 今のフレームの終わりに Signal する値。ここまで進めば GPU は使い終わっている
+			s_app->m_deferredResources.push_back({ resource, s_app->m_fenceValues[s_app->m_frameIndex] });
+		}
+		catch (...)
+		{
+			// 登録できないときは、呼んだ側でそのまま解放される(デストラクタから例外は出さない)
+		}
+	}
+
+	void BaseDevice::ReleaseCompletedResources()
+	{
+		if (m_deferredResources.empty())
+		{
+			return;
+		}
+		// 描画が進まない間(最小化中など)はフェンスが進まないので、待って全部手放す
+		if (!m_windowVisible)
+		{
+			WaitForGpuIdle();
+			ClearDeferredResources();
+			return;
+		}
+		const UINT64 completed = m_fence->GetCompletedValue();
+		std::lock_guard<std::mutex> lock(m_deferredMutex);
+		m_deferredResources.erase(std::remove_if(m_deferredResources.begin(), m_deferredResources.end(),
+			[completed](const DeferredResource& item) { return item.fenceValue <= completed; }),
+			m_deferredResources.end());
+	}
+
+	void BaseDevice::ClearDeferredResources()
+	{
+		std::lock_guard<std::mutex> lock(m_deferredMutex);
+		m_deferredResources.clear();
 	}
 
 	void BaseDevice::OnInit()
@@ -268,6 +316,8 @@ namespace basecross {
 		{
 			m_uiLayer.reset();
 		}
+		// GPU を待った後なので、持っているリソースは全部手放す
+		ClearDeferredResources();
 		m_fence.Reset();
 
 		ResetComPtrArray(&m_renderTargets);
@@ -387,6 +437,9 @@ namespace basecross {
 	{
 		m_timer.Tick();
 		CalculateFrameStats();
+		ReleaseCompletedResources();
+		//このフレームの定数は、毎回先頭から書き直す
+		m_scene->GetCurrentFrameResource()->ResetConstants();
 		m_scene->Update(m_timer.GetElapsedSeconds());
 		//更新の途中で入れ替えた古いステージを手放す
 		m_scene->ReleaseRetiredStages();
@@ -490,6 +543,7 @@ namespace basecross {
 		{
 			// Do nothing, currently attached adapter is unresponsive.
 		}
+		ClearDeferredResources();
 		CloseHandle(m_fenceEvent);
 		if (m_adapterChangeEvent)
 		{

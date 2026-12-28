@@ -54,7 +54,7 @@ namespace basecross {
 	class PCTStaticDraw : public Component {
 		StaticDrawState m_state;
 		UnlitConstant m_constant;
-		size_t m_constantIndex;
+		D3D12_GPU_VIRTUAL_ADDRESS m_constantAddress = 0;
 		//コンストラクタで作ったメッシュ(Component::m_mesh は weak_ptr なので、ここで持ち続ける)
 		std::shared_ptr<BaseMesh> m_ownMesh;
 		//今の設定に合うパイプラインステートを得る(プールに無ければ作る)

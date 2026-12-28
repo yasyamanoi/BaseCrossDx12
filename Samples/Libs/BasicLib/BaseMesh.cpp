@@ -9,6 +9,22 @@
 
 namespace basecross {
 
+	BaseMesh::~BaseMesh()
+	{
+		BaseDevice::DeferredRelease(m_vertexBuffer);
+		BaseDevice::DeferredRelease(m_indexBuffer);
+		BaseDevice::DeferredRelease(m_vertexBufferUploadHeap);
+		BaseDevice::DeferredRelease(m_indexBufferUploadHeap);
+		if (m_dynamic) {
+			for (auto& buffer : m_dynamic->m_vertexBuffers) {
+				BaseDevice::DeferredRelease(buffer);
+			}
+			for (auto& buffer : m_dynamic->m_indexBuffers) {
+				BaseDevice::DeferredRelease(buffer);
+			}
+		}
+	}
+
 	//--------------------------------------------------------------------------------------
 	///	Assimpローダー
 	//--------------------------------------------------------------------------------------

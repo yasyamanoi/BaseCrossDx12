@@ -242,7 +242,7 @@ namespace basecross {
 	protected:
 		BaseMesh() :m_BaseAssimp(nullptr){}
 	public:
-		~BaseMesh() {}
+		~BaseMesh();	// バッファは GPU が使い終わってから解放する
 		//--------------------------------------------------------------------------------------
 		/*!
 		@brief	頂点バッファの取得.<br />

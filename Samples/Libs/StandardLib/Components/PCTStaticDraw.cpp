@@ -14,15 +14,13 @@ namespace basecross {
 	IMPLEMENT_DX12SHADER(PSPCTStatic, App::GetShadersDir() + L"PSPCTStatic.cso")
 
 	PCTStaticDraw::PCTStaticDraw(const std::shared_ptr<GameObject>& gameObjectPtr) :
-		Component(gameObjectPtr),
-		m_constantIndex(0)
+		Component(gameObjectPtr)
 	{
 	}
 
 	PCTStaticDraw::PCTStaticDraw(const std::shared_ptr<GameObject>& gameObjectPtr,
 		const std::vector<VertexPositionColorTexture>& vertices, const std::vector<uint32_t>& indices) :
-		Component(gameObjectPtr),
-		m_constantIndex(0)
+		Component(gameObjectPtr)
 	{
 		ID3D12GraphicsCommandList* pCommandList = BaseScene::Get()->m_pTgtCommandList;
 		//自分用のメッシュを作って持ち続ける。描くときもこれを使う(SetBaseMesh でほかのメッシュを指定すればそちらが優先)
@@ -31,14 +29,6 @@ namespace basecross {
 	}
 
 	void PCTStaticDraw::OnCreate() {
-		auto pBaseScene = BaseScene::Get();
-		auto& frameResources = pBaseScene->GetFrameResources();
-		auto pBaseDevice = BaseDevice::GetBaseDevice();
-		//コンスタントバッファ(フレームごと)
-		for (size_t i = 0; i < BaseDevice::FrameCount; i++) {
-			m_constantIndex =
-				frameResources[i]->AddBaseConstantBufferSet<UnlitConstant>(pBaseDevice->GetD3D12Device());
-		}
 	}
 
 	ComPtr<ID3D12PipelineState> PCTStaticDraw::GetCurrentPipelineState() {
@@ -74,14 +64,14 @@ namespace basecross {
 	}
 
 	void PCTStaticDraw::OnCommitConstantBuffers() {
-		auto pCurrentFrameResource = BaseScene::Get()->GetCurrentFrameResource();
-		memcpy(pCurrentFrameResource->m_baseConstantBufferSetVec[m_constantIndex].m_pBaseConstantBufferWO,
-			&m_constant, sizeof(m_constant));
+		m_constantAddress = BaseScene::Get()->GetCurrentFrameResource()->WriteConstants(m_constant);
 	}
 
 	void PCTStaticDraw::OnSceneDraw(ID3D12GraphicsCommandList* pCommandList) {
-		auto pBaseScene = BaseScene::Get();
-		auto pCurrentFrameResource = pBaseScene->GetCurrentFrameResource();
+		//まだ書いていなければ描かない
+		if (!m_constantAddress) {
+			return;
+		}
 		//Component::m_mesh は weak_ptr。外れていたら、コンストラクタで作ったメッシュを使う
 		auto mesh = GetBaseMesh();
 		if (!mesh) {
@@ -94,7 +84,7 @@ namespace basecross {
 		auto pipelineState = GetCurrentPipelineState();
 		pCommandList->SetPipelineState(pipelineState.Get());
 		StaticDrawUtil::SetDrawResources(pCommandList,
-			pCurrentFrameResource->m_baseConstantBufferSetVec[m_constantIndex].m_baseConstantBuffer->GetGPUVirtualAddress(),
+			m_constantAddress,
 			texture, m_state.m_textureWrapEnabled);
 		//Draw
 		const UINT numIndices = mesh->GetNumIndices();

@@ -14,15 +14,13 @@ namespace basecross {
 	IMPLEMENT_DX12SHADER(PSPNTStatic, App::GetShadersDir() + L"PSPNTStatic.cso")
 
 	PNTStaticDraw::PNTStaticDraw(const std::shared_ptr<GameObject>& gameObjectPtr) :
-		Component(gameObjectPtr),
-		m_constantIndex(0)
+		Component(gameObjectPtr)
 	{
 	}
 
 	PNTStaticDraw::PNTStaticDraw(const std::shared_ptr<GameObject>& gameObjectPtr,
 		const std::vector<VertexPositionNormalTexture>& vertices, const std::vector<uint32_t>& indices) :
-		Component(gameObjectPtr),
-		m_constantIndex(0)
+		Component(gameObjectPtr)
 	{
 		ID3D12GraphicsCommandList* pCommandList = BaseScene::Get()->m_pTgtCommandList;
 		//自分用のメッシュを作って持ち続ける。描くときもこれを使う(SetBaseMesh でほかのメッシュを指定すればそちらが優先)
@@ -31,14 +29,6 @@ namespace basecross {
 	}
 
 	void PNTStaticDraw::OnCreate() {
-		auto pBaseScene = BaseScene::Get();
-		auto& frameResources = pBaseScene->GetFrameResources();
-		auto pBaseDevice = BaseDevice::GetBaseDevice();
-		//コンスタントバッファ(フレームごと)
-		for (size_t i = 0; i < BaseDevice::FrameCount; i++) {
-			m_constantIndex =
-				frameResources[i]->AddBaseConstantBufferSet<StaticLitConstant>(pBaseDevice->GetD3D12Device());
-		}
 	}
 
 	ComPtr<ID3D12PipelineState> PNTStaticDraw::GetCurrentPipelineState() {
@@ -70,14 +60,14 @@ namespace basecross {
 	}
 
 	void PNTStaticDraw::OnCommitConstantBuffers() {
-		auto pCurrentFrameResource = BaseScene::Get()->GetCurrentFrameResource();
-		memcpy(pCurrentFrameResource->m_baseConstantBufferSetVec[m_constantIndex].m_pBaseConstantBufferWO,
-			&m_constant, sizeof(m_constant));
+		m_constantAddress = BaseScene::Get()->GetCurrentFrameResource()->WriteConstants(m_constant);
 	}
 
 	void PNTStaticDraw::OnSceneDraw(ID3D12GraphicsCommandList* pCommandList) {
-		auto pBaseScene = BaseScene::Get();
-		auto pCurrentFrameResource = pBaseScene->GetCurrentFrameResource();
+		//まだ書いていなければ描かない
+		if (!m_constantAddress) {
+			return;
+		}
 		//Component::m_mesh は weak_ptr。外れていたら、コンストラクタで作ったメッシュを使う
 		auto mesh = GetBaseMesh();
 		if (!mesh) {
@@ -93,7 +83,7 @@ namespace basecross {
 		auto pipelineState = GetCurrentPipelineState();
 		pCommandList->SetPipelineState(pipelineState.Get());
 		StaticDrawUtil::SetDrawResources(pCommandList,
-			pCurrentFrameResource->m_baseConstantBufferSetVec[m_constantIndex].m_baseConstantBuffer->GetGPUVirtualAddress(),
+			m_constantAddress,
 			GetBaseTexture(), m_state.m_textureWrapEnabled, m_lit.m_ownShadowActive);
 		//Draw
 		pCommandList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);

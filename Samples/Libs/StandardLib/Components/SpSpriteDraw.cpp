@@ -113,6 +113,14 @@ namespace basecross {
 		return 0;
 	}
 
+	SpPCTSpriteDraw::~SpPCTSpriteDraw() {
+		//バッファは GPU が使い終わってから解放する
+		for (auto& buffer : m_vertexBuffers) {
+			BaseDevice::DeferredRelease(buffer);
+		}
+		BaseDevice::DeferredRelease(m_indexBuffer);
+	}
+
 	//頂点の設定（数が違うときは例外）
 	void SpPCTSpriteDraw::SetVertices(const std::vector<VertexPositionColorTexture>& vertices) {
 		if (vertices.size() != m_vertices.size()) {
@@ -128,13 +136,6 @@ namespace basecross {
 	void SpPCTSpriteDraw::OnCreate() {
 		ID3D12GraphicsCommandList* pCommandList = BaseScene::Get()->m_pTgtCommandList;
 		auto pBaseScene = BaseScene::Get();
-		auto& frameResources = pBaseScene->GetFrameResources();
-		auto pBaseDevice = BaseDevice::GetBaseDevice();
-		//シンプルコンスタントバッファ
-		for (size_t i = 0; i < BaseDevice::FrameCount; i++) {
-			m_constantIndex =
-				frameResources[i]->AddBaseConstantBufferSet<SimpleConstant>(pBaseDevice->GetD3D12Device());
-		}
 		// シーンパイプラインステート
 		{
 			ComPtr<ID3D12PipelineState> alphaPipelineState
@@ -217,22 +218,20 @@ namespace basecross {
 	}
 
 	void SpPCTSpriteDraw::OnCommitConstantBuffers() {
-		auto scene = dynamic_cast<Scene*>(BaseScene::Get());
-		auto pCurrentFrameResource = scene->GetCurrentFrameResource();
 		//シーン
-		memcpy(pCurrentFrameResource->m_baseConstantBufferSetVec[m_constantIndex].m_pBaseConstantBufferWO,
-			&m_spriteConstant, sizeof(m_spriteConstant));
+		m_constantAddress = BaseScene::Get()->GetCurrentFrameResource()->WriteConstants(m_spriteConstant);
 		//頂点を現在のフレームのバッファへ写す（毎フレーム）
 		memcpy(m_pVertexBufferWOs[GetCurrentFrameIndex()], m_vertices.data(),
 			sizeof(VertexPositionColorTexture) * m_vertices.size());
 	}
 
 	void SpPCTSpriteDraw::OnSceneDraw(ID3D12GraphicsCommandList* pCommandList) {
+		//まだ書いていなければ描かない
+		if (!m_constantAddress) {
+			return;
+		}
 		//		ID3D12GraphicsCommandList* pCommandList = BaseScene::Get()->m_pTgtCommandList;
 		auto pBaseScene = BaseScene::Get();
-		auto& frameResources = pBaseScene->GetFrameResources();
-		auto pCurrentFrameResource = pBaseScene->GetCurrentFrameResource();
-		auto pBaseDevice = BaseDevice::GetBaseDevice();
 		auto& viewport = pBaseScene->GetViewport();
 		auto& scissorRect = pBaseScene->GetScissorRect();
 		auto depthDsvs = pBaseScene->GetDepthDsvs();
@@ -278,7 +277,7 @@ namespace basecross {
 			//Cbv
 			// Set scene constant buffer.
 			pCommandList->SetGraphicsRootConstantBufferView(pBaseScene->GetGpuSlotID(L"b0"),
-				pCurrentFrameResource->m_baseConstantBufferSetVec[m_constantIndex].m_baseConstantBuffer->GetGPUVirtualAddress());
+				m_constantAddress);
 			//Draw
 			pCommandList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 			//現在のフレームの頂点バッファビューを使う
