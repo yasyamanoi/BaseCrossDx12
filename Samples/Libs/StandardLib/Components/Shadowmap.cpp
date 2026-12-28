@@ -29,13 +29,7 @@ namespace basecross {
 	void Shadowmap::OnCreate() {
 		ID3D12GraphicsCommandList* pCommandList = BaseScene::Get()->m_pTgtCommandList;
 		auto pBaseScene = BaseScene::Get();
-		auto& frameResources = pBaseScene->GetFrameResources();
 		auto pBaseDevice = BaseDevice::GetBaseDevice();
-		//シャドウマップのコンスタントバッファ
-		for (size_t i = 0; i < BaseDevice::FrameCount; i++) {
-			m_shadowConstantBufferIndex =
-				frameResources[i]->AddBaseConstantBufferSet<ShadowConstantBuffer>(pBaseDevice->GetD3D12Device());
-		}
 		// シャドウマップパイプラインステート
 		{
 			ComPtr<ID3D12PipelineState> PNTShadowmapPipelineState
@@ -137,25 +131,25 @@ namespace basecross {
 	}
 
 	void Shadowmap::OnCommitConstantBuffers() {
-		auto scene = dynamic_cast<Scene*>(BaseScene::Get());
-		auto pCurrentFrameResource = scene->GetCurrentFrameResource();
 		//シャドウマップ
-		memcpy(pCurrentFrameResource->m_baseConstantBufferSetVec[m_shadowConstantBufferIndex].m_pBaseConstantBufferWO,
-			&m_shadowConstantBuffer, sizeof(m_shadowConstantBuffer));
+		m_shadowConstantAddress = BaseScene::Get()->GetCurrentFrameResource()->WriteConstants(m_shadowConstantBuffer);
 	}
 
 	void Shadowmap::OnShadowDraw(ID3D12GraphicsCommandList* pCommandList) {
+		//まだ書いていなければ描かない
+		if (!m_shadowConstantAddress) {
+			return;
+		}
 		//		ID3D12GraphicsCommandList* pCommandList = BaseScene::Get()->m_pTgtCommandList;
 		auto mesh = GetBaseMesh();
 		if (mesh) {
 			auto pBaseScene = BaseScene::Get();
-			auto pCurrentFrameResource = pBaseScene->GetCurrentFrameResource();
 			//静的メッシュ用のパイプラインステートに明示的に切り替える（ボーン用の影など、ほかの影の後でも正しく描くため）
 			pCommandList->SetPipelineState(PipelineStatePool::GetPipelineState(L"PNTShadowmap", true).Get());
 			//Cbv
 			// Set shadow constant buffer.
 			pCommandList->SetGraphicsRootConstantBufferView(pBaseScene->GetGpuSlotID(L"b0"),
-				pCurrentFrameResource->m_baseConstantBufferSetVec[m_shadowConstantBufferIndex].m_baseConstantBuffer->GetGPUVirtualAddress());
+				m_shadowConstantAddress);
 			// Draw
 			pCommandList->IASetVertexBuffers(0, 1, &mesh->GetVertexBufferView());
 			pCommandList->IASetIndexBuffer(&mesh->GetIndexBufferView());
@@ -252,16 +246,19 @@ namespace basecross {
 	}
 
 	void ShadowmapBone::OnShadowDraw(ID3D12GraphicsCommandList* pCommandList) {
+		//まだ書いていなければ描かない
+		if (!m_shadowConstantAddress) {
+			return;
+		}
 		auto mesh = GetBaseMesh();
 		if (!mesh) {
 			return;
 		}
 		auto pBaseScene = BaseScene::Get();
-		auto pCurrentFrameResource = pBaseScene->GetCurrentFrameResource();
 		//ボーン用のパイプラインステート
 		pCommandList->SetPipelineState(PipelineStatePool::GetPipelineState(L"PNTBoneShadowmap", true).Get());
 		pCommandList->SetGraphicsRootConstantBufferView(pBaseScene->GetGpuSlotID(L"b0"),
-			pCurrentFrameResource->m_baseConstantBufferSetVec[m_shadowConstantBufferIndex].m_baseConstantBuffer->GetGPUVirtualAddress());
+			m_shadowConstantAddress);
 		pCommandList->IASetVertexBuffers(0, 1, &mesh->GetVertexBufferView());
 		pCommandList->IASetIndexBuffer(&mesh->GetIndexBufferView());
 		pCommandList->DrawIndexedInstanced(mesh->GetNumIndices(), 1, 0, 0, 0);

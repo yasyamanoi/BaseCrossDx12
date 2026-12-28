@@ -25,7 +25,7 @@ namespace basecross {
 		bool m_blendAdditive;
 	protected:
 		SimpleConstant m_simpleConstant;
-		size_t m_constantIndex;
+		D3D12_GPU_VIRTUAL_ADDRESS m_constantAddress = 0;
 		//オリジナルメッシュ
 		std::shared_ptr<BaseMesh> m_mesh;
 		explicit SpStaticDraw(const std::shared_ptr<GameObject>& gameObjectPtr) :

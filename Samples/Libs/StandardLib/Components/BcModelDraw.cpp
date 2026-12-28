@@ -15,15 +15,9 @@ namespace basecross {
 	}
 
 	void BcPNTModelDraw::EnsureMaterialBuffers(size_t count) {
-		auto pBaseScene = BaseScene::Get();
-		auto& frameResources = pBaseScene->GetFrameResources();
-		auto pBaseDevice = BaseDevice::GetBaseDevice();
-		while (m_materialBufferIndex.size() < count) {
-			size_t index = 0;
-			for (size_t i = 0; i < BaseDevice::FrameCount; i++) {
-				index = frameResources[i]->AddBaseConstantBufferSet<BasicConstant>(pBaseDevice->GetD3D12Device());
-			}
-			m_materialBufferIndex.push_back(index);
+		//数が変わったら作り直す。書くまでは 0 なので描かない
+		if (m_materialAddress.size() != count) {
+			m_materialAddress.assign(count, 0);
 		}
 	}
 
@@ -110,12 +104,11 @@ namespace basecross {
 	}
 
 	void BcPNTModelDraw::OnCommitConstantBuffers() {
-		auto scene = dynamic_cast<Scene*>(BaseScene::Get());
-		auto pCurrentFrameResource = scene->GetCurrentFrameResource();
-		const size_t count = (std::min)(m_materialConstants.size(), m_materialBufferIndex.size());
+		auto pCurrentFrameResource = BaseScene::Get()->GetCurrentFrameResource();
+		std::fill(m_materialAddress.begin(), m_materialAddress.end(), 0);
+		const size_t count = (std::min)(m_materialConstants.size(), m_materialAddress.size());
 		for (size_t i = 0; i < count; i++) {
-			memcpy(pCurrentFrameResource->m_baseConstantBufferSetVec[m_materialBufferIndex[i]].m_pBaseConstantBufferWO,
-				&m_materialConstants[i], sizeof(BasicConstant));
+			m_materialAddress[i] = pCurrentFrameResource->WriteConstants(m_materialConstants[i]);
 		}
 	}
 
@@ -126,11 +119,10 @@ namespace basecross {
 		}
 		const auto& materials = m_model->GetMaterials();
 		const auto& subsets = m_model->GetSubsets();
-		if (m_materialBufferIndex.size() < materials.size() || m_materialConstants.size() < materials.size()) {
+		if (m_materialAddress.size() < materials.size() || m_materialConstants.size() < materials.size()) {
 			return;
 		}
 		auto pBaseScene = BaseScene::Get();
-		auto pCurrentFrameResource = pBaseScene->GetCurrentFrameResource();
 		const bool objectAlpha = GetGameObject()->IsAlphaActive();
 		pCommandList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 		pCommandList->IASetVertexBuffers(0, 1, &mesh->GetVertexBufferView());
@@ -139,6 +131,9 @@ namespace basecross {
 		for (int pass = 0; pass < 2; pass++) {
 			for (auto& subset : subsets) {
 				if (subset.materialIndex >= materials.size()) {
+					continue;
+				}
+				if (!m_materialAddress[subset.materialIndex]) {
 					continue;
 				}
 				const ModelMaterial& material = materials[subset.materialIndex];
@@ -169,7 +164,7 @@ namespace basecross {
 				}
 				//このマテリアルのコンスタントバッファ
 				pCommandList->SetGraphicsRootConstantBufferView(pBaseScene->GetGpuSlotID(L"b0"),
-					pCurrentFrameResource->m_baseConstantBufferSetVec[m_materialBufferIndex[subset.materialIndex]].m_baseConstantBuffer->GetGPUVirtualAddress());
+					m_materialAddress[subset.materialIndex]);
 				pCommandList->DrawIndexedInstanced(subset.indexCount, 1, subset.startIndex, 0, 0);
 			}
 		}

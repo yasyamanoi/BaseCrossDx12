@@ -20,7 +20,7 @@ namespace basecross {
 	class BcPNTBoneDraw : public Component {
 	protected:
 		BasicConstant m_constantBuffer;
-		size_t m_constantBufferIndex;
+		D3D12_GPU_VIRTUAL_ADDRESS m_constantAddress = 0;
 		//自分自身に影を描画するかどうか
 		bool m_ownShadowActive;
 		//フォグが有効かどうか

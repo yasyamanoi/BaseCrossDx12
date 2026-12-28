@@ -44,7 +44,7 @@ namespace basecross {
 		static float m_posAdjustment;
 	protected:
 		ShadowConstantBuffer m_shadowConstantBuffer;
-		size_t m_shadowConstantBufferIndex;
+		D3D12_GPU_VIRTUAL_ADDRESS m_shadowConstantAddress = 0;
 	public:
 		//--------------------------------------------------------------------------------------
 		/*!

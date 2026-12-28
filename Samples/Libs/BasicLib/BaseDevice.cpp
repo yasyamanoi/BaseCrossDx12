@@ -387,6 +387,8 @@ namespace basecross {
 	{
 		m_timer.Tick();
 		CalculateFrameStats();
+		//このフレームの定数は、毎回先頭から書き直す
+		m_scene->GetCurrentFrameResource()->ResetConstants();
 		m_scene->Update(m_timer.GetElapsedSeconds());
 		//更新の途中で入れ替えた古いステージを手放す
 		m_scene->ReleaseRetiredStages();

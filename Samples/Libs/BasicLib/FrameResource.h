@@ -29,8 +29,42 @@ namespace basecross {
 		void* m_pBaseConstantBufferWO; // WRITE-ONLY pointers to the constant base buffer
 	};
 
+	//--------------------------------------------------------------------------------------
+	///	定数バッファの切り出し役。大きいアップロード用バッファを Map したまま持ち、
+	///	先頭から 256 バイト単位で切り出す。足りなければバッファを足して、次からも使う
+	//--------------------------------------------------------------------------------------
+	class ConstantBufferAllocator
+	{
+		struct Page
+		{
+			ComPtr<ID3D12Resource> buffer;
+			uint8_t* mapped = nullptr;	// 書き込み専用
+			size_t size = 0;
+		};
+		ComPtr<ID3D12Device> m_device;
+		std::vector<Page> m_pages;
+		size_t m_pageIndex = 0;
+		size_t m_offset = 0;
+		size_t m_usedBytes = 0;
+		void AddPage(size_t size);
+	public:
+		static constexpr size_t PageSize = 1024 * 1024;
+		explicit ConstantBufferAllocator(ID3D12Device* pDevice);
+		// 中身を書いて、その GPU の場所を返す
+		D3D12_GPU_VIRTUAL_ADDRESS Write(const void* pData, size_t size);
+		// 先頭に戻す(バッファは持ったまま)
+		void Reset() {
+			m_pageIndex = 0;
+			m_offset = 0;
+			m_usedBytes = 0;
+		}
+		size_t GetBufferCount() const { return m_pages.size(); }
+		size_t GetUsedBytes() const { return m_usedBytes; }
+	};
+
 	class FrameResource
 	{
+		ConstantBufferAllocator m_constantAllocator;
 	public:
 		// Performance tip: Minimize the number of command allocators and command lists.
 		// Each open command list needs it's own command allocator.
@@ -47,6 +81,23 @@ namespace basecross {
 		virtual ~FrameResource();
 
 		virtual void InitFrame();
+
+		// 定数をこのフレームの場所に書いて、GPU の場所を返す。
+		// 返す場所が使えるのは、書いたフレームの間だけ。毎フレーム書き直す
+		template<typename T>
+		D3D12_GPU_VIRTUAL_ADDRESS WriteConstants(const T& data) {
+			return m_constantAllocator.Write(&data, sizeof(T));
+		}
+		// このフレームの定数を先頭から書き直す。GPU がこのフレームを使い終えた後に呼ぶ
+		void ResetConstants() {
+			m_constantAllocator.Reset();
+		}
+		size_t GetConstantBufferCount() const {
+			return m_constantAllocator.GetBufferCount();
+		}
+		size_t GetConstantBytesUsed() const {
+			return m_constantAllocator.GetUsedBytes();
+		}
 
 		template<typename T>
 		size_t AddBaseConstantBufferSet(ID3D12Device* pDevice) {
