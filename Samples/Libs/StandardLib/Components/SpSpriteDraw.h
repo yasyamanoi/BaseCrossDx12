@@ -65,7 +65,7 @@ namespace basecross {
 		void SetVertices(const std::vector<VertexPositionColorTexture>& vertices);
 		SpPCTSpriteDraw(const std::shared_ptr<GameObject>& gameObjectPtr,
 			std::vector<VertexPositionColorTexture>& Vertices, std::vector<uint32_t>& indices);
-		virtual ~SpPCTSpriteDraw() {}
+		virtual ~SpPCTSpriteDraw();
 		//初期化
 		virtual void OnCreate() override;
 		//操作

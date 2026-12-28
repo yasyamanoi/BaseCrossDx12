@@ -113,6 +113,14 @@ namespace basecross {
 		return 0;
 	}
 
+	SpPCTSpriteDraw::~SpPCTSpriteDraw() {
+		//バッファは GPU が使い終わってから解放する
+		for (auto& buffer : m_vertexBuffers) {
+			BaseDevice::DeferredRelease(buffer);
+		}
+		BaseDevice::DeferredRelease(m_indexBuffer);
+	}
+
 	//頂点の設定（数が違うときは例外）
 	void SpPCTSpriteDraw::SetVertices(const std::vector<VertexPositionColorTexture>& vertices) {
 		if (vertices.size() != m_vertices.size()) {
