@@ -12,12 +12,9 @@ namespace basecross {
 	std::map<std::wstring, ComPtr<ID3D12PipelineState>> PipelineStatePool::m_pipelineStateMap;
 
 	ComPtr<ID3D12PipelineState> PipelineStatePool::GetPipelineState(const std::wstring& key, bool ExceptionActive) {
-		auto it = m_pipelineStateMap.begin();
-		while (it != m_pipelineStateMap.end()) {
-			if (it->first == key) {
-				return it->second;
-			}
-			it++;
+		auto it = m_pipelineStateMap.find(key);
+		if (it != m_pipelineStateMap.end()) {
+			return it->second;
 		}
 		if (ExceptionActive) {
 			throw BaseException(
