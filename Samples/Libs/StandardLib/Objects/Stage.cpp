@@ -204,12 +204,20 @@ namespace basecross {
 
 
 	void Stage::SetWaitToObjectVec() {
-		if (!m_waitRemoveObjectVec.empty()) {
-			for (auto Ptr : m_waitRemoveObjectVec) {
-				RemoveTargetGameObject(Ptr);
+		//OnDestroy の中から RemoveGameObject されても壊れないように、別の変数へ移してから処理する(その分は次のフレーム)
+		std::vector<std::shared_ptr<GameObject>> removeObjects;
+		removeObjects.swap(m_waitRemoveObjectVec);
+		for (auto& Ptr : removeObjects) {
+			RemoveTargetGameObject(Ptr);
+			//追加を待っている(作った直後の)オブジェクトは、追加せずに削除する
+			auto it = std::find(m_waitAddObjectVec.begin(), m_waitAddObjectVec.end(), Ptr);
+			if (it != m_waitAddObjectVec.end()) {
+				//OnDestroy で追加待ちが増えてもよいように、先に外す
+				m_waitAddObjectVec.erase(it);
+				Ptr->ComponentDestroy();
+				Ptr->OnDestroy();
 			}
 		}
-		m_waitRemoveObjectVec.clear();
 		if (!m_waitAddObjectVec.empty()) {
 			for (auto Ptr : m_waitAddObjectVec) {
 				m_gameObjectVec.push_back(Ptr);
@@ -344,6 +352,13 @@ namespace basecross {
 
 	void Stage::RemoveGameObject(const std::shared_ptr<GameObject>& Obj) {
 		for (auto ptr : GetGameObjectVec()) {
+			if (Obj == ptr) {
+				RemoveBackGameObject(Obj);
+				return;
+			}
+		}
+		//作った直後で、まだ追加を待っているオブジェクト
+		for (auto ptr : m_waitAddObjectVec) {
 			if (Obj == ptr) {
 				RemoveBackGameObject(Obj);
 				return;
