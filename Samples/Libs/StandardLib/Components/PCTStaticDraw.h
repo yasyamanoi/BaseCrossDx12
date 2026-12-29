@@ -47,6 +47,7 @@ namespace basecross {
 	描き方: 何も書かないと不透明。物(GameObject)の SetAlphaActive(true) で半透明、
 	SetBlendAdditive(true) で加算、SetBlendMultiply(true) で乗算(この2つは SetAlphaActive が false でもその描き方で描く)。
 	乗算のときは、透明度 a が 1 で ふつうの乗算、0 で何も変えない(白を掛ける)。
+	描く面は SetDrawFace で選ぶ(既定は両面)。<br />
 	影は受けない・落とさない(Shadowmap は付けない)
 	*/
 	//--------------------------------------------------------------------------------------
@@ -112,6 +113,13 @@ namespace basecross {
 		}
 		void SetUVScale(const Vec2& scale) {
 			m_state.m_uvScale = scale;
+		}
+		//描く面(既定は DrawFace::Both=両面)。影(Shadowmap)は、この設定に関係なく表の面だけで作る
+		DrawFace GetDrawFace()const {
+			return m_state.m_drawFace;
+		}
+		void SetDrawFace(DrawFace drawFace) {
+			m_state.m_drawFace = drawFace;
 		}
 
 		virtual void OnCreate()override;

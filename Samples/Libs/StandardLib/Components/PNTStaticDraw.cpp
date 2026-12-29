@@ -53,7 +53,7 @@ namespace basecross {
 			PSPNTStatic::GetPtr()->GetShaderComPtr()->GetBufferSize()
 		};
 		//影の有無は定数で切り替えるので、パイプラインステートは同じ
-		return StaticDrawUtil::GetPipelineState(L"PNTStatic", layout, vs, ps, kind, true);
+		return StaticDrawUtil::GetPipelineState(L"PNTStatic", layout, vs, ps, kind, true, m_state.m_drawFace);
 	}
 
 	void PNTStaticDraw::OnUpdateConstantBuffers() {
