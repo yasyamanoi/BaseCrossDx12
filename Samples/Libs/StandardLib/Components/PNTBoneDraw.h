@@ -48,7 +48,7 @@ namespace basecross {
 		StaticLitState m_lit;
 		/// このコンポーネント1つ分の定数(PNTModelDraw では、材質ごとの定数の元になる)
 		PNTBoneConstant m_constant;
-		size_t m_constantIndex;
+		D3D12_GPU_VIRTUAL_ADDRESS m_constantAddress = 0;
 		/// SetBoneTransforms で渡された骨の行列
 		std::vector<Mat4x4> m_boneTransforms;
 

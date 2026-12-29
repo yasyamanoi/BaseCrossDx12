@@ -26,7 +26,7 @@ namespace basecross {
 		//透明かどうか
 		bool m_alphaActive;
 		SpriteConstant m_spriteConstant;
-		size_t m_constantIndex;
+		D3D12_GPU_VIRTUAL_ADDRESS m_constantAddress = 0;
 		//頂点の配列（毎フレーム、現在のフレームのバッファへ書き写す）
 		std::vector<VertexPositionColorTexture> m_vertices;
 		//フレームごとの頂点バッファ（UPLOADヒープ、Mapしたまま）
