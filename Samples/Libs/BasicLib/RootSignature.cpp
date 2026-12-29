@@ -12,12 +12,9 @@ namespace basecross {
 	std::map<std::wstring, ComPtr<ID3D12RootSignature>> RootSignaturePool::m_rootSignatureMap;
 
 	ComPtr<ID3D12RootSignature> RootSignaturePool::GetRootSignature(const std::wstring& key, bool ExceptionActive) {
-		auto it = m_rootSignatureMap.begin();
-		while (it != m_rootSignatureMap.end()) {
-			if (it->first == key) {
-				return it->second;
-			}
-			it++;
+		auto it = m_rootSignatureMap.find(key);
+		if (it != m_rootSignatureMap.end()) {
+			return it->second;
 		}
 		if (ExceptionActive) {
 			throw BaseException(

@@ -161,12 +161,9 @@ namespace basecross {
 		}
 		//GPUのスロットIDの取得
 		UINT GetGpuSlotID(const std::wstring& key) {
-			auto it = m_gpuSlotMap.begin();
-			while (it != m_gpuSlotMap.end()) {
-				if (it->first == key) {
-					return it->second;
-				}
-				it++;
+			auto it = m_gpuSlotMap.find(key);
+			if (it != m_gpuSlotMap.end()) {
+				return it->second;
 			}
 			throw BaseException(
 				L"そのキーはGPUスロットにありません",
