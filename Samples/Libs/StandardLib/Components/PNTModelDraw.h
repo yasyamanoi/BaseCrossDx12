@@ -23,14 +23,14 @@ namespace basecross {
 	//--------------------------------------------------------------------------------------
 	class PNTModelDraw : public PNTBoneDraw {
 		std::shared_ptr<BaseModel> m_model;
-		//材質ごとのコンスタントバッファ
-		std::vector<size_t> m_materialBufferIndex;
+		//材質ごとの定数の場所(0 は未書き込み)
+		std::vector<D3D12_GPU_VIRTUAL_ADDRESS> m_materialAddress;
 		std::vector<PNTBoneConstant> m_materialConstants;
 		//材質ごとの上書き
 		std::vector<std::shared_ptr<BaseTexture>> m_textureOverride;
 		std::vector<bool> m_diffuseOverrideActive;
 		std::vector<Col4> m_diffuseOverride;
-		//材質の数だけコンスタントバッファを用意する
+		//材質の数だけ定数の場所を用意する
 		void EnsureMaterialBuffers(size_t count);
 	public:
 		explicit PNTModelDraw(const std::shared_ptr<GameObject>& gameObjectPtr);

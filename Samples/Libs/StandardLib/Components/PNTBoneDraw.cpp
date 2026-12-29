@@ -14,20 +14,11 @@ namespace basecross {
 	IMPLEMENT_DX12SHADER(VSPNTBone, App::GetShadersDir() + L"VSPNTBone.cso")
 
 	PNTBoneDraw::PNTBoneDraw(const std::shared_ptr<GameObject>& gameObjectPtr) :
-		Component(gameObjectPtr),
-		m_constantIndex(0)
+		Component(gameObjectPtr)
 	{
 	}
 
 	void PNTBoneDraw::OnCreate() {
-		auto pBaseScene = BaseScene::Get();
-		auto& frameResources = pBaseScene->GetFrameResources();
-		auto pBaseDevice = BaseDevice::GetBaseDevice();
-		//コンスタントバッファ(フレーム分)
-		for (size_t i = 0; i < BaseDevice::FrameCount; i++) {
-			m_constantIndex =
-				frameResources[i]->AddBaseConstantBufferSet<PNTBoneConstant>(pBaseDevice->GetD3D12Device());
-		}
 	}
 
 	ComPtr<ID3D12PipelineState> PNTBoneDraw::GetCurrentPipelineState(bool alpha) {
@@ -99,14 +90,14 @@ namespace basecross {
 	}
 
 	void PNTBoneDraw::OnCommitConstantBuffers() {
-		auto pCurrentFrameResource = BaseScene::Get()->GetCurrentFrameResource();
-		memcpy(pCurrentFrameResource->m_baseConstantBufferSetVec[m_constantIndex].m_pBaseConstantBufferWO,
-			&m_constant, sizeof(m_constant));
+		m_constantAddress = BaseScene::Get()->GetCurrentFrameResource()->WriteConstants(m_constant);
 	}
 
 	void PNTBoneDraw::OnSceneDraw(ID3D12GraphicsCommandList* pCommandList) {
-		auto pBaseScene = BaseScene::Get();
-		auto pCurrentFrameResource = pBaseScene->GetCurrentFrameResource();
+		//まだ書いていなければ描かない
+		if (!m_constantAddress) {
+			return;
+		}
 		auto mesh = GetBaseMesh();
 		if (!mesh) {
 			return;
@@ -118,7 +109,7 @@ namespace basecross {
 		auto pipelineState = GetCurrentPipelineState(GetGameObject()->IsAlphaActive());
 		pCommandList->SetPipelineState(pipelineState.Get());
 		StaticDrawUtil::SetDrawResources(pCommandList,
-			pCurrentFrameResource->m_baseConstantBufferSetVec[m_constantIndex].m_baseConstantBuffer->GetGPUVirtualAddress(),
+			m_constantAddress,
 			GetBaseTexture(), m_state.m_textureWrapEnabled, m_lit.m_ownShadowActive);
 		//Draw
 		pCommandList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);

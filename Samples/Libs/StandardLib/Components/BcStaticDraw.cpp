@@ -30,13 +30,6 @@ namespace basecross {
 	void BcPNTStaticDraw::OnCreate() {
 		ID3D12GraphicsCommandList* pCommandList = BaseScene::Get()->m_pTgtCommandList;
 		auto pBaseScene = BaseScene::Get();
-		auto& frameResources = pBaseScene->GetFrameResources();
-		auto pBaseDevice = BaseDevice::GetBaseDevice();
-		//ベイシックコンスタントバッファ
-		for (size_t i = 0; i < BaseDevice::FrameCount; i++) {
-			m_constantBufferIndex =
-				frameResources[i]->AddBaseConstantBufferSet<BasicConstant>(pBaseDevice->GetD3D12Device());
-		}
 		// シーンパイプラインステート
 		{
 
@@ -251,21 +244,19 @@ namespace basecross {
 	}
 
 	void BcPNTStaticDraw::OnCommitConstantBuffers() {
-		auto scene = dynamic_cast<Scene*>(BaseScene::Get());
-		auto pCurrentFrameResource = scene->GetCurrentFrameResource();
 		//シーン
-		memcpy(pCurrentFrameResource->m_baseConstantBufferSetVec[m_constantBufferIndex].m_pBaseConstantBufferWO,
-			&m_constantBuffer, sizeof(m_constantBuffer));
+		m_constantAddress = BaseScene::Get()->GetCurrentFrameResource()->WriteConstants(m_constantBuffer);
 	}
 
 
 
 	void BcPNTStaticDraw::OnSceneDraw(ID3D12GraphicsCommandList* pCommandList) {
+		//まだ書いていなければ描かない
+		if (!m_constantAddress) {
+			return;
+		}
 		//		ID3D12GraphicsCommandList* pCommandList = BaseScene::Get()->m_pTgtCommandList;
 		auto pBaseScene = BaseScene::Get();
-		auto& frameResources = pBaseScene->GetFrameResources();
-		auto pCurrentFrameResource = pBaseScene->GetCurrentFrameResource();
-		auto pBaseDevice = BaseDevice::GetBaseDevice();
 		auto& viewport = pBaseScene->GetViewport();
 		auto& scissorRect = pBaseScene->GetScissorRect();
 		auto depthDsvs = pBaseScene->GetDepthDsvs();
@@ -357,7 +348,7 @@ namespace basecross {
 			//Cbv
 			// Set scene constant buffer.
 			pCommandList->SetGraphicsRootConstantBufferView(pBaseScene->GetGpuSlotID(L"b0"),
-				pCurrentFrameResource->m_baseConstantBufferSetVec[m_constantBufferIndex].m_baseConstantBuffer->GetGPUVirtualAddress());
+				m_constantAddress);
 			//Draw
 			pCommandList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 			pCommandList->IASetVertexBuffers(0, 1, &mesh->GetVertexBufferView());
