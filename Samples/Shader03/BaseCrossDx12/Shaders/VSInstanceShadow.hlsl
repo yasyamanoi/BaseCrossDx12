@@ -9,7 +9,7 @@ VSShadowBasic と違うのは、ワールド行列を、定数バッファの Wo
 float4 main(VSInput input, uint instanceId : SV_InstanceID) : SV_POSITION
 {
 	// ワールドの位置。VSShadowBasic と同じく、光の進む向きへ少しずらして、シャドウマップに描く
-	float3 worldPosition = mul(float4(input.position, 1.0), LoadInstance(instanceId).World).xyz;
+	float3 worldPosition = mul(float4(input.position, 1.0), LoadInstance(instanceId).world).xyz;
 	worldPosition += normalize(LightDirection) * ShadowCaster.x;
 	// 光から見たビュー×射影で、シャドウマップの位置に変換する
 	return mul(float4(worldPosition, 1.0), LightViewProjection);

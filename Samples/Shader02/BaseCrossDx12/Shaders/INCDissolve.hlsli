@@ -11,10 +11,10 @@ PSDissolve.hlsl と、STEP8 の PSDissolveShadow.hlsl が include する(ピク�
 // テクスチャは、t0 が箱の画像、t1 がノイズの画像
 struct UserData
 {
-	float Threshold;	// c0 の x: しきい値。ノイズの値がこれより小さい所が消える。大きいほど、たくさん消える
-	float EdgeWidth;	// c0 の y: 消える所の縁で光る幅(ノイズの値の幅)
-	float2 Padding;		// c0 の zw: float4 を次の区切りの先頭に置くための空き
-	float4 EdgeColor;	// c1: 縁の色
+	float threshold;	// c0 の x: しきい値。ノイズの値がこれより小さい所が消える。大きいほど、たくさん消える
+	float edgeWidth;	// c0 の y: 消える所の縁で光る幅(ノイズの値の幅)
+	float2 padding;		// c0 の zw: float4 を次の区切りの先頭に置くための空き
+	float4 edgeColor;	// c1: 縁の色
 };
 
 #include "INCPNTShaderLighting.hlsli"

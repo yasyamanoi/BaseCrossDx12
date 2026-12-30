@@ -11,12 +11,12 @@ static const float MinBrightness = 0.4;
 // しまの縁をぼかす幅(しま1組を 1 としたときの割合)。ぼかさないと、縁がギザギザに見える
 static const float StripeEdge = 0.03;
 
-// UV から、しま模様の濃さ(0 なら BaseColor、1 なら AccentColor)を求める
+// UV から、しま模様の濃さ(0 なら baseColor、1 なら accentColor)を求める
 float StripeMask(float2 uv)
 {
-	// 斜めのしま。u と v を足した値を StripeCount 倍すると、値が 1 増えるごとに、2色1組のしまが進む。
+	// 斜めのしま。u と v を足した値を stripeCount 倍すると、値が 1 増えるごとに、2色1組のしまが進む。
 	// Time を引くと、板の上でしまが動く(時間が進むほど、同じ模様が右下へずれていく)
-	float phase = (uv.x + uv.y) * User.StripeCount - Time * User.StripeSpeed;
+	float phase = (uv.x + uv.y) * User.stripeCount - Time * User.stripeSpeed;
 	// frac は小数部分(0 以上 1 未満)。0.5 を引いて abs を取ると、0.5 から 0 を通って 0.5 へ、山形に変わる。
 	// その真ん中(0.25)を境にすると、2色が半分ずつになる
 	float distanceFromCenter = abs(frac(phase) - 0.5);
@@ -27,13 +27,13 @@ float StripeMask(float2 uv)
 float4 main(PSInput input, bool isFrontFace : SV_IsFrontFace) : SV_TARGET
 {
 	// 板専用の値は User(INCBoard.hlsli の UserData)から、時間と光は共通の欄(Time・LightDirection・LightDiffuse)から読む
-	// しま模様の色。mask が 0 なら BaseColor、1 なら AccentColor
+	// しま模様の色。mask が 0 なら baseColor、1 なら accentColor
 	float mask = StripeMask(input.uv);
-	float3 color = lerp(User.BaseColor.rgb, User.AccentColor.rgb, mask);
+	float3 color = lerp(User.baseColor.rgb, User.accentColor.rgb, mask);
 
 	// 時間に合わせて、0 から 1 の間を行き来する値を作る。
 	// sin は -1 から 1 の間を行き来するので、0.5 倍して 0.5 を足すと、0 から 1 になる
-	float wave = sin(Time * User.ColorSpeed) * 0.5 + 0.5;
+	float wave = sin(Time * User.colorSpeed) * 0.5 + 0.5;
 	// lerp(a, b, t) は、t が 0 なら a、1 なら b、その間なら混ぜた値。明るさを MinBrightness から 1 の間で変える
 	float brightness = lerp(MinBrightness, 1.0, wave);
 
@@ -52,7 +52,7 @@ float4 main(PSInput input, bool isFrontFace : SV_IsFrontFace) : SV_TARGET
 	float shadow = (diffuse > 0.0) ? ShadowFactor(input.lightSpacePosition, diffuse) : 1.0;
 	diffuse *= shadow;
 	// 環境光は、どの向きの面にも届く最低限の明るさ。拡散光は、その残りの分だけを足す(足しても 1 を超えない)
-	float3 lighting = User.Ambient + (1.0 - User.Ambient) * diffuse * LightDiffuse.rgb;
+	float3 lighting = User.ambient + (1.0 - User.ambient) * diffuse * LightDiffuse.rgb;
 
-	return float4(color * brightness * lighting, User.BaseColor.a);
+	return float4(color * brightness * lighting, User.baseColor.a);
 }

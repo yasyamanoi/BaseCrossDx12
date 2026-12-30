@@ -10,5 +10,5 @@ void main(ShadowPSInput input)
 {
 	// PSDissolve.hlsl と同じ式。しきい値を同じにしないと、見た目で消えた所に影だけ残る(clip を忘れたときと同じ)
 	float noise = Tex1.Sample(Samp0, input.uv).r;
-	clip(noise - User.Threshold);
+	clip(noise - User.threshold);
 }

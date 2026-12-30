@@ -23,9 +23,9 @@
 //--------------------------------------------------------------------------------------
 struct InstanceData
 {
-	float4x4 World;		// STEP1: ワールド行列(C++ 側で転置して書いてある)
-	float4 Color;		// STEP3: 箱の色(材質の色と、画像に掛ける)
-	float Threshold;	// STEP7: 溶けるしきい値(ノイズの値がこれより小さい所が消える)
+	float4x4 world;		// STEP1: ワールド行列(C++ 側で転置して書いてある)
+	float4 color;		// STEP3: 箱の色(材質の色と、画像に掛ける)
+	float threshold;	// STEP7: 溶けるしきい値(ノイズの値がこれより小さい所が消える)
 };
 
 // STEP1: 箱ごとのデータの並び。t5 に、InstanceBuffer の SRV を置く(PNTShaderDraw が、SetInstanceBuffer で渡されたバッファを置く)
@@ -52,13 +52,13 @@ InstanceData LoadInstance(uint instanceId)
 PSInput TransformInstanceVertex(uint instanceId, float3 localPosition, float3 localNormal, float2 uv)
 {
 	InstanceData instance = LoadInstance(instanceId);
-	float4 world = mul(float4(localPosition, 1.0), instance.World);
-	float3 worldNormal = normalize(mul(localNormal, (float3x3)instance.World));
+	float4 world = mul(float4(localPosition, 1.0), instance.world);
+	float3 worldNormal = normalize(mul(localNormal, (float3x3)instance.world));
 	// 画面の位置と、影を比べる位置は、今までの頂点シェーダーと同じ仕事なので、共通ファイルの関数に任せる
 	PSInput result = TransformWorldVertex(world, worldNormal, uv);
 	// STEP3: 箱の色を、ピクセルシェーダーへ渡す
-	result.instanceColor = instance.Color;
+	result.instanceColor = instance.color;
 	// STEP7: 箱の溶けるしきい値を、ピクセルシェーダーへ渡す
-	result.instanceThreshold = instance.Threshold;
+	result.instanceThreshold = instance.threshold;
 	return result;
 }

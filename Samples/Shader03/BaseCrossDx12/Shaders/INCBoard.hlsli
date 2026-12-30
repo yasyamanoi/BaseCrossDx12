@@ -13,16 +13,16 @@ VSBoard.hlsl と PSBoard.hlsl が #include する。.hlsli は単体ではコン
 //--------------------------------------------------------------------------------------
 struct UserData
 {
-	float4 BaseColor;		// c0: 板の色
-	float4 AccentColor;		// c1: しまのもう1色
-	float ColorSpeed;		// c2 の x: 色が揺れる速さ(ラジアン/秒)
-	float StripeCount;		// c2 の y: しまの数(板の幅に、2色1組がいくつ入るか)
-	float StripeSpeed;		// c2 の z: しまが流れる速さ(組/秒)
-	float Ambient;			// c2 の w: 環境光の強さ(0 から 1)。この板だけの値
-	float WaveAmplitude;	// c3 の x: 波の高さ(板の一辺を 1 とした割合)
-	float WaveNumberX;		// c3 の y: 波の細かさ(横)
-	float WaveNumberY;		// c3 の z: 波の細かさ(縦)
-	float WaveSpeed;		// c3 の w: 波が進む速さ(ラジアン/秒)
+	float4 baseColor;		// c0: 板の色
+	float4 accentColor;		// c1: しまのもう1色
+	float colorSpeed;		// c2 の x: 色が揺れる速さ(ラジアン/秒)
+	float stripeCount;		// c2 の y: しまの数(板の幅に、2色1組がいくつ入るか)
+	float stripeSpeed;		// c2 の z: しまが流れる速さ(組/秒)
+	float ambient;			// c2 の w: 環境光の強さ(0 から 1)。この板だけの値
+	float waveAmplitude;	// c3 の x: 波の高さ(板の一辺を 1 とした割合)
+	float waveNumberX;		// c3 の y: 波の細かさ(横)
+	float waveNumberY;		// c3 の z: 波の細かさ(縦)
+	float waveSpeed;		// c3 の w: 波が進む速さ(ラジアン/秒)
 };
 
 // 行列・光・時間・テクスチャのスロット・頂点の受け渡しは、PNTShaderDraw のシェーダーに共通のファイルを使う。

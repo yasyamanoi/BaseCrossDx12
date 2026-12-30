@@ -13,7 +13,7 @@ UserData を書かずに include すると、「UserData が未定義」とい�
 #ifdef PNT_NO_USER_DATA
 struct UserData
 {
-	float4 Unused;
+	float4 unused;
 };
 #endif
 

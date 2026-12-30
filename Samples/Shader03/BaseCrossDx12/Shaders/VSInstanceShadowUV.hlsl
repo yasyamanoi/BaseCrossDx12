@@ -10,10 +10,10 @@ ShadowPSInput main(VSInput input, uint instanceId : SV_InstanceID)
 {
 	InstanceData instance = LoadInstance(instanceId);
 	ShadowPSInput result;
-	float3 worldPosition = mul(float4(input.position, 1.0), instance.World).xyz;
+	float3 worldPosition = mul(float4(input.position, 1.0), instance.world).xyz;
 	worldPosition += normalize(LightDirection) * ShadowCaster.x;
 	result.position = mul(float4(worldPosition, 1.0), LightViewProjection);
 	result.uv = input.uv;
-	result.threshold = instance.Threshold;
+	result.threshold = instance.threshold;
 	return result;
 }

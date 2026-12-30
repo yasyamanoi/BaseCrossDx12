@@ -1,6 +1,6 @@
 /*!
 @file PSDissolve.hlsl
-@brief Dissolve のピクセルシェーダー。t1 のノイズの値が User.Threshold より小さい画素を、clip で捨てる(消える)。
+@brief Dissolve のピクセルシェーダー。t1 のノイズの値が User.threshold より小さい画素を、clip で捨てる(消える)。
 消える所の縁は、発光(extraEmissive)に足して光らせる。光・霧の計算は、Lit と同じ共通ファイル。
 頂点シェーダーは VSLit をそのまま使う(PSLit と同じ PSInput を受け取るので、VS を作り直さなくてよい)
 */
@@ -13,10 +13,10 @@ float4 main(PSInput input, bool isFrontFace : SV_IsFrontFace) : SV_TARGET
 	// ノイズは、値の大きさの順位を均してあるので、しきい値 0.3 なら、画素の約 3 割が消える
 	float noise = Tex1.Sample(Samp0, input.uv).r;
 	// clip は、引数が負のとき、この画素を描かずに捨てる。しきい値より小さい所が捨てられる
-	clip(noise - User.Threshold);
+	clip(noise - User.threshold);
 
 	// 捨てられる境目(noise がしきい値に近い)ほど 1、縁の幅より内側は 0 になる値
-	float edge = 1.0 - saturate((noise - User.Threshold) / max(User.EdgeWidth, 0.0001));
+	float edge = 1.0 - saturate((noise - User.threshold) / max(User.edgeWidth, 0.0001));
 
 	// 画像(t0)に、材質の拡散の色を掛ける(Lit と同じ)
 	float4 albedo = Diffuse * Tex0.Sample(Samp1, input.uv);
@@ -24,5 +24,5 @@ float4 main(PSInput input, bool isFrontFace : SV_IsFrontFace) : SV_TARGET
 	// 穴から内側も見せたいときは、SetCull(ShaderCull::None) にすると、この行が働く
 	float3 normal = isFrontFace ? input.worldNormal : -input.worldNormal;
 	// 縁は、光に関係なく光らせる(発光に足す)。光の計算を通すと、暗い所では縁も暗くなってしまう
-	return ComputeLitColor(input, albedo, normal, User.EdgeColor.rgb * edge);
+	return ComputeLitColor(input, albedo, normal, User.edgeColor.rgb * edge);
 }
