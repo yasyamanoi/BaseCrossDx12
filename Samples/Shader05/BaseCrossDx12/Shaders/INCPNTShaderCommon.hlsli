@@ -152,7 +152,7 @@ PSInput TransformVertex(float3 localPosition, float3 localNormal, float2 uv)
 {
 	float4 world = mul(float4(localPosition, 1.0), World);
 	// 法線は、ワールド行列ではなく、法線用の行列(逆転置)で回す。
-	// 倍率が縦・横・奥行きで違う物(縦長の箱など)をワールド行列で回すと、法線が面に垂直でなくなり、光がずれる
+	// 倍率が縦・横・奥行きで違う物(縦に伸ばした球など)をワールド行列で回すと、法線が面に垂直でなくなり、光がずれる
 	float3 worldNormal = normalize(mul(localNormal, (float3x3)WorldInverseTranspose));
 	return TransformWorldVertex(world, worldNormal, uv);
 }

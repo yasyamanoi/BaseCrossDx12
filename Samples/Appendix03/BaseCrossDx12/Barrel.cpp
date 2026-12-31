@@ -151,7 +151,7 @@ namespace basecross
 		body->SetMass(BarrelMass);
 		body->SetFriction(BarrelFriction, BarrelFriction);
 		// X 軸と Z 軸まわりには回らないようにする(立ったまま、縦の軸まわりにだけ回れる)。
-		// 回れるままだと、騎士が押したとき、樽が前に倒れて、騎士が樽の上に乗り上げてしまった(実測: 足の高さが最高 1.15m。回らないようにすると 0.03m)。
+		// 回れるままだと、騎士が押したとき、樽が少し傾いて、騎士が樽の上に乗り上げてしまった(実測: 足の高さが最高 1.15m。回らないようにすると 0.03m)。
 		// そのかわり、飛ばされても転がらず、立ったまま飛ぶ
 		body->SetFreezeRotation(true, false, true);
 

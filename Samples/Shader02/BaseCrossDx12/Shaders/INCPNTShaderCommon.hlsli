@@ -119,7 +119,7 @@ PSInput TransformVertex(float3 localPosition, float3 localNormal, float2 uv)
 	result.uv = uv;
 	result.worldPosition = world.xyz;
 	// STEP4: 法線は、ワールド行列ではなく、法線用の行列(逆転置)で回す。
-	// 倍率が縦・横・奥行きで違う物(縦長の箱など)をワールド行列で回すと、法線が面に垂直でなくなり、光がずれる
+	// 倍率が縦・横・奥行きで違う物(縦に伸ばした球など)をワールド行列で回すと、法線が面に垂直でなくなり、光がずれる
 	result.worldNormal = normalize(mul(localNormal, (float3x3)WorldInverseTranspose));
 	// STEP5: 影を比べる位置。光に斜めの面ほど、法線の向きに少しずらして、光から見た位置を求める(影のずれを防ぐ)。
 	// 面が光に正対している(NdotL が 1)ときは、ずらさない
