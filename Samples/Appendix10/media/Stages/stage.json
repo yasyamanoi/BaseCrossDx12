@@ -1,0 +1,14 @@
+{
+	"placements": [
+		{ "kind": "Player", "position": [0, 3, -1] },
+		{ "kind": "Weapon", "weapon": "Sword", "position": [8, 0, 5.5] },
+		{ "kind": "Weapon", "weapon": "GreatSword", "position": [-6.5, 0, -2] },
+		{ "kind": "Barrel", "position": [-8, 0, -5] },
+		{ "kind": "Barrel", "position": [8, 0, -5] },
+		{ "kind": "Barrel", "position": [-6, 0, 4] },
+		{ "kind": "Barrel", "position": [8.5, 0, 3] },
+		{ "kind": "Ball", "position": [0, 0.5, -4.5], "velocity": [2, 0, 0] },
+		{ "kind": "Ball", "position": [-3, 0.5, -5.5], "velocity": [-1.5, 0, 0] },
+		{ "kind": "Ball", "position": [2, 0.5, -6.5], "velocity": [1, 0, 0] }
+	]
+}
